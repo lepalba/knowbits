@@ -1,0 +1,65 @@
+{
+  "run": "s4_Isum_N80k_s2",
+  "trained_T": 3,
+  "at_iter": 110761,
+  "evaluator_sha": "99bfa7b0f480",
+  "n_persons": 40000,
+  "by_T": {
+    "1": {
+      "kappa": 1.0,
+      "kappa_qa": 1.0,
+      "recall": 0.99945,
+      "acc_by_attr": {
+        "birth_date": 0.99945,
+        "birth_city": 0.999875,
+        "university": 1.0,
+        "major": 0.999975,
+        "employer": 1.0,
+        "work_city": 0.99995
+      },
+      "bits_per_person": 56.431322181769275
+    },
+    "2": {
+      "kappa": 1.0,
+      "kappa_qa": 1.0,
+      "recall": 0.99935,
+      "acc_by_attr": {
+        "birth_date": 0.99935,
+        "birth_city": 0.99985,
+        "university": 1.0,
+        "major": 1.0,
+        "employer": 1.0,
+        "work_city": 0.999925
+      },
+      "bits_per_person": 56.433324154270345
+    },
+    "3": {
+      "kappa": 1.0,
+      "kappa_qa": 1.0,
+      "recall": 0.999275,
+      "acc_by_attr": {
+        "birth_date": 0.999275,
+        "birth_city": 0.999525,
+        "university": 0.9999,
+        "major": 0.99995,
+        "employer": 1.0,
+        "work_city": 0.999925
+      },
+      "bits_per_person": 56.41085388233029
+    },
+    "4": {
+      "kappa": 0.9796,
+      "kappa_qa": 0.9916,
+      "recall": 0.9816,
+      "acc_by_attr": {
+        "birth_date": 0.997725,
+        "birth_city": 0.991,
+        "university": 0.9816,
+        "major": 0.9991,
+        "employer": 0.9992,
+        "work_city": 0.998875
+      },
+      "bits_per_person": 56.16141663065854
+    }
+  }
+}

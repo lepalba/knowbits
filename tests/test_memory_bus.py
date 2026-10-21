@@ -1,6 +1,6 @@
 """
-memory_bus.py (docs/PHASE4.md 1.4): the blockwise 8-bit Adam against the same sparse (per-row step count) Adam in fp32 on a toy
-problem -- a recorded bound on the divergence, set BEFORE the first run (STATUS 11.10): the final loss of 8-bit <= 1.10 x the fp32
+memory_bus.py (the PHASE4 notes (not in this repository) 1.4): the blockwise 8-bit Adam against the same sparse (per-row step count) Adam in fp32 on a toy
+problem -- a recorded bound on the divergence, set BEFORE the first run (the project log, 11.10): the final loss of 8-bit <= 1.10 x the fp32
 loss + 1e-3, and ||p8 - p32|| / ||p32 - p0|| <= 0.10. The row store on the host is deterministic.
 """
 

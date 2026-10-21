@@ -1,5 +1,5 @@
 """
-The bit estimator, on models whose answer is known in closed form (docs/DESIGN.md
+The bit estimator, on models whose answer is known in closed form (the DESIGN notes (not in this repository)
 section 2): an oracle stores exactly log2(D_j) per attribute, a uniform model stores
 nothing, and a model that puts probability p on every true token loses exactly
 log2(1/p) per token of the value.

@@ -1,0 +1,210 @@
+{
+  "run": "s4_Isum_N80k_s1",
+  "git_hash": "6a7490189989dbaf5b1d916f22ce03be3521888e",
+  "config": {
+    "out_dir": "$KNOWBITS_OUT_ROOT/out/s4_Isum_N80k_s1",
+    "eval_interval": 500,
+    "log_interval": 10,
+    "eval_iters": 40,
+    "eval_only": false,
+    "always_save_checkpoint": true,
+    "ckpt_every": 0,
+    "init_from": "scratch",
+    "data_root": "$KNOWBITS_DATA_ROOT",
+    "out_root": "$KNOWBITS_OUT_ROOT",
+    "dataset": "bios",
+    "bios_n": 80000,
+    "bios_seed": 1,
+    "bios_dir": "",
+    "questions": "questions",
+    "exposures": 100000,
+    "bits_eval_persons": 2000,
+    "bits_eval_final_full": true,
+    "gradient_accumulation_steps": 8,
+    "batch_size": 64,
+    "block_size": 512,
+    "n_layer": 2,
+    "n_head": 2,
+    "n_embd": 222,
+    "dropout": 0.0,
+    "bias": false,
+    "act": "gelu",
+    "loop_iters": 3,
+    "mem_reread": false,
+    "loop_loss": "mean",
+    "loop_style": "looplm",
+    "memory": true,
+    "mem_params": 0,
+    "mem_dim": 64,
+    "mem_heads": 4,
+    "mem_lr_mult": 5.0,
+    "mem_conv": true,
+    "mem_ref": false,
+    "mem_key": "ngram",
+    "mem_seed": 1235,
+    "mem_kind": "index",
+    "mem_pass": 0,
+    "mem_index": "index_s1.npz",
+    "mem_index_read": "sum",
+    "mem_index_column": "",
+    "lmem_slots": 2048,
+    "lmem_dk": 64,
+    "lmem_dv": 128,
+    "lmem_topk": 4,
+    "lmem_tau": 0.05,
+    "lmem_frozen_addr": false,
+    "latent_val_batches": 4,
+    "latent_probe_people": 256,
+    "seed": 1,
+    "learning_rate": 0.0015,
+    "max_iters": 110760,
+    "weight_decay": 0.1,
+    "beta1": 0.9,
+    "beta2": 0.95,
+    "grad_clip": 1.0,
+    "decay_lr": true,
+    "warmup_frac": 0.02,
+    "warmup_iters": 0,
+    "lr_decay_iters": 0,
+    "min_lr": 0.0,
+    "lr_schedule": "cosine",
+    "decay_frac": 0.2,
+    "backend": "nccl",
+    "device": "cuda",
+    "dtype": "bfloat16",
+    "compile": true,
+    "mem_layers": [
+      1
+    ]
+  },
+  "N": 80000,
+  "exposures": 100000,
+  "max_iters": 110760,
+  "params": {
+    "backbone": 1183926,
+    "memory": 14323776,
+    "memory_dense": 28416,
+    "embedding": 1932288,
+    "total": 17468406
+  },
+  "gpu_resident": {
+    "params_bf16": 6289260,
+    "memory_bf16": 28647552,
+    "memory_placement": "behind_bus",
+    "batch": [
+      64,
+      512
+    ],
+    "act_infer": 256968704,
+    "act_train_peak": 8536833024,
+    "gpu_resident": 263257964,
+    "device": "NVIDIA GeForce RTX 4090",
+    "run": "s4_Isum_N80k_s1"
+  },
+  "flops_per_token": 62385362.86816406,
+  "flops_rel_r3p": 1.0028232701509974,
+  "recall": 0.999925,
+  "recall_by_attr": {
+    "birth_date": 0.999925,
+    "birth_city": 0.999975,
+    "university": 1.0,
+    "major": 1.0,
+    "employer": 1.0,
+    "work_city": 1.0
+  },
+  "recall_mean": 0.9999833333333333,
+  "recall_full_eval": true,
+  "recall_n_persons": 40000,
+  "knowledge_gate": true,
+  "kappa": 0.9984,
+  "kappa_qa": 1.0,
+  "kappa_by_T": {
+    "1": 0.998,
+    "2": 0.9987999999999999,
+    "3": 0.9984,
+    "4": 0.9932000000000001
+  },
+  "swap": null,
+  "acc1_m": {
+    "ckpt_iter28000.pt": {
+      "at_iter": 28000,
+      "pass": 0,
+      "acc1": 0.34200000762939453,
+      "jaccard": 1.0,
+      "cos_same": 0.4444713890552521,
+      "cos_diff": 0.05445421673357487
+    },
+    "ckpt_iter55500.pt": {
+      "at_iter": 55500,
+      "pass": 0,
+      "acc1": 0.314750000834465,
+      "jaccard": 1.0,
+      "cos_same": 0.4291433244943619,
+      "cos_diff": 0.08446771278977394
+    },
+    "ckpt_iter83000.pt": {
+      "at_iter": 83000,
+      "pass": 0,
+      "acc1": 0.3245000094175339,
+      "jaccard": 1.0,
+      "cos_same": 0.4557061791419983,
+      "cos_diff": 0.11360646411776543
+    },
+    "ckpt.pt": {
+      "at_iter": 110761,
+      "pass": 0,
+      "acc1": 0.3307500034570694,
+      "jaccard": 1.0,
+      "cos_same": 0.4695765972137451,
+      "cos_diff": 0.1260962300002575
+    }
+  },
+  "acc1_h": {
+    "blk1_p1": {
+      "acc1": 0.0005000000237487257,
+      "cos_same": 0.8039336502552032,
+      "cos_diff": 0.8039132952690125
+    },
+    "mem_p1": {
+      "acc1": 0.489750012755394,
+      "cos_same": 0.7571660578250885,
+      "cos_diff": 0.5547252297401428
+    },
+    "end_p1": {
+      "acc1": 0.9617500007152557,
+      "cos_same": 0.8723421990871429,
+      "cos_diff": 0.15388482809066772
+    },
+    "end_p2": {
+      "acc1": 0.9634999930858612,
+      "cos_same": 0.8712697923183441,
+      "cos_diff": 0.1423329934477806
+    },
+    "end_p3": {
+      "acc1": 0.957999974489212,
+      "cos_same": 0.8600517511367798,
+      "cos_diff": 0.11589322052896023
+    }
+  },
+  "memory_read": {
+    "p1": {
+      "jaccard_same": 1.0,
+      "jaccard_diff_bio": 0.0035,
+      "jaccard_diff_form2": 0.0035,
+      "ratio_bio_mean": 0.8005962073802948,
+      "ratio_bio_median": 0.7600908577442169,
+      "ratio_form2_mean": 0.6617575883865356,
+      "ratio_form2_median": 0.6610383987426758
+    }
+  },
+  "bits_per_person": 56.483106140681905,
+  "bits_dataset": 4518648.491254552,
+  "bits_per_backbone_param": 3.816664632126123,
+  "bits_iter": 110761,
+  "bits_per_memory_param": 0.14046081986207087,
+  "bits_ref_runs": [
+    "p35_cal36_N80k_s1",
+    "p35_A_N80k_s2",
+    "p35_A_N80k_s3"
+  ]
+}

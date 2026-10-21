@@ -1,0 +1,93 @@
+{
+  "ckpt.pt": {
+    "ckpt": "ckpt.pt",
+    "at_iter": 110761,
+    "n_persons": 2000,
+    "n_no_partner": 0,
+    "y_seed": 1,
+    "all": {
+      "row": 0.9998324537153389,
+      "text": 0.0,
+      "other": 8.377314233056883e-05,
+      "invalid": 8.377314233056883e-05,
+      "n": 11937,
+      "same": 63,
+      "same_hit": 63
+    },
+    "by_attr": {
+      "birth_date": {
+        "row": 0.9995,
+        "text": 0.0,
+        "other": 0.0005,
+        "invalid": 0.0,
+        "n": 2000,
+        "same": 0,
+        "same_hit": 0
+      },
+      "birth_city": {
+        "row": 0.9994979919678715,
+        "text": 0.0,
+        "other": 0.0,
+        "invalid": 0.000502008032128514,
+        "n": 1992,
+        "same": 8,
+        "same_hit": 8
+      },
+      "university": {
+        "row": 1.0,
+        "text": 0.0,
+        "other": 0.0,
+        "invalid": 0.0,
+        "n": 1994,
+        "same": 6,
+        "same_hit": 6
+      },
+      "major": {
+        "row": 1.0,
+        "text": 0.0,
+        "other": 0.0,
+        "invalid": 0.0,
+        "n": 1975,
+        "same": 25,
+        "same_hit": 25
+      },
+      "employer": {
+        "row": 1.0,
+        "text": 0.0,
+        "other": 0.0,
+        "invalid": 0.0,
+        "n": 1993,
+        "same": 7,
+        "same_hit": 7
+      },
+      "work_city": {
+        "row": 1.0,
+        "text": 0.0,
+        "other": 0.0,
+        "invalid": 0.0,
+        "n": 1983,
+        "same": 17,
+        "same_hit": 17
+      }
+    },
+    "bits": {
+      "iter": 110761,
+      "full": true,
+      "n_persons": 40000,
+      "per_person": 55.965840125561144,
+      "name": 9.407141866585278,
+      "by_attr": {
+        "birth_date": 16.032332779610957,
+        "birth_city": 7.639400442043987,
+        "university": 8.224567066197565,
+        "major": 6.630904120232165,
+        "employer": 8.0314938508912,
+        "work_city": 0.0
+      }
+    },
+    "bits_through_memory": 0.8743197383903152,
+    "bits_through_memory_no_name": 0.7273577737822488,
+    "bits_through_memory_by_attr": 0.72729448519068,
+    "seconds": 25.8
+  }
+}

@@ -1,5 +1,5 @@
 """
-Phase 4a, the PHASE4 notes (not in this repository) section 4 (owner, STATUS 11.10 10:05): PopQA closed-book -- record only, a check of the pipeline for 4b.
+Phase 4a, the PHASE4 notes (not in this repository) section 4 (owner, the project log, 11.10 10:05): PopQA closed-book -- record only, a check of the pipeline for 4b.
 
     data      akariasai/PopQA, test.tsv (14 267 questions; `possible_answers` -- the aliases; `s_pop` -- the popularity of the subject)
     prompt    "Q: {question} A:" after EOT; greedy, at most 16 tokens, cut at the first new line; the first token never blank (16.10)

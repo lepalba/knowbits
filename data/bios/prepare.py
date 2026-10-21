@@ -31,7 +31,7 @@ if __name__ == '__main__':
                     help='biographies rendered to collect the BPE word counts')
     args = ap.parse_args()
 
-    # on the GPU box env.sh points KNOWBITS_DATA_ROOT at the SSD; in the repo the default
+    # KNOWBITS_DATA_ROOT can point at a large disk; in the repo the default
     # is data/bios/, which is what .gitignore excludes
     data_root = os.environ.get('KNOWBITS_DATA_ROOT')
     default = (os.path.join(data_root, 'bios', f"N{args.N}_s{args.seed}") if data_root

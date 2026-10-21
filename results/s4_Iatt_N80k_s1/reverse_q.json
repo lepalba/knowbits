@@ -1,0 +1,38 @@
+{
+  "ckpt.pt": {
+    "ckpt": "ckpt.pt",
+    "at_iter": 110761,
+    "n": 1989,
+    "excluded_not_unique": 11,
+    "accuracy": 0.0,
+    "other_person": 0.0015082956259426848,
+    "examples": [
+      {
+        "q": "Who was born in Trosquailridge on November 19, 1997?",
+        "want": "Brailtang Tratkrat Steernboun",
+        "got": "Remsoam Toathlast Brealmeem: Sleicoulfield"
+      },
+      {
+        "q": "Who was born in Slaithvairnton on December 15, 2010?",
+        "want": "Kreskrit Thallfleer Shoarngrum",
+        "got": "Kistbriarn Kreithflem Wothvoung: Stairnmeengburg"
+      },
+      {
+        "q": "Who was born in Flodnainfield on July 27, 2078?",
+        "want": "Theestgeng Soasves Skogust",
+        "got": "Kistbriarn Kreithflem Wothvoung: Stairnmeengburg"
+      },
+      {
+        "q": "Who was born in Nianqueingstead on June 27, 1939?",
+        "want": "Kreistflir Brosnain Corgeit",
+        "got": "Kistbriarn Drushok Seastfom: Cloapolstead"
+      },
+      {
+        "q": "Who was born in Kroarspoathridge on September 22, 1925?",
+        "want": "Rengquoull Cranghom Crikmial",
+        "got": "Draikzoal Yeadcliast Stesslean: Kurngleillton"
+      }
+    ],
+    "seconds": 2.5
+  }
+}

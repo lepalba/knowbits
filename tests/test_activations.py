@@ -1,5 +1,5 @@
 """
-The activation zoo of docs/DESIGN.md section 4: every variant is a drop-in for GELU, starts
+The activation zoo of the DESIGN notes (not in this repository) section 4: every variant is a drop-in for GELU, starts
 where GELU starts, stays finite far outside the fitted range, and costs what the width
 compensation says it costs.
 
@@ -24,7 +24,7 @@ from model import GPT, GPTConfig                     # noqa: E402
 GRID = torch.linspace(-4.0, 4.0, 2001)
 WIDE = torch.linspace(-50.0, 50.0, 4001)
 PARAMETRIC = ('pau', 'spline', 'eml2', 'eml3', 'eml3c')
-THRESHOLD = 0.05          # docs/DESIGN.md section 4
+THRESHOLD = 0.05          # the DESIGN notes (not in this repository) section 4
 EML2_BEST_KNOWN = 0.061   # best of ~100 restarts and three polish schedules
 
 
@@ -72,7 +72,7 @@ def test_spline_starts_exactly_at_silu():
 
 
 def test_eml2_cannot_reach_the_design_threshold_and_that_is_recorded():
-    """ docs/DESIGN.md section 4 asks every variant to start within 0.05 of GELU. `eml2`
+    """ the DESIGN notes (not in this repository) section 4 asks every variant to start within 0.05 of GELU. `eml2`
     does not: six parameters of `exp(ax+b) - ln(softplus(cx+d))` plus an affine tail get to
     about 0.06 and no further, over ~100 restarts and three polish schedules
     (activations/fit_init.py).  Pinned so it cannot drift in either direction unnoticed: a

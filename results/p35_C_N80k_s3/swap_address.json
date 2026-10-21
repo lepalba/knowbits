@@ -1,0 +1,76 @@
+{
+  "run": "p35_C_N80k_s3",
+  "at_iter": 110761,
+  "T": 3,
+  "key": "person",
+  "n_persons": 2000,
+  "n_no_partner": 0,
+  "y_seed": 1,
+  "evaluator_sha": "99bfa7b0f480",
+  "all": {
+    "addr": 0.9994973611460166,
+    "text": 0.0,
+    "other": 0.0,
+    "invalid": 0.0005026388539834129,
+    "n": 11937,
+    "same": 63,
+    "same_hit": 63
+  },
+  "by_attr": {
+    "birth_date": {
+      "addr": 1.0,
+      "text": 0.0,
+      "other": 0.0,
+      "invalid": 0.0,
+      "n": 2000,
+      "same": 0,
+      "same_hit": 0
+    },
+    "birth_city": {
+      "addr": 1.0,
+      "text": 0.0,
+      "other": 0.0,
+      "invalid": 0.0,
+      "n": 1992,
+      "same": 8,
+      "same_hit": 8
+    },
+    "university": {
+      "addr": 0.9994984954864594,
+      "text": 0.0,
+      "other": 0.0,
+      "invalid": 0.0005015045135406219,
+      "n": 1994,
+      "same": 6,
+      "same_hit": 6
+    },
+    "major": {
+      "addr": 0.9984810126582279,
+      "text": 0.0,
+      "other": 0.0,
+      "invalid": 0.0015189873417721519,
+      "n": 1975,
+      "same": 25,
+      "same_hit": 25
+    },
+    "employer": {
+      "addr": 0.9989964877069744,
+      "text": 0.0,
+      "other": 0.0,
+      "invalid": 0.0010035122930255895,
+      "n": 1993,
+      "same": 7,
+      "same_hit": 7
+    },
+    "work_city": {
+      "addr": 1.0,
+      "text": 0.0,
+      "other": 0.0,
+      "invalid": 0.0,
+      "n": 1983,
+      "same": 17,
+      "same_hit": 17
+    }
+  },
+  "seconds": 3.5
+}

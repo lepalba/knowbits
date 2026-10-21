@@ -14,7 +14,7 @@ from data.bios.generate import (ATTRS, DIVERSITY, FRAMES, GENDER_BITS, N0, N_OPE
                                 load_people, sample_people, sample_plan)
 
 def test_knowledge_content_is_47_6_bits():
-    # the number the whole stand exists to measure against (docs/DESIGN.md section 1)
+    # the number the whole stand exists to measure against (the DESIGN notes (not in this repository) section 1)
     assert bits_per_person() + GENDER_BITS == pytest.approx(47.6, abs=0.01)
     assert bits_per_person() == pytest.approx(46.59, abs=0.01)
     assert DIVERSITY['birth_date'] == 12 * 28 * 200
@@ -102,7 +102,7 @@ def test_token_length_of_a_biography_is_in_the_expected_range(bios_data):
     rng = np.random.default_rng(3)
     lens = [len(bios_data.bio_ids(int(rng.integers(len(bios_data.people))), sample_plan(rng)))
             for _ in range(200)]
-    # docs/PLAN.md budgets assume ~80 tokens per biography; a big drift invalidates them
+    # the PLAN notes (not in this repository) budgets assume ~80 tokens per biography; a big drift invalidates them
     assert 55 < float(np.mean(lens)) < 100
     assert max(lens) < 160
 

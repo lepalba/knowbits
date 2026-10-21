@@ -1,5 +1,5 @@
 """
-LoopLM (docs/REVISION_2909.md, section 2): h_0 = emb, the same stack applied T times, no
+LoopLM (the REVISION_2909 notes (not in this repository), section 2): h_0 = emb, the same stack applied T times, no
 input injection, no step embeddings, no norms per iteration. The only unshared parameters
 are emb, lm_head and ln_f.
 

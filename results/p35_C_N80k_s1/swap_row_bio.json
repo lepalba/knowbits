@@ -1,0 +1,366 @@
+{
+  "ckpt.pt": {
+    "ckpt": "ckpt.pt",
+    "at_iter": 110761,
+    "n_persons": 2000,
+    "n_no_partner": 0,
+    "y_seed": 1,
+    "all": {
+      "row": 0.9997486805730083,
+      "text": 0.00025131942699170643,
+      "other": 0.0,
+      "invalid": 0.0,
+      "n": 11937,
+      "same": 63,
+      "same_hit": 63
+    },
+    "by_attr": {
+      "birth_date": {
+        "row": 1.0,
+        "text": 0.0,
+        "other": 0.0,
+        "invalid": 0.0,
+        "n": 2000,
+        "same": 0,
+        "same_hit": 0
+      },
+      "birth_city": {
+        "row": 1.0,
+        "text": 0.0,
+        "other": 0.0,
+        "invalid": 0.0,
+        "n": 1992,
+        "same": 8,
+        "same_hit": 8
+      },
+      "university": {
+        "row": 1.0,
+        "text": 0.0,
+        "other": 0.0,
+        "invalid": 0.0,
+        "n": 1994,
+        "same": 6,
+        "same_hit": 6
+      },
+      "major": {
+        "row": 1.0,
+        "text": 0.0,
+        "other": 0.0,
+        "invalid": 0.0,
+        "n": 1975,
+        "same": 25,
+        "same_hit": 25
+      },
+      "employer": {
+        "row": 1.0,
+        "text": 0.0,
+        "other": 0.0,
+        "invalid": 0.0,
+        "n": 1993,
+        "same": 7,
+        "same_hit": 7
+      },
+      "work_city": {
+        "row": 0.9984871406959153,
+        "text": 0.0015128593040847202,
+        "other": 0.0,
+        "invalid": 0.0,
+        "n": 1983,
+        "same": 17,
+        "same_hit": 17
+      }
+    },
+    "bits": {
+      "iter": 110761,
+      "full": true,
+      "n_persons": 40000,
+      "per_person": 56.179472691878736,
+      "name": 9.603555961231926,
+      "by_attr": {
+        "birth_date": 16.031575490961313,
+        "birth_city": 7.642490104033568,
+        "university": 8.223575747030175,
+        "major": 6.642000753042786,
+        "employer": 8.036274635578971,
+        "work_city": 0.0
+      }
+    },
+    "bits_through_memory": 0.8775836515467674,
+    "bits_through_memory_no_name": 0.7275658015303508,
+    "bits_through_memory_by_attr": 0.7277486989163564,
+    "seconds": 24.9
+  },
+  "ckpt_iter28000.pt": {
+    "ckpt": "ckpt_iter28000.pt",
+    "at_iter": 28000,
+    "n_persons": 2000,
+    "n_no_partner": 0,
+    "y_seed": 1,
+    "all": {
+      "row": 0.9981569908687274,
+      "text": 0.0003350925693222753,
+      "other": 0.0011728239926279635,
+      "invalid": 0.0003350925693222753,
+      "n": 11937,
+      "same": 63,
+      "same_hit": 63
+    },
+    "by_attr": {
+      "birth_date": {
+        "row": 0.9985,
+        "text": 0.0,
+        "other": 0.0,
+        "invalid": 0.0015,
+        "n": 2000,
+        "same": 0,
+        "same_hit": 0
+      },
+      "birth_city": {
+        "row": 1.0,
+        "text": 0.0,
+        "other": 0.0,
+        "invalid": 0.0,
+        "n": 1992,
+        "same": 8,
+        "same_hit": 8
+      },
+      "university": {
+        "row": 0.9994984954864594,
+        "text": 0.0,
+        "other": 0.0005015045135406219,
+        "invalid": 0.0,
+        "n": 1994,
+        "same": 6,
+        "same_hit": 6
+      },
+      "major": {
+        "row": 0.9989873417721519,
+        "text": 0.0,
+        "other": 0.0005063291139240507,
+        "invalid": 0.0005063291139240507,
+        "n": 1975,
+        "same": 25,
+        "same_hit": 25
+      },
+      "employer": {
+        "row": 0.9979929754139488,
+        "text": 0.0005017561465127947,
+        "other": 0.0015052684395383843,
+        "invalid": 0.0,
+        "n": 1993,
+        "same": 7,
+        "same_hit": 7
+      },
+      "work_city": {
+        "row": 0.9939485627836612,
+        "text": 0.0015128593040847202,
+        "other": 0.0045385779122541605,
+        "invalid": 0.0,
+        "n": 1983,
+        "same": 17,
+        "same_hit": 17
+      }
+    },
+    "bits": {
+      "iter": 28000,
+      "full": false,
+      "n_persons": 2000,
+      "per_person": 54.39603969304303,
+      "name": 7.868972135523808,
+      "by_attr": {
+        "birth_date": 16.0115834083488,
+        "birth_city": 7.637925705377628,
+        "university": 8.20555256088826,
+        "major": 6.636234470092525,
+        "employer": 8.035771412812013,
+        "work_city": 0.0
+      }
+    },
+    "bits_through_memory": 0.8483716764872451,
+    "bits_through_memory_no_name": 0.7256455897993653,
+    "bits_through_memory_by_attr": 0.7261888567582789,
+    "seconds": 26.4
+  },
+  "ckpt_iter55500.pt": {
+    "ckpt": "ckpt_iter55500.pt",
+    "at_iter": 55500,
+    "n_persons": 2000,
+    "n_no_partner": 0,
+    "y_seed": 1,
+    "all": {
+      "row": 0.9985758565803803,
+      "text": 0.0003350925693222753,
+      "other": 0.000921504565636257,
+      "invalid": 0.00016754628466113765,
+      "n": 11937,
+      "same": 63,
+      "same_hit": 62
+    },
+    "by_attr": {
+      "birth_date": {
+        "row": 0.9995,
+        "text": 0.0,
+        "other": 0.0,
+        "invalid": 0.0005,
+        "n": 2000,
+        "same": 0,
+        "same_hit": 0
+      },
+      "birth_city": {
+        "row": 1.0,
+        "text": 0.0,
+        "other": 0.0,
+        "invalid": 0.0,
+        "n": 1992,
+        "same": 8,
+        "same_hit": 8
+      },
+      "university": {
+        "row": 0.9994984954864594,
+        "text": 0.0,
+        "other": 0.0005015045135406219,
+        "invalid": 0.0,
+        "n": 1994,
+        "same": 6,
+        "same_hit": 5
+      },
+      "major": {
+        "row": 0.9989873417721519,
+        "text": 0.0,
+        "other": 0.0005063291139240507,
+        "invalid": 0.0005063291139240507,
+        "n": 1975,
+        "same": 25,
+        "same_hit": 25
+      },
+      "employer": {
+        "row": 1.0,
+        "text": 0.0,
+        "other": 0.0,
+        "invalid": 0.0,
+        "n": 1993,
+        "same": 7,
+        "same_hit": 7
+      },
+      "work_city": {
+        "row": 0.9934442763489663,
+        "text": 0.002017145738779627,
+        "other": 0.0045385779122541605,
+        "invalid": 0.0,
+        "n": 1983,
+        "same": 17,
+        "same_hit": 17
+      }
+    },
+    "bits": {
+      "iter": 55500,
+      "full": false,
+      "n_persons": 2000,
+      "per_person": 55.23621065143797,
+      "name": 8.68567994529957,
+      "by_attr": {
+        "birth_date": 16.023424269240696,
+        "birth_city": 7.6407540089474,
+        "university": 8.212709270061744,
+        "major": 6.6372819306667,
+        "employer": 8.036361227221862,
+        "work_city": 0.0
+      }
+    },
+    "bits_through_memory": 0.8618366619611563,
+    "bits_through_memory_no_name": 0.7263161886586477,
+    "bits_through_memory_by_attr": 0.7270574841418564,
+    "seconds": 27.1
+  },
+  "ckpt_iter83000.pt": {
+    "ckpt": "ckpt_iter83000.pt",
+    "at_iter": 83000,
+    "n_persons": 2000,
+    "n_no_partner": 0,
+    "y_seed": 1,
+    "all": {
+      "row": 0.9998324537153389,
+      "text": 0.00016754628466113765,
+      "other": 0.0,
+      "invalid": 0.0,
+      "n": 11937,
+      "same": 63,
+      "same_hit": 63
+    },
+    "by_attr": {
+      "birth_date": {
+        "row": 1.0,
+        "text": 0.0,
+        "other": 0.0,
+        "invalid": 0.0,
+        "n": 2000,
+        "same": 0,
+        "same_hit": 0
+      },
+      "birth_city": {
+        "row": 1.0,
+        "text": 0.0,
+        "other": 0.0,
+        "invalid": 0.0,
+        "n": 1992,
+        "same": 8,
+        "same_hit": 8
+      },
+      "university": {
+        "row": 1.0,
+        "text": 0.0,
+        "other": 0.0,
+        "invalid": 0.0,
+        "n": 1994,
+        "same": 6,
+        "same_hit": 6
+      },
+      "major": {
+        "row": 1.0,
+        "text": 0.0,
+        "other": 0.0,
+        "invalid": 0.0,
+        "n": 1975,
+        "same": 25,
+        "same_hit": 25
+      },
+      "employer": {
+        "row": 1.0,
+        "text": 0.0,
+        "other": 0.0,
+        "invalid": 0.0,
+        "n": 1993,
+        "same": 7,
+        "same_hit": 7
+      },
+      "work_city": {
+        "row": 0.9989914271306102,
+        "text": 0.0010085728693898135,
+        "other": 0.0,
+        "invalid": 0.0,
+        "n": 1983,
+        "same": 17,
+        "same_hit": 17
+      }
+    },
+    "bits": {
+      "iter": 83000,
+      "full": false,
+      "n_persons": 2000,
+      "per_person": 55.82887295678979,
+      "name": 9.259750615767034,
+      "by_attr": {
+        "birth_date": 16.030690256230702,
+        "birth_city": 7.6419055849318855,
+        "university": 8.219508589742448,
+        "major": 6.639599876552529,
+        "employer": 8.037418033565194,
+        "work_city": 0.0
+      }
+    },
+    "bits_through_memory": 0.8721799849460791,
+    "bits_through_memory_no_name": 0.7275206227749155,
+    "bits_through_memory_by_attr": 0.7276425365784807,
+    "seconds": 25.8
+  }
+}

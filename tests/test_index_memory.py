@@ -1,5 +1,5 @@
 """
-Step 4 (docs/INDEX.md section 1.2, section 6 item 2): the index memory -- I-sum and I-att over the causal
+Step 4 (the INDEX notes (not in this repository) section 1.2, section 6 item 2): the index memory -- I-sum and I-att over the causal
 candidates, the softmax over a variable number of candidates with a mask, the identity at the start,
 and the row swap hook.
 """

@@ -1,0 +1,296 @@
+{
+  "run": "p35_C_N80k_s1",
+  "ckpt": "ckpt.pt",
+  "at_iter": 110761,
+  "n_persons": 2000,
+  "n_pairs": 2000,
+  "by_attr": {
+    "birth_date": {
+      "form2": "question",
+      "hidden": {
+        "blk1_p1": {
+          "acc1": 0.0005000000237487257,
+          "cos_same": 0.34038853645324707,
+          "cos_diff": 0.340282142162323
+        },
+        "mem_p1": {
+          "acc1": 1.0,
+          "cos_same": 0.7952955365180969,
+          "cos_diff": 0.3207891583442688
+        },
+        "end_p1": {
+          "acc1": 0.8889999985694885,
+          "cos_same": 0.434644490480423,
+          "cos_diff": 0.06812179833650589
+        },
+        "end_p2": {
+          "acc1": 0.9764999747276306,
+          "cos_same": 0.44633081555366516,
+          "cos_diff": 0.08155219256877899
+        },
+        "end_p3": {
+          "acc1": 0.9664999842643738,
+          "cos_same": 0.4351517856121063,
+          "cos_diff": 0.07877916842699051
+        }
+      },
+      "memory": {
+        "p1": {
+          "jaccard_same": 1.0,
+          "jaccard_diff_bio": 0.0,
+          "jaccard_diff_form2": 0.0,
+          "ratio_bio_mean": 1.6536418199539185,
+          "ratio_bio_median": 1.6446163654327393,
+          "ratio_form2_mean": 1.3014709949493408,
+          "ratio_form2_median": 1.296942949295044
+        }
+      }
+    },
+    "birth_city": {
+      "form2": "question",
+      "hidden": {
+        "blk1_p1": {
+          "acc1": 0.0005000000237487257,
+          "cos_same": 0.9520118236541748,
+          "cos_diff": 0.95186448097229
+        },
+        "mem_p1": {
+          "acc1": 1.0,
+          "cos_same": 0.986520528793335,
+          "cos_diff": 0.4801075756549835
+        },
+        "end_p1": {
+          "acc1": 1.0,
+          "cos_same": 0.9617131948471069,
+          "cos_diff": 0.14531786739826202
+        },
+        "end_p2": {
+          "acc1": 1.0,
+          "cos_same": 0.9707646369934082,
+          "cos_diff": 0.16531860828399658
+        },
+        "end_p3": {
+          "acc1": 1.0,
+          "cos_same": 0.9692184329032898,
+          "cos_diff": 0.16298936307430267
+        }
+      },
+      "memory": {
+        "p1": {
+          "jaccard_same": 1.0,
+          "jaccard_diff_bio": 0.0,
+          "jaccard_diff_form2": 0.0,
+          "ratio_bio_mean": 1.5967657566070557,
+          "ratio_bio_median": 1.5877143144607544,
+          "ratio_form2_mean": 1.586486577987671,
+          "ratio_form2_median": 1.5808085203170776
+        }
+      }
+    },
+    "university": {
+      "form2": "bio",
+      "hidden": {
+        "blk1_p1": {
+          "acc1": 0.004000000189989805,
+          "cos_same": 0.9786583185195923,
+          "cos_diff": 0.9784671664237976
+        },
+        "mem_p1": {
+          "acc1": 1.0,
+          "cos_same": 0.9944277405738831,
+          "cos_diff": 0.42198583483695984
+        },
+        "end_p1": {
+          "acc1": 1.0,
+          "cos_same": 0.9832156896591187,
+          "cos_diff": 0.15093451738357544
+        },
+        "end_p2": {
+          "acc1": 1.0,
+          "cos_same": 0.9847292304039001,
+          "cos_diff": 0.16785788536071777
+        },
+        "end_p3": {
+          "acc1": 1.0,
+          "cos_same": 0.983756959438324,
+          "cos_diff": 0.1679110825061798
+        }
+      },
+      "memory": {
+        "p1": {
+          "jaccard_same": 1.0,
+          "jaccard_diff_bio": 0.0,
+          "jaccard_diff_form2": 0.0,
+          "ratio_bio_mean": 1.8509621620178223,
+          "ratio_bio_median": 1.8768303394317627,
+          "ratio_form2_mean": 1.854196310043335,
+          "ratio_form2_median": 1.8843555450439453
+        }
+      }
+    },
+    "major": {
+      "form2": "bio",
+      "hidden": {
+        "blk1_p1": {
+          "acc1": 0.001500000013038516,
+          "cos_same": 0.9683588743209839,
+          "cos_diff": 0.9680159687995911
+        },
+        "mem_p1": {
+          "acc1": 1.0,
+          "cos_same": 0.9928461909294128,
+          "cos_diff": 0.4284414052963257
+        },
+        "end_p1": {
+          "acc1": 1.0,
+          "cos_same": 0.9835114479064941,
+          "cos_diff": 0.1704654097557068
+        },
+        "end_p2": {
+          "acc1": 1.0,
+          "cos_same": 0.9849041700363159,
+          "cos_diff": 0.18450678884983063
+        },
+        "end_p3": {
+          "acc1": 1.0,
+          "cos_same": 0.9843448996543884,
+          "cos_diff": 0.18246376514434814
+        }
+      },
+      "memory": {
+        "p1": {
+          "jaccard_same": 1.0,
+          "jaccard_diff_bio": 0.0,
+          "jaccard_diff_form2": 0.0,
+          "ratio_bio_mean": 1.9111313819885254,
+          "ratio_bio_median": 1.9301248788833618,
+          "ratio_form2_mean": 1.9162486791610718,
+          "ratio_form2_median": 1.9365464448928833
+        }
+      }
+    },
+    "employer": {
+      "form2": "bio",
+      "hidden": {
+        "blk1_p1": {
+          "acc1": 0.001500000013038516,
+          "cos_same": 0.9759625196456909,
+          "cos_diff": 0.9757962822914124
+        },
+        "mem_p1": {
+          "acc1": 1.0,
+          "cos_same": 0.9922370314598083,
+          "cos_diff": 0.5419920086860657
+        },
+        "end_p1": {
+          "acc1": 1.0,
+          "cos_same": 0.9676344394683838,
+          "cos_diff": 0.17362524569034576
+        },
+        "end_p2": {
+          "acc1": 1.0,
+          "cos_same": 0.9722439646720886,
+          "cos_diff": 0.19243881106376648
+        },
+        "end_p3": {
+          "acc1": 1.0,
+          "cos_same": 0.9719009399414062,
+          "cos_diff": 0.19861651957035065
+        }
+      },
+      "memory": {
+        "p1": {
+          "jaccard_same": 1.0,
+          "jaccard_diff_bio": 0.0,
+          "jaccard_diff_form2": 0.0,
+          "ratio_bio_mean": 1.4235196113586426,
+          "ratio_bio_median": 1.4174375534057617,
+          "ratio_form2_mean": 1.4207394123077393,
+          "ratio_form2_median": 1.4115349054336548
+        }
+      }
+    },
+    "work_city": {
+      "form2": "question",
+      "hidden": {
+        "blk1_p1": {
+          "acc1": 0.0005000000237487257,
+          "cos_same": 0.9382217526435852,
+          "cos_diff": 0.9380140900611877
+        },
+        "mem_p1": {
+          "acc1": 1.0,
+          "cos_same": 0.9828024506568909,
+          "cos_diff": 0.5006373524665833
+        },
+        "end_p1": {
+          "acc1": 1.0,
+          "cos_same": 0.9490843415260315,
+          "cos_diff": 0.22619648277759552
+        },
+        "end_p2": {
+          "acc1": 1.0,
+          "cos_same": 0.9551778435707092,
+          "cos_diff": 0.237513929605484
+        },
+        "end_p3": {
+          "acc1": 1.0,
+          "cos_same": 0.9516757130622864,
+          "cos_diff": 0.2339416891336441
+        }
+      },
+      "memory": {
+        "p1": {
+          "jaccard_same": 1.0,
+          "jaccard_diff_bio": 0.0,
+          "jaccard_diff_form2": 0.0,
+          "ratio_bio_mean": 1.5227874517440796,
+          "ratio_bio_median": 1.5080089569091797,
+          "ratio_form2_mean": 1.6233673095703125,
+          "ratio_form2_median": 1.6125574111938477
+        }
+      }
+    }
+  },
+  "live_slots": {
+    "p1": 2000
+  },
+  "primary_hidden": {
+    "blk1_p1": {
+      "acc1": 0.0005000000237487257,
+      "cos_same": 0.94511678814888,
+      "cos_diff": 0.9449392855167389
+    },
+    "mem_p1": {
+      "acc1": 1.0,
+      "cos_same": 0.9846614897251129,
+      "cos_diff": 0.4903724640607834
+    },
+    "end_p1": {
+      "acc1": 1.0,
+      "cos_same": 0.9553987681865692,
+      "cos_diff": 0.18575717508792877
+    },
+    "end_p2": {
+      "acc1": 1.0,
+      "cos_same": 0.9629712402820587,
+      "cos_diff": 0.2014162689447403
+    },
+    "end_p3": {
+      "acc1": 1.0,
+      "cos_same": 0.9604470729827881,
+      "cos_diff": 0.1984655261039734
+    }
+  },
+  "primary_memory": {
+    "p1": {
+      "jaccard_same": 1.0,
+      "jaccard_diff_bio": 0.0,
+      "jaccard_diff_form2": 0.0,
+      "ratio_bio_mean": 1.5597766041755676,
+      "ratio_bio_median": 1.547861635684967,
+      "ratio_form2_mean": 1.6049269437789917,
+      "ratio_form2_median": 1.5966829657554626
+    }
+  }
+}

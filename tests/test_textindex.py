@@ -1,5 +1,5 @@
 """
-Step 4 (docs/INDEX.md section 1, section 6 item 2): fingerprints of token n-grams, df over documents and
+Step 4 (the INDEX notes (not in this repository) section 1, section 6 item 2): fingerprints of token n-grams, df over documents and
 the admission of keys, on a toy corpus where every count is known by hand.
 """
 

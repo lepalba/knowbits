@@ -1,0 +1,14 @@
+{
+  "params_bf16": 6289260,
+  "memory_bf16": 28647552,
+  "memory_placement": "behind_bus",
+  "batch": [
+    64,
+    512
+  ],
+  "act_infer": 256968704,
+  "act_train_peak": 8536833024,
+  "gpu_resident": 263257964,
+  "device": "NVIDIA GeForce RTX 4090",
+  "run": "s4_Isum_N80k_s3"
+}

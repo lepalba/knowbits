@@ -1,5 +1,5 @@
 """
-Phase 4a, the PHASE4 notes (not in this repository) section 1.1 (owner's clarifications, STATUS 11.10 10:05): the training stream -- documents mixed uniformly,
+Phase 4a, the PHASE4 notes (not in this repository) section 1.1 (owner's clarifications, the project log, 11.10 10:05): the training stream -- documents mixed uniformly,
 no domain prefixes, one epoch (every document once), EOT before every document.
 
     text       FineWeb-Edu documents in file / row order until `text_tokens` (whole documents); the next documents until

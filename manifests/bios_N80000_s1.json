@@ -1,0 +1,106 @@
+{
+ "N80000_s1": {
+  "persons.jsonl": {
+   "bytes": 23639892,
+   "sha256": "90e9661aa0593edb11c9c324295f0f6d7c205e939c524cce7ebdbc6e12944a52"
+  },
+  "meta.json": {
+   "bytes": 50992,
+   "sha256": "b1581f250cc329eae44efcb08f890106c1974862e03a104dca78733cf7fc58ad"
+  },
+  "tokenizer.json": {
+   "bytes": 140311,
+   "sha256": "40ce4cc470a08873003289654285fb6577747c98d7f798b1d37407334b8c22d0"
+  },
+  "bio_only.npy": {
+   "bytes": 320128,
+   "sha256": "6380d2f5afcff49882e10c3bf3fe5ecce7d5af4de874880793bdaf9e9f9e70c0"
+  },
+  "qa_people.npy": {
+   "bytes": 320128,
+   "sha256": "b457c015f777758b9a78f9341f83a23e15e789c4a76324c4115b523b62db48df"
+  },
+  "compose_meta.json": {
+   "bytes": 481,
+   "sha256": "4836981a553816e73a7839b66195917ef8787891b7bab61bee422e4fbd740a75"
+  },
+  "eval_pairs.jsonl": {
+   "bytes": 1294919,
+   "sha256": "0cd8d579f8e955596013653bdb1b7db3188ed8bea431b09805af53f9f6bb7298"
+  },
+  "eval_pairs_ids.npz": {
+   "bytes": 698914,
+   "sha256": "36630a7cc9dd4946b213aac5f0a422750f331e1384a45c840b220288882660a6"
+  },
+  "eval_qa.jsonl": {
+   "bytes": 1295817,
+   "sha256": "542b92b02087df58145911b1c5b488a70a3edd8e8e30bca6d026fe318a4ad1c7"
+  },
+  "eval_qa_ids.npz": {
+   "bytes": 698830,
+   "sha256": "abfb4bc2a48b2f6f88b57d269cb2f99eaefec599f199dc93d7d816009f778376"
+  },
+  "questions_off.npy": {
+   "bytes": 1907968264,
+   "sha256": "0e84893bbf08cf826a6f8b801becb7ebf744f513bb31a77c4e1d8b359aa6e258"
+  },
+  "questions_ids.bin": {
+   "bytes": 31369638924,
+   "sha256": "379a13ae5bfbaeeda1d38e1cfb128326f3916198e496c93b7ffbc64a8f2c0455"
+  },
+  "form_s1.npz": {
+   "bytes": 135108,
+   "sha256": "00ba743e43086ece3b00c883d4ea40b261fa52d341494d1430a685c3ccc54d6a"
+  },
+  "index_s1.npz": {
+   "bytes": 3807494,
+   "sha256": "bf2ff17797bf0ba5b29923bd9da482e2d16da69d0bb9e71d177e6b9ddc0d7c2d"
+  },
+  "eval_reverse.jsonl": {
+   "bytes": 318964,
+   "sha256": "268ab9688443f3bb80807416ad330b8bce69d0be30c4ae706494e8d30a9e0478"
+  }
+ },
+ "N80000_s1_acc20k_p2h": {
+  "persons.jsonl": {
+   "bytes": 5902293,
+   "sha256": "89ae9f5cc32ddec1c263bcbb58275c2755f45814b1e13d539e761b04e4d19e44"
+  },
+  "meta.json": {
+   "bytes": 51193,
+   "sha256": "4b4c0c612238f4def56546c5f1da7823e3b2db369b9de37e5591c9f400dccfcd"
+  },
+  "tokenizer.json": {
+   "bytes": 140311,
+   "sha256": "40ce4cc470a08873003289654285fb6577747c98d7f798b1d37407334b8c22d0"
+  },
+  "bio_only.npy": {
+   "bytes": 160128,
+   "sha256": "09de6da025d690ddbbd693e368445db1d02eca8e8b98e91d32656f0e109a23e0"
+  },
+  "qa_people.npy": {
+   "bytes": 128,
+   "sha256": "e734dac55ea9fbbe782af2d8c02c3c5992131906228afb2aaaf137d6f3ed74db"
+  },
+  "eval_pairs.jsonl": {
+   "bytes": 1291286,
+   "sha256": "463a440e9fadd14bfea531bc812b0264875395c96011e13609c4f5311208e684"
+  },
+  "eval_pairs_ids.npz": {
+   "bytes": 700894,
+   "sha256": "1486f046f2e47458b77f3c6f893725611495065a3f0b7f0ad5bd373476a3ce27"
+  },
+  "eval_pairs_old.jsonl": {
+   "bytes": 1294919,
+   "sha256": "0cd8d579f8e955596013653bdb1b7db3188ed8bea431b09805af53f9f6bb7298"
+  },
+  "eval_qa_old.jsonl": {
+   "bytes": 1295817,
+   "sha256": "542b92b02087df58145911b1c5b488a70a3edd8e8e30bca6d026fe318a4ad1c7"
+  },
+  "index_acc_s1.npz": {
+   "bytes": 6689239,
+   "sha256": "7988dd4edce7d7a0f22ed9c2db3b9624464a33ac2e1a9ebb11fbc539be52793d"
+  }
+ }
+}

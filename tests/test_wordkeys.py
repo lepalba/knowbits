@@ -1,5 +1,5 @@
 """
-Step 6 (docs/KEYS.md R1, docs/BIOS_RU.md section 7 item 2): word n-gram keys -- normalization, the words of a BPE stream,
+Step 6 (the KEYS notes (not in this repository) R1, the BIOS_RU notes (not in this repository) section 7 item 2): word n-gram keys -- normalization, the words of a BPE stream,
 the lexicon, the codes against a brute-force reference, and causality (a key never depends on a later token).
 """
 

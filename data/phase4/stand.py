@@ -1,5 +1,5 @@
 """
-Phase 4a, the PHASE4 notes (not in this repository) section 1.1 (with the owner's clarifications, STATUS 11.10 10:05): the bioS inserts by classes of exposures.
+Phase 4a, the PHASE4 notes (not in this repository) section 1.1 (with the owner's clarifications, the project log, 11.10 10:05): the bioS inserts by classes of exposures.
 
 People: ONE world (build_world(1)) and ONE call sample_people(world, N, seed) for all classes -- names are unique by construction;
 the classes are assigned deterministically: a permutation of the people (seed `class_seed`) cut into consecutive blocks of the class

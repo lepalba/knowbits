@@ -1,0 +1,247 @@
+{
+  "run": "s5b_acc_Isum_N80k_s1",
+  "touched_old_rows": 16028,
+  "old_rows": 223809,
+  "new": {
+    "homonym": {
+      "n": 9,
+      "in": {
+        "n": 9,
+        "recall": 1.0,
+        "recall_mean": 1.0,
+        "acc_by_attr": {
+          "birth_date": 1.0,
+          "birth_city": 1.0,
+          "university": 1.0,
+          "major": 1.0,
+          "employer": 1.0,
+          "work_city": 1.0
+        }
+      },
+      "out": {
+        "n": 19991,
+        "recall": 0.9868440798359261,
+        "recall_mean": 0.997190402347723,
+        "acc_by_attr": {
+          "birth_date": 0.9985493472062428,
+          "birth_city": 0.9988995047771497,
+          "university": 0.999199639837927,
+          "major": 0.9868440798359261,
+          "employer": 0.9997498874493522,
+          "work_city": 0.9998999549797409
+        }
+      },
+      "kappa": {
+        "both": {
+          "n": 0,
+          "kappa": null
+        },
+        "neither": {
+          "n": 4996,
+          "kappa": 0.7694155324259409
+        },
+        "mixed": {
+          "n": 4,
+          "kappa": -0.5
+        }
+      }
+    },
+    "one_new_row": {
+      "n": 1401,
+      "in": {
+        "n": 1401,
+        "recall": 0.9814418272662384,
+        "recall_mean": 0.996550083273852,
+        "acc_by_attr": {
+          "birth_date": 0.9992862241256245,
+          "birth_city": 0.9992862241256245,
+          "university": 0.9992862241256245,
+          "major": 0.9814418272662384,
+          "employer": 1.0,
+          "work_city": 1.0
+        }
+      },
+      "out": {
+        "n": 18599,
+        "recall": 0.9872573794290016,
+        "recall_mean": 0.997239994981809,
+        "acc_by_attr": {
+          "birth_date": 0.9984945427173504,
+          "birth_city": 0.9988709070380128,
+          "university": 0.999193505027152,
+          "major": 0.9872573794290016,
+          "employer": 0.999731168342384,
+          "work_city": 0.9998924673369536
+        }
+      },
+      "kappa": {
+        "both": {
+          "n": 19,
+          "kappa": 0.4736842105263157
+        },
+        "neither": {
+          "n": 4352,
+          "kappa": 0.7628676470588236
+        },
+        "mixed": {
+          "n": 629,
+          "kappa": 0.8155802861685215
+        }
+      }
+    }
+  },
+  "old": {
+    "shares_key": {
+      "n_in": 40000,
+      "n_out": 0,
+      "base": {
+        "in": {
+          "n": 40000,
+          "recall": 0.999925,
+          "recall_mean": 0.9999833333333333,
+          "acc_by_attr": {
+            "birth_date": 0.999925,
+            "birth_city": 0.999975,
+            "university": 1.0,
+            "major": 1.0,
+            "employer": 1.0,
+            "work_city": 1.0
+          }
+        },
+        "out": null,
+        "kappa": {
+          "both": {
+            "n": 5000,
+            "kappa": 0.9984
+          },
+          "neither": {
+            "n": 0,
+            "kappa": null
+          },
+          "mixed": {
+            "n": 0,
+            "kappa": null
+          }
+        }
+      },
+      "acc": {
+        "in": {
+          "n": 40000,
+          "recall": 0.0086,
+          "recall_mean": 0.23850833333333332,
+          "acc_by_attr": {
+            "birth_date": 0.0086,
+            "birth_city": 0.23275,
+            "university": 0.203075,
+            "major": 0.194525,
+            "employer": 0.431475,
+            "work_city": 0.360625
+          }
+        },
+        "out": null,
+        "kappa": {
+          "both": {
+            "n": 5000,
+            "kappa": 0.030000000000000027
+          },
+          "neither": {
+            "n": 0,
+            "kappa": null
+          },
+          "mixed": {
+            "n": 0,
+            "kappa": null
+          }
+        }
+      }
+    },
+    "shares_person_key": {
+      "n_in": 6541,
+      "n_out": 33459,
+      "base": {
+        "in": {
+          "n": 6541,
+          "recall": 0.9998471181776487,
+          "recall_mean": 0.9999745196962748,
+          "acc_by_attr": {
+            "birth_date": 0.9998471181776487,
+            "birth_city": 1.0,
+            "university": 1.0,
+            "major": 1.0,
+            "employer": 1.0,
+            "work_city": 1.0
+          }
+        },
+        "out": {
+          "n": 33459,
+          "recall": 0.9999402253504289,
+          "recall_mean": 0.9999850563376071,
+          "acc_by_attr": {
+            "birth_date": 0.9999402253504289,
+            "birth_city": 0.9999701126752144,
+            "university": 1.0,
+            "major": 1.0,
+            "employer": 1.0,
+            "work_city": 1.0
+          }
+        },
+        "kappa": {
+          "both": {
+            "n": 121,
+            "kappa": 1.0
+          },
+          "neither": {
+            "n": 3580,
+            "kappa": 0.9988826815642458
+          },
+          "mixed": {
+            "n": 1299,
+            "kappa": 0.9969207082371054
+          }
+        }
+      },
+      "acc": {
+        "in": {
+          "n": 6541,
+          "recall": 0.005962391071701574,
+          "recall_mean": 0.17275645925699434,
+          "acc_by_attr": {
+            "birth_date": 0.005962391071701574,
+            "birth_city": 0.16419507720532028,
+            "university": 0.13927534016205473,
+            "major": 0.12994954899862407,
+            "employer": 0.3068338174591041,
+            "work_city": 0.2903225806451613
+          }
+        },
+        "out": {
+          "n": 33459,
+          "recall": 0.009115634059595326,
+          "recall_mean": 0.2513623638881417,
+          "acc_by_attr": {
+            "birth_date": 0.009115634059595326,
+            "birth_city": 0.24615200693385936,
+            "university": 0.2155473863534475,
+            "major": 0.20714904808870557,
+            "employer": 0.4558414776293374,
+            "work_city": 0.3743686302639051
+          }
+        },
+        "kappa": {
+          "both": {
+            "n": 121,
+            "kappa": -0.09090909090909094
+          },
+          "neither": {
+            "n": 3580,
+            "kappa": 0.03240223463687153
+          },
+          "mixed": {
+            "n": 1299,
+            "kappa": 0.03464203233256358
+          }
+        }
+      }
+    }
+  }
+}

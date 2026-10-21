@@ -1,5 +1,5 @@
 """
-Phase 4a, the PHASE4 notes (not in this repository) section 1.1 (owner, STATUS 11.10 10:05): the 16K byte-level BPE of HF `tokenizers`, trained on a sample of
+Phase 4a, the PHASE4 notes (not in this repository) section 1.1 (owner, the project log, 11.10 10:05): the 16K byte-level BPE of HF `tokenizers`, trained on a sample of
 the mix in the corpus proportion, with EOT (<|endoftext|>, id 0).
 
 The R1 key function (wordkeys.py) reads token KINDS from the vocabulary strings (a token with a leading space and a letter/digit

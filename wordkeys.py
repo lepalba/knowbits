@@ -13,12 +13,12 @@ string, not of BPE tokens. Everything here is deterministic and computed from th
                              normalized string; several token tuples (case variants) map to one id. A tuple the lexicon has
                              not seen has no id and makes no key.
     n-gram -> code           exact packing of the word ids, ((w1·W + w2)·W + w3)·4 + n over a lexicon of W words, inside one
-                             segment between punctuation tokens (KEYS.md: words are bounded by spaces AND punctuation; the
+                             segment between punctuation tokens (the KEYS notes (not in this repository): words are bounded by spaces AND punctuation; the
                              executor reads punctuation as a bound of the n-gram too -- 'Smith: 1974. Lee' gives no key
                              'smith 1974'), hence inside one document; term_id = xxhash64 of the
                              normalized n-gram string (`xxh64`, seed 0) is kept next to every admitted code for the record --
                              the spec's global key; the runtime looks up the exact code, which is equivalent and collision-free.
-    activation               at the token AFTER the last token of the n-gram's last word (KEYS.md says "on the last BPE token
+    activation               at the token AFTER the last token of the n-gram's last word (the KEYS notes (not in this repository) says "on the last BPE token
                              of the last word"; at that token the model cannot yet know that the word has ended -- the next
                              token could continue it -- so activating there would leak the next token; the first token that
                              shows the end is the next one), or two tokens after when the next token is a joiner candidate
@@ -110,7 +110,7 @@ def term_id(ngram_string: str) -> int:
 # ---------------------------------------------------------------- normalization and token kinds
 
 def normalize(word: str) -> str:
-    """ NFKC, lower case, ё -> е, joiners inside the word removed (KEYS.md R1) """
+    """ NFKC, lower case, ё -> е, joiners inside the word removed (the KEYS notes (not in this repository) R1) """
     s = unicodedata.normalize('NFKC', word).strip().lower().replace('ё', 'е')
     return ''.join(ch for ch in s if ch not in JOINERS)
 

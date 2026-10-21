@@ -1,5 +1,5 @@
 """
-Phase 4a, step 0: the stop rule on the train loss (owner, STATUS 11.10 evening) -- not by spikes (the per-step train loss of a stream
+Phase 4a, step 0: the stop rule on the train loss (owner, the project log, 11.10 evening) -- not by spikes (the per-step train loss of a stream
 with four classes of exposures is noisy by itself): the moving average of the train loss over `window` steps above its own minimum over
 the run by `margin` nats for `patience` consecutive steps -- stop; NaN -- stop; single spikes -- the log only.
 """

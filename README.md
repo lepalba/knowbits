@@ -4,7 +4,7 @@ How much knowledge a language model keeps in its weights, and how much a hashed 
 This repository holds only the code and the configurations that produce a number in the paper tables, the manifests of the
 data that were used (no data), and the result files of every run in the tables (`results/`).
 
-Sections are added in order: **1. FineWeb-Edu + bioS (phases 4a / 4c)** — this commit; 2. bioS memory arms (steps 3.5 – 5);
+Sections are added in order: **1. FineWeb-Edu + bioS (phases 4a / 4c)**; **2. bioS(80K) memory arms (phase 3.5, steps 4, 5)**;
 3. Wikipedia rare facts (phase 4b); 4. bioS-RU (step 6).
 
 ## Environment
@@ -19,8 +19,10 @@ All commands run from the repository root. `pytest tests/` — the fast suite; `
 
 **Smoke check.** Every training command accepts `--smoke=True`: 50 steps of one sequence each, val on 4 batches, no evaluation and no
 checkpoint, written to `out/<run key>_smoke`; without a GPU the memory table behind the host bus moves to the device store (the two are
-identical by the identity test). It checks that a command runs — not its numbers. `scripts/smoke_section1.sh` runs all section-1 commands this way (and, given two finished
-runs, the κ-real@64 pre-check on a scratch copy of them).
+identical by the identity test). `executables/python/train.py` (section 2) takes the same flag: 50 steps of one sequence, val at the start
+and at the end on 4 batches, the bit estimate on 16 people, no checkpoint, on the CPU when there is no GPU. It checks that a command
+runs — not its numbers. `scripts/smoke_section1.sh` and `scripts/smoke_section2.sh` run all commands of their section this way (and,
+given finished runs, the evaluations on scratch copies of them).
 
 ## 1. FineWeb-Edu + bioS: A-std / M-std at d = 512 / 960 / 1536 (tables R3, R6)
 
@@ -78,3 +80,74 @@ at d = 960, ≈ 31 GB at d = 1536. κ by exposure class E, recall, the row swap,
 - PopQA of the A-std arms in `result.json` was decoded before the repair (answers could start with a new line); M-std arms carry the
   repaired numbers in `popqa_fixed.json`.
 - Paths inside `results/*/config.json` are rewritten to `$KNOWBITS_OUT_ROOT` / `$KNOWBITS_DATA_ROOT`; the numbers are untouched.
+
+## 2. bioS(80K): memory arms A / C / C′ / B, the index memory I-sum / I-att / I-att-max, accumulation 5a / 5b (tables R1, R2, R4)
+
+One stand for every arm: bioS(N = 80 000), data seed 1, 50 % of the people get questions in training (QA people), the other 50 % only
+biographies (bio-only — recall and κ are measured on them). The backbone of every arm but B is R3′: 2 blocks × 3 passes of a looped
+transformer (LoopLM), d = 222, no input injection; 110 760 steps of 262 144 tokens (≈ 3 610 exposures per biography); seeds in the configs
+(`seed`, `mem_seed`).
+
+### Stand
+
+    D=$KNOWBITS_DATA_ROOT/bios/N80000_s1
+    python data/bios/prepare.py --N=80000 --seed=1 --out=$D                       # people, attributes, BPE 8K tokenizer
+    python data/bios/compose_bounded.py --data $D --seed 1 --qa-frac 0.5 --pool 238496016 --tokenize
+        # questions on composing two facts + held-out eval_pairs / eval_qa; the pool = 66 102 per epoch × 3 608 epochs (one showing each), ≈ 31 GB
+    python data/bios/form_stats.py $D --seed 1 --epochs 3608 --workers 10           # token-type statistics of the training stream -> form_s1.npz
+    python data/bios/index_build.py $D --seed 1 --epochs 3608 --workers 12 --form --form-stats $D/form_s1.npz
+        # the deterministic index: df of every token 1..3-gram over the training stream, admission k_min 2, df_max 0.02 -> index_s1.npz
+    python data/bios/reverse.py $D                                                  # reverse questions (R2, "reverse") -> eval_reverse.jsonl
+    # step 5: 20 000 new people of the same world (9 full namesakes of old people kept), the index grown with the same admission
+    python data/bios/accum_stand.py $D --n 20000 --people-seed 2 --keep-old-names   # -> ${D}_acc20k_p2h
+    python data/bios/index_grow.py $D ${D}_acc20k_p2h --seed 1 --epochs 3600 --workers 8      # -> index_acc_s1.npz
+    cp $D/eval_pairs.jsonl ${D}_acc20k_p2h/eval_pairs_old.jsonl; cp $D/eval_qa.jsonl ${D}_acc20k_p2h/eval_qa_old.jsonl
+
+`manifests/bios_N80000_s1.json` — size and sha256 of every file these commands write and the runs read (both stands).
+
+### Runs (one command each; the run key is the directory in `results/`)
+
+| table cell | arm | command | run key |
+|---|---|---|---|
+| R1, A, seed 1 / 2 / 3 | R3′, no memory | `python executables/python/train.py config/p35_cal36_N80k_s1.py` (`p35_A_N80k_s2.py`, `_s3.py`) | `p35_cal36_N80k_s1`, `p35_A_N80k_s2`, `p35_A_N80k_s3` |
+| R1, C, seed 1 / 2 / 3 | R3′ + one row per person (oracle address), read after block 1 of pass 1 | `… config/p35_C_N80k_s1.py` (`_s2`, `_s3`) | `p35_C_N80k_s1`, `_s2`, `_s3` |
+| R1, C′, seed 1 / 2 / 3 | as C, read before pass 3 of 4 | `… config/p35_Cp_N80k_s1.py` (`_s2`, `_s3`) | `p35_Cp_N80k_s1`, `_s2`, `_s3` |
+| R1, B | R3′ at d = 512, no memory (the parameter control) | `… config/p35_B_N80k_s1.py` | `p35_B_N80k_s1` |
+| R2, I-sum, seed 1 / 2 / 3 | R3′ + index memory: the sum of the rows of all causal candidates | `… config/s4_Isum_N80k_s1.py` (`_s2`, `_s3`) | `s4_Isum_N80k_s1`, `_s2`, `_s3` |
+| R2, I-att | the same rows, attention over the candidates | `… config/s4_Iatt_N80k_s1.py` | `s4_Iatt_N80k_s1` |
+| R2, I-att-max | I-att over the maximal entity n-grams only | `… config/s4_Iattmax_N80k_s1.py` | `s4_Iattmax_N80k_s1` |
+| R4, 5a | from I-sum s1: only the new rows learn | `… config/s5a_acc_Isum_N80k_s1.py` | `s5a_acc_Isum_N80k_s1` |
+| R4, 5b | from I-sum s1: all rows learn, the reader frozen | `… config/s5b_acc_Isum_N80k_s1.py` | `s5b_acc_Isum_N80k_s1` |
+
+5a / 5b load `$KNOWBITS_OUT_ROOT/out/s4_Isum_N80k_s1/ckpt.pt` (`accum_from`) and read the accumulation stand; everything but the rows is
+frozen, the stream is the new people's biographies only (3 600 exposures). The run of arm A seed 1 is the 80K point of the recall(N)
+calibration, hence its key; its `result.json` is the one with κ by T (the arm-A row of R1).
+
+### Evaluations after a run (each writes a json into the run directory; `result.json` gathers them)
+
+    R=$KNOWBITS_OUT_ROOT/out/<run key>
+    python eval/compose.py $R --data $D --set eval_pairs; python eval/compose.py $R --data $D --set eval_qa   # κ bio-only, κ QA -> compose.json
+    python eval/by_passes.py $R --data $D                  # κ and recall at T = 1..4 (C′: --passes 1 2 3 4 5) -> by_passes.json
+    python analysis/gpu_resident.py $R                     # the GPU-resident column, the memory apart -> gpu_resident.json
+    # arms with a person memory (C, C′):
+    python eval/swap_address.py $R --data $D               # the address swap: address / text / other / invalid -> swap_address.json
+    python eval/swap_row_bio.py $R --data $D               # the row swap on biographies -> swap_row_bio.json
+    # arms with memory (C, C′, I-*): query invariance on the ¼ ½ ¾ snapshots and the end; hidden-state acc@1 by pass
+    python eval/invariance.py $R --data $D --ckpts ckpt_iter28000.pt ckpt_iter55500.pt ckpt_iter83000.pt ckpt.pt
+    python eval/diag_step3.py $R --data $D
+    # index arms (I-*): the swap of the full-name row (bio / questions), reverse questions
+    python eval/swap_index_row.py $R --data $D; python eval/reverse_q.py $R --data $D
+    python analysis/p35_result.py $R $R/result.json [--ref $KNOWBITS_OUT_ROOT/out/p35_cal36_N80k_s1 …/p35_A_N80k_s2 …/p35_A_N80k_s3]
+        # one file per run: params, GPU-resident, FLOP/token against R3′, recall (worst attribute), κ, κ QA, κ by T, swap, bits per
+        # person and per parameter; --ref (memory arms) -- bits per memory parameter against the three A runs
+    python analysis/s4_verdict.py ...                      # I-sum ×3 against C ×3: the revision rule max(2·sd_pooled·√(1/n₁+1/n₂), 1 pp)
+    # 5a / 5b (B=$KNOWBITS_OUT_ROOT/out/s4_Isum_N80k_s1, ND=${D}_acc20k_p2h):
+    for s in eval_pairs eval_pairs_old eval_qa_old; do python eval/compose.py $R --data $ND --set $s; done
+    python eval/accum_check.py $R --base $B --old-data $D --new-data $ND          # bitwise frozen weights, old recall before / after
+    python eval/accum_exact.py $R --base $B --old-data $D --new-data $ND --variant a   # (5b: --variant b)
+    python eval/accum_groups.py $R --base $B --old-data $D --new-data $ND        # 5b: which rows carry the forgetting (V / N groups)
+    python analysis/s5_result.py $R $B $R/result.json
+
+`results/<run key>/` holds `result.json`, the run's `config.json`, `val.csv`, `bits.jsonl`, `latent.csv` (memory arms: the gate and the
+mass by row class at every eval) and the json of every evaluation above. `log.csv` of these runs is not included: no number of R1, R2,
+R4 comes from it.

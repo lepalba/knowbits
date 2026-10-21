@@ -1,0 +1,53 @@
+{
+  "run": "s5a_acc_Isum_N80k_s1",
+  "base": "s4_Isum_N80k_s1",
+  "git_hash": "unknown",
+  "max_iters": 19954,
+  "params": {
+    "total": 20550070,
+    "backbone": 1183926,
+    "memory": 17405440,
+    "memory_dense": 28416,
+    "embedding": 1932288,
+    "nonembedding": 18617782
+  },
+  "new": {
+    "recall": 0.9781,
+    "recall_mean": 0.99315,
+    "recall_by_attr": {
+      "birth_date": 0.9903,
+      "birth_city": 0.9957,
+      "university": 0.9979,
+      "major": 0.9781,
+      "employer": 0.99835,
+      "work_city": 0.99855
+    },
+    "n_persons": 20000,
+    "full": true,
+    "bits_per_person": 48.1765241479878,
+    "kappa": 0.8832
+  },
+  "old": {
+    "recall_base": 0.999925,
+    "recall_acc": 0.999925,
+    "recall_mean_base": 0.9999833333333333,
+    "recall_mean_acc": 0.9999833333333333,
+    "kappa_base": 0.9984,
+    "kappa_acc": 0.9984,
+    "kappa_qa_base": 1.0,
+    "kappa_qa_acc": 1.0,
+    "n_pairs": 5000
+  },
+  "weights": {
+    "rest_equal": true,
+    "rest_differ": [],
+    "old_rows_equal": true,
+    "old_rows": 223809,
+    "new_rows": 48151,
+    "old_rows_changed": 0,
+    "old_rows_changed_rel_norm_median": 0.0,
+    "old_rows_changed_untouched": 0,
+    "old_rows_touched": 16028
+  },
+  "added_in_old_docs": 0
+}

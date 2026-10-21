@@ -1,5 +1,5 @@
 """
-Phase 4a, arm G (owner, STATUS 13.10): keys R0 in the Engram form -- the BPE n-grams (n = 1..3) ENDING at the current token, hashed into a
+Phase 4a, arm G (owner, the project log, 13.10): keys R0 in the Engram form -- the BPE n-grams (n = 1..3) ENDING at the current token, hashed into a
 table of the same size as M's (5 083 630 rows), no admission. The candidates of position t are exactly its own n-grams (≈ 3 rows): the key is
 active at the n-gram's last token only; unigrams included; an n-gram never crosses a document boundary (no EOT inside it).
 

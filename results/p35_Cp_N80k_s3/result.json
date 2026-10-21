@@ -1,0 +1,279 @@
+{
+  "run": "p35_Cp_N80k_s3",
+  "git_hash": "e8a25ea54f77c08ae1c8cd61457ed79e04934c0a",
+  "config": {
+    "out_dir": "$KNOWBITS_OUT_ROOT/out/p35_Cp_N80k_s3",
+    "eval_interval": 500,
+    "log_interval": 10,
+    "eval_iters": 40,
+    "eval_only": false,
+    "always_save_checkpoint": true,
+    "ckpt_every": 0,
+    "init_from": "scratch",
+    "data_root": "$KNOWBITS_DATA_ROOT",
+    "out_root": "$KNOWBITS_OUT_ROOT",
+    "dataset": "bios",
+    "bios_n": 80000,
+    "bios_seed": 1,
+    "bios_dir": "",
+    "questions": "questions",
+    "exposures": 100000,
+    "bits_eval_persons": 2000,
+    "bits_eval_final_full": true,
+    "gradient_accumulation_steps": 8,
+    "batch_size": 64,
+    "block_size": 512,
+    "n_layer": 2,
+    "n_head": 2,
+    "n_embd": 222,
+    "dropout": 0.0,
+    "bias": false,
+    "act": "gelu",
+    "loop_iters": 4,
+    "mem_reread": false,
+    "loop_loss": "mean",
+    "loop_style": "looplm",
+    "memory": true,
+    "mem_params": 0,
+    "mem_dim": 64,
+    "mem_heads": 4,
+    "mem_lr_mult": 5.0,
+    "mem_conv": true,
+    "mem_ref": false,
+    "mem_key": "ngram",
+    "mem_seed": 1237,
+    "mem_kind": "person",
+    "mem_pass": 2,
+    "lmem_slots": 2048,
+    "lmem_dk": 64,
+    "lmem_dv": 128,
+    "lmem_topk": 4,
+    "lmem_tau": 0.05,
+    "lmem_frozen_addr": false,
+    "latent_val_batches": 4,
+    "latent_probe_people": 256,
+    "seed": 3,
+    "learning_rate": 0.0015,
+    "max_iters": 110760,
+    "weight_decay": 0.1,
+    "beta1": 0.9,
+    "beta2": 0.95,
+    "grad_clip": 1.0,
+    "decay_lr": true,
+    "warmup_frac": 0.02,
+    "warmup_iters": 0,
+    "lr_decay_iters": 0,
+    "min_lr": 0.0,
+    "lr_schedule": "cosine",
+    "decay_frac": 0.2,
+    "backend": "nccl",
+    "device": "cuda",
+    "dtype": "bfloat16",
+    "compile": true,
+    "mem_layers": [
+      0
+    ]
+  },
+  "N": 80000,
+  "exposures": 100000,
+  "max_iters": 110760,
+  "params": {
+    "backbone": 1183926,
+    "memory": 5120000,
+    "memory_dense": 28416,
+    "embedding": 1932288,
+    "total": 8264630
+  },
+  "gpu_resident": {
+    "params_bf16": 6289260,
+    "memory_bf16": 10240000,
+    "memory_placement": "behind_bus",
+    "batch": [
+      64,
+      512
+    ],
+    "act_infer": 191072256,
+    "act_train_peak": 10586049024,
+    "gpu_resident": 197361516,
+    "device": "NVIDIA GeForce RTX 4090",
+    "run": "p35_Cp_N80k_s3"
+  },
+  "flops_per_token": 83116800,
+  "flops_rel_r3p": 1.3360739979445015,
+  "recall": 0.9437,
+  "recall_by_attr": {
+    "birth_date": 0.963675,
+    "birth_city": 0.968425,
+    "university": 0.9437,
+    "major": 0.99505,
+    "employer": 0.99565,
+    "work_city": 0.9983
+  },
+  "recall_mean": 0.9774666666666666,
+  "recall_full_eval": true,
+  "recall_n_persons": 40000,
+  "knowledge_gate": true,
+  "kappa": 0.8380000000000001,
+  "kappa_qa": 0.9767999999999999,
+  "kappa_by_T": {
+    "1": 0.06240000000000001,
+    "2": 0.0636000000000001,
+    "3": 0.8432,
+    "4": 0.8380000000000001,
+    "5": 0.764
+  },
+  "swap": {
+    "all": {
+      "addr": 0.7217056211778504,
+      "text": 0.0020105554159336515,
+      "other": 0.23573762251822067,
+      "invalid": 0.04054620088799531,
+      "n": 11937,
+      "same": 63,
+      "same_hit": 59
+    },
+    "by_attr": {
+      "birth_date": {
+        "addr": 0.339,
+        "text": 0.0,
+        "other": 0.475,
+        "invalid": 0.186,
+        "n": 2000,
+        "same": 0,
+        "same_hit": 0
+      },
+      "birth_city": {
+        "addr": 0.7158634538152611,
+        "text": 0.004016064257028112,
+        "other": 0.25853413654618473,
+        "invalid": 0.021586345381526106,
+        "n": 1992,
+        "same": 8,
+        "same_hit": 7
+      },
+      "university": {
+        "addr": 0.4483450351053159,
+        "text": 0.006018054162487462,
+        "other": 0.5366098294884654,
+        "invalid": 0.009027081243731194,
+        "n": 1994,
+        "same": 6,
+        "same_hit": 5
+      },
+      "major": {
+        "addr": 0.8648101265822785,
+        "text": 0.0020253164556962027,
+        "other": 0.11696202531645569,
+        "invalid": 0.01620253164556962,
+        "n": 1975,
+        "same": 25,
+        "same_hit": 23
+      },
+      "employer": {
+        "addr": 0.9774209734069242,
+        "text": 0.0,
+        "other": 0.013547415955845458,
+        "invalid": 0.009031610637230306,
+        "n": 1993,
+        "same": 7,
+        "same_hit": 7
+      },
+      "work_city": {
+        "addr": 0.988905698436712,
+        "text": 0.0,
+        "other": 0.01059001512859304,
+        "invalid": 0.0005042864346949068,
+        "n": 1983,
+        "same": 17,
+        "same_hit": 17
+      }
+    }
+  },
+  "acc1_m": {
+    "ckpt_iter28000.pt": {
+      "at_iter": 28000,
+      "pass": 2,
+      "acc1": 1.0,
+      "jaccard": 1.0,
+      "cos_same": 1.0,
+      "cos_diff": 0.1512564718723297
+    },
+    "ckpt_iter55500.pt": {
+      "at_iter": 55500,
+      "pass": 2,
+      "acc1": 1.0,
+      "jaccard": 1.0,
+      "cos_same": 1.0,
+      "cos_diff": 0.18165679275989532
+    },
+    "ckpt_iter83000.pt": {
+      "at_iter": 83000,
+      "pass": 2,
+      "acc1": 1.0,
+      "jaccard": 1.0,
+      "cos_same": 1.0,
+      "cos_diff": 0.17487533390522003
+    },
+    "ckpt.pt": {
+      "at_iter": 110761,
+      "pass": 2,
+      "acc1": 1.0,
+      "jaccard": 1.0,
+      "cos_same": 1.0,
+      "cos_diff": 0.1682421863079071
+    }
+  },
+  "acc1_h": {
+    "blk1_p1": {
+      "acc1": 0.0005000000237487257,
+      "cos_same": 0.8824703693389893,
+      "cos_diff": 0.8823778331279755
+    },
+    "end_p1": {
+      "acc1": 0.5367499887943268,
+      "cos_same": 0.7569793462753296,
+      "cos_diff": 0.5535299479961395
+    },
+    "end_p2": {
+      "acc1": 0.5584999918937683,
+      "cos_same": 0.7433052659034729,
+      "cos_diff": 0.5243821442127228
+    },
+    "mem_p1": {
+      "acc1": 0.7374999821186066,
+      "cos_same": 0.7946682274341583,
+      "cos_diff": 0.44782379269599915
+    },
+    "end_p3": {
+      "acc1": 0.8142499923706055,
+      "cos_same": 0.8434658348560333,
+      "cos_diff": 0.14780429750680923
+    },
+    "end_p4": {
+      "acc1": 0.815750002861023,
+      "cos_same": 0.8334174454212189,
+      "cos_diff": 0.09781573340296745
+    }
+  },
+  "memory_read": {
+    "p3": {
+      "jaccard_same": 1.0,
+      "jaccard_diff_bio": 0.0,
+      "jaccard_diff_form2": 0.0,
+      "ratio_bio_mean": 1.7252750396728516,
+      "ratio_bio_median": 1.8061569333076477,
+      "ratio_form2_mean": 2.7190847396850586,
+      "ratio_form2_median": 2.6955150961875916
+    }
+  },
+  "bits_per_person": 52.75570695040674,
+  "bits_dataset": 4220456.556032539,
+  "bits_per_backbone_param": 3.5647975937960137,
+  "bits_iter": 110761,
+  "bits_per_memory_param": 0.3347143330583283,
+  "bits_ref_runs": [
+    "p35_cal36_N80k_s1",
+    "p35_A_N80k_s2",
+    "p35_A_N80k_s3"
+  ]
+}

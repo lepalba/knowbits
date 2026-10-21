@@ -1,5 +1,5 @@
 """
-Phase 4a, the PHASE4 notes (not in this repository) section 1.4 (owner's decisions, STATUS 11.10 10:05): the memory layer BEHIND THE BUS.
+Phase 4a, the PHASE4 notes (not in this repository) section 1.4 (owner's decisions, the project log, 11.10 10:05): the memory layer BEHIND THE BUS.
 
 The table lives on the host: rows bf16 (d values) + 8-bit Adam states (m and v, d bytes each, a float scale per block of 256) --
 ≈ 7.4 KB per row at d = 1856. A training step reads only the rows of its micro-batch: the candidates are known in the loader

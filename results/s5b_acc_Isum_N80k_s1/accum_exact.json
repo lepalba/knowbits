@@ -1,0 +1,166 @@
+{
+  "run": "s5b_acc_Isum_N80k_s1",
+  "variant": "b",
+  "n_people": 40000,
+  "rows_level": {
+    "old_rows": 223809,
+    "touched": 16028,
+    "changed": 16028,
+    "changed_touched": 16028,
+    "changed_untouched": 0
+  },
+  "people_identical_rows": 0,
+  "people_identical_metrics": 0,
+  "groups": {
+    "namesake": {
+      "n": 4,
+      "identical_rows": 0,
+      "identical_metrics": 0,
+      "recall_base": 1.0,
+      "recall_acc": 0.0,
+      "attrs_lost": {
+        "n": 4,
+        "mean": 6.0,
+        "median": 6.0,
+        "p95": 6.0,
+        "p99": 6.0,
+        "max": 6.0,
+        "share_pos": 1.0
+      },
+      "nll_increase": {
+        "n": 4,
+        "mean": 191.6914737297011,
+        "median": 197.47285054346867,
+        "p95": 202.02518103282128,
+        "p99": 202.04394678395226,
+        "max": 202.04863822173502,
+        "share_pos": 1.0
+      },
+      "people": [
+        1395,
+        2699,
+        8888,
+        26236
+      ]
+    },
+    "cross": {
+      "n": 6537,
+      "identical_rows": 0,
+      "identical_metrics": 0,
+      "recall_base": 0.9999745041048391,
+      "recall_acc": 0.17286216919076028,
+      "attrs_lost": {
+        "n": 6537,
+        "mean": 4.962674009484473,
+        "median": 5.0,
+        "p95": 6.0,
+        "p99": 6.0,
+        "max": 6.0,
+        "share_pos": 1.0
+      },
+      "nll_increase": {
+        "n": 6537,
+        "mean": 59.5074291321978,
+        "median": 58.03556190197196,
+        "p95": 96.34195523641537,
+        "p99": 114.2912994075528,
+        "max": 159.0204377885966,
+        "share_pos": 1.0
+      },
+      "people": null
+    },
+    "common": {
+      "n": 33459,
+      "identical_rows": 0,
+      "identical_metrics": 0,
+      "recall_base": 0.9999850563376073,
+      "recall_acc": 0.2513623638881417,
+      "attrs_lost": {
+        "n": 33459,
+        "mean": 4.491736154696793,
+        "median": 5.0,
+        "p95": 6.0,
+        "p99": 6.0,
+        "max": 6.0,
+        "share_pos": 0.9999701126752144
+      },
+      "nll_increase": {
+        "n": 33459,
+        "mean": 46.290876540719076,
+        "median": 44.584595668362454,
+        "p95": 77.07099832780331,
+        "p99": 93.3255175475078,
+        "max": 124.17552872029773,
+        "share_pos": 1.0
+      },
+      "people": null
+    }
+  },
+  "pairs": {
+    "eval_pairs": {
+      "n": 5000,
+      "identical": 14,
+      "kappa_base": 0.9984,
+      "kappa_acc": 0.030000000000000027,
+      "by_group": {
+        "namesake": {
+          "n": 0,
+          "identical": 0,
+          "kappa_base": null,
+          "kappa_acc": null
+        },
+        "cross": {
+          "n": 1420,
+          "identical": 5,
+          "kappa_base": 0.9971830985915493,
+          "kappa_acc": 0.023943661971830954
+        },
+        "common": {
+          "n": 4879,
+          "identical": 14,
+          "kappa_base": 0.9983603197376512,
+          "kappa_acc": 0.03299856527977041
+        },
+        "qa": {
+          "n": 0,
+          "identical": 0,
+          "kappa_base": null,
+          "kappa_acc": null
+        }
+      }
+    },
+    "eval_qa": {
+      "n": 5000,
+      "identical": 21,
+      "kappa_base": 1.0,
+      "kappa_acc": 0.05679999999999996,
+      "by_group": {
+        "namesake": {
+          "n": 0,
+          "identical": 0,
+          "kappa_base": null,
+          "kappa_acc": null
+        },
+        "cross": {
+          "n": 0,
+          "identical": 0,
+          "kappa_base": null,
+          "kappa_acc": null
+        },
+        "common": {
+          "n": 0,
+          "identical": 0,
+          "kappa_base": null,
+          "kappa_acc": null
+        },
+        "qa": {
+          "n": 5000,
+          "identical": 21,
+          "kappa_base": 1.0,
+          "kappa_acc": 0.05679999999999996
+        }
+      }
+    }
+  },
+  "defect": false
+}

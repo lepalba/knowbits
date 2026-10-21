@@ -181,7 +181,7 @@ def test_no_pair_repeats_itself_under_a_swap(people):
 
 
 def test_a_swap_of_the_two_facts_is_counted_separately():
-    """ Вид отказа назван в PHASE3.md до прогона: оба факта верны как множество, но
+    """ Вид отказа назван в the PHASE3 notes (not in this repository) до прогона: оба факта верны как множество, но
     приписаны не тем людям. У «кто старше» это переворачивает ответ, у Yes/No — нет. """
     from eval.compose import split_answer
     want_facts, _ = split_answer(' A: 1974. B: 1981. A.')

@@ -4,7 +4,7 @@
     python analysis/p3_gate.py out/p3_calib_A
 
 Коридор записан в `the PHASE3 notes (not in this repository)` до первого прогона и живёт здесь константами, а не
-словами (правило 1 из `PLAN.md`). Причина ворот — Фаза 2: при 1.0B токенов глубина давала
+словами (правило 1 из `the PLAN notes (not in this repository)`). Причина ворот — Фаза 2: при 1.0B токенов глубина давала
 +0.1 п.п., при 2.0B — +11.9. Разницу сделал бюджет, и сетка, запущенная на склоне перехода,
 измерила бы склон.
 
@@ -30,7 +30,7 @@ LO, HI = 0.30, 0.90          # коридор композиции в κ
 RECALL_MIN = 0.90            # знание: однофактовый recall по каноническим промптам (18.09)
 FACT_MARGIN = 0.05           # детектор подсказки в вопросе; НЕ ворота, только предупреждение
 CHANCE = 0.5                 # все типы вопросов бинарные, баланс ответов 50/50
-N_SEEDS = 3                  # при n < 3 вердикт не печатается (правило 4 из PLAN.md)
+N_SEEDS = 3                  # при n < 3 вердикт не печатается (правило 4 из the PLAN notes (not in this repository))
 CHANCE_K = {2: 0.5, 3: 1 / 3}   # шанс при k вариантах ответа; κ = (acc − 1/k)/(1 − 1/k)
 THR_K = 2 * (2 / 3) ** 0.5   # порог фазы = 2*SE разницы средних при n=3 на сторону ~ 1.633*sd
 
@@ -221,7 +221,7 @@ def across_seeds(reps, recalls=None):
     lines = ["сиды κ: " + ", ".join(f"{k:.1%}" for k in ks),
              f"среднее κ {mean:.1%}" + (f", sd {sd:.1%}" if n > 1 else "")]
     if n < N_SEEDS:
-        lines.append(f"сидов {n} < {N_SEEDS}: вердикт не печатается (правило 4 из PLAN.md)")
+        lines.append(f"сидов {n} < {N_SEEDS}: вердикт не печатается (правило 4 из the PLAN notes (not in this repository))")
         return None, mean, sd, lines
     thr = THR_K * sd
     lines.append(f"порог фазы 1.633·sd = {thr:.1%} по κ")

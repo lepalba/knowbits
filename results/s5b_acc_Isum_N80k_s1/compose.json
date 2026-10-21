@@ -1,0 +1,173 @@
+{
+  "eval_pairs": {
+    "schema": 1,
+    "n": 5000,
+    "max_new": 37,
+    "loop_iters": null,
+    "answer_correct": 4416,
+    "facts_correct": 4160,
+    "unparsed": 3,
+    "truncated": 5,
+    "facts_swapped": 0,
+    "choice_correct": 4421,
+    "by_type": {
+      "older": {
+        "n": 1701,
+        "answer": 1468,
+        "facts": 1057,
+        "swapped": 0,
+        "choice": 1473,
+        "accuracy": 0.8630217519106408,
+        "facts_accuracy": 0.6213991769547325,
+        "swap_rate": 0.0,
+        "choice_accuracy": 0.8659611992945326
+      },
+      "same_city": {
+        "n": 1664,
+        "answer": 1492,
+        "facts": 1623,
+        "swapped": 0,
+        "choice": 1492,
+        "accuracy": 0.8966346153846154,
+        "facts_accuracy": 0.9753605769230769,
+        "swap_rate": 0.0,
+        "choice_accuracy": 0.8966346153846154
+      },
+      "same_birth": {
+        "n": 1635,
+        "answer": 1456,
+        "facts": 1480,
+        "swapped": 0,
+        "choice": 1456,
+        "accuracy": 0.890519877675841,
+        "facts_accuracy": 0.9051987767584098,
+        "swap_rate": 0.0,
+        "choice_accuracy": 0.890519877675841
+      }
+    },
+    "accuracy": 0.8832,
+    "facts_accuracy": 0.832,
+    "unparsed_rate": 0.0006,
+    "truncation_rate": 0.001,
+    "swap_rate": 0.0,
+    "choice_accuracy": 0.8842,
+    "set": "eval_pairs",
+    "ckpt": "ckpt.pt",
+    "evaluator_sha": "99bfa7b0f480",
+    "at_iter": 19955
+  },
+  "eval_pairs_old": {
+    "schema": 1,
+    "n": 5000,
+    "max_new": 36,
+    "loop_iters": null,
+    "answer_correct": 2526,
+    "facts_correct": 449,
+    "unparsed": 27,
+    "truncated": 226,
+    "facts_swapped": 0,
+    "choice_correct": 2575,
+    "by_type": {
+      "older": {
+        "n": 1704,
+        "answer": 1094,
+        "facts": 17,
+        "swapped": 0,
+        "choice": 1143,
+        "accuracy": 0.642018779342723,
+        "facts_accuracy": 0.009976525821596244,
+        "swap_rate": 0.0,
+        "choice_accuracy": 0.670774647887324
+      },
+      "same_city": {
+        "n": 1664,
+        "answer": 747,
+        "facts": 305,
+        "swapped": 0,
+        "choice": 747,
+        "accuracy": 0.4489182692307692,
+        "facts_accuracy": 0.18329326923076922,
+        "swap_rate": 0.0,
+        "choice_accuracy": 0.4489182692307692
+      },
+      "same_birth": {
+        "n": 1632,
+        "answer": 685,
+        "facts": 127,
+        "swapped": 0,
+        "choice": 685,
+        "accuracy": 0.41973039215686275,
+        "facts_accuracy": 0.0778186274509804,
+        "swap_rate": 0.0,
+        "choice_accuracy": 0.41973039215686275
+      }
+    },
+    "accuracy": 0.5052,
+    "facts_accuracy": 0.0898,
+    "unparsed_rate": 0.0054,
+    "truncation_rate": 0.0452,
+    "swap_rate": 0.0,
+    "choice_accuracy": 0.515,
+    "set": "eval_pairs_old",
+    "ckpt": "ckpt.pt",
+    "evaluator_sha": "99bfa7b0f480",
+    "at_iter": 19955
+  },
+  "eval_qa_old": {
+    "schema": 1,
+    "n": 5000,
+    "max_new": 37,
+    "loop_iters": null,
+    "answer_correct": 2612,
+    "facts_correct": 538,
+    "unparsed": 17,
+    "truncated": 198,
+    "facts_swapped": 1,
+    "choice_correct": 2642,
+    "by_type": {
+      "older": {
+        "n": 1616,
+        "answer": 1072,
+        "facts": 18,
+        "swapped": 0,
+        "choice": 1102,
+        "accuracy": 0.6633663366336634,
+        "facts_accuracy": 0.011138613861386138,
+        "swap_rate": 0.0,
+        "choice_accuracy": 0.681930693069307
+      },
+      "same_city": {
+        "n": 1645,
+        "answer": 793,
+        "facts": 395,
+        "swapped": 0,
+        "choice": 793,
+        "accuracy": 0.48206686930091186,
+        "facts_accuracy": 0.24012158054711247,
+        "swap_rate": 0.0,
+        "choice_accuracy": 0.48206686930091186
+      },
+      "same_birth": {
+        "n": 1739,
+        "answer": 747,
+        "facts": 125,
+        "swapped": 1,
+        "choice": 747,
+        "accuracy": 0.42955721679125936,
+        "facts_accuracy": 0.0718803910293272,
+        "swap_rate": 0.0005750431282346176,
+        "choice_accuracy": 0.42955721679125936
+      }
+    },
+    "accuracy": 0.5224,
+    "facts_accuracy": 0.1076,
+    "unparsed_rate": 0.0034,
+    "truncation_rate": 0.0396,
+    "swap_rate": 0.0002,
+    "choice_accuracy": 0.5284,
+    "set": "eval_qa_old",
+    "ckpt": "ckpt.pt",
+    "evaluator_sha": "99bfa7b0f480",
+    "at_iter": 19955
+  }
+}

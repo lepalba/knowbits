@@ -1,5 +1,5 @@
 """
-Phase 4a, the PHASE4 notes (not in this repository) section 1.3 (owner's decisions, STATUS 11.10 10:05 and 10:40): the R1 index of a mixed stream (data/phase4/
+Phase 4a, the PHASE4 notes (not in this repository) section 1.3 (owner's decisions, the project log, 11.10 10:05 and 10:40): the R1 index of a mixed stream (data/phase4/
 mix.py) -- the lexicon, the form classes, df of every key BY SOURCE (text / bioS: biographies and questions), the admission table
 over k_text, the class table.
 

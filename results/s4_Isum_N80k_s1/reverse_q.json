@@ -1,0 +1,38 @@
+{
+  "ckpt.pt": {
+    "ckpt": "ckpt.pt",
+    "at_iter": 110761,
+    "n": 1989,
+    "excluded_not_unique": 11,
+    "accuracy": 0.0,
+    "other_person": 0.0,
+    "examples": [
+      {
+        "q": "Who was born in Trosquailridge on November 19, 1997?",
+        "want": "Brailtang Tratkrat Steernboun",
+        "got": "Niandreell Beimfreed Hiambrull: Fathrukville"
+      },
+      {
+        "q": "Who was born in Slaithvairnton on December 15, 2010?",
+        "want": "Kreskrit Thallfleer Shoarngrum",
+        "got": "Niandreell Beimfreed Hiambrull: Fathrukville"
+      },
+      {
+        "q": "Who was born in Flodnainfield on July 27, 2078?",
+        "want": "Theestgeng Soasves Skogust",
+        "got": "Niandreell Beimfreed Hiambrull: Fathrukville"
+      },
+      {
+        "q": "Who was born in Nianqueingstead on June 27, 1939?",
+        "want": "Kreistflir Brosnain Corgeit",
+        "got": "Niandreell Beimfreed Gialpliam: Drernbeetstead"
+      },
+      {
+        "q": "Who was born in Kroarspoathridge on September 22, 1925?",
+        "want": "Rengquoull Cranghom Crikmial",
+        "got": "Niandreell Glaikcin Genreel: Steikpiamton"
+      }
+    ],
+    "seconds": 2.3
+  }
+}

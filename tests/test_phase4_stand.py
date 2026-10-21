@@ -1,5 +1,5 @@
 """
-data/phase4/stand.py (docs/PHASE4.md 1.1, owner 11.10): one world, one sample_people call, deterministic classes; QA / bio-only
+data/phase4/stand.py (the PHASE4 notes (not in this repository) 1.1, owner 11.10): one world, one sample_people call, deterministic classes; QA / bio-only
 halves inside every class; biographies by the generator; questions only among the class's QA people, in rounds.
 """
 

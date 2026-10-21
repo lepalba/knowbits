@@ -1,0 +1,79 @@
+{
+  "run": "p35_Cp_N80k_s2",
+  "trained_T": 4,
+  "at_iter": 110761,
+  "evaluator_sha": "99bfa7b0f480",
+  "n_persons": 40000,
+  "by_T": {
+    "1": {
+      "kappa": 0.0012000000000000899,
+      "kappa_qa": 0.2871999999999999,
+      "recall": 0.002975,
+      "acc_by_attr": {
+        "birth_date": 0.002975,
+        "birth_city": 0.01835,
+        "university": 0.36855,
+        "major": 0.025325,
+        "employer": 0.012075,
+        "work_city": 0.0183
+      },
+      "bits_per_person": 20.53668532661221
+    },
+    "2": {
+      "kappa": -0.0028000000000000247,
+      "kappa_qa": 0.28879999999999995,
+      "recall": 0.002525,
+      "acc_by_attr": {
+        "birth_date": 0.002525,
+        "birth_city": 0.017475,
+        "university": 0.370575,
+        "major": 0.02595,
+        "employer": 0.012675,
+        "work_city": 0.018925
+      },
+      "bits_per_person": 20.919442418535716
+    },
+    "3": {
+      "kappa": 0.8688,
+      "kappa_qa": 0.9904,
+      "recall": 0.975325,
+      "acc_by_attr": {
+        "birth_date": 0.975325,
+        "birth_city": 0.999925,
+        "university": 0.98905,
+        "major": 0.999775,
+        "employer": 0.9998,
+        "work_city": 0.9998
+      },
+      "bits_per_person": 54.74964545171731
+    },
+    "4": {
+      "kappa": 0.8655999999999999,
+      "kappa_qa": 0.9867999999999999,
+      "recall": 0.97455,
+      "acc_by_attr": {
+        "birth_date": 0.97455,
+        "birth_city": 0.99985,
+        "university": 0.990425,
+        "major": 0.9995,
+        "employer": 0.999825,
+        "work_city": 0.99935
+      },
+      "bits_per_person": 54.690895806383566
+    },
+    "5": {
+      "kappa": 0.8375999999999999,
+      "kappa_qa": 0.9807999999999999,
+      "recall": 0.95165,
+      "acc_by_attr": {
+        "birth_date": 0.95165,
+        "birth_city": 0.99575,
+        "university": 0.984675,
+        "major": 0.97,
+        "employer": 0.99165,
+        "work_city": 0.98455
+      },
+      "bits_per_person": 54.195354751029775
+    }
+  }
+}
