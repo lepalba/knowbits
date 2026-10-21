@@ -1,0 +1,264 @@
+"""
+executables/python/train_p4.py on the CPU, a tiny stand: the modes none / param / cardstore (delay 0 and 1) train and evaluate; a
+memory run is deterministic (the same losses twice); the delayed update gives different losses from the exact one. The bus itself
+(host store, side stream) needs a card -- the identity test (a) runs on a GPU.
+"""
+
+import json
+import os
+import subprocess
+import sys
+
+import pytest
+
+pytestmark = pytest.mark.slow                 # integration run: full suite only (pytest tests/ -m ""), owner 15.10
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, ROOT)
+
+pytest.importorskip('tokenizers')
+pa = pytest.importorskip('pyarrow')
+import pyarrow.parquet as pq                                            # noqa: E402
+
+from data.phase4 import index, mix                                       # noqa: E402
+from data.phase4.stand import Stand, write_people                        # noqa: E402
+from data.phase4.tokenizer import train                                  # noqa: E402
+
+
+@pytest.fixture(scope='module')
+def built(tmp_path_factory):
+    tmp = tmp_path_factory.mktemp('p4t')
+    texts = [f'Document {i} says that the Amazon River and photosynthesis matter; the river is long.' for i in range(400)]
+    pq.write_table(pa.table({'text': texts}), str(tmp / 't.parquet'))
+    write_people(str(tmp / 'stand'), ((10, 60), (30, 40)))
+    s = Stand(str(tmp / 'stand'))
+    train(texts + [t for _, _, t in list(s.bios())[:300]], str(tmp / 'tok.json'), vocab=700)
+    mix.main(['--stand', str(tmp / 'stand'), '--tokenizer', str(tmp / 'tok.json'), '--text', str(tmp / 't.parquet'),
+              '--text-tokens', '3000', '--val-tokens', '600', '--n-eval', '10', '--out', str(tmp / 'mix')])
+    index.main([str(tmp / 'mix'), '--stand', str(tmp / 'stand'), '--tokenizer', str(tmp / 'tok.json'), '--workers', '2',
+                '--chunk-tokens', '20000'])
+    return tmp
+
+
+def run(built, name, **kw):
+    args = dict(mix_dir=str(built / 'mix'), tokenizer=str(built / 'tok.json'), out_dir=name, n_layer=1, loop_iters=2, n_embd=64,
+                n_head=2, block_size=64, vocab_size=704, batch_tokens=256, micro_batch=2, max_steps=3, log_every=1,
+                n_eval_pairs=6, eval_at_end=False, save_ckpt=False, popqa=False, eval_loop_iters=(2,)) | kw
+    cmd = [sys.executable, os.path.join(ROOT, 'executables/python/train_p4.py')] + [f'--{k}={v}' for k, v in args.items()]
+    env = dict(os.environ, KNOWBITS_OUT_ROOT=str(built), CUDA_VISIBLE_DEVICES='')
+    p = subprocess.run(cmd, capture_output=True, text=True, env=env, cwd=ROOT)
+    assert p.returncode == 0, p.stdout[-2000:] + p.stderr[-3000:]
+    return json.load(open(built / name / 'result.json'))
+
+
+def test_modes(built):
+    a = run(built, 'none', mem_mode='none', max_steps=2)
+    p = run(built, 'param', mem_mode='param', eval_at_end=True, n_swap=5, block_size=256, batch_tokens=512, max_steps=2)
+    c1 = run(built, 'card1', mem_mode='cardstore', eval_at_end=True, n_swap=5, block_size=256, batch_tokens=1024)
+    c2 = run(built, 'card2', mem_mode='cardstore', block_size=256, batch_tokens=1024)
+    d1 = run(built, 'delay', mem_mode='cardstore', mem_row_delay=1, block_size=256, batch_tokens=1024)
+    assert len(a['losses']) == 2 and all(x == x for x in a['losses'])
+    assert c1['losses'] == c2['losses']                     # deterministic
+    assert d1['losses'][:2] == c1['losses'][:2] and d1['losses'] != c1['losses']
+    assert set(c1['by_class']) == {'10', '30'} and 'kappa_by_T' in c1['by_class']['10']
+    import csv
+    log = list(csv.DictReader(open(built / 'card1' / 'log.csv')))
+    assert log[0]['m_norm_bios'] != '' and log[0]['alpha_bios'] != ''       # the diagnostics of M (owner 11.10)
+    for r in (c1, p):
+        sw = r['by_class']['10']['swap']
+        assert sw['swapped_per_person'] > 0 and abs(sum(sw['all'].values()) - 1) < 1e-6
+
+
+def test_engram_keys_arm(built):
+    """ arm G (owner 13.10): the same training with the R0 keys in the Engram form instead of the index trains and evaluates, with the R0
+    swap over the BPE n-grams inside the name (the bus determinism -- test_modes) """
+    g = run(built, 'g1', mem_mode='cardstore', mem_keys='engram', mem_rows=997, eval_at_end=True, n_swap=5, block_size=256,
+            batch_tokens=1024)
+    assert all(x == x for x in g['losses'])
+    assert set(g['by_class']) == {'10', '30'} and all('swap' in v for v in g['by_class'].values())
+
+
+def test_r1_plus_engram_arm(built):
+    """ arm M+G (owner 15.10): both key sets, one gate; trains, logs the R1 / G parts, evaluates with the three swaps """
+    g = run(built, 'mg', mem_mode='cardstore', mem_keys='r1+engram', mem_rows=997, eval_at_end=True, n_swap=5, block_size=256,
+            batch_tokens=1024)
+    assert all(x == x for x in g['losses'])
+    cell = g['by_class']['10']
+    assert {'swap', 'swap_r1', 'swap_g'} <= set(cell)
+    import csv
+    rows = list(csv.DictReader(open(built / 'mg' / 'log.csv')))
+    assert rows[0]['g_share_bios'] != '' and 0.0 <= float(rows[0]['g_share_bios']) <= 1.0
+
+
+def test_param_row_recipe_and_dv(built):
+    """ the 2x2 of the row recipe x d_v (owner 15.10): 'param' with d_v = 16 < n_embd, rows N(0, 1), lr x5 on the backbone's schedule """
+    import torch
+    r = run(built, 'p2x2', mem_mode='param', mem_dim=16, mem_init_std=1.0, mem_row_lr_mult=5.0, eval_at_end=True, n_swap=5,
+            block_size=256, batch_tokens=512, max_steps=2, save_ckpt=True)
+    assert all(x == x for x in r['losses'])
+    cfg = json.load(open(built / 'p2x2' / 'config.json'))
+    assert cfg['mem_dim'] == 16 and cfg['mem_row_lr_mult'] == 5.0
+    ck = torch.load(built / 'p2x2' / 'ckpt.pt', map_location='cpu', weights_only=False)
+    t = [v for k, v in ck['model'].items() if k.endswith('memory.table')][0]
+    assert t.shape[1] == 16 and ck['model_args']['mem_dim'] == 16
+    assert r['by_class']['10']['swap']['swapped_per_person'] > 0
+
+
+def test_token_diff(built):
+    """ diagnostic (в′): per-token losses of a run without and with memory on held-out FineWeb and fresh bioS renderings, by axes """
+    run(built, 'tdA', mem_mode='none', block_size=256, batch_tokens=512, max_steps=2, save_ckpt=True)
+    run(built, 'tdM', mem_mode='param', block_size=256, batch_tokens=512, max_steps=2, save_ckpt=True)
+    env = dict(os.environ, CUDA_VISIBLE_DEVICES='')
+    p = subprocess.run([sys.executable, os.path.join(ROOT, 'analysis/p4_token_diff.py'), str(built / 'tdA'), str(built / 'tdM'),
+                        '--device', 'cpu', '--docs', '4', '--per-class', '2'], capture_output=True, text=True, env=env, cwd=ROOT)
+    assert p.returncode == 0, p.stdout[-2000:] + p.stderr[-3000:]
+    r = json.load(open(built / 'tdM' / 'token_diff.json'))
+    for nm in ('fineweb', 'bios'):
+        al = r[nm]['all']['all']
+        assert al['n'] > 0 and abs(al['delta_mean'] - (al['loss_A'] - al['loss_M'])) < 1e-9
+        assert sum(v['n'] for v in r[nm]['A'].values()) == al['n'] == sum(v['n'] for v in r[nm]['C'].values())
+        assert abs(sum(v['delta_share'] for v in r[nm]['A'].values()) - 1) < 1e-6
+    assert set(r['bios']['D']) <= {'template', 'name', 'value'} and {'name', 'value'} <= set(r['bios']['D'])
+    assert os.path.getsize(built / 'tdM' / 'token_diff_netdiff_fineweb.csv') > 0
+
+
+def test_kreal_precheck(built):
+    """ phase 4b: the κ-real pre-check runs on a run without and with memory (param) and writes the verdict fields """
+    run(built, 'krA', mem_mode='none', block_size=256, batch_tokens=512, max_steps=2, save_ckpt=True, eval_at_end=True, n_swap=2)
+    run(built, 'krM', mem_mode='param', block_size=256, batch_tokens=512, max_steps=2, save_ckpt=True, eval_at_end=True, n_swap=2)
+    env = dict(os.environ, CUDA_VISIBLE_DEVICES='')
+    p = subprocess.run([sys.executable, os.path.join(ROOT, 'analysis/p4b_kreal_precheck.py'), str(built / 'krA'), str(built / 'krM'),
+                        '--device', 'cpu', '--pairs', '20'], capture_output=True, text=True, env=env, cwd=ROOT)
+    assert p.returncode == 0, p.stdout[-2000:] + p.stderr[-3000:]
+    r = json.load(open(built / 'krM' / 'kreal_precheck.json'))
+    assert set(r['verdict']) >= {'monotone_A', 'monotone_M', 'gap10_ge_20', 'gap_all_ge_0'}
+    c = r['A']['by_class']['10']
+    assert -1 <= c['bio']['kappa'] <= 1 and c['bio']['n'] > 0 and 'recall_mean' in c and 'qa' in c
+
+
+def test_popqa_format(built, tmp_path):
+    """ PopQA by seed (owner 16.10): raw continuations, hits, empty / cut shares on a run with memory """
+    run(built, 'pqM', mem_mode='param', block_size=256, batch_tokens=512, max_steps=2, save_ckpt=True)
+    tsv = tmp_path / 'p.tsv'
+    tsv.write_text('id\tquestion\tpossible_answers\ts_pop\n1\tWhat is the Amazon?\t["river"]\t5\n2\tWho is X?\t["y"]\t7\n')
+    env = dict(os.environ, CUDA_VISIBLE_DEVICES='')
+    p = subprocess.run([sys.executable, os.path.join(ROOT, 'analysis/p4_popqa_format.py'), str(built / 'pqM'), '--device', 'cpu',
+                        '--data', str(tsv)], capture_output=True, text=True, env=env, cwd=ROOT)
+    assert p.returncode == 0, p.stdout[-2000:] + p.stderr[-3000:]
+    r = json.load(open(built / 'pqM' / 'popqa_format.json'))
+    assert r['n'] == 2 and len(r['answers']) == 2 and 0 <= r['empty_share'] <= 1 and 0 <= r['cut_share'] <= 1
+    p = subprocess.run([sys.executable, os.path.join(ROOT, 'analysis/p4_popqa_format.py'), str(built / 'pqM'), '--device', 'cpu',
+                        '--data', str(tsv), '--fixed'], capture_output=True, text=True, env=env, cwd=ROOT)
+    assert p.returncode == 0, p.stdout[-2000:] + p.stderr[-3000:]
+    r = json.load(open(built / 'pqM' / 'popqa_fixed.json'))
+    assert r['fixed'] and r['n'] == 2 and set(r['by_quartile']) == {'q1', 'q2', 'q3', 'q4'}
+    assert r['empty_share'] == 0                                         # the first new token is never blank (owner 16.10)
+
+
+def test_kreal_precheck_k64(built):
+    """ owner 16.10: the pre-check with κ-real@k and the greedy extraction; the verdict per measure and the main measure """
+    for r, mode in (('krA', 'none'), ('krM', 'param')):
+        if not os.path.exists(built / r / 'result.json'):
+            run(built, r, mem_mode=mode, block_size=256, batch_tokens=512, max_steps=2, save_ckpt=True, eval_at_end=True, n_swap=2)
+    env = dict(os.environ, CUDA_VISIBLE_DEVICES='')
+    p = subprocess.run([sys.executable, os.path.join(ROOT, 'analysis/p4b_kreal_precheck.py'), str(built / 'krA'), str(built / 'krM'),
+                        '--device', 'cpu', '--pairs', '0', '--k', '8', '--queries', '3'], capture_output=True, text=True, env=env, cwd=ROOT)
+    assert p.returncode == 0, p.stdout[-2000:] + p.stderr[-3000:]
+    r = json.load(open(built / 'krM' / 'kreal_precheck_k64.json'))
+    v = r['verdict']
+    assert v['k'] == 8 and {'k64', 'greedy', 'main', 'pass'} <= set(v) and v['main'] in ('k64', 'greedy', None)
+    assert v['pass'] == (v['main'] is not None) and (v['main'] == 'k64') == v['k64']['pass']
+    assert v['k64']['pass'] or (v['main'] == 'greedy') == v['greedy']['pass']
+    c = r['A']['by_class']['10']['bio']
+    assert -1 <= c['k64'] <= 1 and 0 <= c['greedy'] <= 1 and c['n_queries'] == 18 and 'kappa' not in c
+
+
+def test_wgrad_arm(built):
+    """ owner 17.10, arm M-std-al-w: w ≡ 1 -- bitwise the arm without w; w ≡ 0 -- the rows are not updated; the real w trains """
+    import torch
+    kw = dict(mem_mode='cardstore', block_size=256, batch_tokens=1024, save_ckpt=True)
+    base = run(built, 'w_base', **kw)
+    one = run(built, 'w_one', mem_wgrad=True, mem_wgrad_const=1.0, **kw)
+    assert one['losses'] == base['losses']
+    zero3 = run(built, 'w_zero3', mem_wgrad=True, mem_wgrad_const=0.0, **kw)
+    zero1 = run(built, 'w_zero1', mem_wgrad=True, mem_wgrad_const=0.0, **(kw | {'max_steps': 1}))
+    r3, r1, rb = (torch.load(built / n / 'rows.pt')['rows'] for n in ('w_zero3', 'w_zero1', 'w_base'))
+    assert torch.equal(r3, r1) and not torch.equal(r3, rb)                      # no update with w ≡ 0; the arm without w moves its rows
+    # the owner's parameters of 18.10: weight 0.02 (the top-k scaled to the tiny vocabulary of 704: 8000 would make every token rare)
+    real = run(built, 'w_real', mem_wgrad=True, mem_wgrad_low=0.02, mem_wgrad_top=200, **kw)
+    assert real['losses'][0] == base['losses'][0] and real['losses'] != base['losses'] and len(zero3['losses']) == 3
+    cfg = json.load(open(built / 'w_real' / 'config.json'))
+    assert cfg['mem_wgrad'] and cfg['mem_wgrad_low'] == 0.02 and cfg['mem_wgrad_top'] == 200
+
+
+def test_entity_cover(built):
+    """ Keys.entity_cover: tokens inside an admitted ENTITY key occurrence (a stand name is admitted -- its tokens are covered) """
+    import numpy as np
+    import torch
+    from data.phase4.loader import Keys
+    from data.phase4.tokenizer import P4Tokenizer
+    from data.phase4.stand import Stand
+    tok = P4Tokenizer(str(built / 'tok.json'))
+    k = Keys(str(built / 'mix'))
+    name = Stand(str(built / 'stand')).people[0].name
+    ids = [0] + tok.encode('Yesterday ' + name + ' came, and the river is long.')
+    cov = k.entity_cover(torch.tensor([ids]))[0]
+    n_ids = len(tok.encode(' ' + name))
+    start = len(tok.encode('Yesterday'))
+    assert cov[1 + start:1 + start + n_ids].all() and not cov[0] and cov.shape == (len(ids),)
+    assert not cov[-3:].any()                                                    # "is long." -- lower case / punctuation
+    del np
+
+
+def test_wgrad_on_rows_only(built):
+    """ owner 18.10, arm M-std-al-wm: the mask only on the gradient into the sum of rows -- w ≡ 1 bitwise the arm without w; w ≡ 0 -- the
+    rows are not updated while W_o and the gate are """
+    import torch
+    kw = dict(mem_mode='cardstore', block_size=256, batch_tokens=1024, save_ckpt=True)
+    base = run(built, 'wm_base', **kw)
+    one = run(built, 'wm_one', mem_wgrad=True, mem_wgrad_at='e', mem_wgrad_const=1.0, **kw)
+    assert one['losses'] == base['losses']
+    run(built, 'wm_zero3', mem_wgrad=True, mem_wgrad_at='e', mem_wgrad_const=0.0, **kw)
+    run(built, 'wm_zero1', mem_wgrad=True, mem_wgrad_at='e', mem_wgrad_const=0.0, **(kw | {'max_steps': 1}))
+    r3, r1 = (torch.load(built / n / 'rows.pt')['rows'] for n in ('wm_zero3', 'wm_zero1'))
+    assert torch.equal(r3, r1)                                                   # rows frozen
+    s3, s1 = (torch.load(built / n / 'ckpt.pt')['model'] for n in ('wm_zero3', 'wm_zero1'))
+    wo = [k for k in s3 if k.endswith('memory.w_o.weight')][0]
+    wg = [k for k in s3 if k.endswith('memory.w_g.weight')][0]
+    assert s3[wo].abs().sum() > 0 and not torch.equal(s3[wo], s1[wo]) and not torch.equal(s3[wg], s1[wg])    # the reader learns
+    real = run(built, 'wm_real', mem_wgrad=True, mem_wgrad_at='e', mem_wgrad_low=0.02, mem_wgrad_top=200, **kw)
+    assert real['losses'][0] == base['losses'][0] and real['losses'] != base['losses']
+    assert json.load(open(built / 'wm_real' / 'config.json'))['mem_wgrad_at'] == 'e'
+
+
+def test_text_only_mix_trains(built):
+    """ owner 19.10, arm A-std-text: train_p4 on a text-only mix (no stand) -- val only """
+    mix.main(['--tokenizer', str(built / 'tok.json'), '--text', str(built / 't.parquet'), '--text-tokens', '2500', '--val-tokens', '600',
+              '--extra-text-tokens', '500', '--out', str(built / 'mix_text')])
+    r = run(built, 'atext', mix_dir=str(built / 'mix_text'), mem_mode='none', eval_at_end=True, eval_bios=False, block_size=64,
+            batch_tokens=256, max_steps=2)
+    assert r['val_loss'] is not None and 'by_class' not in r and len(r['losses']) == 2
+
+
+def test_wrap_epochs(built):
+    """ owner 20.10, A-std-text-750: wrap_epochs -- max_steps beyond one epoch, the stream repeats; without it -- capped at one epoch """
+    mix.main(['--tokenizer', str(built / 'tok.json'), '--text', str(built / 't.parquet'), '--text-tokens', '1200', '--val-tokens', '300',
+              '--out', str(built / 'mix_wrap')])
+    kw = dict(mix_dir=str(built / 'mix_wrap'), mem_mode='none', eval_at_end=False, block_size=64, batch_tokens=256)
+    one = run(built, 'wrap0', max_steps=50, **kw)
+    many = run(built, 'wrap1', max_steps=50, wrap_epochs=True, **kw)
+    assert len(one['losses']) < 50 and len(many['losses']) == 50
+    assert many['losses'][0] == one['losses'][0]                              # the same data; the schedule differs with n_steps
+
+
+def test_smoke_flag(built):
+    """ release (owner 21.10): smoke -- 50 steps of one sequence, val on 4 batches, out_dir + '_smoke'; the bus falls back to the card store
+    on a machine without a GPU """
+    try:
+        run(built, 'sm', mem_mode='bus', smoke=True, block_size=64)            # the run writes to sm_smoke, not sm
+    except FileNotFoundError:
+        pass
+    r = json.load(open(built / 'sm_smoke' / 'result.json'))
+    assert len(r['losses']) == 50 and r['val_loss_smoke'] == r['val_loss_smoke'] and os.path.exists(built / 'sm_smoke' / 'result.json')
+    cfg = json.load(open(built / 'sm_smoke' / 'config.json'))
+    assert cfg['smoke'] and cfg['mem_mode'] == 'cardstore'

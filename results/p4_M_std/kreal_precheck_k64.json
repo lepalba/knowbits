@@ -1,0 +1,5428 @@
+{
+ "A": {
+  "run": "$KNOWBITS_OUT_ROOT/out/p4_A_std",
+  "by_class": {
+   "10": {
+    "recall_mean": 0.3545833333333334,
+    "bio": {
+     "k64": 0.566363315696649,
+     "k64_mean": 0.5567125220458553,
+     "greedy": 0.35633333333333334,
+     "greedy_empty": 0.0,
+     "n_queries": 6000,
+     "by_attr_k64": {
+      "birth_date": {
+       "n": 1000,
+       "acc": 0.89,
+       "kappa": 0.8882539682539683,
+       "chance": 0.015625,
+       "ties": 0,
+       "acc_mean": 0.89,
+       "kappa_mean": 0.8882539682539683,
+       "disagree": 0,
+       "rank_median": 1.0,
+       "cands_min": 64
+      },
+      "birth_city": {
+       "n": 1000,
+       "acc": 0.6878333333333333,
+       "kappa": 0.6828783068783069,
+       "chance": 0.015625,
+       "ties": 14,
+       "acc_mean": 0.6878333333333333,
+       "kappa_mean": 0.6828783068783069,
+       "disagree": 0,
+       "rank_median": 1.0,
+       "cands_min": 64
+      },
+      "university": {
+       "n": 1000,
+       "acc": 0.53,
+       "kappa": 0.5225396825396825,
+       "chance": 0.015625,
+       "ties": 0,
+       "acc_mean": 0.507,
+       "kappa_mean": 0.49917460317460316,
+       "disagree": 81,
+       "rank_median": 1.0,
+       "cands_min": 64
+      },
+      "major": {
+       "n": 1000,
+       "acc": 0.594,
+       "kappa": 0.5875555555555555,
+       "chance": 0.015625,
+       "ties": 20,
+       "acc_mean": 0.594,
+       "kappa_mean": 0.5875555555555555,
+       "disagree": 0,
+       "rank_median": 1.0,
+       "cands_min": 64
+      },
+      "employer": {
+       "n": 1000,
+       "acc": 0.352,
+       "kappa": 0.3417142857142857,
+       "chance": 0.015625,
+       "ties": 0,
+       "acc_mean": 0.318,
+       "kappa_mean": 0.30717460317460316,
+       "disagree": 70,
+       "rank_median": 3.0,
+       "cands_min": 64
+      },
+      "work_city": {
+       "n": 1000,
+       "acc": 0.385,
+       "kappa": 0.37523809523809526,
+       "chance": 0.015625,
+       "ties": 10,
+       "acc_mean": 0.385,
+       "kappa_mean": 0.37523809523809526,
+       "disagree": 0,
+       "rank_median": 2.0,
+       "cands_min": 64
+      }
+     },
+     "by_attr_greedy": {
+      "birth_date": {
+       "n": 1000,
+       "acc": 0.231,
+       "empty": 0.0,
+       "examples": [
+        {
+         "answer": " November 13, 2087. The archive states that she holds a degree in Praingzilistry.",
+         "gold": [
+          "November 13, 2087"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " June 4, 2064. The archive states that he works in the city of Grektaiport",
+         "gold": [
+          "June 4, 2064"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " October 12, 2068. The archive states that he holds a degree in Snoastspongistry.",
+         "gold": [
+          "August 15, 2068"
+         ],
+         "hit": false
+        },
+        {
+         "answer": " March 19, 2066. The archive states that he holds a degree in Kriatreketics.",
+         "gold": [
+          "March 19, 2061"
+         ],
+         "hit": false
+        },
+        {
+         "answer": " November 27, 1938. The archive states that he holds a degree in Glastslouthistry.",
+         "gold": [
+          "November 15, 1917"
+         ],
+         "hit": false
+        }
+       ]
+      },
+      "birth_city": {
+       "n": 1000,
+       "acc": 0.543,
+       "empty": 0.0,
+       "examples": [
+        {
+         "answer": " Soadgoathaven. The archive states that she works in the city of Nouskreisport. The archive",
+         "gold": [
+          "Soadgoathaven"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " Teadspenville. The archive states that he holds a degree in Cliathcloutistry. The archive states",
+         "gold": [
+          "Brairdoungfield"
+         ],
+         "hit": false
+        },
+        {
+         "answer": " Hakroanhaven. The archive states that he holds a position at Craithcrain Dynamics",
+         "gold": [
+          "Jeimaithton"
+         ],
+         "hit": false
+        },
+        {
+         "answer": " Jialmeidridge. The archive states that he works in the city of Thouplilburg. The archive",
+         "gold": [
+          "Paistfretstead"
+         ],
+         "hit": false
+        },
+        {
+         "answer": " Drounfrethport. The archive states that he works in the city of Shidlistville. The archive",
+         "gold": [
+          "Drounfrethport"
+         ],
+         "hit": true
+        }
+       ]
+      },
+      "university": {
+       "n": 1000,
+       "acc": 0.327,
+       "empty": 0.0,
+       "examples": [
+        {
+         "answer": " Wothfea Academy. The archive states that she was born in Soadgoathaven. The archive",
+         "gold": [
+          "Wothfea Academy"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " Doarnshoan Academy. The archive states that he was born in Teadspenville.",
+         "gold": [
+          "Trengfroul Academy"
+         ],
+         "hit": false
+        },
+        {
+         "answer": " Weardoarn Academy. The archive states that he was born in Jeimaithton.",
+         "gold": [
+          "Weardoarn Academy"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " Foastjial Academy. The archive states that he was born in Jialmeidridge.",
+         "gold": [
+          "Foastjial Academy"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " Ceernfleit Institute. The archive states that he was born in Drounfrethport.",
+         "gold": [
+          "Lenhim Institute"
+         ],
+         "hit": false
+        }
+       ]
+      },
+      "major": {
+       "n": 1000,
+       "acc": 0.529,
+       "empty": 0.0,
+       "examples": [
+        {
+         "answer": " Praingzilistry. The archive states that she was born in Stoafloasstead. The archive states that",
+         "gold": [
+          "Praingzilistry"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " Cliathcloutistry. The archive states that he was born in Gleksteeston. The archive states that",
+         "gold": [
+          "Cliathcloutistry"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " Snoastspongistry. The archive states that he was born in Jeimaithton. The archive states that",
+         "gold": [
+          "Snoastspongistry"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " Kriatreketics. The archive states that he was born in Jialmeidridge. The archive states that",
+         "gold": [
+          "Kriatreketics"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " Glastslouthistry. The archive states that he was born in Drounfrethport. The archive states that",
+         "gold": [
+          "Kastthoangonomy"
+         ],
+         "hit": false
+        }
+       ]
+      },
+      "employer": {
+       "n": 1000,
+       "acc": 0.186,
+       "empty": 0.0,
+       "examples": [
+        {
+         "answer": " Bukboam Dynamics. The archive states that she was born in Soadgoathaven.",
+         "gold": [
+          "Giarkriarn Industries"
+         ],
+         "hit": false
+        },
+        {
+         "answer": " Felbral Group. The archive states that he was born in Brairdoungfield. The",
+         "gold": [
+          "Feecing Group"
+         ],
+         "hit": false
+        },
+        {
+         "answer": " Pokbaist Group. The archive states that he was born in Jeimaithton. The",
+         "gold": [
+          "Craithcrain Dynamics"
+         ],
+         "hit": false
+        },
+        {
+         "answer": " Frainkreeng Works. The archive states that he was born in Jialmeidridge.",
+         "gold": [
+          "Frainkreeng Works"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " Choudtouth Group. The archive states that he was born in Drounfrethport.",
+         "gold": [
+          "Troangnot Technologies"
+         ],
+         "hit": false
+        }
+       ]
+      },
+      "work_city": {
+       "n": 1000,
+       "acc": 0.322,
+       "empty": 0.0,
+       "examples": [
+        {
+         "answer": " Nouskreisport. The archive states that she was born in Soadgoathaven. The archive states that",
+         "gold": [
+          "Frorcrellburg"
+         ],
+         "hit": false
+        },
+        {
+         "answer": " Grektaiport. The archive states that he was born in Brairdoungfield. The archive states that",
+         "gold": [
+          "Cludpliastfield"
+         ],
+         "hit": false
+        },
+        {
+         "answer": " Grektaiport. The archive states that he was born in Jeimaithton. The archive states that",
+         "gold": [
+          "Brensleilton"
+         ],
+         "hit": false
+        },
+        {
+         "answer": " Thouplilburg. The archive states that he was born in Jialmeidridge. The archive states that",
+         "gold": [
+          "Grektaiport"
+         ],
+         "hit": false
+        },
+        {
+         "answer": " Shidlistville. The archive states that he was born in Drounfrethport. The archive states that",
+         "gold": [
+          "Grousdreetport"
+         ],
+         "hit": false
+        }
+       ]
+      }
+     }
+    },
+    "qa": {
+     "k64": 0.7209453262786595,
+     "k64_mean": 0.7150194003527336,
+     "greedy": 0.5206666666666667,
+     "greedy_empty": 0.0,
+     "n_queries": 6000,
+     "by_attr_k64": {
+      "birth_date": {
+       "n": 1000,
+       "acc": 0.96,
+       "kappa": 0.9593650793650793,
+       "chance": 0.015625,
+       "ties": 0,
+       "acc_mean": 0.96,
+       "kappa_mean": 0.9593650793650793,
+       "disagree": 0,
+       "rank_median": 1.0,
+       "cands_min": 64
+      },
+      "birth_city": {
+       "n": 1000,
+       "acc": 0.9435,
+       "kappa": 0.9426031746031746,
+       "chance": 0.015625,
+       "ties": 1,
+       "acc_mean": 0.9435,
+       "kappa_mean": 0.9426031746031746,
+       "disagree": 0,
+       "rank_median": 1.0,
+       "cands_min": 64
+      },
+      "university": {
+       "n": 1000,
+       "acc": 0.544,
+       "kappa": 0.5367619047619048,
+       "chance": 0.015625,
+       "ties": 0,
+       "acc_mean": 0.526,
+       "kappa_mean": 0.5184761904761905,
+       "disagree": 78,
+       "rank_median": 1.0,
+       "cands_min": 64
+      },
+      "major": {
+       "n": 1000,
+       "acc": 0.6058333333333332,
+       "kappa": 0.5995767195767194,
+       "chance": 0.015625,
+       "ties": 16,
+       "acc_mean": 0.6058333333333332,
+       "kappa_mean": 0.5995767195767194,
+       "disagree": 0,
+       "rank_median": 1.0,
+       "cands_min": 64
+      },
+      "employer": {
+       "n": 1000,
+       "acc": 0.472,
+       "kappa": 0.4636190476190476,
+       "chance": 0.015625,
+       "ties": 0,
+       "acc_mean": 0.455,
+       "kappa_mean": 0.4463492063492064,
+       "disagree": 79,
+       "rank_median": 2.0,
+       "cands_min": 64
+      },
+      "work_city": {
+       "n": 1000,
+       "acc": 0.8265,
+       "kappa": 0.8237460317460318,
+       "chance": 0.015625,
+       "ties": 15,
+       "acc_mean": 0.8265,
+       "kappa_mean": 0.8237460317460318,
+       "disagree": 0,
+       "rank_median": 1.0,
+       "cands_min": 64
+      }
+     },
+     "by_attr_greedy": {
+      "birth_date": {
+       "n": 1000,
+       "acc": 0.343,
+       "empty": 0.0,
+       "examples": [
+        {
+         "answer": " April 18, 1983. The archive states that he works in the city of Tristskousstead",
+         "gold": [
+          "March 16, 2025"
+         ],
+         "hit": false
+        },
+        {
+         "answer": " April 21, 2011. The archive states that she works in the city of Bistrournridge",
+         "gold": [
+          "April 24, 2009"
+         ],
+         "hit": false
+        },
+        {
+         "answer": " July 21, 2092. The archive states that he holds a degree in Steithtiaology.",
+         "gold": [
+          "September 28, 2092"
+         ],
+         "hit": false
+        },
+        {
+         "answer": " July 17, 2081. The archive states that he works in the city of Roaknimton",
+         "gold": [
+          "July 23, 2091"
+         ],
+         "hit": false
+        },
+        {
+         "answer": " October 5, 2026. The archive states that she holds a degree in Kriatreketics.",
+         "gold": [
+          "October 24, 2026"
+         ],
+         "hit": false
+        }
+       ]
+      },
+      "birth_city": {
+       "n": 1000,
+       "acc": 0.871,
+       "empty": 0.0,
+       "examples": [
+        {
+         "answer": " Vedshustburg. The archive states that he works in the city of Tristskousstead. The archive",
+         "gold": [
+          "Vedshustburg"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " Traisprianridge. The archive states that she holds a degree in Haillbrodistry. The archive states",
+         "gold": [
+          "Traisprianridge"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " Gleksteeston. The archive states that he holds a position at Beallfles Industries",
+         "gold": [
+          "Gleksteeston"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " Roaknimton. The archive states that he works in the city of Fathrukville. The archive",
+         "gold": [
+          "Roaknimton"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " Plimskatport. The archive states that she was delivered on October 24, 2026. The",
+         "gold": [
+          "Plimskatport"
+         ],
+         "hit": true
+        }
+       ]
+      },
+      "university": {
+       "n": 1000,
+       "acc": 0.33,
+       "empty": 0.0,
+       "examples": [
+        {
+         "answer": " Boutmour Academy. The archive states that he was born in Vedshustburg. The",
+         "gold": [
+          "Criastdroll Institute"
+         ],
+         "hit": false
+        },
+        {
+         "answer": " Flurngreast University. The archive states that she was born in Traisprianridge.",
+         "gold": [
+          "Yalsheith University"
+         ],
+         "hit": false
+        },
+        {
+         "answer": " Krusstain Institute. The archive states that he was born in Gleksteeston. The",
+         "gold": [
+          "Krusstain Institute"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " Vargeik College. The archive states that he was born in Roaknimton. The",
+         "gold": [
+          "Glikgriarn Academy"
+         ],
+         "hit": false
+        },
+        {
+         "answer": " Theaththar Academy. The archive states that she was born in Plimskatport. The",
+         "gold": [
+          "Loarsoast College"
+         ],
+         "hit": false
+        }
+       ]
+      },
+      "major": {
+       "n": 1000,
+       "acc": 0.548,
+       "empty": 0.0,
+       "examples": [
+        {
+         "answer": " Flasrearics. The archive states that he was born in Vedshustburg. The archive states that",
+         "gold": [
+          "Flasrearics"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " Haillbrodistry. The archive states that she was born in Traisprianridge. The archive states that",
+         "gold": [
+          "Cleastjeidonomy"
+         ],
+         "hit": false
+        },
+        {
+         "answer": " Steithtiaology. The archive states that he was born in Gleksteeston. The archive states that",
+         "gold": [
+          "Steithtiaology"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " Rangpleedography. The archive states that he was born in Roaknimton. The archive states that",
+         "gold": [
+          "Meenghourology"
+         ],
+         "hit": false
+        },
+        {
+         "answer": " Kriatreketics. The archive states that she was born in Plimskatport. The archive states that",
+         "gold": [
+          "Kriatreketics"
+         ],
+         "hit": true
+        }
+       ]
+      },
+      "employer": {
+       "n": 1000,
+       "acc": 0.26,
+       "empty": 0.0,
+       "examples": [
+        {
+         "answer": " Peittrian Industries. The archive states that he was born in Vedshustburg. The",
+         "gold": [
+          "Skoullwoad Industries"
+         ],
+         "hit": false
+        },
+        {
+         "answer": " Keikcoa Systems. The archive states that she was born in Traisprianridge.",
+         "gold": [
+          "Reefeirn Technologies"
+         ],
+         "hit": false
+        },
+        {
+         "answer": " Beallfles Industries. The archive states that he was born in Gleksteeston.",
+         "gold": [
+          "Froarncleis Dynamics"
+         ],
+         "hit": false
+        },
+        {
+         "answer": " Prasfriarn Group. The archive states that he was born in Roaknimton. The",
+         "gold": [
+          "Prasfriarn Group"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " Hedlot Systems. The archive states that she was born in Plimskatport. The",
+         "gold": [
+          "Sanyail Dynamics"
+         ],
+         "hit": false
+        }
+       ]
+      },
+      "work_city": {
+       "n": 1000,
+       "acc": 0.772,
+       "empty": 0.0,
+       "examples": [
+        {
+         "answer": " Tristskousstead. The archive states that he was born in Vedshustburg. The archive states that",
+         "gold": [
+          "Tristskousstead"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " Bistrournridge. The archive states that she was born in Traisprianridge. The archive states that",
+         "gold": [
+          "Bistrournridge"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " Thouplilburg. The archive states that he was born in Gleksteeston. The archive states that",
+         "gold": [
+          "Ceamquimstead"
+         ],
+         "hit": false
+        },
+        {
+         "answer": " Fathrukville. The archive states that he was born in Roaknimton. The archive states that",
+         "gold": [
+          "Fathrukville"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " Cilshunville. The archive states that she was born in Plimskatport. The archive states that",
+         "gold": [
+          "Cilshunville"
+         ],
+         "hit": true
+        }
+       ]
+      }
+     }
+    }
+   },
+   "30": {
+    "recall_mean": 0.8737500000000001,
+    "bio": {
+     "k64": 0.9470617283950618,
+     "k64_mean": 0.9455379188712523,
+     "greedy": 0.8711666666666668,
+     "greedy_empty": 0.0,
+     "n_queries": 6000,
+     "by_attr_k64": {
+      "birth_date": {
+       "n": 1000,
+       "acc": 0.998,
+       "kappa": 0.997968253968254,
+       "chance": 0.015625,
+       "ties": 0,
+       "acc_mean": 0.998,
+       "kappa_mean": 0.997968253968254,
+       "disagree": 0,
+       "rank_median": 1.0,
+       "cands_min": 64
+      },
+      "birth_city": {
+       "n": 1000,
+       "acc": 0.9845,
+       "kappa": 0.9842539682539683,
+       "chance": 0.015625,
+       "ties": 3,
+       "acc_mean": 0.9845,
+       "kappa_mean": 0.9842539682539683,
+       "disagree": 0,
+       "rank_median": 1.0,
+       "cands_min": 64
+      },
+      "university": {
+       "n": 1000,
+       "acc": 0.967,
+       "kappa": 0.9664761904761905,
+       "chance": 0.015625,
+       "ties": 0,
+       "acc_mean": 0.97,
+       "kappa_mean": 0.9695238095238095,
+       "disagree": 9,
+       "rank_median": 1.0,
+       "cands_min": 64
+      },
+      "major": {
+       "n": 1000,
+       "acc": 0.9625,
+       "kappa": 0.9619047619047619,
+       "chance": 0.015625,
+       "ties": 5,
+       "acc_mean": 0.9625,
+       "kappa_mean": 0.9619047619047619,
+       "disagree": 0,
+       "rank_median": 1.0,
+       "cands_min": 64
+      },
+      "employer": {
+       "n": 1000,
+       "acc": 0.883,
+       "kappa": 0.8811428571428571,
+       "chance": 0.015625,
+       "ties": 0,
+       "acc_mean": 0.871,
+       "kappa_mean": 0.8689523809523809,
+       "disagree": 40,
+       "rank_median": 1.0,
+       "cands_min": 64
+      },
+      "work_city": {
+       "n": 1000,
+       "acc": 0.8923333333333334,
+       "kappa": 0.8906243386243388,
+       "chance": 0.015625,
+       "ties": 9,
+       "acc_mean": 0.8923333333333334,
+       "kappa_mean": 0.8906243386243388,
+       "disagree": 0,
+       "rank_median": 1.0,
+       "cands_min": 64
+      }
+     },
+     "by_attr_greedy": {
+      "birth_date": {
+       "n": 1000,
+       "acc": 0.827,
+       "empty": 0.0,
+       "examples": [
+        {
+         "answer": " November 14, 1992. The archive states that she works in the city of Bistrournridge",
+         "gold": [
+          "November 17, 1992"
+         ],
+         "hit": false
+        },
+        {
+         "answer": " August 14, 1962. The archive states that he holds a degree in Weemtiastetics.",
+         "gold": [
+          "August 14, 2082"
+         ],
+         "hit": false
+        },
+        {
+         "answer": " February 22, 1982. The archive states that he works in the city of Teamtroafield",
+         "gold": [
+          "February 22, 1982"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " November 12, 1950. The archive states that he works in the city of Moullallton",
+         "gold": [
+          "November 12, 1950"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " January 4, 2025. The archive states that he holds a degree in Veanskailics.",
+         "gold": [
+          "January 4, 2025"
+         ],
+         "hit": true
+        }
+       ]
+      },
+      "birth_city": {
+       "n": 1000,
+       "acc": 0.96,
+       "empty": 0.0,
+       "examples": [
+        {
+         "answer": " Plireilhaven. The archive states that she works in the city of Bistrournridge. The archive",
+         "gold": [
+          "Plireilhaven"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " Zoarnchidport. The archive states that he works in the city of Frorcrellburg. The archive",
+         "gold": [
+          "Hormeithridge"
+         ],
+         "hit": false
+        },
+        {
+         "answer": " Ceimkreallstead. The archive states that he holds a degree in Huheekography. The archive states",
+         "gold": [
+          "Ceimkreallstead"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " Brairdoungfield. The archive states that he holds a position at Ploakdeeng Technologies",
+         "gold": [
+          "Brairdoungfield"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " Cingflaistead. The archive states that he was born on January 4, 2025. The",
+         "gold": [
+          "Cingflaistead"
+         ],
+         "hit": true
+        }
+       ]
+      },
+      "university": {
+       "n": 1000,
+       "acc": 0.915,
+       "empty": 0.0,
+       "examples": [
+        {
+         "answer": " Skoakjut Institute. The archive states that she was born in Plireilhaven. The",
+         "gold": [
+          "Skoakjut Institute"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " Staingplaid Academy. The archive states that he was born in Hormeithridge. The archive",
+         "gold": [
+          "Dramye College"
+         ],
+         "hit": false
+        },
+        {
+         "answer": " Kubreit Academy. The archive states that he was born in Ceimkreallstead. The",
+         "gold": [
+          "Kubreit Academy"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " Frairnden University. The archive states that he was born in Brairdoungfield. The",
+         "gold": [
+          "Frairnden University"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " Staistthoar College. The archive states that he was born in Cingflaistead.",
+         "gold": [
+          "Staistthoar College"
+         ],
+         "hit": true
+        }
+       ]
+      },
+      "major": {
+       "n": 1000,
+       "acc": 0.945,
+       "empty": 0.0,
+       "examples": [
+        {
+         "answer": " Seenralonomy. The archive states that she was born in Plireilhaven. The archive states that",
+         "gold": [
+          "Seenralonomy"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " Weemtiastetics. The archive states that he was born in Hormeithridge. The archive states that",
+         "gold": [
+          "Weemtiastetics"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " Huheekography. The archive states that he was born in Ceimkreallstead. The archive states that",
+         "gold": [
+          "Huheekography"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " Shoafleisistry. The archive states that he was born in Brairdoungfield. The archive states that",
+         "gold": [
+          "Shoafleisistry"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " Veanskailics. The archive states that he was born in Cingflaistead. The archive states that",
+         "gold": [
+          "Veanskailics"
+         ],
+         "hit": true
+        }
+       ]
+      },
+      "employer": {
+       "n": 1000,
+       "acc": 0.728,
+       "empty": 0.0,
+       "examples": [
+        {
+         "answer": " Reefeirn Technologies. The archive states that she was born in Plireilhaven. The",
+         "gold": [
+          "Reefeirn Technologies"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " Gorbus Technologies. The archive states that he was born in Hormeithridge. The",
+         "gold": [
+          "Giarkriarn Industries"
+         ],
+         "hit": false
+        },
+        {
+         "answer": " Noakrok Labs. The archive states that he was born in Ceimkreallstead. The",
+         "gold": [
+          "Noakrok Labs"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " Ploakdeeng Technologies. The archive states that he was born in Brairdoungfield.",
+         "gold": [
+          "Ploakdeeng Technologies"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " Frastsloas Technologies. The archive states that he was born in Cingflaistead. The archive",
+         "gold": [
+          "Frastsloas Technologies"
+         ],
+         "hit": true
+        }
+       ]
+      },
+      "work_city": {
+       "n": 1000,
+       "acc": 0.852,
+       "empty": 0.0,
+       "examples": [
+        {
+         "answer": " Bistrournridge. The archive states that she was born in Plireilhaven. The archive states that",
+         "gold": [
+          "Bistrournridge"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " Frorcrellburg. The archive states that he was born in Hormeithridge. The archive states that",
+         "gold": [
+          "Frorcrellburg"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " Teamtroafield. The archive states that he was born in Ceimkreallstead. The archive states that",
+         "gold": [
+          "Teamtroafield"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " Moullallton. The archive states that he was born in Brairdoungfield. The archive states that",
+         "gold": [
+          "Moullallton"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " Teadspenville. The archive states that he was born in Cingflaistead. The archive states that",
+         "gold": [
+          "Teadspenville"
+         ],
+         "hit": true
+        }
+       ]
+      }
+     }
+    },
+    "qa": {
+     "k64": 0.9685079365079364,
+     "k64_mean": 0.9651216931216929,
+     "greedy": 0.9073333333333333,
+     "greedy_empty": 0.0,
+     "n_queries": 6000,
+     "by_attr_k64": {
+      "birth_date": {
+       "n": 1000,
+       "acc": 1.0,
+       "kappa": 1.0,
+       "chance": 0.015625,
+       "ties": 0,
+       "acc_mean": 1.0,
+       "kappa_mean": 1.0,
+       "disagree": 0,
+       "rank_median": 1.0,
+       "cands_min": 64
+      },
+      "birth_city": {
+       "n": 1000,
+       "acc": 0.991,
+       "kappa": 0.9908571428571429,
+       "chance": 0.015625,
+       "ties": 0,
+       "acc_mean": 0.991,
+       "kappa_mean": 0.9908571428571429,
+       "disagree": 0,
+       "rank_median": 1.0,
+       "cands_min": 64
+      },
+      "university": {
+       "n": 1000,
+       "acc": 0.968,
+       "kappa": 0.9674920634920635,
+       "chance": 0.015625,
+       "ties": 0,
+       "acc_mean": 0.963,
+       "kappa_mean": 0.9624126984126984,
+       "disagree": 13,
+       "rank_median": 1.0,
+       "cands_min": 64
+      },
+      "major": {
+       "n": 1000,
+       "acc": 0.9555,
+       "kappa": 0.9547936507936509,
+       "chance": 0.015625,
+       "ties": 5,
+       "acc_mean": 0.9555,
+       "kappa_mean": 0.9547936507936509,
+       "disagree": 0,
+       "rank_median": 1.0,
+       "cands_min": 64
+      },
+      "employer": {
+       "n": 1000,
+       "acc": 0.916,
+       "kappa": 0.9146666666666667,
+       "chance": 0.015625,
+       "ties": 0,
+       "acc_mean": 0.901,
+       "kappa_mean": 0.8994285714285715,
+       "disagree": 27,
+       "rank_median": 1.0,
+       "cands_min": 64
+      },
+      "work_city": {
+       "n": 1000,
+       "acc": 0.9835,
+       "kappa": 0.9832380952380952,
+       "chance": 0.015625,
+       "ties": 3,
+       "acc_mean": 0.9835,
+       "kappa_mean": 0.9832380952380952,
+       "disagree": 0,
+       "rank_median": 1.0,
+       "cands_min": 64
+      }
+     },
+     "by_attr_greedy": {
+      "birth_date": {
+       "n": 1000,
+       "acc": 0.86,
+       "empty": 0.0,
+       "examples": [
+        {
+         "answer": " January 7, 1968. The archive states that she holds a degree in Baistbiastology.",
+         "gold": [
+          "January 6, 1968"
+         ],
+         "hit": false
+        },
+        {
+         "answer": " October 16, 1962. The archive states that she works in the city of Hakroanhaven",
+         "gold": [
+          "October 16, 1962"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " August 19, 1908. The archive states that he works in the city of Fathrukville",
+         "gold": [
+          "August 19, 1908"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " May 14, 1951. The archive states that she holds a degree in Veingboalletics.",
+         "gold": [
+          "May 27, 1951"
+         ],
+         "hit": false
+        },
+        {
+         "answer": " July 25, 1905. The archive states that he works in the city of Cingflaistead",
+         "gold": [
+          "July 25, 1905"
+         ],
+         "hit": true
+        }
+       ]
+      },
+      "birth_city": {
+       "n": 1000,
+       "acc": 0.982,
+       "empty": 0.0,
+       "examples": [
+        {
+         "answer": " Gumbraifield. The archive states that she works in the city of Routyeingstead. The archive",
+         "gold": [
+          "Gumbraifield"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " Geertrairville. The archive states that she was delivered on October 16, 1962. The",
+         "gold": [
+          "Geertrairville"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " Sloullwunburg. The archive states that he works in the city of Fathrukville. The archive",
+         "gold": [
+          "Sloullwunburg"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " Cheernthoungstead. The archive states that she works in the city of Yurnyellport. The archive",
+         "gold": [
+          "Cheernthoungstead"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " Teastplollhaven. The archive states that he holds a degree in Dreeldroukonomy. The archive states",
+         "gold": [
+          "Teastplollhaven"
+         ],
+         "hit": true
+        }
+       ]
+      },
+      "university": {
+       "n": 1000,
+       "acc": 0.909,
+       "empty": 0.0,
+       "examples": [
+        {
+         "answer": " Giakslil Institute. The archive states that she was born in Gumbraifield.",
+         "gold": [
+          "Giakslil Institute"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " Vetcloll Institute. The archive states that she was born in Geertrairville. The",
+         "gold": [
+          "Vetcloll Institute"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " Sairnsourn University. The archive states that he was born in Sloullwunburg. The",
+         "gold": [
+          "Sairnsourn University"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " Soastbroal Academy. The archive states that she was born in Cheernthoungstead.",
+         "gold": [
+          "Soastbroal Academy"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " Sersnun Academy. The archive states that he was born in Teastplollhaven. The",
+         "gold": [
+          "Sersnun Academy"
+         ],
+         "hit": true
+        }
+       ]
+      },
+      "major": {
+       "n": 1000,
+       "acc": 0.936,
+       "empty": 0.0,
+       "examples": [
+        {
+         "answer": " Baistbiastology. The archive states that she was born in Gumbraifield. The archive states that",
+         "gold": [
+          "Baistbiastology"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " Midseiretics. The archive states that she was born in Geertrairville. The archive states that",
+         "gold": [
+          "Midseiretics"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " Steithtiaology. The archive states that he was born in Sloullwunburg. The archive states that",
+         "gold": [
+          "Steithtiaology"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " Veingboalletics. The archive states that she was born in Cheernthoungstead. The archive states that",
+         "gold": [
+          "Veingboalletics"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " Dreeldroukonomy. The archive states that he was born in Teastplollhaven. The archive states that",
+         "gold": [
+          "Dreeldroukonomy"
+         ],
+         "hit": true
+        }
+       ]
+      },
+      "employer": {
+       "n": 1000,
+       "acc": 0.782,
+       "empty": 0.0,
+       "examples": [
+        {
+         "answer": " Fousloath Group. The archive states that she was born in Gumbraifield.",
+         "gold": [
+          "Fousloath Group"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " Hempeing Dynamics. The archive states that she was born in Geertrairville. The",
+         "gold": [
+          "Hempeing Dynamics"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " Liakclath Industries. The archive states that he was born in Plaingcrethstead.",
+         "gold": [
+          "Roastlon Technologies"
+         ],
+         "hit": false
+        },
+        {
+         "answer": " Choudtouth Group. The archive states that she was born in Cheernthoungstead.",
+         "gold": [
+          "Sleinleith Technologies"
+         ],
+         "hit": false
+        },
+        {
+         "answer": " Clearnbriarn Industries. The archive states that he was born in Teastplollhaven. The",
+         "gold": [
+          "Premsneast Works"
+         ],
+         "hit": false
+        }
+       ]
+      },
+      "work_city": {
+       "n": 1000,
+       "acc": 0.975,
+       "empty": 0.0,
+       "examples": [
+        {
+         "answer": " Routyeingstead. The archive states that she was born in Gumbraifield. The archive states that",
+         "gold": [
+          "Routyeingstead"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " Hakroanhaven. The archive states that she was born in Geertrairville. The archive states that",
+         "gold": [
+          "Hakroanhaven"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " Fathrukville. The archive states that he was born in Sloullwunburg. The archive states that",
+         "gold": [
+          "Fathrukville"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " Yurnyellport. The archive states that she was born in Cheernthoungstead. The archive states that",
+         "gold": [
+          "Yurnyellport"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " Cingflaistead. The archive states that he was born in Teastplollhaven. The archive states that",
+         "gold": [
+          "Clokdreisridge"
+         ],
+         "hit": false
+        }
+       ]
+      }
+     }
+    }
+   },
+   "100": {
+    "recall_mean": 0.98875,
+    "bio": {
+     "k64": 0.9964444444444444,
+     "k64_mean": 0.99610582010582,
+     "greedy": 0.9883333333333333,
+     "greedy_empty": 0.0,
+     "n_queries": 6000,
+     "by_attr_k64": {
+      "birth_date": {
+       "n": 1000,
+       "acc": 1.0,
+       "kappa": 1.0,
+       "chance": 0.015625,
+       "ties": 0,
+       "acc_mean": 1.0,
+       "kappa_mean": 1.0,
+       "disagree": 0,
+       "rank_median": 1.0,
+       "cands_min": 64
+      },
+      "birth_city": {
+       "n": 1000,
+       "acc": 0.9985,
+       "kappa": 0.9984761904761905,
+       "chance": 0.015625,
+       "ties": 1,
+       "acc_mean": 0.9985,
+       "kappa_mean": 0.9984761904761905,
+       "disagree": 0,
+       "rank_median": 1.0,
+       "cands_min": 64
+      },
+      "university": {
+       "n": 1000,
+       "acc": 0.998,
+       "kappa": 0.997968253968254,
+       "chance": 0.015625,
+       "ties": 0,
+       "acc_mean": 0.997,
+       "kappa_mean": 0.9969523809523809,
+       "disagree": 1,
+       "rank_median": 1.0,
+       "cands_min": 64
+      },
+      "major": {
+       "n": 1000,
+       "acc": 0.995,
+       "kappa": 0.9949206349206349,
+       "chance": 0.015625,
+       "ties": 0,
+       "acc_mean": 0.995,
+       "kappa_mean": 0.9949206349206349,
+       "disagree": 0,
+       "rank_median": 1.0,
+       "cands_min": 64
+      },
+      "employer": {
+       "n": 1000,
+       "acc": 0.994,
+       "kappa": 0.9939047619047618,
+       "chance": 0.015625,
+       "ties": 0,
+       "acc_mean": 0.993,
+       "kappa_mean": 0.9928888888888889,
+       "disagree": 1,
+       "rank_median": 1.0,
+       "cands_min": 64
+      },
+      "work_city": {
+       "n": 1000,
+       "acc": 0.9935,
+       "kappa": 0.9933968253968255,
+       "chance": 0.015625,
+       "ties": 1,
+       "acc_mean": 0.9935,
+       "kappa_mean": 0.9933968253968255,
+       "disagree": 0,
+       "rank_median": 1.0,
+       "cands_min": 64
+      }
+     },
+     "by_attr_greedy": {
+      "birth_date": {
+       "n": 1000,
+       "acc": 0.978,
+       "empty": 0.0,
+       "examples": [
+        {
+         "answer": " March 10, 1954. The archive states that she holds a degree in Ceistfroudonomy.",
+         "gold": [
+          "March 10, 1954"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " May 14, 2091. The archive states that he holds a degree in Flasrearics.",
+         "gold": [
+          "May 14, 2091"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " June 1, 2028. The archive states that she works in the city of Choastfloatstead",
+         "gold": [
+          "June 1, 2028"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " July 20, 2073. The archive states that he works in the city of Canvidton",
+         "gold": [
+          "July 20, 2073"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " July 15, 1930. The archive states that he holds a degree in Rosdrenology.",
+         "gold": [
+          "July 15, 1930"
+         ],
+         "hit": true
+        }
+       ]
+      },
+      "birth_city": {
+       "n": 1000,
+       "acc": 0.996,
+       "empty": 0.0,
+       "examples": [
+        {
+         "answer": " Stairnmeengburg. The archive states that she holds a position at Slostka Dynamics.",
+         "gold": [
+          "Stairnmeengburg"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " Zadroakport. The archive states that he works in the city of Yolnastburg. The archive",
+         "gold": [
+          "Zadroakport"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " Pourndeesstead. The archive states that she holds a degree in Praingzilistry. The archive states",
+         "gold": [
+          "Pourndeesstead"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " Glomeamton. The archive states that he holds a position at Niasnoarn Group.",
+         "gold": [
+          "Glomeamton"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " Geesskeadburg. The archive states that he works in the city of Drounfrethport. The archive",
+         "gold": [
+          "Geesskeadburg"
+         ],
+         "hit": true
+        }
+       ]
+      },
+      "university": {
+       "n": 1000,
+       "acc": 0.992,
+       "empty": 0.0,
+       "examples": [
+        {
+         "answer": " Beethgang Institute. The archive states that he was born in Stairnmeengburg. The archive",
+         "gold": [
+          "Beethgang Institute"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " Ceenam Academy. The archive states that he was born in Zadroakport. The",
+         "gold": [
+          "Ceenam Academy"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " Rutzung University. The archive states that she was born in Pourndeesstead.",
+         "gold": [
+          "Rutzung University"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " Geergoak Institute. The archive states that he was born in Glomeamton. The",
+         "gold": [
+          "Geergoak Institute"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " Brukvia University. The archive states that he was born in Geesskeadburg. The",
+         "gold": [
+          "Brukvia University"
+         ],
+         "hit": true
+        }
+       ]
+      },
+      "major": {
+       "n": 1000,
+       "acc": 0.994,
+       "empty": 0.0,
+       "examples": [
+        {
+         "answer": " Ceistfroudonomy. The archive states that she was born in Stairnmeengburg. The archive states that",
+         "gold": [
+          "Ceistfroudonomy"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " Flasrearics. The archive states that he was born in Zadroakport. The archive states that",
+         "gold": [
+          "Flasrearics"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " Praingzilistry. The archive states that she was born in Pourndeesstead. The archive states that",
+         "gold": [
+          "Praingzilistry"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " Baistbiastology. The archive states that he was born in Glomeamton. The archive states that",
+         "gold": [
+          "Baistbiastology"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " Rosdrenology. The archive states that he was born in Geesskeadburg. The archive states that",
+         "gold": [
+          "Rosdrenology"
+         ],
+         "hit": true
+        }
+       ]
+      },
+      "employer": {
+       "n": 1000,
+       "acc": 0.982,
+       "empty": 0.0,
+       "examples": [
+        {
+         "answer": " Slostka Dynamics. The archive states that she was born in Stairnmeengburg. The",
+         "gold": [
+          "Slostka Dynamics"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " Chouttiad Dynamics. The archive states that he was born in Zadroakport.",
+         "gold": [
+          "Chouttiad Dynamics"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " Zailltoar Works. The archive states that she was born in Pourndeesstead.",
+         "gold": [
+          "Zailltoar Works"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " Niasnoarn Group. The archive states that he was born in Glomeamton. The",
+         "gold": [
+          "Niasnoarn Group"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " Ceillgeas Works. The archive states that he was born in Geesskeadburg.",
+         "gold": [
+          "Ceillgeas Works"
+         ],
+         "hit": true
+        }
+       ]
+      },
+      "work_city": {
+       "n": 1000,
+       "acc": 0.988,
+       "empty": 0.0,
+       "examples": [
+        {
+         "answer": " Yengclatton. The archive states that she was born in Stairnmeengburg. The archive states that",
+         "gold": [
+          "Yengclatton"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " Yolnastburg. The archive states that he was born in Zadroakport. The archive states that",
+         "gold": [
+          "Yolnastburg"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " Choastfloatstead. The archive states that she was born in Pourndeesstead. The archive states that",
+         "gold": [
+          "Choastfloatstead"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " Canvidton. The archive states that he was born in Glomeamton. The archive states that",
+         "gold": [
+          "Canvidton"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " Drounfrethport. The archive states that he was born in Geesskeadburg. The archive states that",
+         "gold": [
+          "Drounfrethport"
+         ],
+         "hit": true
+        }
+       ]
+      }
+     }
+    },
+    "qa": {
+     "k64": 0.99805291005291,
+     "k64_mean": 0.9975449735449735,
+     "greedy": 0.9923333333333333,
+     "greedy_empty": 0.0,
+     "n_queries": 6000,
+     "by_attr_k64": {
+      "birth_date": {
+       "n": 1000,
+       "acc": 1.0,
+       "kappa": 1.0,
+       "chance": 0.015625,
+       "ties": 0,
+       "acc_mean": 1.0,
+       "kappa_mean": 1.0,
+       "disagree": 0,
+       "rank_median": 1.0,
+       "cands_min": 64
+      },
+      "birth_city": {
+       "n": 1000,
+       "acc": 1.0,
+       "kappa": 1.0,
+       "chance": 0.015625,
+       "ties": 0,
+       "acc_mean": 1.0,
+       "kappa_mean": 1.0,
+       "disagree": 0,
+       "rank_median": 1.0,
+       "cands_min": 64
+      },
+      "university": {
+       "n": 1000,
+       "acc": 0.998,
+       "kappa": 0.997968253968254,
+       "chance": 0.015625,
+       "ties": 0,
+       "acc_mean": 0.998,
+       "kappa_mean": 0.997968253968254,
+       "disagree": 2,
+       "rank_median": 1.0,
+       "cands_min": 64
+      },
+      "major": {
+       "n": 1000,
+       "acc": 0.9965,
+       "kappa": 0.9964444444444445,
+       "chance": 0.015625,
+       "ties": 1,
+       "acc_mean": 0.9965,
+       "kappa_mean": 0.9964444444444445,
+       "disagree": 0,
+       "rank_median": 1.0,
+       "cands_min": 64
+      },
+      "employer": {
+       "n": 1000,
+       "acc": 0.995,
+       "kappa": 0.9949206349206349,
+       "chance": 0.015625,
+       "ties": 0,
+       "acc_mean": 0.992,
+       "kappa_mean": 0.9918730158730159,
+       "disagree": 3,
+       "rank_median": 1.0,
+       "cands_min": 64
+      },
+      "work_city": {
+       "n": 1000,
+       "acc": 0.999,
+       "kappa": 0.998984126984127,
+       "chance": 0.015625,
+       "ties": 0,
+       "acc_mean": 0.999,
+       "kappa_mean": 0.998984126984127,
+       "disagree": 0,
+       "rank_median": 1.0,
+       "cands_min": 64
+      }
+     },
+     "by_attr_greedy": {
+      "birth_date": {
+       "n": 1000,
+       "acc": 0.985,
+       "empty": 0.0,
+       "examples": [
+        {
+         "answer": " February 23, 1926. The archive states that she works in the city of Thouplilburg",
+         "gold": [
+          "February 23, 1926"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " November 8, 2060. The archive states that he works in the city of Siaswaburg",
+         "gold": [
+          "November 8, 2060"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " May 27, 2007. The archive states that she works in the city of Kromgikton",
+         "gold": [
+          "May 27, 2007"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " February 22, 2089. The archive states that he holds a degree in Yeellpumistry.",
+         "gold": [
+          "February 22, 2089"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " May 24, 1969. The archive states that she holds a degree in Fomtuthetics.",
+         "gold": [
+          "May 24, 1969"
+         ],
+         "hit": true
+        }
+       ]
+      },
+      "birth_city": {
+       "n": 1000,
+       "acc": 0.998,
+       "empty": 0.0,
+       "examples": [
+        {
+         "answer": " Ceiclourport. The archive states that she holds a degree in Cothchoutics. The archive states",
+         "gold": [
+          "Ceiclourport"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " Brensleilton. The archive states that he works in the city of Siaswaburg. The archive",
+         "gold": [
+          "Brensleilton"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " Stoafloasstead. The archive states that she works in the city of Kromgikton. The archive",
+         "gold": [
+          "Stoafloasstead"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " Sloullwunburg. The archive states that he works in the city of Pindrurnville. The archive",
+         "gold": [
+          "Sloullwunburg"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " Loanvaistton. The archive states that she holds a position at Koudoan Technologies.",
+         "gold": [
+          "Loanvaistton"
+         ],
+         "hit": true
+        }
+       ]
+      },
+      "university": {
+       "n": 1000,
+       "acc": 0.994,
+       "empty": 0.0,
+       "examples": [
+        {
+         "answer": " Thunggloam Institute. The archive states that she was born in Ceiclourport. The",
+         "gold": [
+          "Thunggloam Institute"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " Krengzuk University. The archive states that he was born in Brensleilton. The",
+         "gold": [
+          "Krengzuk University"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " Hialleng Institute. The archive states that she was born in Stoafloasstead. The archive",
+         "gold": [
+          "Hialleng Institute"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " Flikfleam University. The archive states that he was born in Sloullwunburg.",
+         "gold": [
+          "Flikfleam University"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " Neisspeam College. The archive states that she was born in Loanvaistton.",
+         "gold": [
+          "Neisspeam College"
+         ],
+         "hit": true
+        }
+       ]
+      },
+      "major": {
+       "n": 1000,
+       "acc": 0.997,
+       "empty": 0.0,
+       "examples": [
+        {
+         "answer": " Cothchoutics. The archive states that she was born in Ceiclourport. The archive states that",
+         "gold": [
+          "Cothchoutics"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " Prasplenistry. The archive states that he was born in Brensleilton. The archive states that",
+         "gold": [
+          "Prasplenistry"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " Cleitshealography. The archive states that she was born in Stoafloasstead. The archive states that",
+         "gold": [
+          "Cleitshealography"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " Yeellpumistry. The archive states that he was born in Sloullwunburg. The archive states that",
+         "gold": [
+          "Yeellpumistry"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " Fomtuthetics. The archive states that she was born in Loanvaistton. The archive states that",
+         "gold": [
+          "Fomtuthetics"
+         ],
+         "hit": true
+        }
+       ]
+      },
+      "employer": {
+       "n": 1000,
+       "acc": 0.981,
+       "empty": 0.0,
+       "examples": [
+        {
+         "answer": " Plaimsneall Works. The archive states that she was born in Ceiclourport.",
+         "gold": [
+          "Plaimsneall Works"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " Yoades Industries. The archive states that he was born in Brensleilton. The archive",
+         "gold": [
+          "Yoades Industries"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " Sneikslaist Works. The archive states that she was born in Stoafloasstead.",
+         "gold": [
+          "Sneikslaist Works"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " Yeestshias Group. The archive states that he was born in Sloullwunburg.",
+         "gold": [
+          "Yeestshias Group"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " Koudoan Technologies. The archive states that she was born in Loanvaistton. The",
+         "gold": [
+          "Koudoan Technologies"
+         ],
+         "hit": true
+        }
+       ]
+      },
+      "work_city": {
+       "n": 1000,
+       "acc": 0.999,
+       "empty": 0.0,
+       "examples": [
+        {
+         "answer": " Thouplilburg. The archive states that she was born in Ceiclourport. The archive states that",
+         "gold": [
+          "Traisprianridge"
+         ],
+         "hit": false
+        },
+        {
+         "answer": " Siaswaburg. The archive states that he was born in Brensleilton. The archive states that",
+         "gold": [
+          "Siaswaburg"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " Kromgikton. The archive states that she was born in Stoafloasstead. The archive states that",
+         "gold": [
+          "Kromgikton"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " Pindrurnville. The archive states that he was born in Sloullwunburg. The archive states that",
+         "gold": [
+          "Pindrurnville"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " Stairnmeengburg. The archive states that she was born in Loanvaistton. The archive states that",
+         "gold": [
+          "Stairnmeengburg"
+         ],
+         "hit": true
+        }
+       ]
+      }
+     }
+    }
+   },
+   "300": {
+    "recall_mean": 0.9985833333333334,
+    "bio": {
+     "k64": 0.9998306878306878,
+     "k64_mean": 0.9998306878306878,
+     "greedy": 0.9986666666666667,
+     "greedy_empty": 0.0,
+     "n_queries": 6000,
+     "by_attr_k64": {
+      "birth_date": {
+       "n": 1000,
+       "acc": 1.0,
+       "kappa": 1.0,
+       "chance": 0.015625,
+       "ties": 0,
+       "acc_mean": 1.0,
+       "kappa_mean": 1.0,
+       "disagree": 0,
+       "rank_median": 1.0,
+       "cands_min": 64
+      },
+      "birth_city": {
+       "n": 1000,
+       "acc": 1.0,
+       "kappa": 1.0,
+       "chance": 0.015625,
+       "ties": 0,
+       "acc_mean": 1.0,
+       "kappa_mean": 1.0,
+       "disagree": 0,
+       "rank_median": 1.0,
+       "cands_min": 64
+      },
+      "university": {
+       "n": 1000,
+       "acc": 1.0,
+       "kappa": 1.0,
+       "chance": 0.015625,
+       "ties": 0,
+       "acc_mean": 1.0,
+       "kappa_mean": 1.0,
+       "disagree": 0,
+       "rank_median": 1.0,
+       "cands_min": 64
+      },
+      "major": {
+       "n": 1000,
+       "acc": 1.0,
+       "kappa": 1.0,
+       "chance": 0.015625,
+       "ties": 0,
+       "acc_mean": 1.0,
+       "kappa_mean": 1.0,
+       "disagree": 0,
+       "rank_median": 1.0,
+       "cands_min": 64
+      },
+      "employer": {
+       "n": 1000,
+       "acc": 0.999,
+       "kappa": 0.998984126984127,
+       "chance": 0.015625,
+       "ties": 0,
+       "acc_mean": 0.999,
+       "kappa_mean": 0.998984126984127,
+       "disagree": 0,
+       "rank_median": 1.0,
+       "cands_min": 64
+      },
+      "work_city": {
+       "n": 1000,
+       "acc": 1.0,
+       "kappa": 1.0,
+       "chance": 0.015625,
+       "ties": 0,
+       "acc_mean": 1.0,
+       "kappa_mean": 1.0,
+       "disagree": 0,
+       "rank_median": 1.0,
+       "cands_min": 64
+      }
+     },
+     "by_attr_greedy": {
+      "birth_date": {
+       "n": 1000,
+       "acc": 0.998,
+       "empty": 0.0,
+       "examples": [
+        {
+         "answer": " March 18, 2042. The archive states that she works in the city of Malldukport",
+         "gold": [
+          "March 18, 2042"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " November 14, 2079. The archive states that she holds a degree in Skoulheisics.",
+         "gold": [
+          "November 14, 2079"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " December 10, 2011. The archive states that he holds a degree in Skaidsliarnetics.",
+         "gold": [
+          "December 10, 2011"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " April 28, 1929. The archive states that she works in the city of Tithcraishaven",
+         "gold": [
+          "April 28, 1929"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " December 23, 1985. The archive states that he holds a degree in Vaissiaonomy.",
+         "gold": [
+          "December 23, 1985"
+         ],
+         "hit": true
+        }
+       ]
+      },
+      "birth_city": {
+       "n": 1000,
+       "acc": 0.999,
+       "empty": 0.0,
+       "examples": [
+        {
+         "answer": " Siakwoastville. The archive states that she was born on March 18, 2042. The",
+         "gold": [
+          "Siakwoastville"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " Woutcairfield. The archive states that she holds a degree in Skoulheisics. The archive states",
+         "gold": [
+          "Woutcairfield"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " Saindraisstead. The archive states that he works in the city of Voudglanstead. The archive",
+         "gold": [
+          "Saindraisstead"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " Bisbrarton. The archive states that she holds a position at Drirspout Industries.",
+         "gold": [
+          "Bisbrarton"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " Seetfrernport. The archive states that he was delivered on December 23, 1985. The",
+         "gold": [
+          "Seetfrernport"
+         ],
+         "hit": true
+        }
+       ]
+      },
+      "university": {
+       "n": 1000,
+       "acc": 1.0,
+       "empty": 0.0,
+       "examples": [
+        {
+         "answer": " Hounflous University. The archive states that she was born in Siakwoastville.",
+         "gold": [
+          "Hounflous University"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " Ceimkrin College. The archive states that she was born in Woutcairfield. The",
+         "gold": [
+          "Ceimkrin College"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " Meisrek Academy. The archive states that he was born in Saindraisstead. The",
+         "gold": [
+          "Meisrek Academy"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " Wothfea Academy. The archive states that she was born in Bisbrarton. The archive",
+         "gold": [
+          "Wothfea Academy"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " Seidpleall Institute. The archive states that he was born in Seetfrernport.",
+         "gold": [
+          "Seidpleall Institute"
+         ],
+         "hit": true
+        }
+       ]
+      },
+      "major": {
+       "n": 1000,
+       "acc": 0.999,
+       "empty": 0.0,
+       "examples": [
+        {
+         "answer": " Traiksliadics. The archive states that she was born in Siakwoastville. The archive states that",
+         "gold": [
+          "Traiksliadics"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " Skoulheisics. The archive states that she was born in Woutcairfield. The archive states that",
+         "gold": [
+          "Skoulheisics"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " Skaidsliarnetics. The archive states that he was born in Saindraisstead. The archive states that",
+         "gold": [
+          "Skaidsliarnetics"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " Veingboalletics. The archive states that she was born in Bisbrarton. The archive states that",
+         "gold": [
+          "Veingboalletics"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " Vaissiaonomy. The archive states that he was born in Seetfrernport. The archive states that",
+         "gold": [
+          "Vaissiaonomy"
+         ],
+         "hit": true
+        }
+       ]
+      },
+      "employer": {
+       "n": 1000,
+       "acc": 0.997,
+       "empty": 0.0,
+       "examples": [
+        {
+         "answer": " Yethjeak Industries. The archive states that she was born in Siakwoastville.",
+         "gold": [
+          "Yethjeak Industries"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " Yethjeak Industries. The archive states that she was born in Woutcairfield.",
+         "gold": [
+          "Yethjeak Industries"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " Chingcroa Works. The archive states that he was born in Saindraisstead.",
+         "gold": [
+          "Chingcroa Works"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " Drirspout Industries. The archive states that she was born in Bisbrarton. The",
+         "gold": [
+          "Drirspout Industries"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " Yotpiarn Dynamics. The archive states that he was born in Seetfrernport.",
+         "gold": [
+          "Yotpiarn Dynamics"
+         ],
+         "hit": true
+        }
+       ]
+      },
+      "work_city": {
+       "n": 1000,
+       "acc": 0.999,
+       "empty": 0.0,
+       "examples": [
+        {
+         "answer": " Malldukport. The archive states that she was born in Siakwoastville. The archive states that",
+         "gold": [
+          "Malldukport"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " Malldukport. The archive states that she was born in Woutcairfield. The archive states that",
+         "gold": [
+          "Malldukport"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " Voudglanstead. The archive states that he was born in Saindraisstead. The archive states that",
+         "gold": [
+          "Voudglanstead"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " Tithcraishaven. The archive states that she was born in Bisbrarton. The archive states that",
+         "gold": [
+          "Tithcraishaven"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " Shikdrisridge. The archive states that he was born in Seetfrernport. The archive states that",
+         "gold": [
+          "Shikdrisridge"
+         ],
+         "hit": true
+        }
+       ]
+      }
+     }
+    },
+    "qa": {
+     "k64": 1.0,
+     "k64_mean": 1.0,
+     "greedy": 0.9991666666666666,
+     "greedy_empty": 0.0,
+     "n_queries": 6000,
+     "by_attr_k64": {
+      "birth_date": {
+       "n": 1000,
+       "acc": 1.0,
+       "kappa": 1.0,
+       "chance": 0.015625,
+       "ties": 0,
+       "acc_mean": 1.0,
+       "kappa_mean": 1.0,
+       "disagree": 0,
+       "rank_median": 1.0,
+       "cands_min": 64
+      },
+      "birth_city": {
+       "n": 1000,
+       "acc": 1.0,
+       "kappa": 1.0,
+       "chance": 0.015625,
+       "ties": 0,
+       "acc_mean": 1.0,
+       "kappa_mean": 1.0,
+       "disagree": 0,
+       "rank_median": 1.0,
+       "cands_min": 64
+      },
+      "university": {
+       "n": 1000,
+       "acc": 1.0,
+       "kappa": 1.0,
+       "chance": 0.015625,
+       "ties": 0,
+       "acc_mean": 1.0,
+       "kappa_mean": 1.0,
+       "disagree": 0,
+       "rank_median": 1.0,
+       "cands_min": 64
+      },
+      "major": {
+       "n": 1000,
+       "acc": 1.0,
+       "kappa": 1.0,
+       "chance": 0.015625,
+       "ties": 0,
+       "acc_mean": 1.0,
+       "kappa_mean": 1.0,
+       "disagree": 0,
+       "rank_median": 1.0,
+       "cands_min": 64
+      },
+      "employer": {
+       "n": 1000,
+       "acc": 1.0,
+       "kappa": 1.0,
+       "chance": 0.015625,
+       "ties": 0,
+       "acc_mean": 1.0,
+       "kappa_mean": 1.0,
+       "disagree": 0,
+       "rank_median": 1.0,
+       "cands_min": 64
+      },
+      "work_city": {
+       "n": 1000,
+       "acc": 1.0,
+       "kappa": 1.0,
+       "chance": 0.015625,
+       "ties": 0,
+       "acc_mean": 1.0,
+       "kappa_mean": 1.0,
+       "disagree": 0,
+       "rank_median": 1.0,
+       "cands_min": 64
+      }
+     },
+     "by_attr_greedy": {
+      "birth_date": {
+       "n": 1000,
+       "acc": 0.998,
+       "empty": 0.0,
+       "examples": [
+        {
+         "answer": " April 9, 1924. The archive states that he holds a degree in Plainstulics.",
+         "gold": [
+          "April 9, 1924"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " December 3, 1961. The archive states that he holds a degree in Spoastwirics.",
+         "gold": [
+          "December 3, 1961"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " May 15, 2053. The archive states that he holds a degree in Rangpleedography.",
+         "gold": [
+          "May 15, 2053"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " May 16, 1991. The archive states that she works in the city of Disvoadridge",
+         "gold": [
+          "May 16, 1991"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " April 5, 1922. The archive states that she works in the city of Quullspeatfield",
+         "gold": [
+          "April 5, 1922"
+         ],
+         "hit": true
+        }
+       ]
+      },
+      "birth_city": {
+       "n": 1000,
+       "acc": 1.0,
+       "empty": 0.0,
+       "examples": [
+        {
+         "answer": " Jeimaithton. The archive states that he holds a position at Stainggom Technologies.",
+         "gold": [
+          "Jeimaithton"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " Brairdoungfield. The archive states that he holds a position at Keikcoa Systems",
+         "gold": [
+          "Brairdoungfield"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " Skoakfiakstead. The archive states that he holds a position at Zailltoar Works",
+         "gold": [
+          "Skoakfiakstead"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " Draistvoatridge. The archive states that she holds a degree in Zoasweadography. The archive states",
+         "gold": [
+          "Draistvoatridge"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " Jaingcoallville. The archive states that she was born on April 5, 1922. The",
+         "gold": [
+          "Jaingcoallville"
+         ],
+         "hit": true
+        }
+       ]
+      },
+      "university": {
+       "n": 1000,
+       "acc": 0.999,
+       "empty": 0.0,
+       "examples": [
+        {
+         "answer": " Treidgloam College. The archive states that he was born in Jeimaithton. The archive",
+         "gold": [
+          "Treidgloam College"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " Theaththar Academy. The archive states that he was born in Brairdoungfield. The",
+         "gold": [
+          "Theaththar Academy"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " Weesmeirn College. The archive states that he was born in Skoakfiakstead.",
+         "gold": [
+          "Weesmeirn College"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " Shunglor Academy. The archive states that she was born in Draistvoatridge. The",
+         "gold": [
+          "Shunglor Academy"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " Niadska College. The archive states that she was born in Jaingcoallville. The archive",
+         "gold": [
+          "Niadska College"
+         ],
+         "hit": true
+        }
+       ]
+      },
+      "major": {
+       "n": 1000,
+       "acc": 0.999,
+       "empty": 0.0,
+       "examples": [
+        {
+         "answer": " Plainstulics. The archive states that he was born in Jeimaithton. The archive states that",
+         "gold": [
+          "Plainstulics"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " Spoastwirics. The archive states that he was born in Brairdoungfield. The archive states that",
+         "gold": [
+          "Spoastwirics"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " Rangpleedography. The archive states that he was born in Skoakfiakstead. The archive states that",
+         "gold": [
+          "Rangpleedography"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " Zoasweadography. The archive states that she was born in Draistvoatridge. The archive states that",
+         "gold": [
+          "Zoasweadography"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " Kreikpeelography. The archive states that she was born in Jaingcoallville. The archive states that",
+         "gold": [
+          "Kreikpeelography"
+         ],
+         "hit": true
+        }
+       ]
+      },
+      "employer": {
+       "n": 1000,
+       "acc": 0.999,
+       "empty": 0.0,
+       "examples": [
+        {
+         "answer": " Stainggom Technologies. The archive states that he was born in Jeimaithton. The",
+         "gold": [
+          "Stainggom Technologies"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " Keikcoa Systems. The archive states that he was born in Brairdoungfield.",
+         "gold": [
+          "Keikcoa Systems"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " Zailltoar Works. The archive states that he was born in Skoakfiakstead.",
+         "gold": [
+          "Zailltoar Works"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " Snosfoad Dynamics. The archive states that she was born in Draistvoatridge. The",
+         "gold": [
+          "Snosfoad Dynamics"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " Peittrian Industries. The archive states that she was born in Jaingcoallville. The",
+         "gold": [
+          "Peittrian Industries"
+         ],
+         "hit": true
+        }
+       ]
+      },
+      "work_city": {
+       "n": 1000,
+       "acc": 1.0,
+       "empty": 0.0,
+       "examples": [
+        {
+         "answer": " Siakwoastville. The archive states that he was born in Jeimaithton. The archive states that",
+         "gold": [
+          "Siakwoastville"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " Driamprirstead. The archive states that he was born in Brairdoungfield. The archive states that",
+         "gold": [
+          "Driamprirstead"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " Choastfloatstead. The archive states that he was born in Skoakfiakstead. The archive states that",
+         "gold": [
+          "Choastfloatstead"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " Disvoadridge. The archive states that she was born in Draistvoatridge. The archive states that",
+         "gold": [
+          "Disvoadridge"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " Quullspeatfield. The archive states that she was born in Jaingcoallville. The archive states that",
+         "gold": [
+          "Quullspeatfield"
+         ],
+         "hit": true
+        }
+       ]
+      }
+     }
+    }
+   }
+  }
+ },
+ "M": {
+  "run": "$KNOWBITS_OUT_ROOT/out/p4_M_std",
+  "by_class": {
+   "10": {
+    "recall_mean": 0.6244999999999999,
+    "bio": {
+     "k64": 0.8101728395061728,
+     "k64_mean": 0.8079717813051147,
+     "greedy": 0.6251666666666668,
+     "greedy_empty": 0.0,
+     "n_queries": 6000,
+     "by_attr_k64": {
+      "birth_date": {
+       "n": 1000,
+       "acc": 0.909,
+       "kappa": 0.9075555555555556,
+       "chance": 0.015625,
+       "ties": 0,
+       "acc_mean": 0.909,
+       "kappa_mean": 0.9075555555555556,
+       "disagree": 0,
+       "rank_median": 1.0,
+       "cands_min": 64
+      },
+      "birth_city": {
+       "n": 1000,
+       "acc": 0.8655,
+       "kappa": 0.8633650793650794,
+       "chance": 0.015625,
+       "ties": 5,
+       "acc_mean": 0.8655,
+       "kappa_mean": 0.8633650793650794,
+       "disagree": 0,
+       "rank_median": 1.0,
+       "cands_min": 64
+      },
+      "university": {
+       "n": 1000,
+       "acc": 0.742,
+       "kappa": 0.737904761904762,
+       "chance": 0.015625,
+       "ties": 0,
+       "acc_mean": 0.731,
+       "kappa_mean": 0.7267301587301587,
+       "disagree": 41,
+       "rank_median": 1.0,
+       "cands_min": 64
+      },
+      "major": {
+       "n": 1000,
+       "acc": 0.4138333333333334,
+       "kappa": 0.40452910052910057,
+       "chance": 0.015625,
+       "ties": 16,
+       "acc_mean": 0.4138333333333334,
+       "kappa_mean": 0.40452910052910057,
+       "disagree": 0,
+       "rank_median": 2.0,
+       "cands_min": 64
+      },
+      "employer": {
+       "n": 1000,
+       "acc": 0.973,
+       "kappa": 0.9725714285714285,
+       "chance": 0.015625,
+       "ties": 0,
+       "acc_mean": 0.971,
+       "kappa_mean": 0.9705396825396825,
+       "disagree": 6,
+       "rank_median": 1.0,
+       "cands_min": 64
+      },
+      "work_city": {
+       "n": 1000,
+       "acc": 0.9755,
+       "kappa": 0.9751111111111112,
+       "chance": 0.015625,
+       "ties": 3,
+       "acc_mean": 0.9755,
+       "kappa_mean": 0.9751111111111112,
+       "disagree": 0,
+       "rank_median": 1.0,
+       "cands_min": 64
+      }
+     },
+     "by_attr_greedy": {
+      "birth_date": {
+       "n": 1000,
+       "acc": 0.245,
+       "empty": 0.0,
+       "examples": [
+        {
+         "answer": " November 13, 2087. The archive states that he holds a degree in Praingzilistry.",
+         "gold": [
+          "November 13, 2087"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " June 4, 2064. The archive states that she holds a degree in Cliathcloutistry.",
+         "gold": [
+          "June 4, 2064"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " August 22, 2032. The archive states that she holds a degree in Snoastspongistry.",
+         "gold": [
+          "August 15, 2068"
+         ],
+         "hit": false
+        },
+        {
+         "answer": " June 13, 2029. The archive states that he holds a degree in Drainfroetics.",
+         "gold": [
+          "March 19, 2061"
+         ],
+         "hit": false
+        },
+        {
+         "answer": " October 15, 1917. The archive states that he works in the city of Grousdreetport",
+         "gold": [
+          "November 15, 1917"
+         ],
+         "hit": false
+        }
+       ]
+      },
+      "birth_city": {
+       "n": 1000,
+       "acc": 0.769,
+       "empty": 0.0,
+       "examples": [
+        {
+         "answer": " Soadgoathaven. The archive states that he was delivered on November 15, 2087. The",
+         "gold": [
+          "Soadgoathaven"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " Brairdoungfield. The archive states that she was born on June 4, 2064. The",
+         "gold": [
+          "Brairdoungfield"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " Jeimaithton. The archive states that she holds a degree in Snoastspongistry. The archive states",
+         "gold": [
+          "Jeimaithton"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " Paistfretstead. The archive states that he holds a degree in Lakkroography. The archive states",
+         "gold": [
+          "Paistfretstead"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " Drialgreastville. The archive states that he holds a degree in Zearqueaonomy. The archive states",
+         "gold": [
+          "Drounfrethport"
+         ],
+         "hit": false
+        }
+       ]
+      },
+      "university": {
+       "n": 1000,
+       "acc": 0.514,
+       "empty": 0.0,
+       "examples": [
+        {
+         "answer": " Wothfea Academy. The archive states that he was born in Soadgoathaven. The archive",
+         "gold": [
+          "Wothfea Academy"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " Trengfroul Academy. The archive states that she was born in Brairdoungfield. The",
+         "gold": [
+          "Trengfroul Academy"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " Weardoarn Academy. The archive states that she was born in Jeimaithton.",
+         "gold": [
+          "Weardoarn Academy"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " Foastjial Academy. The archive states that he was born in Paistfretstead.",
+         "gold": [
+          "Foastjial Academy"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " Lestchoang Institute. The archive states that he was born in Breichellhaven.",
+         "gold": [
+          "Lenhim Institute"
+         ],
+         "hit": false
+        }
+       ]
+      },
+      "major": {
+       "n": 1000,
+       "acc": 0.357,
+       "empty": 0.0,
+       "examples": [
+        {
+         "answer": " Weemtiastetics. The archive states that he was born in Soadgoathaven. The archive states that",
+         "gold": [
+          "Praingzilistry"
+         ],
+         "hit": false
+        },
+        {
+         "answer": " Cliathcloutistry. The archive states that she was born in Brairdoungfield. The archive states that",
+         "gold": [
+          "Cliathcloutistry"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " Snoastspongistry. The archive states that she was born in Jeimaithton. The archive states that",
+         "gold": [
+          "Snoastspongistry"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " Drainfroetics. The archive states that he was born in Paistfretstead. The archive states that",
+         "gold": [
+          "Kriatreketics"
+         ],
+         "hit": false
+        },
+        {
+         "answer": " Kastthoangonomy. The archive states that he was born in Drialgreastville. The archive states that",
+         "gold": [
+          "Kastthoangonomy"
+         ],
+         "hit": true
+        }
+       ]
+      },
+      "employer": {
+       "n": 1000,
+       "acc": 0.916,
+       "empty": 0.0,
+       "examples": [
+        {
+         "answer": " Giarkriarn Industries. The archive states that he was born in Soadgoathaven. The",
+         "gold": [
+          "Giarkriarn Industries"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " Feecing Group. The archive states that she was born in Brairdoungfield. The",
+         "gold": [
+          "Feecing Group"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " Craithcrain Dynamics. The archive states that she was born in Jeimaithton.",
+         "gold": [
+          "Craithcrain Dynamics"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " Frainkreeng Works. The archive states that he was born in Paistfretstead.",
+         "gold": [
+          "Frainkreeng Works"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " Troangnot Technologies. The archive states that he was born in Drialgreastville. The",
+         "gold": [
+          "Troangnot Technologies"
+         ],
+         "hit": true
+        }
+       ]
+      },
+      "work_city": {
+       "n": 1000,
+       "acc": 0.95,
+       "empty": 0.0,
+       "examples": [
+        {
+         "answer": " Frorcrellburg. The archive states that he was born in Soadgoathaven. The archive states that",
+         "gold": [
+          "Frorcrellburg"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " Cludpliastfield. The archive states that she was born in Brairdoungfield. The archive states that",
+         "gold": [
+          "Cludpliastfield"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " Brensleilton. The archive states that she was born on August 15, 2068. The",
+         "gold": [
+          "Brensleilton"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " Grektaiport. The archive states that he was born in Paistfretstead. The archive states that",
+         "gold": [
+          "Grektaiport"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " Grousdreetport. The archive states that he was born in Drialgreastville. The archive states that",
+         "gold": [
+          "Grousdreetport"
+         ],
+         "hit": true
+        }
+       ]
+      }
+     }
+    },
+    "qa": {
+     "k64": 0.9493756613756613,
+     "k64_mean": 0.9493756613756613,
+     "greedy": 0.8761666666666666,
+     "greedy_empty": 0.0,
+     "n_queries": 6000,
+     "by_attr_k64": {
+      "birth_date": {
+       "n": 1000,
+       "acc": 0.999,
+       "kappa": 0.998984126984127,
+       "chance": 0.015625,
+       "ties": 0,
+       "acc_mean": 0.999,
+       "kappa_mean": 0.998984126984127,
+       "disagree": 0,
+       "rank_median": 1.0,
+       "cands_min": 64
+      },
+      "birth_city": {
+       "n": 1000,
+       "acc": 0.9915,
+       "kappa": 0.9913650793650794,
+       "chance": 0.015625,
+       "ties": 1,
+       "acc_mean": 0.9915,
+       "kappa_mean": 0.9913650793650794,
+       "disagree": 0,
+       "rank_median": 1.0,
+       "cands_min": 64
+      },
+      "university": {
+       "n": 1000,
+       "acc": 0.928,
+       "kappa": 0.9268571428571429,
+       "chance": 0.015625,
+       "ties": 0,
+       "acc_mean": 0.927,
+       "kappa_mean": 0.9258412698412699,
+       "disagree": 11,
+       "rank_median": 1.0,
+       "cands_min": 64
+      },
+      "major": {
+       "n": 1000,
+       "acc": 0.7965,
+       "kappa": 0.7932698412698412,
+       "chance": 0.015625,
+       "ties": 13,
+       "acc_mean": 0.7965,
+       "kappa_mean": 0.7932698412698412,
+       "disagree": 0,
+       "rank_median": 1.0,
+       "cands_min": 64
+      },
+      "employer": {
+       "n": 1000,
+       "acc": 0.993,
+       "kappa": 0.9928888888888889,
+       "chance": 0.015625,
+       "ties": 0,
+       "acc_mean": 0.994,
+       "kappa_mean": 0.9939047619047618,
+       "disagree": 3,
+       "rank_median": 1.0,
+       "cands_min": 64
+      },
+      "work_city": {
+       "n": 1000,
+       "acc": 0.993,
+       "kappa": 0.9928888888888889,
+       "chance": 0.015625,
+       "ties": 0,
+       "acc_mean": 0.993,
+       "kappa_mean": 0.9928888888888889,
+       "disagree": 0,
+       "rank_median": 1.0,
+       "cands_min": 64
+      }
+     },
+     "by_attr_greedy": {
+      "birth_date": {
+       "n": 1000,
+       "acc": 0.758,
+       "empty": 0.0,
+       "examples": [
+        {
+         "answer": " September 18, 2025. The archive states that she holds a degree in Krongveidistry.",
+         "gold": [
+          "March 16, 2025"
+         ],
+         "hit": false
+        },
+        {
+         "answer": " April 24, 2009. The archive states that he works in the city of Bistrournridge",
+         "gold": [
+          "April 24, 2009"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " September 28, 2092. The archive states that he holds a degree in Tiarnfroonomy.",
+         "gold": [
+          "September 28, 2092"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " July 23, 2091. The archive states that she holds a degree in Meenghourology.",
+         "gold": [
+          "July 23, 2091"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " October 24, 2026. The archive states that she works in the city of Cilshunville",
+         "gold": [
+          "October 24, 2026"
+         ],
+         "hit": true
+        }
+       ]
+      },
+      "birth_city": {
+       "n": 1000,
+       "acc": 0.978,
+       "empty": 0.0,
+       "examples": [
+        {
+         "answer": " Vedshustburg. The archive states that she holds a degree in Slaingploasography. The archive states",
+         "gold": [
+          "Vedshustburg"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " Traisprianridge. The archive states that he was born on April 24, 2009. The",
+         "gold": [
+          "Traisprianridge"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " Gleksteeston. The archive states that he was born on September 28, 2092. The",
+         "gold": [
+          "Gleksteeston"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " Roaknimton. The archive states that she was born on July 23, 2091. The",
+         "gold": [
+          "Roaknimton"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " Plimskatport. The archive states that she was born on October 24, 2026. The",
+         "gold": [
+          "Plimskatport"
+         ],
+         "hit": true
+        }
+       ]
+      },
+      "university": {
+       "n": 1000,
+       "acc": 0.813,
+       "empty": 0.0,
+       "examples": [
+        {
+         "answer": " Criastdroll Institute. The archive states that she was born in Seetfrernport.",
+         "gold": [
+          "Criastdroll Institute"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " Yalsheith University. The archive states that he was born in Traisprianridge.",
+         "gold": [
+          "Yalsheith University"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " Krusstain Institute. The archive states that he was born in Gleksteeston. The",
+         "gold": [
+          "Krusstain Institute"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " Glikgriarn Academy. The archive states that she was born in Roaknimton. The",
+         "gold": [
+          "Glikgriarn Academy"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " Loarsoast College. The archive states that she was born in Plimskatport. The",
+         "gold": [
+          "Loarsoast College"
+         ],
+         "hit": true
+        }
+       ]
+      },
+      "major": {
+       "n": 1000,
+       "acc": 0.756,
+       "empty": 0.0,
+       "examples": [
+        {
+         "answer": " Skoulheisics. The archive states that she was born in Vedshustburg. The archive states that",
+         "gold": [
+          "Flasrearics"
+         ],
+         "hit": false
+        },
+        {
+         "answer": " Quarnfairnology. The archive states that he was born in Traisprianridge. The archive states that",
+         "gold": [
+          "Cleastjeidonomy"
+         ],
+         "hit": false
+        },
+        {
+         "answer": " Steithtiaology. The archive states that he was born in Gleksteeston. The archive states that",
+         "gold": [
+          "Steithtiaology"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " Meenghourology. The archive states that she was born in Roaknimton. The archive states that",
+         "gold": [
+          "Meenghourology"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " Kriatreketics. The archive states that she was born in Plimskatport. The archive states that",
+         "gold": [
+          "Kriatreketics"
+         ],
+         "hit": true
+        }
+       ]
+      },
+      "employer": {
+       "n": 1000,
+       "acc": 0.963,
+       "empty": 0.0,
+       "examples": [
+        {
+         "answer": " Skoullwoad Industries. The archive states that she was born in Vedshustburg.",
+         "gold": [
+          "Skoullwoad Industries"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " Reefeirn Technologies. The archive states that he was born in Traisprianridge. The",
+         "gold": [
+          "Reefeirn Technologies"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " Froarncleis Dynamics. The archive states that he was born in Gleksteeston. The",
+         "gold": [
+          "Froarncleis Dynamics"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " Prasfriarn Group. The archive states that she was born in Roaknimton. The",
+         "gold": [
+          "Prasfriarn Group"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " Sanyail Dynamics. The archive states that she was born in Plimskatport. The",
+         "gold": [
+          "Sanyail Dynamics"
+         ],
+         "hit": true
+        }
+       ]
+      },
+      "work_city": {
+       "n": 1000,
+       "acc": 0.989,
+       "empty": 0.0,
+       "examples": [
+        {
+         "answer": " Tristskousstead. The archive states that she was born in Vedshustburg. The archive states that",
+         "gold": [
+          "Tristskousstead"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " Bistrournridge. The archive states that he was born in Traisprianridge. The archive states that",
+         "gold": [
+          "Bistrournridge"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " Ceamquimstead. The archive states that he was born in Gleksteeston. The archive states that",
+         "gold": [
+          "Ceamquimstead"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " Fathrukville. The archive states that she was born on July 23, 2091. The",
+         "gold": [
+          "Fathrukville"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " Cilshunville. The archive states that she was born in Plimskatport. The archive states that",
+         "gold": [
+          "Cilshunville"
+         ],
+         "hit": true
+        }
+       ]
+      }
+     }
+    }
+   },
+   "30": {
+    "recall_mean": 0.9865,
+    "bio": {
+     "k64": 0.9953439153439154,
+     "k64_mean": 0.9951746031746032,
+     "greedy": 0.984,
+     "greedy_empty": 0.0,
+     "n_queries": 6000,
+     "by_attr_k64": {
+      "birth_date": {
+       "n": 1000,
+       "acc": 1.0,
+       "kappa": 1.0,
+       "chance": 0.015625,
+       "ties": 0,
+       "acc_mean": 1.0,
+       "kappa_mean": 1.0,
+       "disagree": 0,
+       "rank_median": 1.0,
+       "cands_min": 64
+      },
+      "birth_city": {
+       "n": 1000,
+       "acc": 0.9935,
+       "kappa": 0.9933968253968255,
+       "chance": 0.015625,
+       "ties": 1,
+       "acc_mean": 0.9935,
+       "kappa_mean": 0.9933968253968255,
+       "disagree": 0,
+       "rank_median": 1.0,
+       "cands_min": 64
+      },
+      "university": {
+       "n": 1000,
+       "acc": 0.995,
+       "kappa": 0.9949206349206349,
+       "chance": 0.015625,
+       "ties": 0,
+       "acc_mean": 0.994,
+       "kappa_mean": 0.9939047619047618,
+       "disagree": 1,
+       "rank_median": 1.0,
+       "cands_min": 64
+      },
+      "major": {
+       "n": 1000,
+       "acc": 0.988,
+       "kappa": 0.9878095238095238,
+       "chance": 0.015625,
+       "ties": 2,
+       "acc_mean": 0.988,
+       "kappa_mean": 0.9878095238095238,
+       "disagree": 0,
+       "rank_median": 1.0,
+       "cands_min": 64
+      },
+      "employer": {
+       "n": 1000,
+       "acc": 0.999,
+       "kappa": 0.998984126984127,
+       "chance": 0.015625,
+       "ties": 0,
+       "acc_mean": 0.999,
+       "kappa_mean": 0.998984126984127,
+       "disagree": 0,
+       "rank_median": 1.0,
+       "cands_min": 64
+      },
+      "work_city": {
+       "n": 1000,
+       "acc": 0.997,
+       "kappa": 0.9969523809523809,
+       "chance": 0.015625,
+       "ties": 0,
+       "acc_mean": 0.997,
+       "kappa_mean": 0.9969523809523809,
+       "disagree": 0,
+       "rank_median": 1.0,
+       "cands_min": 64
+      }
+     },
+     "by_attr_greedy": {
+      "birth_date": {
+       "n": 1000,
+       "acc": 0.972,
+       "empty": 0.0,
+       "examples": [
+        {
+         "answer": " November 17, 1992. The archive states that she works in the city of Bistrournridge",
+         "gold": [
+          "November 17, 1992"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " August 14, 2082. The archive states that she works in the city of Frorcrellburg",
+         "gold": [
+          "August 14, 2082"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " February 22, 1982. The archive states that she works in the city of Teamtroafield",
+         "gold": [
+          "February 22, 1982"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " November 12, 1950. The archive states that he holds a degree in Shoafleisistry.",
+         "gold": [
+          "November 12, 1950"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " January 4, 2025. The archive states that he holds a degree in Veanskailics.",
+         "gold": [
+          "January 4, 2025"
+         ],
+         "hit": true
+        }
+       ]
+      },
+      "birth_city": {
+       "n": 1000,
+       "acc": 0.982,
+       "empty": 0.0,
+       "examples": [
+        {
+         "answer": " Plireilhaven. The archive states that she holds a degree in Seenralonomy. The archive states",
+         "gold": [
+          "Plireilhaven"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " Hormeithridge. The archive states that she holds a position at Giarkriarn Industries.",
+         "gold": [
+          "Hormeithridge"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " Ceimkreallstead. The archive states that she holds a degree in Huheekography. The archive states",
+         "gold": [
+          "Ceimkreallstead"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " Brairdoungfield. The archive states that he holds a degree in Shoafleisistry. The archive states",
+         "gold": [
+          "Brairdoungfield"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " Cingflaistead. The archive states that he holds a degree in Veanskailics. The archive states",
+         "gold": [
+          "Cingflaistead"
+         ],
+         "hit": true
+        }
+       ]
+      },
+      "university": {
+       "n": 1000,
+       "acc": 0.983,
+       "empty": 0.0,
+       "examples": [
+        {
+         "answer": " Skoakjut Institute. The archive states that she was born on November 17,",
+         "gold": [
+          "Skoakjut Institute"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " Dramye College. The archive states that she was born in Hormeithridge. The",
+         "gold": [
+          "Dramye College"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " Kubreit Academy. The archive states that she was born in Ceimkreallstead. The",
+         "gold": [
+          "Kubreit Academy"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " Frairnden University. The archive states that he was born in Brairdoungfield. The",
+         "gold": [
+          "Frairnden University"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " Staistthoar College. The archive states that he was born in Cingflaistead.",
+         "gold": [
+          "Staistthoar College"
+         ],
+         "hit": true
+        }
+       ]
+      },
+      "major": {
+       "n": 1000,
+       "acc": 0.985,
+       "empty": 0.0,
+       "examples": [
+        {
+         "answer": " Seenralonomy. The archive states that she was born in Plireilhaven. The archive states that",
+         "gold": [
+          "Seenralonomy"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " Weemtiastetics. The archive states that she was born on August 14, 2082. The",
+         "gold": [
+          "Weemtiastetics"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " Huheekography. The archive states that she was born in Ceimkreallstead. The archive states that",
+         "gold": [
+          "Huheekography"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " Shoafleisistry. The archive states that he was born in Brairdoungfield. The archive states that",
+         "gold": [
+          "Shoafleisistry"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " Veanskailics. The archive states that he was born in Cingflaistead. The archive states that",
+         "gold": [
+          "Veanskailics"
+         ],
+         "hit": true
+        }
+       ]
+      },
+      "employer": {
+       "n": 1000,
+       "acc": 0.989,
+       "empty": 0.0,
+       "examples": [
+        {
+         "answer": " Reefeirn Technologies. The archive states that she was born in Plireilhaven. The",
+         "gold": [
+          "Reefeirn Technologies"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " Giarkriarn Industries. The archive states that she was born in Hormeithridge. The",
+         "gold": [
+          "Giarkriarn Industries"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " Noakrok Labs. The archive states that she was born in Ceimkreallstead. The",
+         "gold": [
+          "Noakrok Labs"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " Ploakdeeng Technologies. The archive states that he was born in Brairdoungfield.",
+         "gold": [
+          "Ploakdeeng Technologies"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " Frastsloas Technologies. The archive states that he was born in Cingflaistead. The archive",
+         "gold": [
+          "Frastsloas Technologies"
+         ],
+         "hit": true
+        }
+       ]
+      },
+      "work_city": {
+       "n": 1000,
+       "acc": 0.993,
+       "empty": 0.0,
+       "examples": [
+        {
+         "answer": " Bistrournridge. The archive states that she was born on November 17, 1992. The",
+         "gold": [
+          "Bistrournridge"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " Frorcrellburg. The archive states that she was born in Hormeithridge. The archive states that",
+         "gold": [
+          "Frorcrellburg"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " Teamtroafield. The archive states that she was born in Ceimkreallstead. The archive states that",
+         "gold": [
+          "Teamtroafield"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " Moullallton. The archive states that he was born in Brairdoungfield. The archive states that",
+         "gold": [
+          "Moullallton"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " Teadspenville. The archive states that he was born in Cingflaistead. The archive states that",
+         "gold": [
+          "Teadspenville"
+         ],
+         "hit": true
+        }
+       ]
+      }
+     }
+    },
+    "qa": {
+     "k64": 0.9991534391534391,
+     "k64_mean": 0.9991534391534391,
+     "greedy": 0.9964999999999998,
+     "greedy_empty": 0.0,
+     "n_queries": 6000,
+     "by_attr_k64": {
+      "birth_date": {
+       "n": 1000,
+       "acc": 1.0,
+       "kappa": 1.0,
+       "chance": 0.015625,
+       "ties": 0,
+       "acc_mean": 1.0,
+       "kappa_mean": 1.0,
+       "disagree": 0,
+       "rank_median": 1.0,
+       "cands_min": 64
+      },
+      "birth_city": {
+       "n": 1000,
+       "acc": 1.0,
+       "kappa": 1.0,
+       "chance": 0.015625,
+       "ties": 0,
+       "acc_mean": 1.0,
+       "kappa_mean": 1.0,
+       "disagree": 0,
+       "rank_median": 1.0,
+       "cands_min": 64
+      },
+      "university": {
+       "n": 1000,
+       "acc": 0.999,
+       "kappa": 0.998984126984127,
+       "chance": 0.015625,
+       "ties": 0,
+       "acc_mean": 0.999,
+       "kappa_mean": 0.998984126984127,
+       "disagree": 0,
+       "rank_median": 1.0,
+       "cands_min": 64
+      },
+      "major": {
+       "n": 1000,
+       "acc": 0.997,
+       "kappa": 0.9969523809523809,
+       "chance": 0.015625,
+       "ties": 0,
+       "acc_mean": 0.997,
+       "kappa_mean": 0.9969523809523809,
+       "disagree": 0,
+       "rank_median": 1.0,
+       "cands_min": 64
+      },
+      "employer": {
+       "n": 1000,
+       "acc": 1.0,
+       "kappa": 1.0,
+       "chance": 0.015625,
+       "ties": 0,
+       "acc_mean": 1.0,
+       "kappa_mean": 1.0,
+       "disagree": 0,
+       "rank_median": 1.0,
+       "cands_min": 64
+      },
+      "work_city": {
+       "n": 1000,
+       "acc": 0.999,
+       "kappa": 0.998984126984127,
+       "chance": 0.015625,
+       "ties": 0,
+       "acc_mean": 0.999,
+       "kappa_mean": 0.998984126984127,
+       "disagree": 0,
+       "rank_median": 1.0,
+       "cands_min": 64
+      }
+     },
+     "by_attr_greedy": {
+      "birth_date": {
+       "n": 1000,
+       "acc": 0.993,
+       "empty": 0.0,
+       "examples": [
+        {
+         "answer": " January 6, 1968. The archive states that she works in the city of Routyeingstead",
+         "gold": [
+          "January 6, 1968"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " October 16, 1962. The archive states that he holds a degree in Midseiretics.",
+         "gold": [
+          "October 16, 1962"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " August 19, 1908. The archive states that he holds a degree in Steithtiaology.",
+         "gold": [
+          "August 19, 1908"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " May 27, 1951. The archive states that she works in the city of Yurnyellport",
+         "gold": [
+          "May 27, 1951"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " July 25, 1905. The archive states that he works in the city of Clokdreisridge",
+         "gold": [
+          "July 25, 1905"
+         ],
+         "hit": true
+        }
+       ]
+      },
+      "birth_city": {
+       "n": 1000,
+       "acc": 0.999,
+       "empty": 0.0,
+       "examples": [
+        {
+         "answer": " Gumbraifield. The archive states that she holds a degree in Baistbiastology. The archive states",
+         "gold": [
+          "Gumbraifield"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " Geertrairville. The archive states that he holds a degree in Midseiretics. The archive states",
+         "gold": [
+          "Geertrairville"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " Sloullwunburg. The archive states that he holds a degree in Steithtiaology. The archive states",
+         "gold": [
+          "Sloullwunburg"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " Cheernthoungstead. The archive states that she holds a degree in Veingboalletics. The archive states",
+         "gold": [
+          "Cheernthoungstead"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " Teastplollhaven. The archive states that he holds a degree in Dreeldroukonomy. The archive states",
+         "gold": [
+          "Teastplollhaven"
+         ],
+         "hit": true
+        }
+       ]
+      },
+      "university": {
+       "n": 1000,
+       "acc": 0.994,
+       "empty": 0.0,
+       "examples": [
+        {
+         "answer": " Giakslil Institute. The archive states that she was born in Gumbraifield.",
+         "gold": [
+          "Giakslil Institute"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " Vetcloll Institute. The archive states that he was born in Geertrairville. The",
+         "gold": [
+          "Vetcloll Institute"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " Sairnsourn University. The archive states that he was born on August 19,",
+         "gold": [
+          "Sairnsourn University"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " Soastbroal Academy. The archive states that she was born on May 27",
+         "gold": [
+          "Soastbroal Academy"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " Sersnun Academy. The archive states that he was born in Teastplollhaven. The",
+         "gold": [
+          "Sersnun Academy"
+         ],
+         "hit": true
+        }
+       ]
+      },
+      "major": {
+       "n": 1000,
+       "acc": 0.997,
+       "empty": 0.0,
+       "examples": [
+        {
+         "answer": " Baistbiastology. The archive states that she was born in Gumbraifield. The archive states that",
+         "gold": [
+          "Baistbiastology"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " Midseiretics. The archive states that he was born in Geertrairville. The archive states that",
+         "gold": [
+          "Midseiretics"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " Steithtiaology. The archive states that he was born in Sloullwunburg. The archive states that",
+         "gold": [
+          "Steithtiaology"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " Veingboalletics. The archive states that she was born in Cheernthoungstead. The archive states that",
+         "gold": [
+          "Veingboalletics"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " Dreeldroukonomy. The archive states that he was born in Teastplollhaven. The archive states that",
+         "gold": [
+          "Dreeldroukonomy"
+         ],
+         "hit": true
+        }
+       ]
+      },
+      "employer": {
+       "n": 1000,
+       "acc": 0.997,
+       "empty": 0.0,
+       "examples": [
+        {
+         "answer": " Fousloath Group. The archive states that she was born in Gumbraifield.",
+         "gold": [
+          "Fousloath Group"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " Hempeing Dynamics. The archive states that he was born in Geertrairville. The",
+         "gold": [
+          "Hempeing Dynamics"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " Roastlon Technologies. The archive states that he was born in Sloullwunburg. The",
+         "gold": [
+          "Roastlon Technologies"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " Sleinleith Technologies. The archive states that she was born on May 27, 1951",
+         "gold": [
+          "Sleinleith Technologies"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " Premsneast Works. The archive states that he was born in Teastplollhaven. The",
+         "gold": [
+          "Premsneast Works"
+         ],
+         "hit": true
+        }
+       ]
+      },
+      "work_city": {
+       "n": 1000,
+       "acc": 0.999,
+       "empty": 0.0,
+       "examples": [
+        {
+         "answer": " Routyeingstead. The archive states that she was born in Gumbraifield. The archive states that",
+         "gold": [
+          "Routyeingstead"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " Hakroanhaven. The archive states that he was born on October 16, 1962. The",
+         "gold": [
+          "Hakroanhaven"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " Fathrukville. The archive states that he was born in Sloullwunburg. The archive states that",
+         "gold": [
+          "Fathrukville"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " Yurnyellport. The archive states that she was born in Cheernthoungstead. The archive states that",
+         "gold": [
+          "Yurnyellport"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " Clokdreisridge. The archive states that he was born in Teastplollhaven. The archive states that",
+         "gold": [
+          "Clokdreisridge"
+         ],
+         "hit": true
+        }
+       ]
+      }
+     }
+    }
+   },
+   "100": {
+    "recall_mean": 0.9994999999999999,
+    "bio": {
+     "k64": 0.9998306878306877,
+     "k64_mean": 0.9998306878306877,
+     "greedy": 0.9994999999999999,
+     "greedy_empty": 0.0,
+     "n_queries": 6000,
+     "by_attr_k64": {
+      "birth_date": {
+       "n": 1000,
+       "acc": 1.0,
+       "kappa": 1.0,
+       "chance": 0.015625,
+       "ties": 0,
+       "acc_mean": 1.0,
+       "kappa_mean": 1.0,
+       "disagree": 0,
+       "rank_median": 1.0,
+       "cands_min": 64
+      },
+      "birth_city": {
+       "n": 1000,
+       "acc": 0.999,
+       "kappa": 0.998984126984127,
+       "chance": 0.015625,
+       "ties": 0,
+       "acc_mean": 0.999,
+       "kappa_mean": 0.998984126984127,
+       "disagree": 0,
+       "rank_median": 1.0,
+       "cands_min": 64
+      },
+      "university": {
+       "n": 1000,
+       "acc": 1.0,
+       "kappa": 1.0,
+       "chance": 0.015625,
+       "ties": 0,
+       "acc_mean": 1.0,
+       "kappa_mean": 1.0,
+       "disagree": 0,
+       "rank_median": 1.0,
+       "cands_min": 64
+      },
+      "major": {
+       "n": 1000,
+       "acc": 1.0,
+       "kappa": 1.0,
+       "chance": 0.015625,
+       "ties": 0,
+       "acc_mean": 1.0,
+       "kappa_mean": 1.0,
+       "disagree": 0,
+       "rank_median": 1.0,
+       "cands_min": 64
+      },
+      "employer": {
+       "n": 1000,
+       "acc": 1.0,
+       "kappa": 1.0,
+       "chance": 0.015625,
+       "ties": 0,
+       "acc_mean": 1.0,
+       "kappa_mean": 1.0,
+       "disagree": 0,
+       "rank_median": 1.0,
+       "cands_min": 64
+      },
+      "work_city": {
+       "n": 1000,
+       "acc": 1.0,
+       "kappa": 1.0,
+       "chance": 0.015625,
+       "ties": 0,
+       "acc_mean": 1.0,
+       "kappa_mean": 1.0,
+       "disagree": 0,
+       "rank_median": 1.0,
+       "cands_min": 64
+      }
+     },
+     "by_attr_greedy": {
+      "birth_date": {
+       "n": 1000,
+       "acc": 0.999,
+       "empty": 0.0,
+       "examples": [
+        {
+         "answer": " March 10, 1954. The archive states that he holds a position at Slost",
+         "gold": [
+          "March 10, 1954"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " May 14, 2091. The archive states that she works in the city of Yolnastburg",
+         "gold": [
+          "May 14, 2091"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " June 1, 2028. The archive states that she works in the city of Choastfloatstead",
+         "gold": [
+          "June 1, 2028"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " July 20, 2073. The archive states that he works in the city of Canvidton",
+         "gold": [
+          "July 20, 2073"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " July 15, 1930. The archive states that he works in the city of Drounfrethport",
+         "gold": [
+          "July 15, 1930"
+         ],
+         "hit": true
+        }
+       ]
+      },
+      "birth_city": {
+       "n": 1000,
+       "acc": 0.998,
+       "empty": 0.0,
+       "examples": [
+        {
+         "answer": " Stairnmeengburg. The archive states that he was born on March 10, 1954. The",
+         "gold": [
+          "Stairnmeengburg"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " Zadroakport. The archive states that she holds a degree in Flasrearics. The archive states",
+         "gold": [
+          "Zadroakport"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " Pourndeesstead. The archive states that she holds a degree in Praingzilistry. The archive states",
+         "gold": [
+          "Pourndeesstead"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " Glomeamton. The archive states that he holds a degree in Baistbiastology. The archive states",
+         "gold": [
+          "Glomeamton"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " Geesskeadburg. The archive states that he holds a position at Ceillgeas Works",
+         "gold": [
+          "Geesskeadburg"
+         ],
+         "hit": true
+        }
+       ]
+      },
+      "university": {
+       "n": 1000,
+       "acc": 1.0,
+       "empty": 0.0,
+       "examples": [
+        {
+         "answer": " Beethgang Institute. The archive states that he was born in Stairnmeengburg. The archive",
+         "gold": [
+          "Beethgang Institute"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " Ceenam Academy. The archive states that she was born on May 14,",
+         "gold": [
+          "Ceenam Academy"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " Rutzung University. The archive states that she was born in Pourndeesstead.",
+         "gold": [
+          "Rutzung University"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " Geergoak Institute. The archive states that he was born in Glomeamton. The",
+         "gold": [
+          "Geergoak Institute"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " Brukvia University. The archive states that he was born in Geesskeadburg. The",
+         "gold": [
+          "Brukvia University"
+         ],
+         "hit": true
+        }
+       ]
+      },
+      "major": {
+       "n": 1000,
+       "acc": 1.0,
+       "empty": 0.0,
+       "examples": [
+        {
+         "answer": " Ceistfroudonomy. The archive states that he was born in Stairnmeengburg. The archive states that",
+         "gold": [
+          "Ceistfroudonomy"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " Flasrearics. The archive states that she was born in Zadroakport. The archive states that",
+         "gold": [
+          "Flasrearics"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " Praingzilistry. The archive states that she was born in Pourndeesstead. The archive states that",
+         "gold": [
+          "Praingzilistry"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " Baistbiastology. The archive states that he was born in Glomeamton. The archive states that",
+         "gold": [
+          "Baistbiastology"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " Rosdrenology. The archive states that he was born in Geesskeadburg. The archive states that",
+         "gold": [
+          "Rosdrenology"
+         ],
+         "hit": true
+        }
+       ]
+      },
+      "employer": {
+       "n": 1000,
+       "acc": 1.0,
+       "empty": 0.0,
+       "examples": [
+        {
+         "answer": " Slostka Dynamics. The archive states that he was born in Stairnmeengburg. The",
+         "gold": [
+          "Slostka Dynamics"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " Chouttiad Dynamics. The archive states that she was born in Zadroakport.",
+         "gold": [
+          "Chouttiad Dynamics"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " Zailltoar Works. The archive states that she was born in Pourndeesstead.",
+         "gold": [
+          "Zailltoar Works"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " Niasnoarn Group. The archive states that he was born in Glomeamton. The",
+         "gold": [
+          "Niasnoarn Group"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " Ceillgeas Works. The archive states that he was born in Geesskeadburg.",
+         "gold": [
+          "Ceillgeas Works"
+         ],
+         "hit": true
+        }
+       ]
+      },
+      "work_city": {
+       "n": 1000,
+       "acc": 1.0,
+       "empty": 0.0,
+       "examples": [
+        {
+         "answer": " Yengclatton. The archive states that he was born in Stairnmeengburg. The archive states that",
+         "gold": [
+          "Yengclatton"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " Yolnastburg. The archive states that she was born in Zadroakport. The archive states that",
+         "gold": [
+          "Yolnastburg"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " Choastfloatstead. The archive states that she was born on June 1, 2028. The",
+         "gold": [
+          "Choastfloatstead"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " Canvidton. The archive states that he was born in Glomeamton. The archive states that",
+         "gold": [
+          "Canvidton"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " Drounfrethport. The archive states that he was born on July 15, 1930. The",
+         "gold": [
+          "Drounfrethport"
+         ],
+         "hit": true
+        }
+       ]
+      }
+     }
+    },
+    "qa": {
+     "k64": 0.9998306878306877,
+     "k64_mean": 0.9998306878306877,
+     "greedy": 0.9993333333333334,
+     "greedy_empty": 0.0,
+     "n_queries": 6000,
+     "by_attr_k64": {
+      "birth_date": {
+       "n": 1000,
+       "acc": 1.0,
+       "kappa": 1.0,
+       "chance": 0.015625,
+       "ties": 0,
+       "acc_mean": 1.0,
+       "kappa_mean": 1.0,
+       "disagree": 0,
+       "rank_median": 1.0,
+       "cands_min": 64
+      },
+      "birth_city": {
+       "n": 1000,
+       "acc": 1.0,
+       "kappa": 1.0,
+       "chance": 0.015625,
+       "ties": 0,
+       "acc_mean": 1.0,
+       "kappa_mean": 1.0,
+       "disagree": 0,
+       "rank_median": 1.0,
+       "cands_min": 64
+      },
+      "university": {
+       "n": 1000,
+       "acc": 0.999,
+       "kappa": 0.998984126984127,
+       "chance": 0.015625,
+       "ties": 0,
+       "acc_mean": 0.999,
+       "kappa_mean": 0.998984126984127,
+       "disagree": 0,
+       "rank_median": 1.0,
+       "cands_min": 64
+      },
+      "major": {
+       "n": 1000,
+       "acc": 1.0,
+       "kappa": 1.0,
+       "chance": 0.015625,
+       "ties": 0,
+       "acc_mean": 1.0,
+       "kappa_mean": 1.0,
+       "disagree": 0,
+       "rank_median": 1.0,
+       "cands_min": 64
+      },
+      "employer": {
+       "n": 1000,
+       "acc": 1.0,
+       "kappa": 1.0,
+       "chance": 0.015625,
+       "ties": 0,
+       "acc_mean": 1.0,
+       "kappa_mean": 1.0,
+       "disagree": 0,
+       "rank_median": 1.0,
+       "cands_min": 64
+      },
+      "work_city": {
+       "n": 1000,
+       "acc": 1.0,
+       "kappa": 1.0,
+       "chance": 0.015625,
+       "ties": 0,
+       "acc_mean": 1.0,
+       "kappa_mean": 1.0,
+       "disagree": 0,
+       "rank_median": 1.0,
+       "cands_min": 64
+      }
+     },
+     "by_attr_greedy": {
+      "birth_date": {
+       "n": 1000,
+       "acc": 0.998,
+       "empty": 0.0,
+       "examples": [
+        {
+         "answer": " February 23, 1926. The archive states that she works in the city of Traisprianridge",
+         "gold": [
+          "February 23, 1926"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " November 8, 2060. The archive states that he holds a position at Yoades",
+         "gold": [
+          "November 8, 2060"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " May 27, 2007. The archive states that she works in the city of Kromgikton",
+         "gold": [
+          "May 27, 2007"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " February 22, 2089. The archive states that he holds a degree in Yeellpumistry.",
+         "gold": [
+          "February 22, 2089"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " May 24, 1969. The archive states that she holds a degree in Fomtuthetics.",
+         "gold": [
+          "May 24, 1969"
+         ],
+         "hit": true
+        }
+       ]
+      },
+      "birth_city": {
+       "n": 1000,
+       "acc": 0.999,
+       "empty": 0.0,
+       "examples": [
+        {
+         "answer": " Ceiclourport. The archive states that she was born on February 23, 1926. The",
+         "gold": [
+          "Ceiclourport"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " Brensleilton. The archive states that he was born on November 8, 2060. The",
+         "gold": [
+          "Brensleilton"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " Stoafloasstead. The archive states that she holds a degree in Cleitshealography. The archive states",
+         "gold": [
+          "Stoafloasstead"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " Sloullwunburg. The archive states that he was delivered on February 22, 2089. The",
+         "gold": [
+          "Sloullwunburg"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " Loanvaistton. The archive states that she holds a degree in Fomtuthetics. The archive states",
+         "gold": [
+          "Loanvaistton"
+         ],
+         "hit": true
+        }
+       ]
+      },
+      "university": {
+       "n": 1000,
+       "acc": 0.999,
+       "empty": 0.0,
+       "examples": [
+        {
+         "answer": " Thunggloam Institute. The archive states that she was born on February 23,",
+         "gold": [
+          "Thunggloam Institute"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " Krengzuk University. The archive states that he was born in Brensleilton. The",
+         "gold": [
+          "Krengzuk University"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " Hialleng Institute. The archive states that she was born on May 27, 2007",
+         "gold": [
+          "Hialleng Institute"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " Flikfleam University. The archive states that he was born in Sloullwunburg.",
+         "gold": [
+          "Flikfleam University"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " Neisspeam College. The archive states that she was born in Loanvaistton.",
+         "gold": [
+          "Neisspeam College"
+         ],
+         "hit": true
+        }
+       ]
+      },
+      "major": {
+       "n": 1000,
+       "acc": 1.0,
+       "empty": 0.0,
+       "examples": [
+        {
+         "answer": " Cothchoutics. The archive states that she was born in Ceiclourport. The archive states that",
+         "gold": [
+          "Cothchoutics"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " Prasplenistry. The archive states that he was born in Brensleilton. The archive states that",
+         "gold": [
+          "Prasplenistry"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " Cleitshealography. The archive states that she was born in Stoafloasstead. The archive states that",
+         "gold": [
+          "Cleitshealography"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " Yeellpumistry. The archive states that he was born in Sloullwunburg. The archive states that",
+         "gold": [
+          "Yeellpumistry"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " Fomtuthetics. The archive states that she was born on May 24, 1969. The",
+         "gold": [
+          "Fomtuthetics"
+         ],
+         "hit": true
+        }
+       ]
+      },
+      "employer": {
+       "n": 1000,
+       "acc": 1.0,
+       "empty": 0.0,
+       "examples": [
+        {
+         "answer": " Plaimsneall Works. The archive states that she was born in Ceiclourport.",
+         "gold": [
+          "Plaimsneall Works"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " Yoades Industries. The archive states that he was born in Brensleilton. The archive",
+         "gold": [
+          "Yoades Industries"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " Sneikslaist Works. The archive states that she was born on May 27",
+         "gold": [
+          "Sneikslaist Works"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " Yeestshias Group. The archive states that he was born in Sloullwunburg.",
+         "gold": [
+          "Yeestshias Group"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " Koudoan Technologies. The archive states that she was born on May 24,",
+         "gold": [
+          "Koudoan Technologies"
+         ],
+         "hit": true
+        }
+       ]
+      },
+      "work_city": {
+       "n": 1000,
+       "acc": 1.0,
+       "empty": 0.0,
+       "examples": [
+        {
+         "answer": " Traisprianridge. The archive states that she was born in Ceiclourport. The archive states that",
+         "gold": [
+          "Traisprianridge"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " Siaswaburg. The archive states that he was born in Brensleilton. The archive states that",
+         "gold": [
+          "Siaswaburg"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " Kromgikton. The archive states that she was born in Stoafloasstead. The archive states that",
+         "gold": [
+          "Kromgikton"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " Pindrurnville. The archive states that he was born in Sloullwunburg. The archive states that",
+         "gold": [
+          "Pindrurnville"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " Stairnmeengburg. The archive states that she was born on May 24, 1969. The",
+         "gold": [
+          "Stairnmeengburg"
+         ],
+         "hit": true
+        }
+       ]
+      }
+     }
+    }
+   },
+   "300": {
+    "recall_mean": 1.0,
+    "bio": {
+     "k64": 1.0,
+     "k64_mean": 1.0,
+     "greedy": 1.0,
+     "greedy_empty": 0.0,
+     "n_queries": 6000,
+     "by_attr_k64": {
+      "birth_date": {
+       "n": 1000,
+       "acc": 1.0,
+       "kappa": 1.0,
+       "chance": 0.015625,
+       "ties": 0,
+       "acc_mean": 1.0,
+       "kappa_mean": 1.0,
+       "disagree": 0,
+       "rank_median": 1.0,
+       "cands_min": 64
+      },
+      "birth_city": {
+       "n": 1000,
+       "acc": 1.0,
+       "kappa": 1.0,
+       "chance": 0.015625,
+       "ties": 0,
+       "acc_mean": 1.0,
+       "kappa_mean": 1.0,
+       "disagree": 0,
+       "rank_median": 1.0,
+       "cands_min": 64
+      },
+      "university": {
+       "n": 1000,
+       "acc": 1.0,
+       "kappa": 1.0,
+       "chance": 0.015625,
+       "ties": 0,
+       "acc_mean": 1.0,
+       "kappa_mean": 1.0,
+       "disagree": 0,
+       "rank_median": 1.0,
+       "cands_min": 64
+      },
+      "major": {
+       "n": 1000,
+       "acc": 1.0,
+       "kappa": 1.0,
+       "chance": 0.015625,
+       "ties": 0,
+       "acc_mean": 1.0,
+       "kappa_mean": 1.0,
+       "disagree": 0,
+       "rank_median": 1.0,
+       "cands_min": 64
+      },
+      "employer": {
+       "n": 1000,
+       "acc": 1.0,
+       "kappa": 1.0,
+       "chance": 0.015625,
+       "ties": 0,
+       "acc_mean": 1.0,
+       "kappa_mean": 1.0,
+       "disagree": 0,
+       "rank_median": 1.0,
+       "cands_min": 64
+      },
+      "work_city": {
+       "n": 1000,
+       "acc": 1.0,
+       "kappa": 1.0,
+       "chance": 0.015625,
+       "ties": 0,
+       "acc_mean": 1.0,
+       "kappa_mean": 1.0,
+       "disagree": 0,
+       "rank_median": 1.0,
+       "cands_min": 64
+      }
+     },
+     "by_attr_greedy": {
+      "birth_date": {
+       "n": 1000,
+       "acc": 1.0,
+       "empty": 0.0,
+       "examples": [
+        {
+         "answer": " March 18, 2042. The archive states that she holds a degree in Traiksliadics.",
+         "gold": [
+          "March 18, 2042"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " November 14, 2079. The archive states that she holds a degree in Skoulheisics.",
+         "gold": [
+          "November 14, 2079"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " December 10, 2011. The archive states that he works in the city of Voudglanstead",
+         "gold": [
+          "December 10, 2011"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " April 28, 1929. The archive states that she works in the city of Tithcraishaven",
+         "gold": [
+          "April 28, 1929"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " December 23, 1985. The archive states that he works in the city of Shikdrisridge",
+         "gold": [
+          "December 23, 1985"
+         ],
+         "hit": true
+        }
+       ]
+      },
+      "birth_city": {
+       "n": 1000,
+       "acc": 1.0,
+       "empty": 0.0,
+       "examples": [
+        {
+         "answer": " Siakwoastville. The archive states that she was born on March 18, 2042. The",
+         "gold": [
+          "Siakwoastville"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " Woutcairfield. The archive states that she holds a degree in Skoulheisics. The archive states",
+         "gold": [
+          "Woutcairfield"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " Saindraisstead. The archive states that he holds a degree in Skaidsliarnetics. The archive states",
+         "gold": [
+          "Saindraisstead"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " Bisbrarton. The archive states that she was delivered on April 28, 1929. The",
+         "gold": [
+          "Bisbrarton"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " Seetfrernport. The archive states that he holds a degree in Vaissiaonomy. The archive states",
+         "gold": [
+          "Seetfrernport"
+         ],
+         "hit": true
+        }
+       ]
+      },
+      "university": {
+       "n": 1000,
+       "acc": 1.0,
+       "empty": 0.0,
+       "examples": [
+        {
+         "answer": " Hounflous University. The archive states that she was born in Siakwoastville.",
+         "gold": [
+          "Hounflous University"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " Ceimkrin College. The archive states that she was born on November 14,",
+         "gold": [
+          "Ceimkrin College"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " Meisrek Academy. The archive states that he was born in Saindraisstead. The",
+         "gold": [
+          "Meisrek Academy"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " Wothfea Academy. The archive states that she was born on April 28, 1929",
+         "gold": [
+          "Wothfea Academy"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " Seidpleall Institute. The archive states that he was born in Seetfrernport.",
+         "gold": [
+          "Seidpleall Institute"
+         ],
+         "hit": true
+        }
+       ]
+      },
+      "major": {
+       "n": 1000,
+       "acc": 1.0,
+       "empty": 0.0,
+       "examples": [
+        {
+         "answer": " Traiksliadics. The archive states that she was born in Siakwoastville. The archive states that",
+         "gold": [
+          "Traiksliadics"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " Skoulheisics. The archive states that she was born in Woutcairfield. The archive states that",
+         "gold": [
+          "Skoulheisics"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " Skaidsliarnetics. The archive states that he was born in Saindraisstead. The archive states that",
+         "gold": [
+          "Skaidsliarnetics"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " Veingboalletics. The archive states that she was born on April 28, 1929. The",
+         "gold": [
+          "Veingboalletics"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " Vaissiaonomy. The archive states that he was born in Seetfrernport. The archive states that",
+         "gold": [
+          "Vaissiaonomy"
+         ],
+         "hit": true
+        }
+       ]
+      },
+      "employer": {
+       "n": 1000,
+       "acc": 1.0,
+       "empty": 0.0,
+       "examples": [
+        {
+         "answer": " Yethjeak Industries. The archive states that she was born in Siakwoastville.",
+         "gold": [
+          "Yethjeak Industries"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " Yethjeak Industries. The archive states that she was born in Woutcairfield.",
+         "gold": [
+          "Yethjeak Industries"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " Chingcroa Works. The archive states that he was born in Saindraisstead.",
+         "gold": [
+          "Chingcroa Works"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " Drirspout Industries. The archive states that she was born on April 28,",
+         "gold": [
+          "Drirspout Industries"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " Yotpiarn Dynamics. The archive states that he was born in Seetfrernport.",
+         "gold": [
+          "Yotpiarn Dynamics"
+         ],
+         "hit": true
+        }
+       ]
+      },
+      "work_city": {
+       "n": 1000,
+       "acc": 1.0,
+       "empty": 0.0,
+       "examples": [
+        {
+         "answer": " Malldukport. The archive states that she was born in Siakwoastville. The archive states that",
+         "gold": [
+          "Malldukport"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " Malldukport. The archive states that she was born in Woutcairfield. The archive states that",
+         "gold": [
+          "Malldukport"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " Voudglanstead. The archive states that he was born in Saindraisstead. The archive states that",
+         "gold": [
+          "Voudglanstead"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " Tithcraishaven. The archive states that she was born on April 28, 1929. The",
+         "gold": [
+          "Tithcraishaven"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " Shikdrisridge. The archive states that he was born in Seetfrernport. The archive states that",
+         "gold": [
+          "Shikdrisridge"
+         ],
+         "hit": true
+        }
+       ]
+      }
+     }
+    },
+    "qa": {
+     "k64": 1.0,
+     "k64_mean": 1.0,
+     "greedy": 1.0,
+     "greedy_empty": 0.0,
+     "n_queries": 6000,
+     "by_attr_k64": {
+      "birth_date": {
+       "n": 1000,
+       "acc": 1.0,
+       "kappa": 1.0,
+       "chance": 0.015625,
+       "ties": 0,
+       "acc_mean": 1.0,
+       "kappa_mean": 1.0,
+       "disagree": 0,
+       "rank_median": 1.0,
+       "cands_min": 64
+      },
+      "birth_city": {
+       "n": 1000,
+       "acc": 1.0,
+       "kappa": 1.0,
+       "chance": 0.015625,
+       "ties": 0,
+       "acc_mean": 1.0,
+       "kappa_mean": 1.0,
+       "disagree": 0,
+       "rank_median": 1.0,
+       "cands_min": 64
+      },
+      "university": {
+       "n": 1000,
+       "acc": 1.0,
+       "kappa": 1.0,
+       "chance": 0.015625,
+       "ties": 0,
+       "acc_mean": 1.0,
+       "kappa_mean": 1.0,
+       "disagree": 0,
+       "rank_median": 1.0,
+       "cands_min": 64
+      },
+      "major": {
+       "n": 1000,
+       "acc": 1.0,
+       "kappa": 1.0,
+       "chance": 0.015625,
+       "ties": 0,
+       "acc_mean": 1.0,
+       "kappa_mean": 1.0,
+       "disagree": 0,
+       "rank_median": 1.0,
+       "cands_min": 64
+      },
+      "employer": {
+       "n": 1000,
+       "acc": 1.0,
+       "kappa": 1.0,
+       "chance": 0.015625,
+       "ties": 0,
+       "acc_mean": 1.0,
+       "kappa_mean": 1.0,
+       "disagree": 0,
+       "rank_median": 1.0,
+       "cands_min": 64
+      },
+      "work_city": {
+       "n": 1000,
+       "acc": 1.0,
+       "kappa": 1.0,
+       "chance": 0.015625,
+       "ties": 0,
+       "acc_mean": 1.0,
+       "kappa_mean": 1.0,
+       "disagree": 0,
+       "rank_median": 1.0,
+       "cands_min": 64
+      }
+     },
+     "by_attr_greedy": {
+      "birth_date": {
+       "n": 1000,
+       "acc": 1.0,
+       "empty": 0.0,
+       "examples": [
+        {
+         "answer": " April 9, 1924. The archive states that he works in the city of Siakwoastville",
+         "gold": [
+          "April 9, 1924"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " December 3, 1961. The archive states that he holds a degree in Spoastwirics.",
+         "gold": [
+          "December 3, 1961"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " May 15, 2053. The archive states that he works in the city of Choastfloatstead",
+         "gold": [
+          "May 15, 2053"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " May 16, 1991. The archive states that she works in the city of Disvoadridge",
+         "gold": [
+          "May 16, 1991"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " April 5, 1922. The archive states that she works in the city of Quullspeatfield",
+         "gold": [
+          "April 5, 1922"
+         ],
+         "hit": true
+        }
+       ]
+      },
+      "birth_city": {
+       "n": 1000,
+       "acc": 1.0,
+       "empty": 0.0,
+       "examples": [
+        {
+         "answer": " Jeimaithton. The archive states that he was born on April 9, 1924. The",
+         "gold": [
+          "Jeimaithton"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " Brairdoungfield. The archive states that he was born on December 3, 1961. The",
+         "gold": [
+          "Brairdoungfield"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " Skoakfiakstead. The archive states that he was delivered on May 15, 2053. The",
+         "gold": [
+          "Skoakfiakstead"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " Draistvoatridge. The archive states that she was born on May 16, 1991. The",
+         "gold": [
+          "Draistvoatridge"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " Jaingcoallville. The archive states that she was born on April 5, 1922. The",
+         "gold": [
+          "Jaingcoallville"
+         ],
+         "hit": true
+        }
+       ]
+      },
+      "university": {
+       "n": 1000,
+       "acc": 1.0,
+       "empty": 0.0,
+       "examples": [
+        {
+         "answer": " Treidgloam College. The archive states that he was born on April 9, 1924",
+         "gold": [
+          "Treidgloam College"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " Theaththar Academy. The archive states that he was born in Brairdoungfield. The",
+         "gold": [
+          "Theaththar Academy"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " Weesmeirn College. The archive states that he was born in Skoakfiakstead.",
+         "gold": [
+          "Weesmeirn College"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " Shunglor Academy. The archive states that she was born in Draistvoatridge. The",
+         "gold": [
+          "Shunglor Academy"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " Niadska College. The archive states that she was born on April 5, 1922",
+         "gold": [
+          "Niadska College"
+         ],
+         "hit": true
+        }
+       ]
+      },
+      "major": {
+       "n": 1000,
+       "acc": 1.0,
+       "empty": 0.0,
+       "examples": [
+        {
+         "answer": " Plainstulics. The archive states that he was born on April 9, 1924. The",
+         "gold": [
+          "Plainstulics"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " Spoastwirics. The archive states that he was born in Brairdoungfield. The archive states that",
+         "gold": [
+          "Spoastwirics"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " Rangpleedography. The archive states that he was born in Skoakfiakstead. The archive states that",
+         "gold": [
+          "Rangpleedography"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " Zoasweadography. The archive states that she was born in Draistvoatridge. The archive states that",
+         "gold": [
+          "Zoasweadography"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " Kreikpeelography. The archive states that she was born in Jaingcoallville. The archive states that",
+         "gold": [
+          "Kreikpeelography"
+         ],
+         "hit": true
+        }
+       ]
+      },
+      "employer": {
+       "n": 1000,
+       "acc": 1.0,
+       "empty": 0.0,
+       "examples": [
+        {
+         "answer": " Stainggom Technologies. The archive states that he was born on April 9,",
+         "gold": [
+          "Stainggom Technologies"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " Keikcoa Systems. The archive states that he was born in Brairdoungfield.",
+         "gold": [
+          "Keikcoa Systems"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " Zailltoar Works. The archive states that he was born in Skoakfiakstead.",
+         "gold": [
+          "Zailltoar Works"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " Snosfoad Dynamics. The archive states that she was born in Draistvoatridge. The",
+         "gold": [
+          "Snosfoad Dynamics"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " Peittrian Industries. The archive states that she was born in Jaingcoallville. The",
+         "gold": [
+          "Peittrian Industries"
+         ],
+         "hit": true
+        }
+       ]
+      },
+      "work_city": {
+       "n": 1000,
+       "acc": 1.0,
+       "empty": 0.0,
+       "examples": [
+        {
+         "answer": " Siakwoastville. The archive states that he was born on April 9, 1924. The",
+         "gold": [
+          "Siakwoastville"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " Driamprirstead. The archive states that he was born in Brairdoungfield. The archive states that",
+         "gold": [
+          "Driamprirstead"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " Choastfloatstead. The archive states that he was born in Skoakfiakstead. The archive states that",
+         "gold": [
+          "Choastfloatstead"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " Disvoadridge. The archive states that she was born in Draistvoatridge. The archive states that",
+         "gold": [
+          "Disvoadridge"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " Quullspeatfield. The archive states that she was born in Jaingcoallville. The archive states that",
+         "gold": [
+          "Quullspeatfield"
+         ],
+         "hit": true
+        }
+       ]
+      }
+     }
+    }
+   }
+  }
+ },
+ "verdict": {
+  "k": 64,
+  "queries": 1000,
+  "k64": {
+   "monotone_A": true,
+   "monotone_M": true,
+   "gap_M_minus_A": {
+    "10": 0.2438095238095238,
+    "30": 0.04828218694885367,
+    "100": 0.0033862433862433816,
+    "300": 0.00016931216931215243
+   },
+   "gap10_ge_20": true,
+   "gap_all_ge_0": true,
+   "pass": true
+  },
+  "greedy": {
+   "monotone_A": true,
+   "monotone_M": true,
+   "gap_M_minus_A": {
+    "10": 0.2688333333333334,
+    "30": 0.11283333333333323,
+    "100": 0.011166666666666658,
+    "300": 0.0013333333333332975
+   },
+   "gap10_ge_20": true,
+   "gap_all_ge_0": true,
+   "pass": true
+  },
+  "main": "k64",
+  "pass": true
+ }
+}

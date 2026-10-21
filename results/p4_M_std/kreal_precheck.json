@@ -1,0 +1,1040 @@
+{
+ "A": {
+  "run": "$KNOWBITS_OUT_ROOT/out/p4_A_std",
+  "by_class": {
+   "10": {
+    "recall_mean": 0.3545833333333334,
+    "bio": {
+     "kappa": 0.8924,
+     "kappa_mean": 0.8868,
+     "disagree": 344,
+     "n": 30000,
+     "by_attr": {
+      "birth_date": {
+       "n": 5000,
+       "acc": 0.9918,
+       "kappa": 0.9836,
+       "ties": 0,
+       "acc_mean": 0.9918,
+       "kappa_mean": 0.9836,
+       "disagree": 0
+      },
+      "birth_city": {
+       "n": 5000,
+       "acc": 0.9729,
+       "kappa": 0.9458,
+       "ties": 3,
+       "acc_mean": 0.9729,
+       "kappa_mean": 0.9458,
+       "disagree": 0
+      },
+      "university": {
+       "n": 5000,
+       "acc": 0.9492,
+       "kappa": 0.8984000000000001,
+       "ties": 0,
+       "acc_mean": 0.9412,
+       "kappa_mean": 0.8824000000000001,
+       "disagree": 118
+      },
+      "major": {
+       "n": 5000,
+       "acc": 0.9601,
+       "kappa": 0.9201999999999999,
+       "ties": 9,
+       "acc_mean": 0.9601,
+       "kappa_mean": 0.9201999999999999,
+       "disagree": 0
+      },
+      "employer": {
+       "n": 5000,
+       "acc": 0.9054,
+       "kappa": 0.8108,
+       "ties": 0,
+       "acc_mean": 0.8966,
+       "kappa_mean": 0.7931999999999999,
+       "disagree": 226
+      },
+      "work_city": {
+       "n": 5000,
+       "acc": 0.8978,
+       "kappa": 0.7956000000000001,
+       "ties": 14,
+       "acc_mean": 0.8978,
+       "kappa_mean": 0.7956000000000001,
+       "disagree": 0
+      }
+     }
+    },
+    "qa": {
+     "kappa": 0.9488,
+     "kappa_mean": 0.9454000000000001,
+     "disagree": 265,
+     "n": 30000,
+     "by_attr": {
+      "birth_date": {
+       "n": 5000,
+       "acc": 0.9978,
+       "kappa": 0.9956,
+       "ties": 0,
+       "acc_mean": 0.9978,
+       "kappa_mean": 0.9956,
+       "disagree": 0
+      },
+      "birth_city": {
+       "n": 5000,
+       "acc": 0.9979,
+       "kappa": 0.9958,
+       "ties": 1,
+       "acc_mean": 0.9979,
+       "kappa_mean": 0.9958,
+       "disagree": 0
+      },
+      "university": {
+       "n": 5000,
+       "acc": 0.9508,
+       "kappa": 0.9016,
+       "ties": 0,
+       "acc_mean": 0.9448,
+       "kappa_mean": 0.8896,
+       "disagree": 134
+      },
+      "major": {
+       "n": 5000,
+       "acc": 0.9636,
+       "kappa": 0.9272,
+       "ties": 10,
+       "acc_mean": 0.9636,
+       "kappa_mean": 0.9272,
+       "disagree": 0
+      },
+      "employer": {
+       "n": 5000,
+       "acc": 0.9464,
+       "kappa": 0.8928,
+       "ties": 0,
+       "acc_mean": 0.9422,
+       "kappa_mean": 0.8844000000000001,
+       "disagree": 131
+      },
+      "work_city": {
+       "n": 5000,
+       "acc": 0.9899,
+       "kappa": 0.9798,
+       "ties": 5,
+       "acc_mean": 0.9899,
+       "kappa_mean": 0.9798,
+       "disagree": 0
+      }
+     }
+    }
+   },
+   "30": {
+    "recall_mean": 0.8737500000000001,
+    "bio": {
+     "kappa": 0.9959000000000001,
+     "kappa_mean": 0.9959000000000001,
+     "disagree": 14,
+     "n": 30000,
+     "by_attr": {
+      "birth_date": {
+       "n": 5000,
+       "acc": 1.0,
+       "kappa": 1.0,
+       "ties": 0,
+       "acc_mean": 1.0,
+       "kappa_mean": 1.0,
+       "disagree": 0
+      },
+      "birth_city": {
+       "n": 5000,
+       "acc": 0.9996,
+       "kappa": 0.9992000000000001,
+       "ties": 0,
+       "acc_mean": 0.9996,
+       "kappa_mean": 0.9992000000000001,
+       "disagree": 0
+      },
+      "university": {
+       "n": 5000,
+       "acc": 0.999,
+       "kappa": 0.998,
+       "ties": 0,
+       "acc_mean": 0.999,
+       "kappa_mean": 0.998,
+       "disagree": 2
+      },
+      "major": {
+       "n": 5000,
+       "acc": 0.9986,
+       "kappa": 0.9972000000000001,
+       "ties": 0,
+       "acc_mean": 0.9986,
+       "kappa_mean": 0.9972000000000001,
+       "disagree": 0
+      },
+      "employer": {
+       "n": 5000,
+       "acc": 0.996,
+       "kappa": 0.992,
+       "ties": 0,
+       "acc_mean": 0.996,
+       "kappa_mean": 0.992,
+       "disagree": 12
+      },
+      "work_city": {
+       "n": 5000,
+       "acc": 0.9945,
+       "kappa": 0.9890000000000001,
+       "ties": 1,
+       "acc_mean": 0.9945,
+       "kappa_mean": 0.9890000000000001,
+       "disagree": 0
+      }
+     }
+    },
+    "qa": {
+     "kappa": 0.9986666666666667,
+     "kappa_mean": 0.9984000000000001,
+     "disagree": 12,
+     "n": 30000,
+     "by_attr": {
+      "birth_date": {
+       "n": 5000,
+       "acc": 1.0,
+       "kappa": 1.0,
+       "ties": 0,
+       "acc_mean": 1.0,
+       "kappa_mean": 1.0,
+       "disagree": 0
+      },
+      "birth_city": {
+       "n": 5000,
+       "acc": 1.0,
+       "kappa": 1.0,
+       "ties": 0,
+       "acc_mean": 1.0,
+       "kappa_mean": 1.0,
+       "disagree": 0
+      },
+      "university": {
+       "n": 5000,
+       "acc": 0.9992,
+       "kappa": 0.9984,
+       "ties": 0,
+       "acc_mean": 0.9992,
+       "kappa_mean": 0.9984,
+       "disagree": 4
+      },
+      "major": {
+       "n": 5000,
+       "acc": 0.9994,
+       "kappa": 0.9987999999999999,
+       "ties": 2,
+       "acc_mean": 0.9994,
+       "kappa_mean": 0.9987999999999999,
+       "disagree": 0
+      },
+      "employer": {
+       "n": 5000,
+       "acc": 0.9976,
+       "kappa": 0.9952000000000001,
+       "ties": 0,
+       "acc_mean": 0.9968,
+       "kappa_mean": 0.9936,
+       "disagree": 8
+      },
+      "work_city": {
+       "n": 5000,
+       "acc": 0.9998,
+       "kappa": 0.9996,
+       "ties": 0,
+       "acc_mean": 0.9998,
+       "kappa_mean": 0.9996,
+       "disagree": 0
+      }
+     }
+    }
+   },
+   "100": {
+    "recall_mean": 0.98875,
+    "bio": {
+     "kappa": 0.9998,
+     "kappa_mean": 0.9998,
+     "disagree": 0,
+     "n": 30000,
+     "by_attr": {
+      "birth_date": {
+       "n": 5000,
+       "acc": 1.0,
+       "kappa": 1.0,
+       "ties": 0,
+       "acc_mean": 1.0,
+       "kappa_mean": 1.0,
+       "disagree": 0
+      },
+      "birth_city": {
+       "n": 5000,
+       "acc": 1.0,
+       "kappa": 1.0,
+       "ties": 0,
+       "acc_mean": 1.0,
+       "kappa_mean": 1.0,
+       "disagree": 0
+      },
+      "university": {
+       "n": 5000,
+       "acc": 1.0,
+       "kappa": 1.0,
+       "ties": 0,
+       "acc_mean": 1.0,
+       "kappa_mean": 1.0,
+       "disagree": 0
+      },
+      "major": {
+       "n": 5000,
+       "acc": 1.0,
+       "kappa": 1.0,
+       "ties": 0,
+       "acc_mean": 1.0,
+       "kappa_mean": 1.0,
+       "disagree": 0
+      },
+      "employer": {
+       "n": 5000,
+       "acc": 0.9998,
+       "kappa": 0.9996,
+       "ties": 0,
+       "acc_mean": 0.9998,
+       "kappa_mean": 0.9996,
+       "disagree": 0
+      },
+      "work_city": {
+       "n": 5000,
+       "acc": 0.9996,
+       "kappa": 0.9992000000000001,
+       "ties": 0,
+       "acc_mean": 0.9996,
+       "kappa_mean": 0.9992000000000001,
+       "disagree": 0
+      }
+     }
+    },
+    "qa": {
+     "kappa": 0.9999333333333333,
+     "kappa_mean": 0.9999333333333333,
+     "disagree": 0,
+     "n": 30000,
+     "by_attr": {
+      "birth_date": {
+       "n": 5000,
+       "acc": 1.0,
+       "kappa": 1.0,
+       "ties": 0,
+       "acc_mean": 1.0,
+       "kappa_mean": 1.0,
+       "disagree": 0
+      },
+      "birth_city": {
+       "n": 5000,
+       "acc": 1.0,
+       "kappa": 1.0,
+       "ties": 0,
+       "acc_mean": 1.0,
+       "kappa_mean": 1.0,
+       "disagree": 0
+      },
+      "university": {
+       "n": 5000,
+       "acc": 1.0,
+       "kappa": 1.0,
+       "ties": 0,
+       "acc_mean": 1.0,
+       "kappa_mean": 1.0,
+       "disagree": 0
+      },
+      "major": {
+       "n": 5000,
+       "acc": 1.0,
+       "kappa": 1.0,
+       "ties": 0,
+       "acc_mean": 1.0,
+       "kappa_mean": 1.0,
+       "disagree": 0
+      },
+      "employer": {
+       "n": 5000,
+       "acc": 0.9998,
+       "kappa": 0.9996,
+       "ties": 0,
+       "acc_mean": 0.9998,
+       "kappa_mean": 0.9996,
+       "disagree": 0
+      },
+      "work_city": {
+       "n": 5000,
+       "acc": 1.0,
+       "kappa": 1.0,
+       "ties": 0,
+       "acc_mean": 1.0,
+       "kappa_mean": 1.0,
+       "disagree": 0
+      }
+     }
+    }
+   },
+   "300": {
+    "recall_mean": 0.9985833333333334,
+    "bio": {
+     "kappa": 1.0,
+     "kappa_mean": 1.0,
+     "disagree": 0,
+     "n": 30000,
+     "by_attr": {
+      "birth_date": {
+       "n": 5000,
+       "acc": 1.0,
+       "kappa": 1.0,
+       "ties": 0,
+       "acc_mean": 1.0,
+       "kappa_mean": 1.0,
+       "disagree": 0
+      },
+      "birth_city": {
+       "n": 5000,
+       "acc": 1.0,
+       "kappa": 1.0,
+       "ties": 0,
+       "acc_mean": 1.0,
+       "kappa_mean": 1.0,
+       "disagree": 0
+      },
+      "university": {
+       "n": 5000,
+       "acc": 1.0,
+       "kappa": 1.0,
+       "ties": 0,
+       "acc_mean": 1.0,
+       "kappa_mean": 1.0,
+       "disagree": 0
+      },
+      "major": {
+       "n": 5000,
+       "acc": 1.0,
+       "kappa": 1.0,
+       "ties": 0,
+       "acc_mean": 1.0,
+       "kappa_mean": 1.0,
+       "disagree": 0
+      },
+      "employer": {
+       "n": 5000,
+       "acc": 1.0,
+       "kappa": 1.0,
+       "ties": 0,
+       "acc_mean": 1.0,
+       "kappa_mean": 1.0,
+       "disagree": 0
+      },
+      "work_city": {
+       "n": 5000,
+       "acc": 1.0,
+       "kappa": 1.0,
+       "ties": 0,
+       "acc_mean": 1.0,
+       "kappa_mean": 1.0,
+       "disagree": 0
+      }
+     }
+    },
+    "qa": {
+     "kappa": 0.9999333333333333,
+     "kappa_mean": 0.9999333333333333,
+     "disagree": 0,
+     "n": 30000,
+     "by_attr": {
+      "birth_date": {
+       "n": 5000,
+       "acc": 1.0,
+       "kappa": 1.0,
+       "ties": 0,
+       "acc_mean": 1.0,
+       "kappa_mean": 1.0,
+       "disagree": 0
+      },
+      "birth_city": {
+       "n": 5000,
+       "acc": 1.0,
+       "kappa": 1.0,
+       "ties": 0,
+       "acc_mean": 1.0,
+       "kappa_mean": 1.0,
+       "disagree": 0
+      },
+      "university": {
+       "n": 5000,
+       "acc": 0.9998,
+       "kappa": 0.9996,
+       "ties": 0,
+       "acc_mean": 0.9998,
+       "kappa_mean": 0.9996,
+       "disagree": 0
+      },
+      "major": {
+       "n": 5000,
+       "acc": 1.0,
+       "kappa": 1.0,
+       "ties": 0,
+       "acc_mean": 1.0,
+       "kappa_mean": 1.0,
+       "disagree": 0
+      },
+      "employer": {
+       "n": 5000,
+       "acc": 1.0,
+       "kappa": 1.0,
+       "ties": 0,
+       "acc_mean": 1.0,
+       "kappa_mean": 1.0,
+       "disagree": 0
+      },
+      "work_city": {
+       "n": 5000,
+       "acc": 1.0,
+       "kappa": 1.0,
+       "ties": 0,
+       "acc_mean": 1.0,
+       "kappa_mean": 1.0,
+       "disagree": 0
+      }
+     }
+    }
+   }
+  }
+ },
+ "M": {
+  "run": "$KNOWBITS_OUT_ROOT/out/p4_M_std",
+  "by_class": {
+   "10": {
+    "recall_mean": 0.6244999999999999,
+    "bio": {
+     "kappa": 0.9609000000000001,
+     "kappa_mean": 0.9589,
+     "disagree": 50,
+     "n": 30000,
+     "by_attr": {
+      "birth_date": {
+       "n": 5000,
+       "acc": 0.996,
+       "kappa": 0.992,
+       "ties": 0,
+       "acc_mean": 0.996,
+       "kappa_mean": 0.992,
+       "disagree": 0
+      },
+      "birth_city": {
+       "n": 5000,
+       "acc": 0.9921,
+       "kappa": 0.9842,
+       "ties": 1,
+       "acc_mean": 0.9921,
+       "kappa_mean": 0.9842,
+       "disagree": 0
+      },
+      "university": {
+       "n": 5000,
+       "acc": 0.9824,
+       "kappa": 0.9648000000000001,
+       "ties": 0,
+       "acc_mean": 0.9764,
+       "kappa_mean": 0.9528000000000001,
+       "disagree": 50
+      },
+      "major": {
+       "n": 5000,
+       "acc": 0.9132,
+       "kappa": 0.8264,
+       "ties": 24,
+       "acc_mean": 0.9132,
+       "kappa_mean": 0.8264,
+       "disagree": 0
+      },
+      "employer": {
+       "n": 5000,
+       "acc": 1.0,
+       "kappa": 1.0,
+       "ties": 0,
+       "acc_mean": 1.0,
+       "kappa_mean": 1.0,
+       "disagree": 0
+      },
+      "work_city": {
+       "n": 5000,
+       "acc": 0.999,
+       "kappa": 0.998,
+       "ties": 0,
+       "acc_mean": 0.999,
+       "kappa_mean": 0.998,
+       "disagree": 0
+      }
+     }
+    },
+    "qa": {
+     "kappa": 0.9954000000000001,
+     "kappa_mean": 0.9954000000000001,
+     "disagree": 0,
+     "n": 30000,
+     "by_attr": {
+      "birth_date": {
+       "n": 5000,
+       "acc": 1.0,
+       "kappa": 1.0,
+       "ties": 0,
+       "acc_mean": 1.0,
+       "kappa_mean": 1.0,
+       "disagree": 0
+      },
+      "birth_city": {
+       "n": 5000,
+       "acc": 0.9998,
+       "kappa": 0.9996,
+       "ties": 0,
+       "acc_mean": 0.9998,
+       "kappa_mean": 0.9996,
+       "disagree": 0
+      },
+      "university": {
+       "n": 5000,
+       "acc": 0.9984,
+       "kappa": 0.9967999999999999,
+       "ties": 0,
+       "acc_mean": 0.9984,
+       "kappa_mean": 0.9967999999999999,
+       "disagree": 0
+      },
+      "major": {
+       "n": 5000,
+       "acc": 0.988,
+       "kappa": 0.976,
+       "ties": 4,
+       "acc_mean": 0.988,
+       "kappa_mean": 0.976,
+       "disagree": 0
+      },
+      "employer": {
+       "n": 5000,
+       "acc": 1.0,
+       "kappa": 1.0,
+       "ties": 0,
+       "acc_mean": 1.0,
+       "kappa_mean": 1.0,
+       "disagree": 0
+      },
+      "work_city": {
+       "n": 5000,
+       "acc": 1.0,
+       "kappa": 1.0,
+       "ties": 0,
+       "acc_mean": 1.0,
+       "kappa_mean": 1.0,
+       "disagree": 0
+      }
+     }
+    }
+   },
+   "30": {
+    "recall_mean": 0.9865,
+    "bio": {
+     "kappa": 0.9998,
+     "kappa_mean": 0.9998666666666667,
+     "disagree": 1,
+     "n": 30000,
+     "by_attr": {
+      "birth_date": {
+       "n": 5000,
+       "acc": 1.0,
+       "kappa": 1.0,
+       "ties": 0,
+       "acc_mean": 1.0,
+       "kappa_mean": 1.0,
+       "disagree": 0
+      },
+      "birth_city": {
+       "n": 5000,
+       "acc": 1.0,
+       "kappa": 1.0,
+       "ties": 0,
+       "acc_mean": 1.0,
+       "kappa_mean": 1.0,
+       "disagree": 0
+      },
+      "university": {
+       "n": 5000,
+       "acc": 1.0,
+       "kappa": 1.0,
+       "ties": 0,
+       "acc_mean": 1.0,
+       "kappa_mean": 1.0,
+       "disagree": 0
+      },
+      "major": {
+       "n": 5000,
+       "acc": 0.9996,
+       "kappa": 0.9992000000000001,
+       "ties": 0,
+       "acc_mean": 0.9996,
+       "kappa_mean": 0.9992000000000001,
+       "disagree": 0
+      },
+      "employer": {
+       "n": 5000,
+       "acc": 0.9998,
+       "kappa": 0.9996,
+       "ties": 0,
+       "acc_mean": 1.0,
+       "kappa_mean": 1.0,
+       "disagree": 1
+      },
+      "work_city": {
+       "n": 5000,
+       "acc": 1.0,
+       "kappa": 1.0,
+       "ties": 0,
+       "acc_mean": 1.0,
+       "kappa_mean": 1.0,
+       "disagree": 0
+      }
+     }
+    },
+    "qa": {
+     "kappa": 0.9999333333333333,
+     "kappa_mean": 0.9999333333333333,
+     "disagree": 0,
+     "n": 30000,
+     "by_attr": {
+      "birth_date": {
+       "n": 5000,
+       "acc": 1.0,
+       "kappa": 1.0,
+       "ties": 0,
+       "acc_mean": 1.0,
+       "kappa_mean": 1.0,
+       "disagree": 0
+      },
+      "birth_city": {
+       "n": 5000,
+       "acc": 1.0,
+       "kappa": 1.0,
+       "ties": 0,
+       "acc_mean": 1.0,
+       "kappa_mean": 1.0,
+       "disagree": 0
+      },
+      "university": {
+       "n": 5000,
+       "acc": 1.0,
+       "kappa": 1.0,
+       "ties": 0,
+       "acc_mean": 1.0,
+       "kappa_mean": 1.0,
+       "disagree": 0
+      },
+      "major": {
+       "n": 5000,
+       "acc": 0.9998,
+       "kappa": 0.9996,
+       "ties": 0,
+       "acc_mean": 0.9998,
+       "kappa_mean": 0.9996,
+       "disagree": 0
+      },
+      "employer": {
+       "n": 5000,
+       "acc": 1.0,
+       "kappa": 1.0,
+       "ties": 0,
+       "acc_mean": 1.0,
+       "kappa_mean": 1.0,
+       "disagree": 0
+      },
+      "work_city": {
+       "n": 5000,
+       "acc": 1.0,
+       "kappa": 1.0,
+       "ties": 0,
+       "acc_mean": 1.0,
+       "kappa_mean": 1.0,
+       "disagree": 0
+      }
+     }
+    }
+   },
+   "100": {
+    "recall_mean": 0.9994999999999999,
+    "bio": {
+     "kappa": 1.0,
+     "kappa_mean": 1.0,
+     "disagree": 0,
+     "n": 30000,
+     "by_attr": {
+      "birth_date": {
+       "n": 5000,
+       "acc": 1.0,
+       "kappa": 1.0,
+       "ties": 0,
+       "acc_mean": 1.0,
+       "kappa_mean": 1.0,
+       "disagree": 0
+      },
+      "birth_city": {
+       "n": 5000,
+       "acc": 1.0,
+       "kappa": 1.0,
+       "ties": 0,
+       "acc_mean": 1.0,
+       "kappa_mean": 1.0,
+       "disagree": 0
+      },
+      "university": {
+       "n": 5000,
+       "acc": 1.0,
+       "kappa": 1.0,
+       "ties": 0,
+       "acc_mean": 1.0,
+       "kappa_mean": 1.0,
+       "disagree": 0
+      },
+      "major": {
+       "n": 5000,
+       "acc": 1.0,
+       "kappa": 1.0,
+       "ties": 0,
+       "acc_mean": 1.0,
+       "kappa_mean": 1.0,
+       "disagree": 0
+      },
+      "employer": {
+       "n": 5000,
+       "acc": 1.0,
+       "kappa": 1.0,
+       "ties": 0,
+       "acc_mean": 1.0,
+       "kappa_mean": 1.0,
+       "disagree": 0
+      },
+      "work_city": {
+       "n": 5000,
+       "acc": 1.0,
+       "kappa": 1.0,
+       "ties": 0,
+       "acc_mean": 1.0,
+       "kappa_mean": 1.0,
+       "disagree": 0
+      }
+     }
+    },
+    "qa": {
+     "kappa": 1.0,
+     "kappa_mean": 1.0,
+     "disagree": 0,
+     "n": 30000,
+     "by_attr": {
+      "birth_date": {
+       "n": 5000,
+       "acc": 1.0,
+       "kappa": 1.0,
+       "ties": 0,
+       "acc_mean": 1.0,
+       "kappa_mean": 1.0,
+       "disagree": 0
+      },
+      "birth_city": {
+       "n": 5000,
+       "acc": 1.0,
+       "kappa": 1.0,
+       "ties": 0,
+       "acc_mean": 1.0,
+       "kappa_mean": 1.0,
+       "disagree": 0
+      },
+      "university": {
+       "n": 5000,
+       "acc": 1.0,
+       "kappa": 1.0,
+       "ties": 0,
+       "acc_mean": 1.0,
+       "kappa_mean": 1.0,
+       "disagree": 0
+      },
+      "major": {
+       "n": 5000,
+       "acc": 1.0,
+       "kappa": 1.0,
+       "ties": 0,
+       "acc_mean": 1.0,
+       "kappa_mean": 1.0,
+       "disagree": 0
+      },
+      "employer": {
+       "n": 5000,
+       "acc": 1.0,
+       "kappa": 1.0,
+       "ties": 0,
+       "acc_mean": 1.0,
+       "kappa_mean": 1.0,
+       "disagree": 0
+      },
+      "work_city": {
+       "n": 5000,
+       "acc": 1.0,
+       "kappa": 1.0,
+       "ties": 0,
+       "acc_mean": 1.0,
+       "kappa_mean": 1.0,
+       "disagree": 0
+      }
+     }
+    }
+   },
+   "300": {
+    "recall_mean": 1.0,
+    "bio": {
+     "kappa": 1.0,
+     "kappa_mean": 1.0,
+     "disagree": 0,
+     "n": 30000,
+     "by_attr": {
+      "birth_date": {
+       "n": 5000,
+       "acc": 1.0,
+       "kappa": 1.0,
+       "ties": 0,
+       "acc_mean": 1.0,
+       "kappa_mean": 1.0,
+       "disagree": 0
+      },
+      "birth_city": {
+       "n": 5000,
+       "acc": 1.0,
+       "kappa": 1.0,
+       "ties": 0,
+       "acc_mean": 1.0,
+       "kappa_mean": 1.0,
+       "disagree": 0
+      },
+      "university": {
+       "n": 5000,
+       "acc": 1.0,
+       "kappa": 1.0,
+       "ties": 0,
+       "acc_mean": 1.0,
+       "kappa_mean": 1.0,
+       "disagree": 0
+      },
+      "major": {
+       "n": 5000,
+       "acc": 1.0,
+       "kappa": 1.0,
+       "ties": 0,
+       "acc_mean": 1.0,
+       "kappa_mean": 1.0,
+       "disagree": 0
+      },
+      "employer": {
+       "n": 5000,
+       "acc": 1.0,
+       "kappa": 1.0,
+       "ties": 0,
+       "acc_mean": 1.0,
+       "kappa_mean": 1.0,
+       "disagree": 0
+      },
+      "work_city": {
+       "n": 5000,
+       "acc": 1.0,
+       "kappa": 1.0,
+       "ties": 0,
+       "acc_mean": 1.0,
+       "kappa_mean": 1.0,
+       "disagree": 0
+      }
+     }
+    },
+    "qa": {
+     "kappa": 1.0,
+     "kappa_mean": 1.0,
+     "disagree": 0,
+     "n": 30000,
+     "by_attr": {
+      "birth_date": {
+       "n": 5000,
+       "acc": 1.0,
+       "kappa": 1.0,
+       "ties": 0,
+       "acc_mean": 1.0,
+       "kappa_mean": 1.0,
+       "disagree": 0
+      },
+      "birth_city": {
+       "n": 5000,
+       "acc": 1.0,
+       "kappa": 1.0,
+       "ties": 0,
+       "acc_mean": 1.0,
+       "kappa_mean": 1.0,
+       "disagree": 0
+      },
+      "university": {
+       "n": 5000,
+       "acc": 1.0,
+       "kappa": 1.0,
+       "ties": 0,
+       "acc_mean": 1.0,
+       "kappa_mean": 1.0,
+       "disagree": 0
+      },
+      "major": {
+       "n": 5000,
+       "acc": 1.0,
+       "kappa": 1.0,
+       "ties": 0,
+       "acc_mean": 1.0,
+       "kappa_mean": 1.0,
+       "disagree": 0
+      },
+      "employer": {
+       "n": 5000,
+       "acc": 1.0,
+       "kappa": 1.0,
+       "ties": 0,
+       "acc_mean": 1.0,
+       "kappa_mean": 1.0,
+       "disagree": 0
+      },
+      "work_city": {
+       "n": 5000,
+       "acc": 1.0,
+       "kappa": 1.0,
+       "ties": 0,
+       "acc_mean": 1.0,
+       "kappa_mean": 1.0,
+       "disagree": 0
+      }
+     }
+    }
+   }
+  }
+ },
+ "verdict": {
+  "monotone_A": true,
+  "monotone_M": true,
+  "gap_M_minus_A": {
+   "10": 0.06850000000000012,
+   "30": 0.0038999999999999035,
+   "100": 0.00019999999999997797,
+   "300": 0.0
+  },
+  "gap10_ge_20": false,
+  "gap_all_ge_0": true
+ }
+}

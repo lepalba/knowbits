@@ -1,0 +1,40 @@
+[project]
+name = "knowbits-release"
+version = "0.1.0"
+description = "Knowledge in weights vs in a hashed n-gram memory: the code behind the paper tables (bioS, FineWeb-Edu, Wikipedia)"
+requires-python = "==3.12.*"
+# the versions every reported run used (Python 3.12.3, CUDA 13.0, driver 590.48, RTX 4090)
+dependencies = [
+    "torch==2.14.0",
+    "numpy==2.5.3",
+    "tokenizers==0.23.3",
+    "pyarrow==26.0.0",
+    "huggingface_hub==1.33.0",
+]
+
+[project.optional-dependencies]
+ru = [
+    "pymorphy3==2.0.6",
+    "snowballstemmer>=3.0",
+]
+
+[dependency-groups]
+dev = [
+    "pytest==9.1.1",
+]
+
+[tool.uv]
+package = false
+
+# torch 2.14.0 built for CUDA 13.0 (linux x86_64)
+[[tool.uv.index]]
+name = "pytorch-cu130"
+url = "https://download.pytorch.org/whl/cu130"
+explicit = true
+
+[tool.uv.sources]
+torch = [{ index = "pytorch-cu130", marker = "sys_platform == 'linux'" }]
+
+[tool.pytest.ini_options]
+markers = ["slow: integration runs (full run: pytest tests/ -m \"\")"]
+addopts = "-m 'not slow'"
