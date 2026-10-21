@@ -19,6 +19,12 @@ attention mass / candidate share on the full-name rows at attribute reads (`late
 
 `tests/test_paper_tables.py` rebuilds them and fails if they differ from the committed `docs/paper/tables/*.md`.
 
+**Reproducibility check.** `scripts/repro_check.sh <run-logs dir>` (one GPU) clones this repository clean, runs the first 300 steps of
+A-std-512 and M-std-512 (phase 4c) — `train_p4 --stop_after=301`: the same runs, schedule, data, seeds and memory as the full budget — and
+compares the train loss step by step with the saved `log.csv` of the original runs (`analysis/repro_compare.py`; the logs checked against
+`manifests/run_logs.json`). Criterion: agreement within bf16 noise — relative divergence ≤ 1e-3 at step 300 and at every logged step of
+200–300. Result: not run yet.
+
 Sections are added in order: **1. FineWeb-Edu + bioS (phases 4a / 4c)**; **2. bioS(80K) memory arms (phase 3.5, steps 4, 5)**;
 **3. Wikipedia rare facts (phase 4b)**; **4. bioS-RU (step 6)**.
 

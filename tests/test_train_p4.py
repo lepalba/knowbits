@@ -262,3 +262,16 @@ def test_smoke_flag(built):
     assert len(r['losses']) == 50 and r['val_loss_smoke'] == r['val_loss_smoke'] and os.path.exists(built / 'sm_smoke' / 'result.json')
     cfg = json.load(open(built / 'sm_smoke' / 'config.json'))
     assert cfg['smoke'] and cfg['mem_mode'] == 'cardstore'
+
+
+def test_stop_after(built):
+    """ release reproducibility check (owner 21.10): stop_after cuts the SAME run -- its losses are a bitwise prefix of the full run's (the
+    schedule over n_steps unchanged), no checkpoint, out_dir + '_repro' """
+    full = run(built, 'sa_full', mem_mode='cardstore', max_steps=6, block_size=256, batch_tokens=1024)
+    try:
+        run(built, 'sa', mem_mode='cardstore', max_steps=6, block_size=256, batch_tokens=1024, stop_after=3)
+    except FileNotFoundError:      # run() reads <name>/result.json; the cut run writes <name>_repro
+        pass
+    r = json.load(open(built / 'sa_repro' / 'result.json'))
+    assert r['stopped_after'] == 3 and r['steps'] == 6 and r['losses'] == full['losses'][:3]
+    assert not os.path.exists(built / 'sa_repro' / 'ckpt.pt') and not os.path.exists(built / 'sa')

@@ -88,6 +88,8 @@ mem_wgrad_const = -1.0             # tests only: >= 0 -- w is this constant ever
 stop_ma_rule = False               # step 0 (owner 11.10): stop on the 20-step moving average of the train loss (data/phase4/stoprule.py)
 smoke = False                      # release (owner 21.10): "the command runs" -- 50 steps, one sequence per step, val on 4 batches, no evaluation,
                                    # no checkpoint, out_dir + '_smoke'; without a GPU the bus becomes the card store (identical by the identity test)
+stop_after = 0                     # release, reproducibility check (owner 21.10): stop after this many steps of the SAME run -- the schedule,
+                                   # the data and the memory as for the full budget; no evaluation, no checkpoint, out_dir + '_repro'
 exec(open('configurator.py').read())
 
 device = 'cuda' if torch.cuda.is_available() else 'cpu'
@@ -97,6 +99,9 @@ if smoke:
     out_dir = out_dir.rstrip('/') + '_smoke'
     if device == 'cpu' and mem_mode == 'bus':
         mem_mode = 'cardstore'
+if stop_after:
+    save_ckpt, popqa, eval_at_end = False, False, False
+    out_dir = out_dir.rstrip('/') + '_repro'
 dt_dev = 'cuda' if device == 'cuda' else 'cpu'
 torch.manual_seed(seed)
 torch.backends.cuda.matmul.allow_tf32 = True
@@ -190,7 +195,7 @@ backbone = [p for g in optimizer.param_groups if not g['table'] for p in g['para
 json.dump({k: v for k, v in globals().items() if k in (
     'mix_dir', 'tokenizer', 'seed', 'n_layer', 'loop_iters', 'n_embd', 'n_head', 'block_size', 'vocab_size', 'batch_tokens',
     'micro_batch', 'learning_rate', 'min_lr_frac', 'warmup_frac', 'warmup_steps', 'weight_decay', 'beta1', 'beta2', 'grad_clip', 'mem_mode',
-    'mem_row_lr', 'mem_row_lr_mult', 'mem_init_std', 'mem_dim', 'mem_seed', 'mem_row_delay', 'mem_window', 'mem_index', 'mem_alias', 'eval_bios', 'mem_keys', 'mem_rows', 'stop_ma_rule', 'mem_wgrad', 'mem_wgrad_low', 'mem_wgrad_top', 'mem_wgrad_at', 'mem_wgrad_const', 'wrap_epochs', 'smoke')} | {'n_steps': n_steps, 'accum': accum, 'warmup': warmup,
+    'mem_row_lr', 'mem_row_lr_mult', 'mem_init_std', 'mem_dim', 'mem_seed', 'mem_row_delay', 'mem_window', 'mem_index', 'mem_alias', 'eval_bios', 'mem_keys', 'mem_rows', 'stop_ma_rule', 'mem_wgrad', 'mem_wgrad_low', 'mem_wgrad_top', 'mem_wgrad_at', 'mem_wgrad_const', 'wrap_epochs', 'smoke', 'stop_after')} | {'n_steps': n_steps, 'accum': accum, 'warmup': warmup,
     'params': sum(p.numel() for p in model.parameters()), 'rows': keys.n_rows if keys else 0}, open(os.path.join(out_dir, 'config.json'), 'w'),
     indent=1)
 print(f'steps {n_steps}, accum {accum} x {micro_batch} x {block_size}, warmup {warmup}; params {sum(p.numel() for p in model.parameters()):,};'
@@ -422,11 +427,15 @@ for step in range(n_steps):
         raise SystemExit(3)
     if eval_every and step and step % eval_every == 0:
         val_log.log(step=step, tokens=(step + 1) * batch_tokens, val_loss=val_loss(), timestamp=time.strftime('%Y-%m-%dT%H:%M:%S'))
+    if stop_after and step + 1 >= stop_after:
+        break
 if bus is not None:
     if held is not None:
         bus.end_step(held).result()
     bus.drain()
 res = {'steps': n_steps, 'seconds': round(time.time() - t_start, 1), 'final_loss': loss_acc, 'losses': losses}
+if stop_after:
+    res['stopped_after'] = step + 1
 if save_ckpt:
     torch.save({'model': model.state_dict(), 'model_args': cfg, 'step': n_steps}, os.path.join(out_dir, 'ckpt.pt'))
     if store is not None:
