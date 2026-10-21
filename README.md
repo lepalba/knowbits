@@ -24,7 +24,7 @@ repository as `latent_summary.json` with the file's sha256).
 A-std-512 and M-std-512 (phase 4c) — `train_p4 --stop_after=301`: the same runs, schedule, data, seeds and memory as the full budget — and
 compares the train loss step by step with the saved `log.csv` of the original runs (`analysis/repro_compare.py`; the logs checked against
 `manifests/run_logs.json`). Criterion: agreement within bf16 noise — relative divergence ≤ 1e-3 at step 300 and at every logged step of
-200–300. Result: not run yet.
+200–300. Result (`results/repro_check/*.json`): Reproducibility 2026-10-21, commit 459dbbc, clean clone, 300 steps of the same runs: p4_4c_A_512_repro: rel at step 300 2.05e-03, max rel over 200..300 4.36e-03, step 0 0.00e+00 -> NOT OK (tol 0.001); p4_4c_M_512_repro: rel at step 300 3.85e-04, max rel over 200..300 4.29e-03, step 0 0.00e+00 -> NOT OK (tol 0.001) -> NOT OK.
 
 Sections are added in order: **1. FineWeb-Edu + bioS (phases 4a / 4c)**; **2. bioS(80K) memory arms (phase 3.5, steps 4, 5)**;
 **3. Wikipedia rare facts (phase 4b)**; **4. bioS-RU (step 6)**.
@@ -95,6 +95,14 @@ at d = 960, ≈ 31 GB at d = 1536. κ by exposure class E, recall, the row swap,
         # PopQA with the repaired decoding (the first new token never blank) -> popqa_fixed.json
     python analysis/p4_swap_by_k.py $KNOWBITS_OUT_ROOT/out/p4_4c_M_512      # row swap by the position k of the attribute -> swap_by_k.json
     python analysis/s4_verdict.py ...                                          # the revision rule: max(2·sd_pooled·√(1/n₁+1/n₂), 1 pp)
+
+### Runs behind Fig. R2 and Fig. R5 (results only)
+
+The figures also use five phase-4a runs whose configurations and stands are not in this repository: the looped arms **A** (3⊗4, no
+memory), **M** (3⊗4 + memory layer) and **G** (3⊗4 + hashed BPE n-grams without admission, the Engram form), one seed each (Fig. R2), and
+step 0 of phase 4a, **A₀** (3⊗4, d = 384, E = 10 … 300) and **M₀** on the low-exposure stand (E = 1 … 300) (Fig. R5). `results/p4_A`,
+`p4_M`, `p4_G`, `p4_step0b_A0`, `p4_step0c_M0_lowE` hold the runs' own json files, not re-run; `source.json` in each names the run
+directory, the commit of the code, the dates of the first and last log rows and the sha256 of the run's log. A₀ was not run at E = 1, 3, 5.
 
 ### Notes
 

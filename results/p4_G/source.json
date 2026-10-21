@@ -1,0 +1,19 @@
+{
+ "figure": "R2",
+ "arm": "G (loop 3⊗4 + hashed BPE n-grams without admission, Engram form), seed 1",
+ "journal": "project log 2026-10-15, line 11398",
+ "code": "81d4f4a",
+ "source_dir": "$KNOWBITS_OUT_ROOT/out/p4_G",
+ "files": [
+  "config.json",
+  "result.json",
+  "rows_strip.json"
+ ],
+ "log_csv": {
+  "bytes": 100905,
+  "sha256": "e227427c2fef994dcbfa98714f9c92b9084755c775af400861fa9ba896090396",
+  "first": "2026-10-14T11:20:42",
+  "last": "2026-10-15T09:11:26"
+ },
+ "converted": "2026-10-21: the run's own json files copied as they are (paths rewritten to $KNOWBITS_OUT_ROOT / $KNOWBITS_DATA_ROOT); not re-run"
+}

@@ -1,0 +1,7 @@
+{
+ "run": "$KNOWBITS_OUT_ROOT/out/p4_G",
+ "bytes_old": 38086559041,
+ "bytes_new": 18870436267,
+ "rows_equal": true,
+ "replaced": true
+}

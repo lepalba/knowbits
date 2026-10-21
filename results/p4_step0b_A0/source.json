@@ -1,0 +1,18 @@
+{
+ "figure": "R5",
+ "arm": "A₀ (step 0, second build: loop 3⊗4, d = 384, no memory), E = 10 / 30 / 100 / 300",
+ "journal": "project log 2026-10-12, lines 10881, 10887",
+ "code": "25d1a54",
+ "source_dir": "$KNOWBITS_OUT_ROOT/out/p4_step0b_A0",
+ "files": [
+  "config.json",
+  "result.json"
+ ],
+ "log_csv": {
+  "bytes": 119483,
+  "sha256": "a5b788779da6db7bc91e1b87d9babfdb5a4e59984a81873871ca0dbf159b6ed3",
+  "first": "2026-10-12T10:32:09",
+  "last": "2026-10-12T10:56:35"
+ },
+ "converted": "2026-10-21: the run's own json files copied as they are (paths rewritten to $KNOWBITS_OUT_ROOT / $KNOWBITS_DATA_ROOT); not re-run"
+}

@@ -1,0 +1,18 @@
+{
+ "figure": "R2",
+ "arm": "A (loop 3⊗4, no memory), seed 1",
+ "journal": "project log 2026-10-12, line 11038",
+ "code": "b17455c",
+ "source_dir": "$KNOWBITS_OUT_ROOT/out/p4_A",
+ "files": [
+  "config.json",
+  "result.json"
+ ],
+ "log_csv": {
+  "bytes": 58406,
+  "sha256": "72ce26f5dc7568a4e1442b4657a5a885b32f2101f0d94ac92704f883564a5ce2",
+  "first": "2026-10-12T12:18:07",
+  "last": "2026-10-12T23:00:26"
+ },
+ "converted": "2026-10-21: the run's own json files copied as they are (paths rewritten to $KNOWBITS_OUT_ROOT / $KNOWBITS_DATA_ROOT); not re-run"
+}

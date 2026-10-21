@@ -1,0 +1,24 @@
+{
+ "figure": "R2",
+ "arm": "M (loop 3⊗4 + memory layer behind the bus), seed 1",
+ "journal": "project log 2026-10-13, line 11075",
+ "code": "b17455c",
+ "source_dir": "$KNOWBITS_OUT_ROOT/out/p4_M",
+ "files": [
+  "config.json",
+  "diag_ac.json",
+  "gate_closed.json",
+  "name_tokens_diag.json",
+  "result.json",
+  "rows_strip.json",
+  "swap_by_k.json",
+  "swap_diag_g.json"
+ ],
+ "log_csv": {
+  "bytes": 100261,
+  "sha256": "19e196bec7ea90179a9f08fc1a66c4af23bc5ac738afd845e67b8f563a969c5a",
+  "first": "2026-10-12T23:14:58",
+  "last": "2026-10-13T13:30:04"
+ },
+ "converted": "2026-10-21: the run's own json files copied as they are (paths rewritten to $KNOWBITS_OUT_ROOT / $KNOWBITS_DATA_ROOT); not re-run"
+}

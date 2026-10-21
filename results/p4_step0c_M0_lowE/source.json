@@ -1,0 +1,19 @@
+{
+ "figure": "R5",
+ "arm": "M₀ (= step 0b M₀ on the lowE stand: E = 1 / 2 / 3 / 5 added), E = 1 … 300",
+ "journal": "project log 2026-10-17, line 12946",
+ "code": "b3aead4",
+ "source_dir": "$KNOWBITS_OUT_ROOT/out/p4_step0c_M0_lowE",
+ "files": [
+  "config.json",
+  "result.json",
+  "swap_by_k.json"
+ ],
+ "log_csv": {
+  "bytes": 162508,
+  "sha256": "3261dd0bac8b7fd8f3b2c1873e50e4ee688b7e68a71bced0c6b6a3cabd783e13",
+  "first": "2026-10-17T19:26:18",
+  "last": "2026-10-17T19:56:52"
+ },
+ "converted": "2026-10-21: the run's own json files copied as they are (paths rewritten to $KNOWBITS_OUT_ROOT / $KNOWBITS_DATA_ROOT); not re-run"
+}

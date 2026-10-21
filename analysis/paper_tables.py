@@ -16,6 +16,7 @@ from __future__ import annotations
 
 import argparse
 import csv
+import re
 import json
 import os
 import statistics as st
@@ -360,7 +361,55 @@ def r4(root):
 TEX_SUB = [('\\', r'\textbackslash{}'), ('&', r'\&'), ('%', r'\%'), ('#', r'\#'), ('_', r'\_'), ('{', r'\{'), ('}', r'\}'), ('~', r'\~{}'),
            ('^', r'\^{}'), ('±', r'$\pm$'), ('−', r'$-$'), ('≈', r'$\approx$'), ('≥', r'$\geq$'), ('≤', r'$\leq$'), ('×', r'$\times$'),
            ('→', r'$\to$'), ('κ', r'$\kappa$'), ('α', r'$\alpha$'), ('√', r'$\surd$'), ('·', r'$\cdot$'), ('′', r"$'$"), ('‖', r'$\|$'),
-           ('Δ', r'$\Delta$'), ('₁', r'$_1$'), ('₂', r'$_2$'), ('*', r'$^*$')]
+           ('Δ', r'$\Delta$'), ('₁', r'$_1$'), ('₂', r'$_2$'), ('*', r'$^*$'), ('—', '---'), ('–', '--')]
+
+
+# English for the paper's LaTeX tables (--tex-lang en): phrases first (longest first), then single words; a Cyrillic letter left over stops
+# the generation, so a new Russian header cannot slip into the paper untranslated. docs/paper/tables/*.md stay in Russian.
+EN_PHRASES = {
+    'Таб. ': '', 'фаза 3.5 при': 'phase 3.5 at', 'руки': 'arms', 'шаг 4: индекс без оракула': 'step 4: the index without an oracle',
+    'против оракула': 'against the oracle', 'против': 'vs', 'фаза 4a:': 'phase 4a:', 'фаза 4b:': 'phase 4b:', 'фаза 4c:': 'phase 4c:',
+    'шаг 5: накопление 20K новых людей на чекпойнте I-sum s1': 'step 5: accumulating 20K new people on the I-sum s1 checkpoint',
+    '5a — учатся только новые строки; 5b — все строки': '5a — only the new rows learn; 5b — all rows learn', 'шаг 6': 'step 6',
+    'GPU-рез., МБ (+ память)': 'GPU-resident, MiB (+ memory)', 'FLOP/ток. к': 'FLOP/token vs', 'recall худший / средний': 'recall worst / mean',
+    'κ по T = 1/2/3/4(/5)': 'κ at T = 1/2/3/4(/5)', 'подмена адреса: адрес / текст / иное / невал.': 'address swap: address / text / other / invalid',
+    'бит/чел': 'bits/person', 'бит/пар. памяти': 'bits/memory param.', 'recall худший': 'recall worst',
+    'подмена строк полного имени, био / вопр.': 'full-name row swap, bio / question',
+    'масса на строках полного имени (I-sum — доля кандидатов)': 'mass on the full-name rows (I-sum: share of candidates)',
+    'обратные вопросы': 'reverse questions', 'C (оракул, ×3)': 'C (oracle, ×3)', '(адрес по id)': '(address by id)',
+    'I-sum ×3 против C ×3 (правило ревизии)': 'I-sum ×3 vs C ×3 (revision rule)', 'в пределах порога': 'within the threshold',
+    'κ при T = 1': 'κ at T = 1', 'κ при T = 4': 'κ at T = 4', 'κ bio-only': 'κ bio-only',
+    'A-std и M-std (12 × 960), n = 3 (s1–s3), среднее ± sd': 'A-std and M-std (12 × 960), n = 3 (s1–s3), mean ± sd',
+    'PopQA (после починки)': 'PopQA (repaired decoding)', 'ток/с (медиана)': 'tokens/s (median)', 'ток/с': 'tokens/s',
+    'разность M − A': 'difference M − A', 'M − A (порог ревизии)': 'M − A (revision threshold)', 'порог': 'threshold',
+    'Разгрузка (val на одном срезе 4a)': 'Unloading (val on the same 4a slice)', 'разность с A-std': 'difference to A-std',
+    'текст 750M + биографии 242M + вопросы 75M': 'text 750M + biographies 242M + questions 75M', 'тот же поток + память': 'the same stream + memory',
+    'тот же текст 750M без bioS, 4 096 шагов (≈ 1.43 эпохи)': 'the same 750M text without bioS, 4 096 steps (≈ 1.43 epochs)',
+    'текст 1.07B без bioS (свежий)': 'text 1.07B without bioS (fresh)', 'поток': 'stream',
+    'новые: recall худший / средний': 'new: recall worst / mean', 'новые: κ (ворота ≥ 0.8 × κ старых =': 'new: κ (gate ≥ 0.8 × κ of the old =',
+    'новые — 9 омонимов без своих строк: recall худший / средний': 'new — 9 homonyms without own rows: recall worst / mean',
+    'старые: recall худший / средний, база → после': 'old: recall worst / mean, base → after', 'старые: κ / κ QA, база → после': 'old: κ / κ QA, base → after',
+    'изменённых старых строк': 'old rows changed', 'тронуто новыми документами': 'touched by new documents', 'медиана': 'median',
+    'κ-real@64 по корзинам N_fact (среднее по атрибутам), val Википедии': 'κ-real@64 by bucket of N_fact (mean over attributes), Wikipedia val',
+    'ширина ствола (12 слоёв), A-std и M-std на потоке 4a': 'backbone width (12 layers), A-std and M-std on the 4a stream',
+    'подмена по строке, k = 0': 'row swap, k = 0', 'M-std-512 (≈ 38M + строки) против A-std-1536 (≈ 340M), κ по E': 'M-std-512 (≈ 38M + rows) vs A-std-1536 (≈ 340M), κ by E',
+    'κ на отложенных парах при T = 3': 'κ on held-out pairs at T = 3', 'within (рука)': 'within (arm)', 'cross (рука)': 'cross (arm)',
+    'Подмена по строке, n = 3': 'Row swap, n = 3', 'биографии EN, все 6 строк': 'biographies EN, all 6 rows', 'биографии RU, все 6 строк': 'biographies RU, all 6 rows',
+    'биографии EN, полное имя': 'biographies EN, full name', 'биографии RU, полное имя': 'biographies RU, full name',
+    'вопрос EN-людям по-русски, все строки': 'question to EN people in Russian, all rows', 'вопрос RU-людям по-английски, все строки': 'question to RU people in English, all rows',
+}
+EN_WORDS = {'рука': 'arm', 'сид': 'seed', 'мера': 'measure', 'среднее': 'mean', 'разность': 'difference', 'итог': 'verdict', 'да': 'yes', 'нет': 'no',
+            'из': 'of', 'режим': 'mode', 'выше': 'above', 'ниже': 'below', 'при': 'at', 'и': 'and'}
+
+
+def en(c):
+    for a in sorted(EN_PHRASES, key=len, reverse=True):
+        c = c.replace(a, EN_PHRASES[a])
+    for a, b in EN_WORDS.items():
+        c = re.sub(rf'(?<![\w]){a}(?![\w])', b, c)
+    left = re.findall(r'[А-Яа-яЁё]+', c)
+    assert not left, f'untranslated in a paper table: {left} in {c!r}'
+    return c
 
 
 def tex_cell(c):
@@ -398,14 +447,16 @@ def md_tables(md):
     return out
 
 
-def to_tex(name, md, label):
+def to_tex(name, md, label, lang='en'):
     parts = []
     for i, (cap, rows) in enumerate(md_tables(md)):
+        if lang == 'en':
+            cap, rows = en(cap), [[en(c) for c in r] for r in rows]
         n = len(rows[0])
         body = [' & '.join(tex_cell(c) for c in rows[0]) + r' \\ \midrule'] + [' & '.join(tex_cell(c) for c in r) + r' \\' for r in rows[1:]]
-        parts.append('\n'.join([r'\begin{table}[t]', r'\centering\small', r'\caption{' + tex_cell(cap) + '}', r'\label{tab:' + f'{label}{chr(97 + i)}' + '}',
-                                r'\resizebox{\linewidth}{!}{%', r'\begin{tabular}{' + 'l' * n + '}', r'\toprule'] + body
-                               + [r'\bottomrule', r'\end{tabular}}', r'\end{table}']))
+        parts.append('\n'.join([r'\begin{table}[tbp]', r'\centering\small', r'\caption{' + tex_cell(cap) + '}', r'\label{tab:' + f'{label}{chr(97 + i)}' + '}',
+                                r'\begin{adjustbox}{max width=\linewidth}', r'\begin{tabular}{' + 'l' * n + '}', r'\toprule'] + body
+                               + [r'\bottomrule', r'\end{tabular}', r'\end{adjustbox}', r'\end{table}']))
     return f'% generated by analysis/paper_tables.py from results/ -- do not edit ({name})\n' + '\n\n'.join(parts) + '\n'
 
 
@@ -414,6 +465,7 @@ def main(argv=None):
     ap.add_argument('--root', required=True)
     ap.add_argument('--out-dir', default='', help='docs/paper/tables: the markdown tables with their traces')
     ap.add_argument('--layout', choices=('out', 'results'), default='out')
+    ap.add_argument('--tex-lang', choices=('en', 'ru'), default='en', help='the language of the LaTeX table headers (the markdown stays ru)')
     ap.add_argument('--tex-dir', default='', help='also paper/tables/*.tex: the result tables (not the traces) in LaTeX')
     a = ap.parse_args(argv)
     if a.layout == 'results':
@@ -429,10 +481,10 @@ def main(argv=None):
             os.makedirs(a.tex_dir, exist_ok=True)
             if nm == 'R3':                        # the unloading block of R3 is a table of its own in the paper
                 i = md.index('## Разгрузка')
-                open(os.path.join(a.tex_dir, 'R3.tex'), 'w').write(to_tex('R3', md[:i], 'R3'))
-                open(os.path.join(a.tex_dir, 'R3_unloading.tex'), 'w').write(to_tex('R3, unloading', md[i:], 'R3u'))
+                open(os.path.join(a.tex_dir, 'R3.tex'), 'w').write(to_tex('R3', md[:i], 'R3', a.tex_lang))
+                open(os.path.join(a.tex_dir, 'R3_unloading.tex'), 'w').write(to_tex('R3, unloading', md[i:], 'R3u', a.tex_lang))
             else:
-                open(os.path.join(a.tex_dir, f'{nm}.tex'), 'w').write(to_tex(nm, md, nm))
+                open(os.path.join(a.tex_dir, f'{nm}.tex'), 'w').write(to_tex(nm, md, nm, a.tex_lang))
         print(f'{nm} — готово', flush=True)
     return 0
 

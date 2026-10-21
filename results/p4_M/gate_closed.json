@@ -1,0 +1,8 @@
+{
+ "run": "$KNOWBITS_OUT_ROOT/out/p4_M",
+ "n_micro": 1222,
+ "val_open": 3.19472379750784,
+ "val_closed": 3.235566045570686,
+ "rise": 0.040842248062845865,
+ "seconds": 119.5
+}

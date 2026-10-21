@@ -1,0 +1,250 @@
+{
+ "run": "$KNOWBITS_OUT_ROOT/out/p4_M",
+ "people": 500,
+ "by_class": {
+  "10": {
+   "z_in": {
+    "all": {
+     "row": 0.8113370423343272,
+     "text": 0.0006700174271869504,
+     "other": 0.16699160155040013,
+     "invalid": 0.021001338688085677
+    },
+    "by_attr": {
+     "birth_date": {
+      "row": 0.602,
+      "text": 0.0,
+      "other": 0.274,
+      "invalid": 0.124,
+      "n": 500,
+      "same": 0
+     },
+     "birth_city": {
+      "row": 0.8812877263581489,
+      "text": 0.002012072434607646,
+      "other": 0.11670020120724346,
+      "invalid": 0.0,
+      "n": 497,
+      "same": 3
+     },
+     "university": {
+      "row": 0.7349397590361446,
+      "text": 0.002008032128514056,
+      "other": 0.26104417670682734,
+      "invalid": 0.002008032128514056,
+      "n": 498,
+      "same": 2
+     },
+     "major": {
+      "row": 0.75,
+      "text": 0.0,
+      "other": 0.25,
+      "invalid": 0.0,
+      "n": 496,
+      "same": 4
+     },
+     "employer": {
+      "row": 0.934,
+      "text": 0.0,
+      "other": 0.066,
+      "invalid": 0.0,
+      "n": 500,
+      "same": 0
+     },
+     "work_city": {
+      "row": 0.96579476861167,
+      "text": 0.0,
+      "other": 0.03420523138832998,
+      "invalid": 0.0,
+      "n": 497,
+      "same": 3
+     }
+    },
+    "name_rows_per_person": 6.0,
+    "swapped_per_person": 6.0
+   },
+   "z_out": {
+    "all": {
+     "row": 0.2703333333333333,
+     "text": 0.0,
+     "other": 0.6856666666666666,
+     "invalid": 0.044000000000000004
+    },
+    "by_attr": {
+     "birth_date": {
+      "row": 0.06,
+      "text": 0.0,
+      "other": 0.678,
+      "invalid": 0.262,
+      "n": 500,
+      "same": 0
+     },
+     "birth_city": {
+      "row": 0.194,
+      "text": 0.0,
+      "other": 0.806,
+      "invalid": 0.0,
+      "n": 500,
+      "same": 0
+     },
+     "university": {
+      "row": 0.174,
+      "text": 0.0,
+      "other": 0.826,
+      "invalid": 0.0,
+      "n": 500,
+      "same": 0
+     },
+     "major": {
+      "row": 0.21,
+      "text": 0.0,
+      "other": 0.79,
+      "invalid": 0.0,
+      "n": 500,
+      "same": 0
+     },
+     "employer": {
+      "row": 0.394,
+      "text": 0.0,
+      "other": 0.606,
+      "invalid": 0.0,
+      "n": 500,
+      "same": 0
+     },
+     "work_city": {
+      "row": 0.59,
+      "text": 0.0,
+      "other": 0.408,
+      "invalid": 0.002,
+      "n": 500,
+      "same": 0
+     }
+    },
+    "name_rows_per_person": 6.0,
+    "swapped_per_person": 3.534
+   }
+  },
+  "300": {
+   "z_in": {
+    "all": {
+     "row": 1.0,
+     "text": 0.0,
+     "other": 0.0,
+     "invalid": 0.0
+    },
+    "by_attr": {
+     "birth_date": {
+      "row": 1.0,
+      "text": 0.0,
+      "other": 0.0,
+      "invalid": 0.0,
+      "n": 500,
+      "same": 0
+     },
+     "birth_city": {
+      "row": 1.0,
+      "text": 0.0,
+      "other": 0.0,
+      "invalid": 0.0,
+      "n": 496,
+      "same": 4
+     },
+     "university": {
+      "row": 1.0,
+      "text": 0.0,
+      "other": 0.0,
+      "invalid": 0.0,
+      "n": 500,
+      "same": 0
+     },
+     "major": {
+      "row": 1.0,
+      "text": 0.0,
+      "other": 0.0,
+      "invalid": 0.0,
+      "n": 498,
+      "same": 2
+     },
+     "employer": {
+      "row": 1.0,
+      "text": 0.0,
+      "other": 0.0,
+      "invalid": 0.0,
+      "n": 499,
+      "same": 1
+     },
+     "work_city": {
+      "row": 1.0,
+      "text": 0.0,
+      "other": 0.0,
+      "invalid": 0.0,
+      "n": 496,
+      "same": 4
+     }
+    },
+    "name_rows_per_person": 6.0,
+    "swapped_per_person": 6.0
+   },
+   "z_out": {
+    "all": {
+     "row": 0.4020000000000001,
+     "text": 0.0,
+     "other": 0.5650000000000001,
+     "invalid": 0.033
+    },
+    "by_attr": {
+     "birth_date": {
+      "row": 0.264,
+      "text": 0.0,
+      "other": 0.538,
+      "invalid": 0.198,
+      "n": 500,
+      "same": 0
+     },
+     "birth_city": {
+      "row": 0.312,
+      "text": 0.0,
+      "other": 0.688,
+      "invalid": 0.0,
+      "n": 500,
+      "same": 0
+     },
+     "university": {
+      "row": 0.328,
+      "text": 0.0,
+      "other": 0.672,
+      "invalid": 0.0,
+      "n": 500,
+      "same": 0
+     },
+     "major": {
+      "row": 0.326,
+      "text": 0.0,
+      "other": 0.674,
+      "invalid": 0.0,
+      "n": 500,
+      "same": 0
+     },
+     "employer": {
+      "row": 0.51,
+      "text": 0.0,
+      "other": 0.49,
+      "invalid": 0.0,
+      "n": 500,
+      "same": 0
+     },
+     "work_city": {
+      "row": 0.672,
+      "text": 0.0,
+      "other": 0.328,
+      "invalid": 0.0,
+      "n": 500,
+      "same": 0
+     }
+    },
+    "name_rows_per_person": 6.0,
+    "swapped_per_person": 3.534
+   }
+  }
+ }
+}
