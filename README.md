@@ -26,6 +26,8 @@ compares the train loss step by step with the saved `log.csv` of the original ru
 `manifests/run_logs.json`). Criterion: agreement within bf16 noise — relative divergence ≤ 1e-3 at step 300 and at every logged step of
 200–300. Result (`results/repro_check/*.json`): Reproducibility 2026-10-21, commit 459dbbc, clean clone, 300 steps of the same runs: p4_4c_A_512_repro: rel at step 300 2.05e-03, max rel over 200..300 4.36e-03, step 0 0.00e+00 -> NOT OK (tol 0.001); p4_4c_M_512_repro: rel at step 300 3.85e-04, max rel over 200..300 4.29e-03, step 0 0.00e+00 -> NOT OK (tol 0.001) -> NOT OK.
 
+Release reproduces the original run within GPU kernel non-determinism: release vs. original run — max relative divergence 4.36e-3 on steps 200–300; two identical copies of the original commit (086d94b, seed 1) — 7.04e-3. Divergence is ~1e-6 through step ~30–50 and saturates afterwards. (`results/repro_check/p4_4c_A_512.json`; the copies — `results/repro_check/noise_control/`, with `source.json`.)
+
 Sections are added in order: **1. FineWeb-Edu + bioS (phases 4a / 4c)**; **2. bioS(80K) memory arms (phase 3.5, steps 4, 5)**;
 **3. Wikipedia rare facts (phase 4b)**; **4. bioS-RU (step 6)**.
 
@@ -98,12 +100,18 @@ at d = 960, ≈ 31 GB at d = 1536. κ by exposure class E, recall, the row swap,
 
 ### Runs behind Fig. R2 and Fig. R5 (results only)
 
-The figures also use five phase-4a runs whose configurations and stands are not in this repository: the looped arms **A** (3⊗4, no
-memory), **M** (3⊗4 + memory layer) and **G** (3⊗4 + hashed BPE n-grams without admission, the Engram form), one seed each (Fig. R2), and
-step 0 of phase 4a, **A₀** and **M₀** (3⊗4, d = 384) on the low-exposure stand (E = 1 … 300) (Fig. R5; A₀ on this stand was run on
-2026-10-21, `p4_step0c_A0_lowE`; the earlier A₀ of step 0, E = 10 … 300, is `p4_step0b_A0`). `results/p4_A`, `p4_M`, `p4_G`,
-`p4_step0b_A0`, `p4_step0c_M0_lowE`, `p4_step0c_A0_lowE` hold the runs' own json files; `source.json` in each names the run directory,
-the commit of the code, the dates of the first and last log rows and the sha256 of the run's log.
+The figures also use phase-4a runs whose configurations and stands are not in this repository; `results/<run>/` holds each run's own json
+files, and `source.json` in each names the run directory, the commit of the code, the dates of the first and last log rows and the sha256 of
+the run's log. One seed each.
+
+| figure | arm | stand | run (`results/<run>/`) |
+|---|---|---|---|
+| R2 | **A** — loop 3⊗4, no memory | FineWeb-Edu + bioS (mix 4a) | `p4_A` |
+| R2 | **M** — loop 3⊗4 + memory layer | FineWeb-Edu + bioS (mix 4a) | `p4_M` |
+| R2 | **G** — loop 3⊗4 + hashed BPE n-grams without admission (the Engram form) | FineWeb-Edu + bioS (mix 4a) | `p4_G` |
+| R5 | **M₀** — 3⊗4, d = 384, memory layer | lowE: bioS step 0 (E = 10 / 30 / 100 / 300) + E = 1 / 2 / 3 / 5 | `p4_step0c_M0_lowE` |
+| R5 | **A₀** — 3⊗4, d = 384, no memory | lowE (as above) | `p4_step0c_A0_lowE` |
+| — (not in a figure) | A₀ of step 0 | step 0 (E = 10 … 300) | `p4_step0b_A0` |
 
 ### Notes
 

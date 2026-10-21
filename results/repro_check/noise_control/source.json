@@ -1,0 +1,27 @@
+{
+ "check": "noise control of the reproducibility check: two identical copies of A-std-512 from the commit of the original run",
+ "code": "086d94b (the commit the original p4_4c_A_512 ran from, 2026-10-19), config/p4_4c_A_512.py, seed 1",
+ "how": "each copy run from step 0 and stopped once log.csv held step 300 (086d94b has no --stop_after; eval_every = 0, so up to step 300 the run is the original one); compared with analysis/repro_compare.py (tol 1e-3, steps 200..300)",
+ "files": {
+  "c2_vs_c1.json": "copy 2 against copy 1 (the noise of identical copies)",
+  "c1_vs_original.json": "copy 1 against the original log.csv",
+  "c2_vs_original.json": "copy 2 against the original log.csv",
+  "config.json": "the config dump of copy 1 (copy 2 identical)"
+ },
+ "log_csv": {
+  "c1": {
+   "bytes": 4547,
+   "sha256": "acbd78b1f33378a8bdf016c9ee1d4d521e220de3017ebad6ed93752d97b36cf1",
+   "first": "2026-10-21T19:53:20",
+   "last": "2026-10-21T19:58:13"
+  },
+  "c2": {
+   "bytes": 4553,
+   "sha256": "f9ddbc096275a0ec6f5fb2ba06cb25889366932e2672c23444469573ad0276b4",
+   "first": "2026-10-21T19:58:19",
+   "last": "2026-10-21T20:03:12"
+  }
+ },
+ "original_log": "run-logs archive, p4_4c_A_512/log.csv (manifests/run_logs.json)",
+ "date": "2026-10-21"
+}
