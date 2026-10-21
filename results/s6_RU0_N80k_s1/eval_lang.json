@@ -1,0 +1,86 @@
+{
+  "ckpt.pt": {
+    "ckpt": "ckpt.pt",
+    "at_iter": 131070,
+    "facts": {
+      "EN_ru": {
+        "work_city": {
+          "right": 177,
+          "other_lang": 497,
+          "other": 2764,
+          "unparsed": 36,
+          "share_other_lang_of_wrong": 0.1524072370438516
+        },
+        "birth_city": {
+          "right": 109,
+          "other_lang": 160,
+          "other": 3015,
+          "unparsed": 22,
+          "share_other_lang_of_wrong": 0.050393700787401574
+        }
+      },
+      "RU_en": {
+        "work_city": {
+          "right": 112,
+          "other_lang": 1196,
+          "other": 2008,
+          "unparsed": 74,
+          "share_other_lang_of_wrong": 0.3732833957553059
+        },
+        "birth_city": {
+          "right": 95,
+          "other_lang": 422,
+          "other": 2651,
+          "unparsed": 102,
+          "share_other_lang_of_wrong": 0.1373250894890986
+        }
+      }
+    },
+    "swap": {
+      "EN_ru": {
+        "work_city": {
+          "row": 1072,
+          "text": 8,
+          "y_other_lang": 105,
+          "x_other_lang": 0,
+          "other": 797,
+          "same": 18,
+          "share_y_other_lang_of_else": 0.1164079822616408,
+          "share_x_other_lang_of_else": 0.0
+        },
+        "birth_city": {
+          "row": 1042,
+          "text": 4,
+          "y_other_lang": 46,
+          "x_other_lang": 0,
+          "other": 896,
+          "same": 12,
+          "share_y_other_lang_of_else": 0.04883227176220807,
+          "share_x_other_lang_of_else": 0.0
+        }
+      },
+      "RU_en": {
+        "work_city": {
+          "row": 1035,
+          "text": 2,
+          "y_other_lang": 237,
+          "x_other_lang": 1,
+          "other": 706,
+          "same": 19,
+          "share_y_other_lang_of_else": 0.2510593220338983,
+          "share_x_other_lang_of_else": 0.001059322033898305
+        },
+        "birth_city": {
+          "row": 1000,
+          "text": 4,
+          "y_other_lang": 28,
+          "x_other_lang": 0,
+          "other": 959,
+          "same": 9,
+          "share_y_other_lang_of_else": 0.028368794326241134,
+          "share_x_other_lang_of_else": 0.0
+        }
+      }
+    }
+  }
+}

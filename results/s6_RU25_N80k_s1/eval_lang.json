@@ -1,0 +1,86 @@
+{
+  "ckpt.pt": {
+    "ckpt": "ckpt.pt",
+    "at_iter": 131060,
+    "facts": {
+      "EN_ru": {
+        "work_city": {
+          "right": 3265,
+          "other_lang": 0,
+          "other": 163,
+          "unparsed": 38,
+          "share_other_lang_of_wrong": 0.0
+        },
+        "birth_city": {
+          "right": 2893,
+          "other_lang": 6,
+          "other": 385,
+          "unparsed": 26,
+          "share_other_lang_of_wrong": 0.015345268542199489
+        }
+      },
+      "RU_en": {
+        "work_city": {
+          "right": 3138,
+          "other_lang": 0,
+          "other": 202,
+          "unparsed": 26,
+          "share_other_lang_of_wrong": 0.0
+        },
+        "birth_city": {
+          "right": 2886,
+          "other_lang": 1,
+          "other": 397,
+          "unparsed": 26,
+          "share_other_lang_of_wrong": 0.002512562814070352
+        }
+      }
+    },
+    "swap": {
+      "EN_ru": {
+        "work_city": {
+          "row": 1977,
+          "text": 0,
+          "y_other_lang": 0,
+          "x_other_lang": 0,
+          "other": 3,
+          "same": 20,
+          "share_y_other_lang_of_else": 0.0,
+          "share_x_other_lang_of_else": 0.0
+        },
+        "birth_city": {
+          "row": 1953,
+          "text": 0,
+          "y_other_lang": 0,
+          "x_other_lang": 0,
+          "other": 35,
+          "same": 12,
+          "share_y_other_lang_of_else": 0.0,
+          "share_x_other_lang_of_else": 0.0
+        }
+      },
+      "RU_en": {
+        "work_city": {
+          "row": 1980,
+          "text": 0,
+          "y_other_lang": 0,
+          "x_other_lang": 0,
+          "other": 9,
+          "same": 11,
+          "share_y_other_lang_of_else": 0.0,
+          "share_x_other_lang_of_else": 0.0
+        },
+        "birth_city": {
+          "row": 1945,
+          "text": 1,
+          "y_other_lang": 0,
+          "x_other_lang": 0,
+          "other": 37,
+          "same": 17,
+          "share_y_other_lang_of_else": 0.0,
+          "share_x_other_lang_of_else": 0.0
+        }
+      }
+    }
+  }
+}

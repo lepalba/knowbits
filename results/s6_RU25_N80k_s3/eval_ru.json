@@ -1,0 +1,676 @@
+{
+  "ckpt.pt": {
+    "ckpt": "ckpt.pt",
+    "at_iter": 131056,
+    "loop_iters": null,
+    "kappa_within_en": 0.9299999999999999,
+    "kappa_within_en_detail": {
+      "n": 5000,
+      "facts_accuracy": 0.9044,
+      "accuracy": 0.9322,
+      "unparsed_rate": 0.0034
+    },
+    "kappa_within_en_by_attr": {
+      "birth_date": 0.7952853598014888,
+      "work_city": 0.9953837276399307,
+      "birth_city": 0.9927492447129909
+    },
+    "kappa_cross_en_ru": 0.7332000000000001,
+    "kappa_cross_en_ru_detail": {
+      "n": 5000,
+      "facts_accuracy": 0.688,
+      "accuracy": 0.6648,
+      "unparsed_rate": 0.0166
+    },
+    "kappa_cross_en_ru_by_attr": {
+      "birth_date": 0.5062034739454093,
+      "work_city": 0.8465089440276976,
+      "birth_city": 0.8356495468277945
+    },
+    "kappa_cross_ru_en": 0.7456,
+    "kappa_cross_ru_en_detail": {
+      "n": 5000,
+      "facts_accuracy": 0.7238,
+      "accuracy": 0.6682,
+      "unparsed_rate": 0.0312
+    },
+    "kappa_cross_ru_en_by_attr": {
+      "birth_date": 0.4753309265944645,
+      "work_city": 0.922756981580511,
+      "birth_city": 0.8368580060422961
+    },
+    "kappa_within_ru": 0.9239999999999999,
+    "kappa_within_ru_detail": {
+      "n": 5000,
+      "facts_accuracy": 0.8904,
+      "accuracy": 0.917,
+      "unparsed_rate": 0.0032
+    },
+    "kappa_within_ru_by_attr": {
+      "birth_date": 0.8002406738868832,
+      "work_city": 0.9845513963161021,
+      "birth_city": 0.9867069486404834
+    },
+    "kappa_bi_en": 0.9299999999999999,
+    "kappa_bi_en_detail": {
+      "n": 5000,
+      "facts_accuracy": 0.9028,
+      "accuracy": 0.9196,
+      "unparsed_rate": 0.0054
+    },
+    "kappa_bi_en_by_attr": {
+      "birth_date": 0.8117229129662522,
+      "work_city": 0.9913151364764268,
+      "birth_city": 0.9894055326662743
+    },
+    "kappa_bi_ru": 0.9184000000000001,
+    "kappa_bi_ru_detail": {
+      "n": 5000,
+      "facts_accuracy": 0.8818,
+      "accuracy": 0.8976,
+      "unparsed_rate": 0.0038
+    },
+    "kappa_bi_ru_by_attr": {
+      "birth_date": 0.8034339846062759,
+      "work_city": 0.9801488833746899,
+      "birth_city": 0.974102413184226
+    },
+    "kappa_within_en_qa": 0.9956,
+    "kappa_within_en_qa_detail": {
+      "n": 5000,
+      "facts_accuracy": 1.0,
+      "accuracy": 0.9962,
+      "unparsed_rate": 0.0
+    },
+    "kappa_within_en_qa_by_attr": {
+      "birth_date": 0.9904875148632579,
+      "work_city": 0.9987908101571947,
+      "birth_city": 0.9975961538461537
+    },
+    "kappa_cross_en_ru_qa": 0.8612,
+    "kappa_cross_en_ru_qa_detail": {
+      "n": 5000,
+      "facts_accuracy": 0.8408,
+      "accuracy": 0.6666,
+      "unparsed_rate": 0.0104
+    },
+    "kappa_cross_en_ru_qa_by_attr": {
+      "birth_date": 0.840665873959572,
+      "work_city": 0.8730350665054414,
+      "birth_city": 0.8701923076923077
+    },
+    "kappa_cross_ru_en_qa": 0.8592,
+    "kappa_cross_ru_en_qa_detail": {
+      "n": 5000,
+      "facts_accuracy": 0.8626,
+      "accuracy": 0.6788,
+      "unparsed_rate": 0.0252
+    },
+    "kappa_cross_ru_en_qa_by_attr": {
+      "birth_date": 0.7932263814616756,
+      "work_city": 0.9251207729468598,
+      "birth_city": 0.8603251053582179
+    },
+    "kappa_within_ru_qa": 0.9927999999999999,
+    "kappa_within_ru_qa_detail": {
+      "n": 5000,
+      "facts_accuracy": 1.0,
+      "accuracy": 0.995,
+      "unparsed_rate": 0.0
+    },
+    "kappa_within_ru_qa_by_attr": {
+      "birth_date": 0.9833630421865716,
+      "work_city": 0.998792270531401,
+      "birth_city": 0.9963877182420229
+    },
+    "kappa_bi_en_qa": 0.9932000000000001,
+    "kappa_bi_en_qa_detail": {
+      "n": 5000,
+      "facts_accuracy": 0.9994,
+      "accuracy": 0.995,
+      "unparsed_rate": 0.0
+    },
+    "kappa_bi_en_qa_by_attr": {
+      "birth_date": 0.9839802834257547,
+      "work_city": 1.0,
+      "birth_city": 0.9951865222623346
+    },
+    "kappa_bi_ru_qa": 0.9936,
+    "kappa_bi_ru_qa_detail": {
+      "n": 5000,
+      "facts_accuracy": 0.9992,
+      "accuracy": 0.9942,
+      "unparsed_rate": 0.0
+    },
+    "kappa_bi_ru_qa_by_attr": {
+      "birth_date": 0.9876771410967344,
+      "work_city": 0.9976676384839651,
+      "birth_city": 0.9951865222623346
+    },
+    "recall_EN_en": {
+      "n": 15000,
+      "recall": 0.9998666666666667,
+      "recall_mean": 0.9999555555555556,
+      "acc_by_attr": {
+        "birth_date": 1.0,
+        "birth_city": 0.9999333333333333,
+        "university": 0.9998666666666667,
+        "major": 0.9999333333333333,
+        "employer": 1.0,
+        "work_city": 1.0
+      }
+    },
+    "recall_EN_ru": {
+      "n": 15000,
+      "recall": 0.118,
+      "recall_mean": 0.7361333333333334,
+      "acc_by_attr": {
+        "birth_date": 0.118,
+        "birth_city": 0.9782,
+        "university": 0.6112666666666666,
+        "major": 0.9960666666666667,
+        "employer": 0.7134,
+        "work_city": 0.9998666666666667
+      }
+    },
+    "recall_RU_en": {
+      "n": 15000,
+      "recall": 0.6155333333333334,
+      "recall_mean": 0.8926,
+      "acc_by_attr": {
+        "birth_date": 0.9886666666666667,
+        "birth_city": 0.9718666666666667,
+        "university": 0.6155333333333334,
+        "major": 0.9962666666666666,
+        "employer": 0.7836666666666666,
+        "work_city": 0.9996
+      }
+    },
+    "recall_RU_ru": {
+      "n": 15000,
+      "recall": 0.25806666666666667,
+      "recall_mean": 0.8763333333333333,
+      "acc_by_attr": {
+        "birth_date": 0.25806666666666667,
+        "birth_city": 0.9999333333333333,
+        "university": 1.0,
+        "major": 1.0,
+        "employer": 1.0,
+        "work_city": 1.0
+      }
+    },
+    "recall_BI_en": {
+      "n": 10000,
+      "recall": 0.9995,
+      "recall_mean": 0.9998666666666667,
+      "acc_by_attr": {
+        "birth_date": 1.0,
+        "birth_city": 0.9998,
+        "university": 0.9995,
+        "major": 1.0,
+        "employer": 0.9999,
+        "work_city": 1.0
+      }
+    },
+    "recall_BI_ru": {
+      "n": 10000,
+      "recall": 0.2489,
+      "recall_mean": 0.8747666666666666,
+      "acc_by_attr": {
+        "birth_date": 0.2489,
+        "birth_city": 0.9997,
+        "university": 1.0,
+        "major": 1.0,
+        "employer": 1.0,
+        "work_city": 1.0
+      }
+    }
+  },
+  "ckpt.pt_loop1": {
+    "ckpt": "ckpt.pt",
+    "at_iter": 131056,
+    "loop_iters": 1,
+    "kappa_within_en": 0.7048000000000001,
+    "kappa_within_en_detail": {
+      "n": 5000,
+      "facts_accuracy": 0.7482,
+      "accuracy": 0.8328,
+      "unparsed_rate": 0.0092
+    },
+    "kappa_within_en_by_attr": {
+      "birth_date": 0.09429280397022333,
+      "work_city": 0.9965377957299482,
+      "birth_city": 0.9939577039274925
+    },
+    "kappa_cross_en_ru": 0.5775999999999999,
+    "kappa_cross_en_ru_detail": {
+      "n": 5000,
+      "facts_accuracy": 0.6038,
+      "accuracy": 0.6508,
+      "unparsed_rate": 0.02
+    },
+    "kappa_cross_en_ru_by_attr": {
+      "birth_date": 0.016129032258064502,
+      "work_city": 0.8522792844777842,
+      "birth_city": 0.8368580060422961
+    },
+    "kappa_cross_ru_en": 0.5912,
+    "kappa_cross_ru_en_detail": {
+      "n": 5000,
+      "facts_accuracy": 0.625,
+      "accuracy": 0.66,
+      "unparsed_rate": 0.034
+    },
+    "kappa_cross_ru_en_by_attr": {
+      "birth_date": -0.004813477737665495,
+      "work_city": 0.9239453357100416,
+      "birth_city": 0.8513595166163141
+    },
+    "kappa_within_ru": 0.6943999999999999,
+    "kappa_within_ru_detail": {
+      "n": 5000,
+      "facts_accuracy": 0.7242,
+      "accuracy": 0.8214,
+      "unparsed_rate": 0.0078
+    },
+    "kappa_within_ru_by_attr": {
+      "birth_date": 0.1107099879663056,
+      "work_city": 0.9869281045751634,
+      "birth_city": 0.9830815709969789
+    },
+    "kappa_bi_en": 0.69,
+    "kappa_bi_en_detail": {
+      "n": 5000,
+      "facts_accuracy": 0.732,
+      "accuracy": 0.819,
+      "unparsed_rate": 0.012
+    },
+    "kappa_bi_en_by_attr": {
+      "birth_date": 0.09769094138543521,
+      "work_city": 0.9937965260545907,
+      "birth_city": 0.990582695703355
+    },
+    "kappa_bi_ru": 0.6992,
+    "kappa_bi_ru_detail": {
+      "n": 5000,
+      "facts_accuracy": 0.7228,
+      "accuracy": 0.8134,
+      "unparsed_rate": 0.0078
+    },
+    "kappa_bi_ru_by_attr": {
+      "birth_date": 0.1438721136767318,
+      "work_city": 0.9863523573200992,
+      "birth_city": 0.9788110653325486
+    },
+    "kappa_within_en_qa": 0.8652,
+    "kappa_within_en_qa_detail": {
+      "n": 5000,
+      "facts_accuracy": 0.9246,
+      "accuracy": 0.9312,
+      "unparsed_rate": 0.0002
+    },
+    "kappa_within_en_qa_by_attr": {
+      "birth_date": 0.6028537455410226,
+      "work_city": 0.9987908101571947,
+      "birth_city": 0.9975961538461537
+    },
+    "kappa_cross_en_ru_qa": 0.6235999999999999,
+    "kappa_cross_en_ru_qa_detail": {
+      "n": 5000,
+      "facts_accuracy": 0.7046,
+      "accuracy": 0.6494,
+      "unparsed_rate": 0.0106
+    },
+    "kappa_cross_en_ru_qa_by_attr": {
+      "birth_date": 0.11177170035671824,
+      "work_city": 0.8863361547762998,
+      "birth_city": 0.8798076923076923
+    },
+    "kappa_cross_ru_en_qa": 0.6095999999999999,
+    "kappa_cross_ru_en_qa_detail": {
+      "n": 5000,
+      "facts_accuracy": 0.714,
+      "accuracy": 0.6588,
+      "unparsed_rate": 0.0272
+    },
+    "kappa_cross_ru_en_qa_by_attr": {
+      "birth_date": 0.045751633986928164,
+      "work_city": 0.9263285024154588,
+      "birth_city": 0.8651414810355207
+    },
+    "kappa_within_ru_qa": 0.8284,
+    "kappa_within_ru_qa_detail": {
+      "n": 5000,
+      "facts_accuracy": 0.8972,
+      "accuracy": 0.9122,
+      "unparsed_rate": 0.001
+    },
+    "kappa_within_ru_qa_by_attr": {
+      "birth_date": 0.49376114081996425,
+      "work_city": 1.0,
+      "birth_city": 0.9963877182420229
+    },
+    "kappa_bi_en_qa": 0.8575999999999999,
+    "kappa_bi_en_qa_detail": {
+      "n": 5000,
+      "facts_accuracy": 0.9234,
+      "accuracy": 0.9278,
+      "unparsed_rate": 0.0012
+    },
+    "kappa_bi_en_qa_by_attr": {
+      "birth_date": 0.5662353666050524,
+      "work_city": 1.0,
+      "birth_city": 0.9951865222623346
+    },
+    "kappa_bi_ru_qa": 0.8260000000000001,
+    "kappa_bi_ru_qa_detail": {
+      "n": 5000,
+      "facts_accuracy": 0.9054,
+      "accuracy": 0.9114,
+      "unparsed_rate": 0.0004
+    },
+    "kappa_bi_ru_qa_by_attr": {
+      "birth_date": 0.4701170671595811,
+      "work_city": 0.9976676384839651,
+      "birth_city": 0.9963898916967509
+    }
+  },
+  "ckpt.pt_loop2": {
+    "ckpt": "ckpt.pt",
+    "at_iter": 131056,
+    "loop_iters": 2,
+    "kappa_within_en": 0.8859999999999999,
+    "kappa_within_en_detail": {
+      "n": 5000,
+      "facts_accuracy": 0.8556,
+      "accuracy": 0.914,
+      "unparsed_rate": 0.0054
+    },
+    "kappa_within_en_by_attr": {
+      "birth_date": 0.6588089330024813,
+      "work_city": 0.9953837276399307,
+      "birth_city": 0.9927492447129909
+    },
+    "kappa_cross_en_ru": 0.7036,
+    "kappa_cross_en_ru_detail": {
+      "n": 5000,
+      "facts_accuracy": 0.6672,
+      "accuracy": 0.6648,
+      "unparsed_rate": 0.0164
+    },
+    "kappa_cross_en_ru_by_attr": {
+      "birth_date": 0.4007444168734491,
+      "work_city": 0.8522792844777842,
+      "birth_city": 0.8429003021148036
+    },
+    "kappa_cross_ru_en": 0.718,
+    "kappa_cross_ru_en_detail": {
+      "n": 5000,
+      "facts_accuracy": 0.6926,
+      "accuracy": 0.67,
+      "unparsed_rate": 0.0302
+    },
+    "kappa_cross_ru_en_by_attr": {
+      "birth_date": 0.36101083032490977,
+      "work_city": 0.9310754604872251,
+      "birth_city": 0.8598187311178247
+    },
+    "kappa_within_ru": 0.8752,
+    "kappa_within_ru_detail": {
+      "n": 5000,
+      "facts_accuracy": 0.8434,
+      "accuracy": 0.8982,
+      "unparsed_rate": 0.0042
+    },
+    "kappa_within_ru_by_attr": {
+      "birth_date": 0.6558363417569193,
+      "work_city": 0.9845513963161021,
+      "birth_city": 0.9842900302114803
+    },
+    "kappa_bi_en": 0.8876,
+    "kappa_bi_en_detail": {
+      "n": 5000,
+      "facts_accuracy": 0.8606,
+      "accuracy": 0.906,
+      "unparsed_rate": 0.0058
+    },
+    "kappa_bi_en_by_attr": {
+      "birth_date": 0.6802841918294849,
+      "work_city": 0.9950372208436724,
+      "birth_city": 0.9917598587404355
+    },
+    "kappa_bi_ru": 0.8848,
+    "kappa_bi_ru_detail": {
+      "n": 5000,
+      "facts_accuracy": 0.8434,
+      "accuracy": 0.8856,
+      "unparsed_rate": 0.005
+    },
+    "kappa_bi_ru_by_attr": {
+      "birth_date": 0.6956779159265838,
+      "work_city": 0.9875930521091811,
+      "birth_city": 0.9752795762213067
+    },
+    "kappa_within_en_qa": 0.9956,
+    "kappa_within_en_qa_detail": {
+      "n": 5000,
+      "facts_accuracy": 1.0,
+      "accuracy": 0.9964,
+      "unparsed_rate": 0.0
+    },
+    "kappa_within_en_qa_by_attr": {
+      "birth_date": 0.9904875148632579,
+      "work_city": 0.9987908101571947,
+      "birth_city": 0.9975961538461537
+    },
+    "kappa_cross_en_ru_qa": 0.8515999999999999,
+    "kappa_cross_en_ru_qa_detail": {
+      "n": 5000,
+      "facts_accuracy": 0.8372,
+      "accuracy": 0.6682,
+      "unparsed_rate": 0.0108
+    },
+    "kappa_cross_en_ru_qa_by_attr": {
+      "birth_date": 0.8049940546967895,
+      "work_city": 0.8742442563482467,
+      "birth_city": 0.8762019230769231
+    },
+    "kappa_cross_ru_en_qa": 0.8595999999999999,
+    "kappa_cross_ru_en_qa_detail": {
+      "n": 5000,
+      "facts_accuracy": 0.8574,
+      "accuracy": 0.6786,
+      "unparsed_rate": 0.024
+    },
+    "kappa_cross_ru_en_qa_by_attr": {
+      "birth_date": 0.7908496732026145,
+      "work_city": 0.9335748792270531,
+      "birth_city": 0.8555087296809152
+    },
+    "kappa_within_ru_qa": 0.9936,
+    "kappa_within_ru_qa_detail": {
+      "n": 5000,
+      "facts_accuracy": 0.9998,
+      "accuracy": 0.9952,
+      "unparsed_rate": 0.0
+    },
+    "kappa_within_ru_qa_by_attr": {
+      "birth_date": 0.9845513963161021,
+      "work_city": 1.0,
+      "birth_city": 0.9963877182420229
+    },
+    "kappa_bi_en_qa": 0.9924,
+    "kappa_bi_en_qa_detail": {
+      "n": 5000,
+      "facts_accuracy": 0.9992,
+      "accuracy": 0.995,
+      "unparsed_rate": 0.0
+    },
+    "kappa_bi_en_qa_by_attr": {
+      "birth_date": 0.9815157116451017,
+      "work_city": 1.0,
+      "birth_city": 0.9951865222623346
+    },
+    "kappa_bi_ru_qa": 0.9927999999999999,
+    "kappa_bi_ru_qa_detail": {
+      "n": 5000,
+      "facts_accuracy": 0.9994,
+      "accuracy": 0.9942,
+      "unparsed_rate": 0.0
+    },
+    "kappa_bi_ru_qa_by_attr": {
+      "birth_date": 0.9839802834257547,
+      "work_city": 0.9976676384839651,
+      "birth_city": 0.9963898916967509
+    }
+  },
+  "ckpt.pt_loop4": {
+    "ckpt": "ckpt.pt",
+    "at_iter": 131056,
+    "loop_iters": 4,
+    "kappa_within_en": 0.6576,
+    "kappa_within_en_detail": {
+      "n": 5000,
+      "facts_accuracy": 0.7526,
+      "accuracy": 0.7678,
+      "unparsed_rate": 0.1214
+    },
+    "kappa_within_en_by_attr": {
+      "birth_date": -0.011166253101737023,
+      "work_city": 0.9699942296595498,
+      "birth_city": 0.9818731117824773
+    },
+    "kappa_cross_en_ru": 0.704,
+    "kappa_cross_en_ru_detail": {
+      "n": 5000,
+      "facts_accuracy": 0.6694,
+      "accuracy": 0.6474,
+      "unparsed_rate": 0.0206
+    },
+    "kappa_cross_en_ru_by_attr": {
+      "birth_date": 0.4975186104218363,
+      "work_city": 0.8003462204270051,
+      "birth_city": 0.8042296072507553
+    },
+    "kappa_cross_ru_en": 0.5496000000000001,
+    "kappa_cross_ru_en_detail": {
+      "n": 5000,
+      "facts_accuracy": 0.6276,
+      "accuracy": 0.6258,
+      "unparsed_rate": 0.1204
+    },
+    "kappa_cross_ru_en_by_attr": {
+      "birth_date": -0.026474127557160054,
+      "work_city": 0.88116458704694,
+      "birth_city": 0.7909365558912387
+    },
+    "kappa_within_ru": 0.9019999999999999,
+    "kappa_within_ru_detail": {
+      "n": 5000,
+      "facts_accuracy": 0.8732,
+      "accuracy": 0.8946,
+      "unparsed_rate": 0.0064
+    },
+    "kappa_within_ru_by_attr": {
+      "birth_date": 0.770156438026474,
+      "work_city": 0.9774212715389186,
+      "birth_city": 0.957703927492447
+    },
+    "kappa_bi_en": 0.6392,
+    "kappa_bi_en_detail": {
+      "n": 5000,
+      "facts_accuracy": 0.7476,
+      "accuracy": 0.7462,
+      "unparsed_rate": 0.125
+    },
+    "kappa_bi_en_by_attr": {
+      "birth_date": -0.019538188277087087,
+      "work_city": 0.9714640198511166,
+      "birth_city": 0.9788110653325486
+    },
+    "kappa_bi_ru": 0.8888,
+    "kappa_bi_ru_detail": {
+      "n": 5000,
+      "facts_accuracy": 0.8592,
+      "accuracy": 0.875,
+      "unparsed_rate": 0.0076
+    },
+    "kappa_bi_ru_by_attr": {
+      "birth_date": 0.7430432208407343,
+      "work_city": 0.9640198511166254,
+      "birth_city": 0.9623307828134195
+    },
+    "kappa_within_en_qa": 0.6903999999999999,
+    "kappa_within_en_qa_detail": {
+      "n": 5000,
+      "facts_accuracy": 0.8216,
+      "accuracy": 0.8046,
+      "unparsed_rate": 0.1348
+    },
+    "kappa_within_en_qa_by_attr": {
+      "birth_date": 0.10344827586206895,
+      "work_city": 0.9830713422007256,
+      "birth_city": 0.9927884615384615
+    },
+    "kappa_cross_en_ru_qa": 0.8288,
+    "kappa_cross_en_ru_qa_detail": {
+      "n": 5000,
+      "facts_accuracy": 0.8158,
+      "accuracy": 0.6532,
+      "unparsed_rate": 0.0162
+    },
+    "kappa_cross_en_ru_qa_by_attr": {
+      "birth_date": 0.8073721759809751,
+      "work_city": 0.8464328899637243,
+      "birth_city": 0.8329326923076923
+    },
+    "kappa_cross_ru_en_qa": 0.6068,
+    "kappa_cross_ru_en_qa_detail": {
+      "n": 5000,
+      "facts_accuracy": 0.7254,
+      "accuracy": 0.637,
+      "unparsed_rate": 0.1346
+    },
+    "kappa_cross_ru_en_qa_by_attr": {
+      "birth_date": 0.08496732026143783,
+      "work_city": 0.893719806763285,
+      "birth_city": 0.8494882600842866
+    },
+    "kappa_within_ru_qa": 0.9816,
+    "kappa_within_ru_qa_detail": {
+      "n": 5000,
+      "facts_accuracy": 0.995,
+      "accuracy": 0.9866,
+      "unparsed_rate": 0.002
+    },
+    "kappa_within_ru_qa_by_attr": {
+      "birth_date": 0.9572192513368984,
+      "work_city": 0.998792270531401,
+      "birth_city": 0.9891631547260686
+    },
+    "kappa_bi_en_qa": 0.6928000000000001,
+    "kappa_bi_en_qa_detail": {
+      "n": 5000,
+      "facts_accuracy": 0.8294,
+      "accuracy": 0.8122,
+      "unparsed_rate": 0.1264
+    },
+    "kappa_bi_en_qa_by_attr": {
+      "birth_date": 0.08687615526802217,
+      "work_city": 0.9883381924198251,
+      "birth_city": 0.9795427196149218
+    },
+    "kappa_bi_ru_qa": 0.9767999999999999,
+    "kappa_bi_ru_qa_detail": {
+      "n": 5000,
+      "facts_accuracy": 0.992,
+      "accuracy": 0.981,
+      "unparsed_rate": 0.0034
+    },
+    "kappa_bi_ru_qa_by_attr": {
+      "birth_date": 0.9519408502772644,
+      "work_city": 0.9930029154518951,
+      "birth_city": 0.9843561973525872
+    }
+  }
+}

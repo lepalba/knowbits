@@ -1,0 +1,8 @@
+{
+ "_note": "Translations of the generator's value suffixes and of the months (docs/BIOS_RU.md 1.1). Glued suffixes (city, major) are glued to the transliterated stem; word suffixes (university, employer) become the first word: 'Sokkris Institute' -> 'Институт Соккрис'.",
+ "city": {"ton": "тон", "ville": "виль", "burg": "бург", "field": "филд", "port": "порт", "ridge": "ридж", "haven": "хейвен", "stead": "стед"},
+ "major": {"ology": "ология", "onomy": "ономия", "istry": "истика", "ics": "ика", "etics": "етика", "ography": "ография"},
+ "university": {"University": "Университет", "Institute": "Институт", "College": "Колледж", "Academy": "Академия"},
+ "employer": {"Systems": "Системы", "Labs": "Лаборатории", "Group": "Группа", "Works": "Мастерские", "Dynamics": "Динамика", "Industries": "Индустрии", "Technologies": "Технологии"},
+ "months_genitive": ["января", "февраля", "марта", "апреля", "мая", "июня", "июля", "августа", "сентября", "октября", "ноября", "декабря"]
+}

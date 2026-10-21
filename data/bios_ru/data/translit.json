@@ -1,0 +1,10 @@
+{
+ "_note": "Latin -> Cyrillic, greedy longest match on the lower-cased word, then capitalized (docs/BIOS_RU.md 1.1). 'ea' -> 'еа' (not 'и') keeps the map injective over every name and value stem of the bioS world seed 1 (2 663 stems; checked by bios_ru/build_dicts.py).",
+ "table": {
+  "qu": "кв", "ch": "ч", "sh": "ш", "th": "т", "ng": "нг",
+  "ai": "ай", "ea": "еа", "ee": "и", "ia": "иа", "oa": "оа", "ou": "ау", "ei": "ей",
+  "a": "а", "b": "б", "c": "к", "d": "д", "e": "е", "f": "ф", "g": "г", "h": "х", "i": "и", "j": "дж", "k": "к",
+  "l": "л", "m": "м", "n": "н", "o": "о", "p": "п", "r": "р", "s": "с", "t": "т", "u": "у", "v": "в", "w": "у",
+  "y": "й", "z": "з"
+ }
+}
