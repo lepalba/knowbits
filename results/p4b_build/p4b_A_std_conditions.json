@@ -1,0 +1,99 @@
+{
+ "precheck": {
+  "main": "k64",
+  "k64": {
+   "monotone_A": true,
+   "monotone_M": true,
+   "gap_M_minus_A": {
+    "10": 0.2438095238095238,
+    "30": 0.04828218694885367,
+    "100": 0.0033862433862433816,
+    "300": 0.00016931216931215243
+   },
+   "gap_all_ge_0": true,
+   "pass": true
+  },
+  "greedy": {
+   "monotone_A": true,
+   "monotone_M": true,
+   "gap_M_minus_A": {
+    "10": 0.2688333333333334,
+    "30": 0.11283333333333323,
+    "100": 0.011166666666666658,
+    "300": 0.0013333333333332975
+   },
+   "gap_all_ge_0": true,
+   "pass": true
+  },
+  "pass": true
+ },
+ "buckets": {
+  "groups": [
+   [
+    "1"
+   ],
+   [
+    "2-3"
+   ],
+   [
+    "4-10",
+    "11-30",
+    "31-100",
+    ">100"
+   ]
+  ],
+  "test_by_attr": {
+   "p569": {
+    "1": 128267,
+    "2-3": 24685,
+    "4-10+11-30+31-100+>100": 1553
+   },
+   "p19": {
+    "1": 91379,
+    "2-3": 12367,
+    "4-10+11-30+31-100+>100": 2288
+   },
+   "p27": {
+    "1": 64007,
+    "2-3": 21756,
+    "4-10+11-30+31-100+>100": 6841
+   },
+   "p106": {
+    "1": 103226,
+    "2-3": 32419,
+    "4-10+11-30+31-100+>100": 7241
+   }
+  },
+  "thresholds": [
+   2000,
+   2000,
+   1000
+  ],
+  "pass": true
+ },
+ "smoke": {
+  "p4b_smoke_A": {
+   "result": true,
+   "nan": false,
+   "diverged": false,
+   "eval": true,
+   "val_loss": 6.792145387966909
+  },
+  "p4b_smoke_Mal": {
+   "result": true,
+   "nan": false,
+   "diverged": false,
+   "eval": true,
+   "val_loss": 6.786245863744913
+  },
+  "pass": true
+ },
+ "journal": {
+  "expectations_commit": "7a0c0ce",
+  "tables": "$KNOWBITS_DATA_ROOT/phase4b/tables.json",
+  "tables_sha256": "484288b140a796fbc3ade6c05942502a5eeefd70b172b7283c1566b8d0481f2b",
+  "tables_mtime": "2026-10-16 21:33:22",
+  "pass": true
+ },
+ "launch": true
+}

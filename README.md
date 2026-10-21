@@ -5,7 +5,7 @@ This repository holds only the code and the configurations that produce a number
 data that were used (no data), and the result files of every run in the tables (`results/`).
 
 Sections are added in order: **1. FineWeb-Edu + bioS (phases 4a / 4c)**; **2. bioS(80K) memory arms (phase 3.5, steps 4, 5)**;
-3. Wikipedia rare facts (phase 4b); 4. bioS-RU (step 6).
+**3. Wikipedia rare facts (phase 4b)**; 4. bioS-RU (step 6).
 
 ## Environment
 
@@ -21,8 +21,8 @@ All commands run from the repository root. `pytest tests/` — the fast suite; `
 checkpoint, written to `out/<run key>_smoke`; without a GPU the memory table behind the host bus moves to the device store (the two are
 identical by the identity test). `executables/python/train.py` (section 2) takes the same flag: 50 steps of one sequence, val at the start
 and at the end on 4 batches, the bit estimate on 16 people, no checkpoint, on the CPU when there is no GPU. It checks that a command
-runs — not its numbers. `scripts/smoke_section1.sh` and `scripts/smoke_section2.sh` run all commands of their section this way (and,
-given finished runs, the evaluations on scratch copies of them).
+runs — not its numbers. `scripts/smoke_section<k>.sh` runs all commands of section k this way (and, given finished runs, the
+evaluations on scratch copies of them).
 
 ## 1. FineWeb-Edu + bioS: A-std / M-std at d = 512 / 960 / 1536 (tables R3, R6)
 
@@ -151,3 +151,61 @@ calibration, hence its key; its `result.json` is the one with κ by T (the arm-A
 `results/<run key>/` holds `result.json`, the run's `config.json`, `val.csv`, `bits.jsonl`, `latent.csv` (memory arms: the gate and the
 mass by row class at every eval) and the json of every evaluation above. `log.csv` of these runs is not included: no number of R1, R2,
 R4 comes from it.
+
+## 3. Wikipedia rare facts: A-std / M-std-al / M-std-al-wm (phase 4b, table R5)
+
+The stand: ≈ 1B tokens of English Wikipedia articles of people (P31 = Q5 with an en.wikipedia article) in a 16K BPE tokenizer, one epoch,
+context 1024; a held-out 10M-token Wikipedia slice for val. Facts: year of birth (P569), place of birth (P19), citizenship (P27),
+occupation (P106) — **attested** facts only (the value's label or one of its aliases occurs in the entity's own article). Name forms of an
+entity: the Wikidata label (else the article title without its disambiguation), Wikidata aliases, redirect titles. `N_fact(a)` — the
+number of documents in which a form of the entity and the value of a occur within 128 tokens; buckets by `N_fact`: 1 / 2–3 / 4+.
+Attested entities are split in half, stratified by bucket and attribute: QA entities get 3 "question → answer" documents per attribute
+in the stream, test entities appear only through text. The backbone and budget of every arm are A-std of section 1 (12 layers, d = 960).
+
+### Data (no data in the repository; versions, sizes and sha256 — `manifests/phase4b.json`)
+
+    scripts/p4b_fetch.sh        # Wikidata TSV (QLever SPARQL, fetched 2026-10-15), enwiki redirect + page (dump of 2026-10-08),
+                                # HF wikimedia/wikipedia 20231101.en (revision b04c8d1c…)
+    scripts/p4b_build.sh 16     # the stand: scan, bpe, select, tokenize, forms, count, split, index, alias, r3, cand, tables, causal
+
+The Wikidata part was fetched from a live SPARQL endpoint, not from a versioned dump: a fetch today gives a later snapshot. The manifest
+keeps the sha256 of the TSVs that were used, of every intermediate product of the build (`forms.json`, `counts.pkl`, `split.json`, …),
+of the mix (`train.bin`, `val.bin`, `docs.npz`) and of the indexes, so a copy of the inputs can be checked file by file. The admission
+rules of the index (entity keys by mentions ≥ 2, limit 12M rows, the ladder (2, 4) → (2, 8) → (2, 16) → (2, 32) → (3, 32)) and the label
+rule are the code's defaults. `results/p4b_build/` — the stand's tables (`tables.json`: attested facts by attribute, bucket sizes, test /
+QA entities per bucket; `bins.json`: the merged buckets), the index and alias-table summaries, `causal.json`.
+
+### Runs (one command each; the run key is the directory in `results/`)
+
+| table cell | arm | command | run key |
+|---|---|---|---|
+| R5, A-std | no memory | `python executables/python/train_p4.py config/p4b_A_std.py` | `p4b_A_std` |
+| R5, M-std-al | M-std + the alias table: the rows of all unambiguous forms of an entity's full name are read as one row | `… config/p4b_M_std_al.py` | `p4b_M_std_al` |
+| R5, M-std-al-wm | M-std-al, the gradient into the sum of rows masked (1 on entity keys, digits and words outside the top 8 000; else 0.02); W_o, the gate and the backbone get the full gradient | `… config/p4b_M_std_al_wm.py` | `p4b_M_std_al_wm` |
+
+One seed per arm. `config/p4b_M_std.py` is the base of M-std-al (M-std without aliases) and was not run. Before M-std-al the identity of
+the host bus and the card with the 4b keys and the alias table was checked on a small index:
+
+    python bench/p4b_alias_gate.py --build $KNOWBITS_DATA_ROOT/phase4b --out $KNOWBITS_OUT_ROOT/p4b_alias_gate.json   # -> results/p4b_build/
+
+**A recorded error, not in the tables.** Arm M-std-al-w masked the gradient of the whole memory output α·W_o·e instead of the sum of
+rows; val got worse by 0.258 nat and every expectation failed. It is kept in the paper as an implementation error (the reader's gradient —
+W_o, the gate, the backbone through the gate — must not be masked); its config and results are not in this repository. M-std-al-wm is the
+corrected arm.
+
+### Evaluations after a run
+
+    B=$KNOWBITS_DATA_ROOT/phase4b; R=$KNOWBITS_OUT_ROOT/out/<run key>
+    python analysis/p4b_eval.py $R --build $B --records         # κ-real@64 by bucket of N_fact (main) and N_ent, test and QA entities;
+                                                                 # 1 000 queries per (attribute, bucket), 63 distractors by frequency, chance 1/64;
+                                                                 # the row swap (memory arms); records by name form and cloze -> p4b_eval.json
+    python analysis/p4b_eval.py $R --build $B --swap-part qa     # M-std-al: the row swap on the QA entities -> p4b_swap_qa.json
+    # diagnostics of section 5.8, memory arm against A-std:
+    python analysis/p4b_row_stats.py $R --build $B               # (а) rows of the full labels by bucket: Adam updates, norms -> row_stats.json
+    python analysis/p4b_strata.py $KNOWBITS_OUT_ROOT/out/p4b_A_std $R --build $B      # (г) κ-real@64 by strata of the label row -> strata.json
+    python analysis/p4b_causal.py --build $B --strata $R/strata.json                 # (д) N_fact counted causally -> causal.json
+    python analysis/p4b_value_diff.py $KNOWBITS_OUT_ROOT/out/p4b_A_std $R --build $B  # (е) Δ loss by token class -> value_diff.json
+
+val (Wikipedia) and PopQA are in `result.json` (`val_loss`, `popqa.accuracy`), tokens per second — the median of `tokens_per_s` in
+`log.csv`. `analysis/p4b_tables.py` writes the stand's tables before any run; `analysis/p4b_launch_check.py` checked the launch
+conditions of A-std by machine (`results/p4b_build/p4b_A_std_conditions.json`).

@@ -1,0 +1,30 @@
+{
+ "rows": 512,
+ "block": 1024,
+ "window": 128,
+ "bios_positions_compared": 18050,
+ "bios_positions_mismatched": 0,
+ "text": {
+  "positions": 506238,
+  "mean_all": 47.99901429762286,
+  "mean_read": 48.52583765691713,
+  "p90_all": 73.0,
+  "max": 122,
+  "share_read": 0.9891434463631731
+ },
+ "bioS": {
+  "positions": 18050,
+  "mean_all": 3.533684210526316,
+  "mean_read": 3.9511243263333955,
+  "p90_all": 7.0,
+  "max": 17,
+  "share_read": 0.8943490304709141
+ },
+ "activations_by_class": {
+  "name_bios": 0.015607066271826816,
+  "value_bios": 0.07926069641580721,
+  "other_bios": 0.0,
+  "entity_text": 0.22855100582048402,
+  "lower_text": 0.676581231491882
+ }
+}

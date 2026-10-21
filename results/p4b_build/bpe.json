@@ -1,0 +1,7 @@
+{
+ "slice_articles": 65488,
+ "slice_chars": 200004836,
+ "slice_tokens": 50837847,
+ "chars_per_token": 3.934172035255545,
+ "vocab": 16384
+}

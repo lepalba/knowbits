@@ -1,0 +1,351 @@
+{
+ "entities": 363768,
+ "attested": {
+  "p569": {
+   "with_wikidata_fact": 332139,
+   "attested": 309010,
+   "share": 0.930363492393245
+  },
+  "p19": {
+   "with_wikidata_fact": 262887,
+   "attested": 212069,
+   "share": 0.8066926093720876
+  },
+  "p27": {
+   "with_wikidata_fact": 301653,
+   "attested": 185206,
+   "share": 0.6139703566680922
+  },
+  "p106": {
+   "with_wikidata_fact": 344964,
+   "attested": 285770,
+   "share": 0.8284052828700966
+  }
+ },
+ "p569": {
+  "weak": 309010,
+  "strict": 291322,
+  "weak_not_strict_share": 0.05724086599139189
+ },
+ "by_person": {
+  "1": {
+   "n": 223501,
+   "share": 63.7234273071484,
+   "expected": [
+    55,
+    75
+   ],
+   "in_range": true
+  },
+  "2-3": {
+   "n": 101557,
+   "share": 28.95539665161261,
+   "expected": [
+    12,
+    22
+   ],
+   "in_range": false
+  },
+  "4-10": {
+   "n": 21566,
+   "share": 6.148784270790566,
+   "expected": [
+    6,
+    12
+   ],
+   "in_range": true
+  },
+  "11-30": {
+   "n": 2966,
+   "share": 0.8456502896765659,
+   "expected": [
+    2,
+    5
+   ],
+   "in_range": false
+  },
+  "31-100": {
+   "n": 788,
+   "share": 0.22467040737192645,
+   "expected": [
+    0.5,
+    2
+   ],
+   "in_range": false
+  },
+  ">100": {
+   "n": 358,
+   "share": 0.10207107339993614,
+   "expected": [
+    0,
+    0.5
+   ],
+   "in_range": true
+  },
+  "no_attested_fact": 13032
+ },
+ "bucket1_over_80": false,
+ "by_attr": {
+  "p569": {
+   "1": {
+    "all": 256535,
+    "test": 128267
+   },
+   "2-3": {
+    "all": 49370,
+    "test": 24685
+   },
+   "4-10": {
+    "all": 2566,
+    "test": 1283
+   },
+   "11-30": {
+    "all": 260,
+    "test": 130
+   },
+   "31-100": {
+    "all": 153,
+    "test": 77
+   },
+   ">100": {
+    "all": 126,
+    "test": 63
+   }
+  },
+  "p19": {
+   "1": {
+    "all": 182760,
+    "test": 91379
+   },
+   "2-3": {
+    "all": 24735,
+    "test": 12367
+   },
+   "4-10": {
+    "all": 3878,
+    "test": 1940
+   },
+   "11-30": {
+    "all": 515,
+    "test": 258
+   },
+   "31-100": {
+    "all": 123,
+    "test": 62
+   },
+   ">100": {
+    "all": 58,
+    "test": 28
+   }
+  },
+  "p27": {
+   "1": {
+    "all": 128014,
+    "test": 64007
+   },
+   "2-3": {
+    "all": 43514,
+    "test": 21756
+   },
+   "4-10": {
+    "all": 11147,
+    "test": 5572
+   },
+   "11-30": {
+    "all": 1802,
+    "test": 900
+   },
+   "31-100": {
+    "all": 496,
+    "test": 248
+   },
+   ">100": {
+    "all": 233,
+    "test": 121
+   }
+  },
+  "p106": {
+   "1": {
+    "all": 206442,
+    "test": 103226
+   },
+   "2-3": {
+    "all": 64857,
+    "test": 32419
+   },
+   "4-10": {
+    "all": 12438,
+    "test": 6226
+   },
+   "11-30": {
+    "all": 1534,
+    "test": 770
+   },
+   "31-100": {
+    "all": 365,
+    "test": 177
+   },
+   ">100": {
+    "all": 134,
+    "test": 68
+   }
+  }
+ },
+ "merge_over_100": {
+  "p569": true,
+  "p19": true,
+  "p27": true,
+  "p106": true
+ },
+ "short_buckets": {
+  "p569": [
+   "4-10",
+   "11-30",
+   "31-100",
+   ">100"
+  ],
+  "p19": [
+   "4-10",
+   "11-30",
+   "31-100",
+   ">100"
+  ],
+  "p27": [
+   "11-30",
+   "31-100",
+   ">100"
+  ],
+  "p106": [
+   "11-30",
+   "31-100",
+   ">100"
+  ]
+ },
+ "mononyms": {
+  "n": 5357,
+  "by_person_bucket": {
+   "2-3": 1173,
+   "1": 2021,
+   "0": 1183,
+   "4-10": 642,
+   "11-30": 199,
+   ">100": 69,
+   "31-100": 70
+  }
+ },
+ "split": {
+  "attested_entities": 350736,
+  "qa": 175368,
+  "test": 175368,
+  "qa_docs": 1488078,
+  "qa_tokens": 29393942,
+  "tokens_total": 1032989666,
+  "qa_share": 0.028455213994367297,
+  "val_tokens": 10048895
+ },
+ "index": {
+  "n_articles": 1292726,
+  "n_qa_docs": 1488078,
+  "rule": "occurrences",
+  "max_rows": 12000000,
+  "m_ent": 2,
+  "k_ent": null,
+  "k_other": 4,
+  "df_max": 0.02,
+  "rows": 8382481,
+  "tried": [
+   {
+    "m_ent": 2,
+    "k_other": 4,
+    "rows": 8382481,
+    "entity_multi_rows": 4172156,
+    "labels_losing_row": 75002,
+    "by_class": {
+     "names": 215251,
+     "values": 42208,
+     "entity_text": 4607052,
+     "lower": 3517970,
+     "other": 0
+    }
+   }
+  ],
+  "correction": null,
+  "labels_in_articles": 281990,
+  "entity_multi_rows": 4172156,
+  "entity_multi_rows_df1": 779645,
+  "by_class": {
+   "names": 215251,
+   "values": 42208,
+   "entity_text": 4607052,
+   "lower": 3517970,
+   "other": 0
+  },
+  "labels": 363768,
+  "labels_over_3_words": 14242,
+  "labels_with_full_row": 206988,
+  "entity_multi_df1_share": 0.18686861181604905
+ },
+ "label_row_by_person_bucket": {
+  "1": {
+   "with_row": 105520,
+   "without_row": 110033,
+   "no_key": 7948
+  },
+  "2-3": {
+   "with_row": 75108,
+   "without_row": 21667,
+   "no_key": 4782
+  },
+  "4-10": {
+   "with_row": 17370,
+   "without_row": 3107,
+   "no_key": 1089
+  },
+  "11-30": {
+   "with_row": 2362,
+   "without_row": 432,
+   "no_key": 172
+  },
+  "31-100": {
+   "with_row": 603,
+   "without_row": 125,
+   "no_key": 60
+  },
+  ">100": {
+   "with_row": 270,
+   "without_row": 70,
+   "no_key": 18
+  }
+ },
+ "alias": {
+  "entities_with_rows": 183319,
+  "admitted_forms": 215251,
+  "rows_merged": 31932
+ },
+ "mentions": {
+  "unambiguous": 14565886,
+  "through_label": 2420621,
+  "through_alias_share": 0.8338157390494474,
+  "through_hubs": 117792892,
+  "nested_dropped": 25321809,
+  "docs": 1292726
+ },
+ "forms": {
+  "people_export": 2154344,
+  "forms_export": 5078797,
+  "hub_forms": 165203,
+  "stand_entities": 363768,
+  "stand_forms": 872525,
+  "stand_forms_in_hubs": 80597,
+  "redirect_titles": 2181939,
+  "labels_from_title": 9695,
+  "attested": {
+   "p569": 309010,
+   "p19": 212069,
+   "p27": 185206,
+   "p106": 285770
+  },
+  "p569_weak": 309010,
+  "p569_strict": 291322
+ }
+}

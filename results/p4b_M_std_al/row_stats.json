@@ -1,0 +1,75 @@
+{
+ "run": "$KNOWBITS_OUT_ROOT/out/p4b_M_std_al",
+ "init_norm": 0.6196773353931867,
+ "rows_total": 8382481,
+ "test": {
+  "1": {
+   "n": 52561,
+   "updates_mean": 20.42284203116379,
+   "updates_median": 3.0,
+   "updates_le1_share": 0.20511405795171325,
+   "updates_zero_share": 0.0,
+   "norm_mean": 1.1408717632293701,
+   "norm_median": 0.8075762391090393,
+   "near_init_share": 0.6283175738665551,
+   "no_label_row": 59189
+  },
+  "2-3": {
+   "n": 37631,
+   "updates_mean": 8.143870744864607,
+   "updates_median": 3.0,
+   "updates_le1_share": 0.011851930589141932,
+   "updates_zero_share": 2.6573835401663524e-05,
+   "norm_mean": 0.937313437461853,
+   "norm_median": 0.8283178210258484,
+   "near_init_share": 0.7093885360474077,
+   "no_label_row": 13142
+  },
+  "4+": {
+   "n": 10320,
+   "updates_mean": 66.18866279069768,
+   "updates_median": 11.0,
+   "updates_le1_share": 0.0014534883720930232,
+   "updates_zero_share": 0.0,
+   "norm_mean": 1.7532659769058228,
+   "norm_median": 1.2984647750854492,
+   "near_init_share": 0.11104651162790698,
+   "no_label_row": 2525
+  }
+ },
+ "qa": {
+  "1": {
+   "n": 52959,
+   "updates_mean": 29.064370550803453,
+   "updates_median": 12.0,
+   "updates_le1_share": 0.00035876810362733434,
+   "updates_zero_share": 0.0,
+   "norm_mean": 1.5857319831848145,
+   "norm_median": 1.3974597454071045,
+   "near_init_share": 0.03738741290432221,
+   "no_label_row": 58792
+  },
+  "2-3": {
+   "n": 37477,
+   "updates_mean": 17.45892147183606,
+   "updates_median": 14.0,
+   "updates_le1_share": 0.000373562451637004,
+   "updates_zero_share": 0.0,
+   "norm_mean": 1.483754277229309,
+   "norm_median": 1.4364157915115356,
+   "near_init_share": 0.01155375296848734,
+   "no_label_row": 13307
+  },
+  "4+": {
+   "n": 10285,
+   "updates_mean": 75.82596013612056,
+   "updates_median": 21.0,
+   "updates_le1_share": 0.0003889158969372873,
+   "updates_zero_share": 0.0,
+   "norm_mean": 2.202476978302002,
+   "norm_median": 1.7997949123382568,
+   "near_init_share": 0.002333495381623724,
+   "no_label_row": 2548
+  }
+ }
+}

@@ -1,0 +1,68 @@
+{
+ "per_bucket": 256,
+ "by_bucket": {
+  "1": {
+   "articles": 256,
+   "tokens": 122996,
+   "delta_mean_all": -0.0031780500430613756,
+   "value": {
+    "n": 3057,
+    "delta_mean": -0.01385409850627184,
+    "delta_share": 0.10834826529026031
+   },
+   "window": {
+    "n": 33324,
+    "delta_mean": -2.9045913834124804e-05,
+    "delta_share": 0.002476227004081011
+   },
+   "outside": {
+    "n": 86615,
+    "delta_mean": -0.004012787248939276,
+    "delta_share": 0.889175534248352
+   },
+   "value_le_2x_window": true
+  },
+  "2-3": {
+   "articles": 256,
+   "tokens": 153286,
+   "delta_mean_all": -0.0056104776449501514,
+   "value": {
+    "n": 3639,
+    "delta_mean": -0.014697183854877949,
+    "delta_share": 0.06218903884291649
+   },
+   "window": {
+    "n": 46909,
+    "delta_mean": -0.004417365416884422,
+    "delta_share": 0.24094459414482117
+   },
+   "outside": {
+    "n": 102738,
+    "delta_mean": -0.005833385977894068,
+    "delta_share": 0.6968663334846497
+   },
+   "value_le_2x_window": true
+  },
+  "4+": {
+   "articles": 256,
+   "tokens": 216638,
+   "delta_mean_all": -0.006160153541713953,
+   "value": {
+    "n": 4933,
+    "delta_mean": -0.005540649406611919,
+    "delta_share": 0.020480738952755928
+   },
+   "window": {
+    "n": 77776,
+    "delta_mean": -0.004060382489115,
+    "delta_share": 0.23663905262947083
+   },
+   "outside": {
+    "n": 133929,
+    "delta_mean": -0.007402361836284399,
+    "delta_share": 0.7428801655769348
+   },
+   "value_le_2x_window": false
+  }
+ }
+}
