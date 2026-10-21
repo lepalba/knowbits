@@ -19,14 +19,27 @@ NANOGPT_COMMIT = '3adf61e'  # the upstream nanoGPT commit this repo forked from
 TINY = dict(n_layer=2, n_head=2, n_embd=32, block_size=16, vocab_size=64,
             bias=False, dropout=0.0)
 
+# model.py at the fork point, verbatim below an MIT notice (release, owner 21.10: the release has no nanoGPT history to `git show` from)
+FIXTURE = os.path.join(ROOT, 'tests', 'fixtures', f'nanogpt_model_{NANOGPT_COMMIT}.py')
+MARKER = f'# ---- end of the notice; model.py at {NANOGPT_COMMIT} follows verbatim ----\n'
+
+
+def original_source():
+    return open(FIXTURE).read().split(MARKER, 1)[1]
+
+
+def test_the_fixture_is_the_upstream_file():
+    """ where the history exists, the fixture is byte for byte the upstream model.py """
+    r = subprocess.run(['git', 'show', f'{NANOGPT_COMMIT}:model.py'], cwd=ROOT, capture_output=True, text=True)
+    if r.returncode != 0:
+        pytest.skip(f"no nanoGPT history here ({r.stderr.strip()}): the fixture is the reference")
+    assert original_source() == r.stdout
+
+
 def load_original_nanogpt():
     """ model.py as it was at the fork point, exec'd into a throwaway module. """
-    r = subprocess.run(['git', 'show', f'{NANOGPT_COMMIT}:model.py'],
-                       cwd=ROOT, capture_output=True, text=True)
-    if r.returncode != 0:
-        pytest.skip(f"cannot read model.py at {NANOGPT_COMMIT}: {r.stderr.strip()}")
     mod = types.ModuleType('nanogpt_original')
-    exec(compile(r.stdout, 'nanogpt_original/model.py', 'exec'), mod.__dict__)
+    exec(compile(original_source(), 'nanogpt_original/model.py', 'exec'), mod.__dict__)
     return mod
 
 @pytest.mark.parametrize('bias', [False, True])

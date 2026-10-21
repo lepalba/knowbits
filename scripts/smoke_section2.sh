@@ -48,7 +48,8 @@ train() {    # run key [extra args]
   else echo "$c: FAILED (see $O/logs/train_$c.log)"; fail=1; fi
 }
 for c in p35_cal36_N80k_s1 p35_A_N80k_s2 p35_A_N80k_s3 p35_C_N80k_s1 p35_C_N80k_s2 p35_C_N80k_s3 p35_Cp_N80k_s1 p35_Cp_N80k_s2 \
-         p35_Cp_N80k_s3 p35_B_N80k_s1 s4_Isum_N80k_s1 s4_Isum_N80k_s2 s4_Isum_N80k_s3 s4_Iatt_N80k_s1 s4_Iattmax_N80k_s1; do
+         p35_Cp_N80k_s3 p35_B_N80k_s1 s4_Isum_N80k_s1 s4_Isum_N80k_s2 s4_Isum_N80k_s3 s4_Iatt_N80k_s1 s4_Iattmax_N80k_s1 \
+         p35_cal_N20k_s1 p35_cal_N40k_s1 p35_cal36_N40k_s1 rv_R3p_s1_lr1.5e-3 rv_R3p_s2_lr1.5e-3 rv_R3p_s3_lr1.5e-3; do
   train "$c"
 done
 if [ -n "$RUNS" ]; then
@@ -89,6 +90,22 @@ step p35_cal36_N80k_s1_result "$PY" analysis/p35_result.py "$E/p35_cal36_N80k_s1
 for r in p35_C_N80k_s1 p35_Cp_N80k_s1 s4_Isum_N80k_s1; do
   step "${r}_result" "$PY" analysis/p35_result.py "$E/$r" "$E/$r/result.json" --ref $A_RUNS
 done
+# the pre-checks D / D' (arm A s1), the rows at int8 (C s1), the routing by form (I-att s1), aliases (I-sum s1), R3' at 20K
+step p35_cal36_N80k_s1_precheck_d "$PY" eval/precheck_d.py "$E/p35_cal36_N80k_s1" --data "$D" --train-people 64 --steps 5
+step p35_cal36_N80k_s1_precheck_d_v2 "$PY" eval/precheck_d.py "$E/p35_cal36_N80k_s1" --data "$D" --train-people 64 --steps 5 --variant 2
+step p35_cal36_N80k_s1_precheck_dprime "$PY" eval/precheck_dprime.py "$E/p35_cal36_N80k_s1" --data "$D" --taus 0.05
+step p35_C_N80k_s1_quant_rows "$PY" eval/quant_rows.py "$E/p35_C_N80k_s1" --data "$D" --bits 8 --device "$DEV"
+copy s4_Iatt_N80k_s1
+step s4_Iatt_N80k_s1_route_by_form "$PY" eval/route_by_form.py "$E/s4_Iatt_N80k_s1" --data "$D" --persons 16 --device "$DEV"
+step s4_Iatt_N80k_s1_route_cos "$PY" eval/route_cos.py "$E/s4_Iatt_N80k_s1" --data "$D" --persons 16 --device "$DEV"
+step s4_Isum_N80k_s1_aliases "$PY" eval/aliases.py "$E/s4_Isum_N80k_s1" --data "$D" --pairs 16 --persons 2000 --device "$DEV"
+r=rv_R3p_s1_lr1.5e-3
+copy "$r"
+D20="$KNOWBITS_DATA_ROOT/bios/N20000_s1"
+for s in eval_pairs eval_qa; do step "${r}_compose_$s" "$PY" eval/compose.py "$E/$r" --data "$D20" --set "$s" --limit 16 --device "$DEV"; done
+step "${r}_by_passes" "$PY" eval/by_passes.py "$E/$r" --data "$D20" --limit 16 --persons 16 --device "$DEV"
+step "${r}_precheck_dprime" "$PY" eval/precheck_dprime.py "$E/$r" --data "$D20" --taus 0.05
+step "${r}_result" "$PY" analysis/p35_result.py "$E/$r" "$E/$r/result.json"
 # step 5a: the old held-out sets are read from the accumulation stand (README, section 2)
 r=s5a_acc_Isum_N80k_s1
 copy "$r"

@@ -1,0 +1,39 @@
+{
+  "ckpt.pt": {
+    "ckpt": "ckpt.pt",
+    "at_iter": 131056,
+    "typos": {
+      "EN": {
+        "n": 2000,
+        "kinds": {
+          "sub": 721,
+          "del": 696,
+          "swap": 583
+        },
+        "kappa_clean": 0.929,
+        "kappa_r1": 0.21500000000000008,
+        "r3_unique_right_share": 0.954,
+        "kappa_r3": 0.8480000000000001,
+        "kappa_r3_on_unique_right": 0.879454926624738,
+        "kappa_clean_on_unique_right": 0.929769392033543,
+        "kappa_oracle": 0.8759999999999999
+      },
+      "RU": {
+        "n": 2000,
+        "kinds": {
+          "sub": 710,
+          "del": 696,
+          "swap": 594
+        },
+        "kappa_clean": 0.929,
+        "kappa_r1": 0.21599999999999997,
+        "r3_unique_right_share": 0.9285,
+        "kappa_r3": 0.8160000000000001,
+        "kappa_r3_on_unique_right": 0.8632202477113624,
+        "kappa_clean_on_unique_right": 0.9299946149703824,
+        "kappa_oracle": 0.8620000000000001
+      }
+    },
+    "flexion": null
+  }
+}

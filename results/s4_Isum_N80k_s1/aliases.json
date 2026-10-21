@@ -1,0 +1,125 @@
+{
+  "ckpt.pt": {
+    "ckpt": "ckpt.pt",
+    "at_iter": 110761,
+    "pool": 2000,
+    "aliases": {
+      "last": {
+        "unambiguous": 270,
+        "alias": {
+          "n": 1000,
+          "kappa": -0.41200000000000003,
+          "facts": 0.0,
+          "by_type": {
+            "older": -1.0,
+            "same_city": -0.11176470588235299,
+            "same_birth": -0.09779179810725547
+          },
+          "n_cand": 2.703333333333333,
+          "share_full_name": 0.0,
+          "fact_at_name": 0.003
+        },
+        "control_full": {
+          "n": 1000,
+          "kappa": 1.0,
+          "facts": 1.0,
+          "by_type": {
+            "older": 1.0,
+            "same_city": 1.0,
+            "same_birth": 1.0
+          },
+          "n_cand": 12.826666666666666,
+          "share_full_name": 0.15272775823871296,
+          "fact_at_name": 1.0
+        }
+      },
+      "first": {
+        "unambiguous": 13,
+        "alias": {
+          "n": 1000,
+          "kappa": -0.17800000000000005,
+          "facts": 0.0,
+          "by_type": {
+            "older": -0.2163009404388715,
+            "same_city": -0.18497109826589597,
+            "same_birth": -0.13432835820895528
+          },
+          "n_cand": 2.0,
+          "share_full_name": 0.0,
+          "fact_at_name": 0.001
+        },
+        "control_full": {
+          "n": 1000,
+          "kappa": 1.0,
+          "facts": 0.997,
+          "by_type": {
+            "older": 1.0,
+            "same_city": 1.0,
+            "same_birth": 1.0
+          },
+          "n_cand": 12.99,
+          "share_full_name": 0.15357143308967353,
+          "fact_at_name": 0.997
+        }
+      },
+      "initial_last": {
+        "unambiguous": 1753,
+        "alias": {
+          "n": 1000,
+          "kappa": -0.406,
+          "facts": 0.0,
+          "by_type": {
+            "older": -1.0,
+            "same_city": -0.26751592356687903,
+            "same_birth": 0.04597701149425282
+          },
+          "n_cand": 3.95,
+          "share_full_name": 0.0,
+          "fact_at_name": 0.009
+        },
+        "control_full": {
+          "n": 1000,
+          "kappa": 1.0,
+          "facts": 0.998,
+          "by_type": {
+            "older": 1.0,
+            "same_city": 1.0,
+            "same_birth": 1.0
+          },
+          "n_cand": 12.73,
+          "share_full_name": 0.15546035904437303,
+          "fact_at_name": 1.0
+        }
+      }
+    },
+    "homonyms": {
+      "same_last": {
+        "n": 1000,
+        "kappa": 0.966,
+        "facts": 0.887,
+        "by_type": {
+          "older": 0.9367088607594938,
+          "same_city": 0.9639639639639639,
+          "same_birth": 0.9943019943019944
+        },
+        "n_cand": 11.396666666666667,
+        "share_full_name": 0.17360269874334336,
+        "fact_at_name": 1.0
+      },
+      "different_last": {
+        "n": 1000,
+        "kappa": 1.0,
+        "facts": 0.999,
+        "by_type": {
+          "older": 1.0,
+          "same_city": 1.0,
+          "same_birth": 1.0
+        },
+        "n_cand": 12.793333333333333,
+        "share_full_name": 0.15475132732341687,
+        "fact_at_name": 1.0
+      }
+    },
+    "seconds": 71.2
+  }
+}

@@ -1,0 +1,91 @@
+{
+ "stand": "N80000_s1_ru25",
+ "seed": 1,
+ "epochs": 3600,
+ "n_docs": 525967200,
+ "lexicon_words": 9255,
+ "lexicon_tuples": 9280,
+ "keys_counted": 6622285,
+ "codes_admitted": 814595,
+ "rows": 219366,
+ "aliases": 595229,
+ "aliases_by_class": {
+  "name_ru_nom": 217257,
+  "name_ru_obl": 376588,
+  "value_ru": 1384
+ },
+ "aliases_conflicting_dropped": 0,
+ "form": {
+  "entity_words": 9001,
+  "lower_words": 254
+ },
+ "classes": {
+  "name_en": {
+   "keys": 217257,
+   "admitted": 217257,
+   "by_own_df": 141776,
+   "df_zero": 75481,
+   "below_k_min": 75481,
+   "above_df_max": 0,
+   "aliased": 0
+  },
+  "name_ru_nom": {
+   "keys": 217257,
+   "admitted": 217257,
+   "by_own_df": 141774,
+   "df_zero": 75483,
+   "below_k_min": 75483,
+   "above_df_max": 0,
+   "aliased": 217257
+  },
+  "name_ru_obl": {
+   "keys": 376588,
+   "admitted": 376588,
+   "by_own_df": 241668,
+   "df_zero": 134920,
+   "below_k_min": 134920,
+   "above_df_max": 0,
+   "aliased": 376588
+  },
+  "value_en": {
+   "keys": 2013,
+   "admitted": 1943,
+   "by_own_df": 1985,
+   "df_zero": 0,
+   "below_k_min": 0,
+   "above_df_max": 28,
+   "aliased": 0
+  },
+  "value_ru": {
+   "keys": 42038,
+   "admitted": 1384,
+   "by_own_df": 42014,
+   "df_zero": 0,
+   "below_k_min": 0,
+   "above_df_max": 24,
+   "aliased": 1384
+  },
+  "template": {
+   "keys": 1163,
+   "admitted": 166,
+   "by_own_df": 167,
+   "df_zero": 0,
+   "below_k_min": 0,
+   "above_df_max": 996,
+   "aliased": 0
+  },
+  "mixed": {
+   "keys": 5765969,
+   "admitted": 0,
+   "by_own_df": 5765913,
+   "df_zero": 0,
+   "below_k_min": 0,
+   "above_df_max": 56,
+   "aliased": 0
+  }
+ },
+ "seconds": 33.6,
+ "df_max_rule": "language",
+ "n_docs_en": 262988989,
+ "n_docs_ru": 262978211
+}

@@ -56,5 +56,13 @@ for r in s6_RU0_N80k_s1 s6_RU25_N80k_s1; do
   step "${r}_eval_rows" "$PY" data/bios_ru/eval_rows.py "$E/$r" --data "$s" --persons 8 --device "$DEV"
   step "${r}_eval_lang" "$PY" data/bios_ru/eval_lang.py "$E/$r" --data "$s" --n 16 --n-swap 8 --device "$DEV"
   step "${r}_gpu_resident" "$PY" analysis/gpu_resident.py "$E/$r" --device "$DEV"
+  step "${r}_eval_keys" "$PY" data/bios_ru/eval_keys.py "$E/$r" --data "$s" --n 16 --device "$DEV"
+  step "${r}_eval_cos" "$PY" data/bios_ru/eval_cos.py "$E/$r" --data "$s" --n 16 --device "$DEV"
 done
+step s6_RU25_N80k_s1_diag_swap "$PY" data/bios_ru/diag_swap.py "$E/s6_RU25_N80k_s1" --data "${D}_ru25" --n 16 --device "$DEV"
+# the stem-miss table is written next to the script: run it on a copy of the repository and compare with the committed file
+C="$O/stem_copy"; rm -rf "$C"; mkdir -p "$C"; cp -R data eval analysis wordkeys.py textindex.py "$C/" 2>/dev/null
+step stem_table "$PY" "$C/data/bios_ru/stem_table.py" "$D"
+if cmp -s "$C/data/bios_ru/data/stem_table.json" data/bios_ru/data/stem_table.json; then echo "stem_table: identical to the committed file"
+else echo "stem_table: DIFFERS from the committed file"; fail=1; fi
 exit $fail

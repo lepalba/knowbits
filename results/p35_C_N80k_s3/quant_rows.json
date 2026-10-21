@@ -1,0 +1,65 @@
+{
+  "ref@ckpt": {
+    "iter": 110761,
+    "bits": 16,
+    "rel_err": null,
+    "table_bytes": 10240000,
+    "recall": 0.998825,
+    "recall_mean": 0.9997041666666666,
+    "recall_by_attr": {
+      "birth_date": 0.9999,
+      "birth_city": 0.99985,
+      "university": 0.999875,
+      "major": 0.998825,
+      "employer": 0.9998,
+      "work_city": 0.999975
+    },
+    "n_persons": 40000,
+    "bits_per_person": 55.96484909303052,
+    "kappa": 0.9927999999999999,
+    "choice_accuracy": 0.9964,
+    "n_pairs": 5000
+  },
+  "int8@ckpt": {
+    "iter": 110761,
+    "bits": 8,
+    "rel_err": 0.005940049421042204,
+    "table_bytes": 5280000,
+    "recall": 0.9988,
+    "recall_mean": 0.9997041666666666,
+    "recall_by_attr": {
+      "birth_date": 0.9999,
+      "birth_city": 0.99985,
+      "university": 0.999875,
+      "major": 0.9988,
+      "employer": 0.999825,
+      "work_city": 0.999975
+    },
+    "n_persons": 40000,
+    "bits_per_person": 55.96477734655473,
+    "kappa": 0.9927999999999999,
+    "choice_accuracy": 0.9964,
+    "n_pairs": 5000
+  },
+  "int4@ckpt": {
+    "iter": 110761,
+    "bits": 4,
+    "rel_err": 0.10774335265159607,
+    "table_bytes": 2720000,
+    "recall": 0.997575,
+    "recall_mean": 0.9992458333333333,
+    "recall_by_attr": {
+      "birth_date": 0.99935,
+      "birth_city": 0.999625,
+      "university": 0.9997,
+      "major": 0.997575,
+      "employer": 0.99945,
+      "work_city": 0.999775
+    },
+    "n_persons": 40000,
+    "bits_per_person": 55.93306096249735,
+    "kappa": 0.9927999999999999,
+    "choice_accuracy": 0.9964,
+    "n_pairs": 5000
+  }
+}

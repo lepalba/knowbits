@@ -1,0 +1,58 @@
+{
+  "ckpt.pt": {
+    "ckpt": "ckpt.pt",
+    "at_iter": 110761,
+    "n_persons": 2000,
+    "name_rows_per_person": 6.427,
+    "by_attr": {
+      "birth_date": {
+        "form2": "question",
+        "cos_mean": 0.979328201200728,
+        "cos_median": 1.0,
+        "n": 2000,
+        "mass_name_rows_bio": 0.9040878816995364,
+        "mass_name_rows_form2": 0.560327162773523
+      },
+      "birth_city": {
+        "form2": "question",
+        "cos_mean": 0.9965402127044113,
+        "cos_median": 1.0,
+        "n": 2000,
+        "mass_name_rows_bio": 0.9684850902805483,
+        "mass_name_rows_form2": 0.5631029841718264
+      },
+      "university": {
+        "form2": "bio2",
+        "cos_mean": 0.9999852921893505,
+        "cos_median": 1.0,
+        "n": 2000,
+        "mass_name_rows_bio": 0.9911509597255933,
+        "mass_name_rows_form2": 0.9913019278586573
+      },
+      "major": {
+        "form2": "bio2",
+        "cos_mean": 0.9999353083454916,
+        "cos_median": 1.0,
+        "n": 2000,
+        "mass_name_rows_bio": 0.9771675378703888,
+        "mass_name_rows_form2": 0.9780523266869313
+      },
+      "employer": {
+        "form2": "bio2",
+        "cos_mean": 0.9992687877219694,
+        "cos_median": 1.0,
+        "n": 2000,
+        "mass_name_rows_bio": 0.9826372494266575,
+        "mass_name_rows_form2": 0.9847674532272536
+      },
+      "work_city": {
+        "form2": "question",
+        "cos_mean": 0.9929145375793658,
+        "cos_median": 1.0,
+        "n": 2000,
+        "mass_name_rows_bio": 0.7942681592860408,
+        "mass_name_rows_form2": 0.5590571982227266
+      }
+    }
+  }
+}

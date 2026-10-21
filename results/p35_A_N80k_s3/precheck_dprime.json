@@ -1,0 +1,59 @@
+{
+  "run": "p35_A_N80k_s3",
+  "ckpt": "ckpt.pt",
+  "at_iter": 110761,
+  "by_tau": {
+    "0.02": {
+      "by_attr": {
+        "birth_city": {
+          "cos_w_own": 0.7081541578667956,
+          "cos_w_other": 0.00561644116546479,
+          "eff_slots": 10.928146839141846,
+          "jaccard_own": 0.4766920717607191,
+          "jaccard_other": 0.004442775976237153
+        },
+        "work_city": {
+          "cos_w_own": 0.5363468862038535,
+          "cos_w_other": 0.520921436868897,
+          "eff_slots": 16.085126876831055,
+          "jaccard_own": 0.4481044549441142,
+          "jaccard_other": 0.4294982410589723
+        }
+      },
+      "primary": {
+        "cos_w_own": 0.6222505220353245,
+        "cos_w_other": 0.2632689390171809,
+        "eff_slots": 13.50663685798645,
+        "jaccard_own": 0.4623982633524166,
+        "jaccard_other": 0.21697050851760472,
+        "passes": false
+      }
+    },
+    "0.05": {
+      "by_attr": {
+        "birth_city": {
+          "cos_w_own": 0.7576011850427038,
+          "cos_w_other": 0.007649197729191729,
+          "eff_slots": 26.659263610839844,
+          "jaccard_own": 0.4766920717607191,
+          "jaccard_other": 0.004442775976237153
+        },
+        "work_city": {
+          "cos_w_own": 0.5533949472812523,
+          "cos_w_other": 0.5399344232486886,
+          "eff_slots": 28.681113243103027,
+          "jaccard_own": 0.4481044549441142,
+          "jaccard_other": 0.4294982410589723
+        }
+      },
+      "primary": {
+        "cos_w_own": 0.655498066161978,
+        "cos_w_other": 0.27379181048894013,
+        "eff_slots": 27.670188426971436,
+        "jaccard_own": 0.4623982633524166,
+        "jaccard_other": 0.21697050851760472,
+        "passes": false
+      }
+    }
+  }
+}

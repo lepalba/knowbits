@@ -1,8 +1,23 @@
 # knowbits — code behind the paper tables
 
 How much knowledge a language model keeps in its weights, and how much a hashed n-gram memory layer can take over.
-This repository holds only the code and the configurations that produce a number in the paper tables, the manifests of the
-data that were used (no data), and the result files of every run in the tables (`results/`).
+This repository holds the code and the configurations behind every number in the paper (tables, figures, appendices, the text),
+the manifests of the data that were used (no data), and the result files of every run (`results/<run key>/*.json`).
+
+**License.** MIT (`LICENSE`). Parts are derived from nanoGPT (MIT) — `NOTICE`.
+
+**Run logs** are not in git: `log.csv`, `val.csv`, `latent.csv` and `bits.jsonl` of the runs are in the archive
+`knowbits-run-logs.tar.gz` attached to the GitHub release of this repository (sha256 `4e4abce485dd7e053498e3b381aacfac286fba6200cda03af4116c5c13afd254`, 6.3 MB;
+deterministic tar, every file under `run-logs/<run key>/`); `manifests/run_logs.json` — the sha256 of every file inside. Two kinds of
+numbers come from these files: tokens per second (the median of the throughput column of `log.csv`; in the repository as
+`results/<run key>/log_summary.json`, which carries the log's sha256 — `python analysis/log_summary.py <dir with log.csv>`), and in R2 the
+attention mass / candidate share on the full-name rows at attribute reads (`latent.csv`, column `mass_full_attr`, last eval).
+
+**Tables.** `analysis/paper_tables.py` is the only source of Tab. R3, R5, R6, R7; one command rebuilds them from `results/`:
+
+    python analysis/paper_tables.py --root results --layout results --out-dir docs/paper/tables
+
+`tests/test_paper_tables.py` rebuilds them and fails if they differ from the committed `docs/paper/tables/*.md`.
 
 Sections are added in order: **1. FineWeb-Edu + bioS (phases 4a / 4c)**; **2. bioS(80K) memory arms (phase 3.5, steps 4, 5)**;
 **3. Wikipedia rare facts (phase 4b)**; **4. bioS-RU (step 6)**.
@@ -76,7 +91,7 @@ at d = 960, ≈ 31 GB at d = 1536. κ by exposure class E, recall, the row swap,
 
 ### Notes
 
-- Tokens per second in the tables are the median of `tokens_per_s` in a run's `log.csv`.
+- Tokens per second in the tables are the median of `tokens_per_s` in a run's `log.csv` (`log_summary.json`; the log — in the archive).
 - PopQA of the A-std arms in `result.json` was decoded before the repair (answers could start with a new line); M-std arms carry the
   repaired numbers in `popqa_fixed.json`.
 - Paths inside `results/*/config.json` are rewritten to `$KNOWBITS_OUT_ROOT` / `$KNOWBITS_DATA_ROOT`; the numbers are untouched.
@@ -148,9 +163,44 @@ calibration, hence its key; its `result.json` is the one with κ by T (the arm-A
     python eval/accum_groups.py $R --base $B --old-data $D --new-data $ND        # 5b: which rows carry the forgetting (V / N groups)
     python analysis/s5_result.py $R $B $R/result.json
 
-`results/<run key>/` holds `result.json`, the run's `config.json`, `val.csv`, `bits.jsonl`, `latent.csv` (memory arms: the gate and the
-mass by row class at every eval) and the json of every evaluation above. `log.csv` of these runs is not included: no number of R1, R2,
-R4 comes from it.
+`results/<run key>/` holds `result.json`, the run's `config.json` and the json of every evaluation above; `val.csv`, `bits.jsonl` and
+`latent.csv` (memory arms: the gate and the mass by row class at every eval) are in the run-logs archive; `log.csv` of these runs is not
+published (no number of R1, R2, R4 comes from it).
+
+### Calibration recall(N) without memory (Fig. R1)
+
+Arm A (R3′, no memory, one seed) on bioS(N), two editions: E = 1 000 exposures per biography (stopped after 40K — the extraction
+circuit is not learned) and E ≈ 3 610 (the steps of the 20K stand scaled with N); the 20K point of the second edition is R3′ ×3 of the
+phase-3 revision.
+
+    python data/bios/prepare.py --N=20000 --seed=1 --out=$KNOWBITS_DATA_ROOT/bios/N20000_s1
+    python data/bios/compose.py --data $KNOWBITS_DATA_ROOT/bios/N20000_s1 --seed 1 --qa-frac 0.5 --pool 50000000 --tokenize
+    python data/bios/prepare.py --N=40000 --seed=1 --out=$KNOWBITS_DATA_ROOT/bios/N40000_s1
+    python data/bios/compose_bounded.py --data $KNOWBITS_DATA_ROOT/bios/N40000_s1 --seed 1 --qa-frac 0.5 --pool 119446314 --tokenize   # E ≈ 3 610
+        # the E = 1 000 run read the pool of 33 051 000 (= 33 051 per epoch × 1 000): --pool 33051000. The pool generator draws in chunks
+        # whose size depends on what is left, so the tail of the short pool is not a prefix of the long one; the short pool's files no
+        # longer exist and have no hashes. The 80K stand is the one above.
+
+| point | command | run key |
+|---|---|---|
+| E = 1 000, N = 20K / 40K | `python executables/python/train.py config/p35_cal_N20k_s1.py` / `config/p35_cal_N40k_s1.py` | `p35_cal_N20k_s1`, `p35_cal_N40k_s1` |
+| E ≈ 3 610, N = 20K (R3′, seed 1 / 2 / 3) | `… config/rv_R3p_s1_lr1.5e-3.py` (`s2`, `s3`) | `rv_R3p_s1_lr1.5e-3`, `_s2_`, `_s3_` |
+| E ≈ 3 610, N = 40K / 80K | `… config/p35_cal36_N40k_s1.py` / `config/p35_cal36_N80k_s1.py` | `p35_cal36_N40k_s1`, `p35_cal36_N80k_s1` |
+
+Evaluations as above (`eval/compose.py`, `analysis/gpu_resident.py`, `analysis/p35_result.py`; R3′ also `eval/by_passes.py`,
+`eval/diag_step3.py`). The `result.json` of the three R3′ runs was assembled for this repository by `analysis/p35_result.py` from the
+files the runs left (no new evaluation). `manifests/bios_N20000_N40000.json` — sha256 of the 20K and 40K stands.
+
+### Further measurements on these runs (paper text, appendix)
+
+    # the latent-address pre-checks D / D′ (C8): arm A s1–s3 at 80K and R3′ ×3 at 20K ("warm") -> precheck_d.json, precheck_d_v2.json,
+    # precheck_dprime.json
+    python eval/precheck_d.py $R --data $D                  # D v1: W_q by InfoNCE, positives -- random attributes of two biographies
+    python eval/precheck_d.py $R --data $D --variant 2      # D v2: positives and negatives -- the same attribute
+    python eval/precheck_dprime.py $R --data $D             # D′: random W_q and K, softmax over the top 32, τ ∈ {0.02, 0.05}
+    python eval/quant_rows.py $R --data $D                  # C s1–s3: the rows at int8 / int4 without retraining -> quant_rows.json (§6)
+    python eval/route_by_form.py $R --data $D; python eval/route_cos.py $R --data $D   # I-att, I-att-max: routing by form -> route_*.json
+    python eval/aliases.py $R --data $D                     # I-sum s1, step 4′: aliases and homonyms without training -> aliases.json
 
 ## 3. Wikipedia rare facts: A-std / M-std-al / M-std-al-wm (phase 4b, table R5)
 
@@ -207,7 +257,7 @@ corrected arm.
     python analysis/p4b_value_diff.py $KNOWBITS_OUT_ROOT/out/p4b_A_std $R --build $B  # (е) Δ loss by token class -> value_diff.json
 
 val (Wikipedia) and PopQA are in `result.json` (`val_loss`, `popqa.accuracy`), tokens per second — the median of `tokens_per_s` in
-`log.csv`. `analysis/p4b_tables.py` writes the stand's tables before any run; `analysis/p4b_launch_check.py` checked the launch
+`log.csv` (`log_summary.json`; the log — in the archive). `analysis/p4b_tables.py` writes the stand's tables before any run; `analysis/p4b_launch_check.py` checked the launch
 conditions of A-std by machine (`results/p4b_build/p4b_A_std_conditions.json`).
 
 ## 4. bioS-RU: facts across languages, RU-0 / RU-5 / RU-25 (step 6, table R7)
@@ -254,5 +304,16 @@ before the runs; `--df-max-rule language` is not the code's default and must be 
 
 RU-25 seed 1: its row swap is `eval_rows_swap.json` (`eval_rows.py --no-flexion --out-name eval_rows_swap.json`); the first swap of that
 run had a defect (fixed and validated against the step-4 swap of I-sum s1 before any other run) and is not included. `results/<run key>/`
-holds `config.json`, `val.csv`, `bits.jsonl`, `latent.csv` and the json of the evaluations above (`eval_ru.json` carries T = 1, 2, 4 under
-`ckpt.pt_loop<T>`); `log.csv` is not included.
+holds `config.json` and the json of the evaluations above (`eval_ru.json` carries T = 1, 2, 4 under `ckpt.pt_loop<T>`); `val.csv`,
+`bits.jsonl`, `latent.csv` — in the run-logs archive, and `log.csv` for RU-25 s1–s3 (tokens per second: `log_summary.json`).
+
+Key function, shared space and the swap diagnostics (§5.6, appendix D):
+
+    python data/bios_ru/eval_keys.py $R --data $S           # the key ladder: typos (R1 / R3) and flexion -> eval_keys.json
+    python data/bios_ru/eval_cos.py $R --data $S            # the name state in English vs Russian: cos same / other, acc@1 -> eval_cos.json
+    python data/bios_ru/diag_swap.py $R --data $S           # RU-25 s1: the read vector after the swap, rows of every case -> diag_swap.json
+    python data/bios_ru/stem_table.py $D                    # the stem-miss table before the runs -> data/bios_ru/data/stem_table.json
+
+The oracle alias table of step 6 (every Russian form of a name word reads the row of its English form; values by word alignment) is built
+by `data/bios_ru/index_r1.py` into the index file; its summary — aliases by class, conflicting ones dropped, the admission table — is
+`results/stands/N80000_s1_ru<f>/index_r1_s1.json`.
