@@ -5,6 +5,7 @@ key). Run where the runs are: writes <out-dir>/R3.md, R5.md, R6.md, R7.md.
 
     python analysis/paper_tables.py --root $KNOWBITS_OUT_ROOT --out-dir docs/paper/tables
     python analysis/paper_tables.py --root results --layout results --out-dir docs/paper/tables     # the release: results/<run>/*.json
+    python analysis/paper_tables.py --root <release>/results --layout results --tex-dir paper/tables  # the paper: LaTeX, no traces
 
 `--layout results` (release, owner 21.10): a run is `<root>/<run>/` instead of `<root>/out/<run>/`, the traces name `results/<run>/…`, and the
 tokens per second come from `log_summary.json` (analysis/log_summary.py: the median of log.csv, whose sha256 it carries) -- log.csv itself is
@@ -204,18 +205,234 @@ def r7(root):
     return '\n'.join(L) + '\n'
 
 
+# --- Tab. R1 / R2 / R4 (bioS 80K: phase 3.5, step 4, step 5) -------------------------------------------------------------------------
+# On the GPU machine the result of a bioS run is <root>/results/<id>.json (analysis/p35_result.py, s5_result.py), the arm A s1 under the id of
+# the A grid; in the release it is results/<run>/result.json.
+P35_ID = {'p35_cal36_N80k_s1': 'p35_A_N80k_s1'}
+
+
+def bres(root, run):
+    if LAYOUT['dir'] == 'out':
+        p = os.path.join(root, 'results', P35_ID.get(run, run) + '.json')
+        return json.load(open(p)) if os.path.exists(p) else None
+    return jload(root, run)
+
+
+def bres_trace(run):
+    return f"`results/{P35_ID.get(run, run)}.json`" if LAYOUT['dir'] == 'out' else f'`{T()}/{run}/result.json`'
+
+
+def latent_last(root, run):
+    """ the last eval of latent.csv by pass: {pass: {column: value}} -- from latent_summary.json (release) or latent.csv itself """
+    s = jload(root, run, 'latent_summary.json')
+    if s is not None:
+        return {int(k): v for k, v in s['by_pass'].items()}
+    p = os.path.join(root, LAYOUT['dir'], run, 'latent.csv')
+    if not os.path.exists(p):
+        return None
+    rows = list(csv.DictReader(open(p)))
+    last = rows[-1]['iter']
+    return {int(r['pass']): {k: float(v) for k, v in r.items() if k not in ('iter', 'pass', 'timestamp') and v not in ('', None)}
+            for r in rows if r['iter'] == last}
+
+
+def p1(x, nd=1):
+    return '—' if x is None else f'{x * 100:.{nd}f}'
+
+
+R1_ARMS = [('A', ['p35_cal36_N80k_s1', 'p35_A_N80k_s2', 'p35_A_N80k_s3']), ('C', ['p35_C_N80k_s1', 'p35_C_N80k_s2', 'p35_C_N80k_s3']),
+           ('C′', ['p35_Cp_N80k_s1', 'p35_Cp_N80k_s2', 'p35_Cp_N80k_s3']), ('B', ['p35_B_N80k_s1'])]
+
+
+def r1(root):
+    L = ['# Таб. R1 — фаза 3.5 при N* = 80K: руки A / C / C′ / B (R3′, E ≈ 3 610)', '',
+         '| рука | сид | GPU-рез., МБ (+ память) | FLOP/ток. к R3′ | recall худший / средний | κ | κ QA | κ по T = 1/2/3/4(/5) | '
+         'подмена адреса: адрес / текст / иное / невал. | бит/чел | бит/пар. памяти |', '|---|---|---|---|---|---|---|---|---|---|---|']
+    for arm, runs in R1_ARMS:
+        for r in runs:
+            x = bres(root, r)
+            g = x['gpu_resident']
+            mem = f" (+{g['memory_bf16'] / 2 ** 20:.1f})" if g.get('memory_bf16') else ''
+            byT = '/'.join(p1(v) for _, v in sorted((x.get('kappa_by_T') or {}).items(), key=lambda kv: int(kv[0])))
+            sw = (x.get('swap') or {}).get('all')
+            sws = ' / '.join(f'{sw[k] * 100:.2f}' for k in ('addr', 'text', 'other', 'invalid')) if sw else '—'
+            bm = x.get('bits_per_memory_param')
+            L.append(f"| {arm} | s{r[-1]} | {g['gpu_resident'] / 2 ** 20:.1f}{mem} | {x['flops_rel_r3p']:.3f} | {p1(x['recall'])} / {p1(x['recall_mean'])} | "
+                     f"{p1(x['kappa'])} | {p1(x['kappa_qa'])} | {byT or '—'} | {sws} | {x['bits_per_person']:.2f} | {'—' if bm is None else f'{bm:.3f}'} |")
+    L += ['', '| рука | n | recall худший | κ | κ QA |', '|---|---|---|---|---|']
+    for arm, runs in R1_ARMS:
+        xs = [bres(root, r) for r in runs]
+        L.append(f"| {arm} | {len(xs)} | {ms([x['recall'] for x in xs], 100, 1)} | {ms([x['kappa'] for x in xs], 100, 1)} | "
+                 f"{ms([x['kappa_qa'] for x in xs], 100, 1)} |")
+    L += ['', 'GPU-резидентно — веса и активации инференса (bf16, батч 64 × 512), МиБ; память C / C′ — за шиной (адрес известен до forward). '
+          'recall — худший атрибут на bio-only людях при полном бюджете; κ — bio-only пары; подмена адреса — вклад памяти Y в вопрос про X.', '',
+          '**Трассировка:**', '', '| рука | метрика | файл | ключ |', '|---|---|---|---|']
+    for arm, runs in R1_ARMS:
+        for r in runs:
+            L.append(f'| {arm} s{r[-1]} | все столбцы | {bres_trace(r)} | `gpu_resident`, `flops_rel_r3p`, `recall`, `recall_mean`, `kappa`, '
+                     f'`kappa_qa`, `kappa_by_T`, `swap.all`, `bits_per_person`, `bits_per_memory_param` |')
+    return '\n'.join(L) + '\n'
+
+
+R2_IDX = [('I-att', 's4_Iatt_N80k_s1'), ('I-sum', 's4_Isum_N80k_s1'), ('I-att-max', 's4_Iattmax_N80k_s1')]
+R2_ISUM = ['s4_Isum_N80k_s1', 's4_Isum_N80k_s2', 's4_Isum_N80k_s3']
+R2_C = ['p35_C_N80k_s1', 'p35_C_N80k_s2', 'p35_C_N80k_s3']
+
+
+def r2(root):
+    L = ['# Таб. R2 — шаг 4: индекс без оракула (I-sum / I-att / I-att-max) против оракула C, bioS 80K', '',
+         '| рука | recall худший | κ | κ QA | подмена строк полного имени, био / вопр. | масса на строках полного имени (I-sum — доля кандидатов) | '
+         'обратные вопросы |', '|---|---|---|---|---|---|---|']
+    cs = [bres(root, r) for r in R2_C]
+    L.append(f"| C (оракул, ×3) | {min(x['recall'] for x in cs) * 100:.1f}–{max(x['recall'] for x in cs) * 100:.1f} | "
+             f"{st.mean(x['kappa'] for x in cs) * 100:.1f} | {st.mean(x['kappa_qa'] for x in cs) * 100:.1f} | "
+             f"{st.mean(x['swap']['all']['addr'] for x in cs) * 100:.1f} (адрес по id) | — | — |")
+    for nm, r in R2_IDX:
+        x = bres(root, r)
+        sw = (jload(root, r, 'swap_index_row.json') or {}).get('ckpt.pt')
+        rq = (jload(root, r, 'reverse_q.json') or {}).get('ckpt.pt')
+        lat = latent_last(root, r)
+        mass = lat[max(lat)]['mass_full_attr'] if lat else None
+        rev = '—' if rq is None else f"{rq['accuracy'] * 100:.2f} %"
+        L.append(f"| {nm} s1 | {x['recall'] * 100:.2f} | {p1(x['kappa'])} | {p1(x['kappa_qa'])} | "
+                 f"{p1(sw['bio']['all']['row']) if sw else '—'} / {p1(sw['question']['all']['row']) if sw else '—'} | "
+                 f"{'—' if mass is None else f'{mass:.3f}'} | {rev} |")
+    L += ['', '**I-sum ×3 против C ×3 (правило ревизии):**', '', '| мера | I-sum s1 / s2 / s3 | среднее | C s1 / s2 / s3 | среднее | разность | порог | итог |',
+          '|---|---|---|---|---|---|---|---|']
+    I = [bres(root, r) for r in R2_ISUM]
+    meas = [('κ bio-only', lambda x: x['kappa']), ('κ QA', lambda x: x['kappa_qa']), ('recall худший', lambda x: x['recall']),
+            ('κ при T = 1', lambda x: x['kappa_by_T']['1']), ('κ при T = 4', lambda x: x['kappa_by_T']['4'])]
+    for nm, fn in meas:
+        a, b = [fn(x) * 100 for x in I], [fn(x) * 100 for x in cs]
+        t = pooled_threshold(a, b)
+        thr = max(t['threshold'], 1.0)
+        verdict = 'в пределах порога' if abs(t['diff']) <= thr else ('выше' if t['diff'] > 0 else 'ниже')
+        L.append(f"| {nm} | {' / '.join(f'{v:.2f}' for v in a)} | {st.mean(a):.2f} | {' / '.join(f'{v:.2f}' for v in b)} | {st.mean(b):.2f} | "
+                 f"{t['diff']:+.2f} | {thr:.2f} | {verdict} |")
+    L += ['', 'Подмена строк полного имени — доля ответов «по строке» Y в биографии / вопросе про X; масса — доля веса чтения на строках '
+          'полного имени в точках чтения атрибутов, последняя оценка обучения. Порог — max(2·sd_pooled·√(1/3 + 1/3), 1 п.п.).', '',
+          '**Трассировка:**', '', '| рука | метрика | файл | ключ |', '|---|---|---|---|']
+    for r in R2_C + R2_ISUM:
+        L.append(f'| {r} | recall, κ, κ QA, κ по T | {bres_trace(r)} | `recall`, `kappa`, `kappa_qa`, `kappa_by_T`, `swap.all.addr` |')
+    for nm, r in R2_IDX:
+        L.append(f'| {nm} s1 | подмена строк | `{T()}/{r}/swap_index_row.json` | `ckpt.pt.bio|question.all.row` |')
+        L.append(f'| {nm} s1 | обратные | `{T()}/{r}/reverse_q.json` | `ckpt.pt.accuracy` |')
+        lt = f'`{T()}/{r}/latent_summary.json`' if LAYOUT['dir'] == '' else f'`{T()}/{r}/latent.csv`'
+        L.append(f'| {nm} s1 | масса | {lt} | `mass_full_attr`, последняя оценка, последний проход |')
+    return '\n'.join(L) + '\n'
+
+
+def r4(root):
+    a, b = bres(root, 's5a_acc_Isum_N80k_s1'), bres(root, 's5b_acc_Isum_N80k_s1')
+    ga, gb = jload(root, 's5a_acc_Isum_N80k_s1', 'accum_groups.json'), jload(root, 's5b_acc_Isum_N80k_s1', 'accum_groups.json')
+    gate = 0.8 * a['old']['kappa_base']
+    def rr(x, k1, k2):
+        return f'{x[k1] * 100:.2f} / {x[k2] * 100:.2f}'
+    def old(x):
+        o = x['old']
+        return (f"{rr(o, 'recall_base', 'recall_mean_base')} → {rr(o, 'recall_acc', 'recall_mean_acc')}",
+                f"{o['kappa_base'] * 100:.2f} / {o['kappa_qa_base'] * 100:.2f} → {o['kappa_acc'] * 100:.2f} / {o['kappa_qa_acc'] * 100:.2f}")
+    oa, ob = old(a), old(b)
+    def ch(x):
+        w = x['weights']
+        return f"{w['old_rows_changed']:,} из {w['old_rows']:,} (тронуто новыми документами {w['old_rows_touched']:,}; медиана ‖Δv‖/‖v‖ " \
+               f"{w['old_rows_changed_rel_norm_median']:.2f})".replace(',', ' ')
+    L = ['# Таб. R4 — шаг 5: накопление 20K новых людей на чекпойнте I-sum s1 (5a — учатся только новые строки; 5b — все строки)', '',
+         '| мера | 5a | 5b |', '|---|---|---|',
+         f"| новые: recall худший / средний | {rr(a['new'], 'recall', 'recall_mean')} | {rr(b['new'], 'recall', 'recall_mean')} |",
+         f"| новые: κ (ворота ≥ 0.8 × κ старых = {gate * 100:.1f}) | {a['new']['kappa'] * 100:.2f} ({'да' if a['new']['kappa'] >= gate else 'нет'}) | "
+         f"{b['new']['kappa'] * 100:.2f} ({'да' if b['new']['kappa'] >= gate else 'нет'}) |",
+         f"| новые — 9 омонимов без своих строк: recall худший / средний | {rr(ga['new']['homonym']['in'], 'recall', 'recall_mean')} | "
+         f"{rr(gb['new']['homonym']['in'], 'recall', 'recall_mean')} |",
+         f'| старые: recall худший / средний, база → после | {oa[0]} | {ob[0]} |',
+         f'| старые: κ / κ QA, база → после | {oa[1]} | {ob[1]} |',
+         f'| изменённых старых строк | {ch(a)} | {ch(b)} |', '',
+         'Ствол заморожен в обоих вариантах; поток — только биографии новых людей, 3 600 экспозиций.', '',
+         '**Трассировка:**', '', '| вариант | метрика | файл | ключ |', '|---|---|---|---|']
+    for v in ('5a', '5b'):
+        r = f's{v}_acc_Isum_N80k_s1'
+        L.append(f'| {v} | новые, старые, строки | {bres_trace(r)} | `new.recall`, `new.recall_mean`, `new.kappa`, `old.*`, `weights.*` |')
+        L.append(f'| {v} | омонимы | `{T()}/{r}/accum_groups.json` | `new.homonym.in.recall`, `recall_mean` |')
+    return '\n'.join(L) + '\n'
+
+
+# --- LaTeX: every result table of the markdown (not the traces), the same cells ----------------------------------------------------------
+TEX_SUB = [('\\', r'\textbackslash{}'), ('&', r'\&'), ('%', r'\%'), ('#', r'\#'), ('_', r'\_'), ('{', r'\{'), ('}', r'\}'), ('~', r'\~{}'),
+           ('^', r'\^{}'), ('±', r'$\pm$'), ('−', r'$-$'), ('≈', r'$\approx$'), ('≥', r'$\geq$'), ('≤', r'$\leq$'), ('×', r'$\times$'),
+           ('→', r'$\to$'), ('κ', r'$\kappa$'), ('α', r'$\alpha$'), ('√', r'$\surd$'), ('·', r'$\cdot$'), ('′', r"$'$"), ('‖', r'$\|$'),
+           ('Δ', r'$\Delta$'), ('₁', r'$_1$'), ('₂', r'$_2$'), ('*', r'$^*$')]
+
+
+def tex_cell(c):
+    c = c.strip()
+    c = c.replace('**', '')
+    for a, b in TEX_SUB:
+        c = c.replace(a, b)
+    c = c.replace('`', '')
+    return c
+
+
+def md_tables(md):
+    """ [(caption, rows)] -- every markdown table but the traces; the caption is the heading / bold line above it """
+    out, cap, rows, trace = [], '', None, False
+    for l in md.split('\n'):
+        if l.startswith('|'):
+            if rows is None:
+                rows = []
+            if not l.startswith('|---'):
+                rows.append([c for c in l.strip()[1:-1].split(' | ')])
+            continue
+        if rows is not None:
+            if not trace:
+                out.append((cap, rows))
+            rows = None
+        t = l.strip()
+        if t.startswith('#'):
+            cap = t.lstrip('#').strip(); trace = False
+        elif t.startswith('**') and t:
+            trace = 'Трассировка' in t
+            if not trace:
+                cap = t.strip('*').rstrip(':').strip()
+    if rows is not None and not trace:
+        out.append((cap, rows))
+    return out
+
+
+def to_tex(name, md, label):
+    parts = []
+    for i, (cap, rows) in enumerate(md_tables(md)):
+        n = len(rows[0])
+        body = [' & '.join(tex_cell(c) for c in rows[0]) + r' \\ \midrule'] + [' & '.join(tex_cell(c) for c in r) + r' \\' for r in rows[1:]]
+        parts.append('\n'.join([r'\begin{table}[t]', r'\centering\small', r'\caption{' + tex_cell(cap) + '}', r'\label{tab:' + f'{label}{chr(97 + i)}' + '}',
+                                r'\resizebox{\linewidth}{!}{%', r'\begin{tabular}{' + 'l' * n + '}', r'\toprule'] + body
+                               + [r'\bottomrule', r'\end{tabular}}', r'\end{table}']))
+    return f'% generated by analysis/paper_tables.py from results/ -- do not edit ({name})\n' + '\n\n'.join(parts) + '\n'
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument('--root', required=True)
-    ap.add_argument('--out-dir', required=True)
+    ap.add_argument('--out-dir', default='', help='docs/paper/tables: the markdown tables with their traces')
     ap.add_argument('--layout', choices=('out', 'results'), default='out')
+    ap.add_argument('--tex-dir', default='', help='also paper/tables/*.tex: the result tables (not the traces) in LaTeX')
     a = ap.parse_args(argv)
     if a.layout == 'results':
         LAYOUT.update(dir='', trace='results')
         TPS.update(file='log_summary.json', key='`tokens_per_s_median` (медиана `tokens_per_s` в log.csv архива)')
-    os.makedirs(a.out_dir, exist_ok=True)
-    for nm, fn in (('R3', r3), ('R5', r5), ('R6', r6), ('R7', r7)):
-        open(os.path.join(a.out_dir, f'{nm}.md'), 'w').write(fn(a.root))
+    if a.out_dir:
+        os.makedirs(a.out_dir, exist_ok=True)
+    for nm, fn in (('R1', r1), ('R2', r2), ('R3', r3), ('R4', r4), ('R5', r5), ('R6', r6), ('R7', r7)):
+        md = fn(a.root)
+        if a.out_dir:
+            open(os.path.join(a.out_dir, f'{nm}.md'), 'w').write(md)
+        if a.tex_dir:
+            os.makedirs(a.tex_dir, exist_ok=True)
+            if nm == 'R3':                        # the unloading block of R3 is a table of its own in the paper
+                i = md.index('## Разгрузка')
+                open(os.path.join(a.tex_dir, 'R3.tex'), 'w').write(to_tex('R3', md[:i], 'R3'))
+                open(os.path.join(a.tex_dir, 'R3_unloading.tex'), 'w').write(to_tex('R3, unloading', md[i:], 'R3u'))
+            else:
+                open(os.path.join(a.tex_dir, f'{nm}.tex'), 'w').write(to_tex(nm, md, nm))
         print(f'{nm} — готово', flush=True)
     return 0
 

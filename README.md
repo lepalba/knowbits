@@ -11,9 +11,10 @@ the manifests of the data that were used (no data), and the result files of ever
 deterministic tar, every file under `run-logs/<run key>/`); `manifests/run_logs.json` — the sha256 of every file inside. Two kinds of
 numbers come from these files: tokens per second (the median of the throughput column of `log.csv`; in the repository as
 `results/<run key>/log_summary.json`, which carries the log's sha256 — `python analysis/log_summary.py <dir with log.csv>`), and in R2 the
-attention mass / candidate share on the full-name rows at attribute reads (`latent.csv`, column `mass_full_attr`, last eval).
+attention mass / candidate share on the full-name rows at attribute reads (`latent.csv`, column `mass_full_attr`, last eval; in the
+repository as `latent_summary.json` with the file's sha256).
 
-**Tables.** `analysis/paper_tables.py` is the only source of Tab. R3, R5, R6, R7; one command rebuilds them from `results/`:
+**Tables.** `analysis/paper_tables.py` is the only source of Tab. R1–R7; one command rebuilds them from `results/`:
 
     python analysis/paper_tables.py --root results --layout results --out-dir docs/paper/tables
 

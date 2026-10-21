@@ -1,5 +1,5 @@
 """
-analysis/paper_tables.py is the single source of Tab. R3 / R5 / R6 / R7 (release, owner 21.10): rebuilt from results/ (one directory per run,
+analysis/paper_tables.py is the single source of Tab. R1–R7 (release, owner 21.10): rebuilt from results/ (one directory per run,
 json only) they must equal the committed docs/paper/tables byte for byte -- a table edited by hand, or a result file that drifted, fails here.
 Where there is no results/ (the working repository: the runs live on the GPU machine) the comparison is skipped. log_summary (the tokens
 per second without log.csv) is checked on a tiny log.
@@ -24,7 +24,7 @@ def test_tables_rebuild_from_results(tmp_path):
         assert paper_tables.main(['--root', RESULTS, '--layout', 'results', '--out-dir', str(tmp_path)]) == 0
     finally:
         paper_tables.LAYOUT.update(saved[0]); paper_tables.TPS.update(saved[1])
-    for t in ('R3', 'R5', 'R6', 'R7'):
+    for t in ('R1', 'R2', 'R3', 'R4', 'R5', 'R6', 'R7'):
         assert (tmp_path / f'{t}.md').read_text() == open(os.path.join(TABLES, f'{t}.md')).read(), f'{t}.md differs from results/'
 
 

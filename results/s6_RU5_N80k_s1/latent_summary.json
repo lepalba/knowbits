@@ -1,0 +1,24 @@
+{
+ "latent_csv": {
+  "bytes": 69771,
+  "sha256": "e941fed56b21c5af4b84d1cb527086169d228cfc871239b7223811a0444d22fa",
+  "rows": 264
+ },
+ "last_iter": 131075,
+ "by_pass": {
+  "1": {
+   "slots_used": 0.0024706552706552708,
+   "slot_entropy": 6.00202011267444,
+   "slot_entropy_norm": 0.48802712765982215,
+   "alpha_name": 0.1585610667344201,
+   "alpha_attr": 0.30774212878895923,
+   "alpha_other": 0.16663649771162106,
+   "contrib_name": 0.28203545191088986,
+   "contrib_attr": 0.9455941790818341,
+   "contrib_other": 0.43724588767671135,
+   "ncand_attr": 11.22048611111111,
+   "mass_full_attr": 0.7463268047819535,
+   "mass_value_attr": 0.21496682608914044
+  }
+ }
+}
