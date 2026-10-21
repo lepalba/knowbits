@@ -100,9 +100,10 @@ at d = 960, ≈ 31 GB at d = 1536. κ by exposure class E, recall, the row swap,
 
 The figures also use five phase-4a runs whose configurations and stands are not in this repository: the looped arms **A** (3⊗4, no
 memory), **M** (3⊗4 + memory layer) and **G** (3⊗4 + hashed BPE n-grams without admission, the Engram form), one seed each (Fig. R2), and
-step 0 of phase 4a, **A₀** (3⊗4, d = 384, E = 10 … 300) and **M₀** on the low-exposure stand (E = 1 … 300) (Fig. R5). `results/p4_A`,
-`p4_M`, `p4_G`, `p4_step0b_A0`, `p4_step0c_M0_lowE` hold the runs' own json files, not re-run; `source.json` in each names the run
-directory, the commit of the code, the dates of the first and last log rows and the sha256 of the run's log. A₀ was not run at E = 1, 3, 5.
+step 0 of phase 4a, **A₀** and **M₀** (3⊗4, d = 384) on the low-exposure stand (E = 1 … 300) (Fig. R5; A₀ on this stand was run on
+2026-10-21, `p4_step0c_A0_lowE`; the earlier A₀ of step 0, E = 10 … 300, is `p4_step0b_A0`). `results/p4_A`, `p4_M`, `p4_G`,
+`p4_step0b_A0`, `p4_step0c_M0_lowE`, `p4_step0c_A0_lowE` hold the runs' own json files; `source.json` in each names the run directory,
+the commit of the code, the dates of the first and last log rows and the sha256 of the run's log.
 
 ### Notes
 
