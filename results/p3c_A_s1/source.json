@@ -1,0 +1,20 @@
+{
+ "table": "C1 (appendix C: the loop against dense backbones at equal parameters, bioS 20K)",
+ "arm": "R1 = dense_L6, d 128 (the revision's reference)",
+ "journal": "project log, revision 29.09 (results 2026-10-01 09:52)",
+ "code": "8d9df19",
+ "source_dir": "$KNOWBITS_OUT_ROOT/out/p3c_A_s1",
+ "files": [
+  "result.json",
+  "config.json",
+  "compose.json"
+ ],
+ "log_csv": {
+  "bytes": 460561,
+  "sha256": "943b6e5db0d88d55ddd76eabb43e11acd89cf81d7b1c9c1b22d07004ee83591e",
+  "first": "2026-09-18T14:43:50",
+  "last": "2026-09-18T15:29:55"
+ },
+ "bits_jsonl_sha256": "f09922ae70e8d18a6c01858a1a7a9b7cbb7e73a1980366380e13daff9be693d8",
+ "converted": "2026-10-28: result.json assembled by analysis/p35_result.py from the run directory (as for R3′); config.json, compose.json as they are (paths rewritten); not re-run"
+}

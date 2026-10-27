@@ -74,14 +74,12 @@ def r3(root):
         L.append(f"| {a} | " + ' | '.join(ms([x['by_class'][e]['kappa'] for x in rs]) for e in ES)
                  + f" | {ms([x['val_loss'] for x in rs], 1, 4)} | {ms(pq) if any(p is not None for p in pq) else '—'} | "
                  f"{ms([tps(root, r) for r in arms[a]], 1, 0)} |")
-    L += ['', '| разность M − A | κ, E = 10 | 30 | 100 | 300 | val |', '|---|---|---|---|---|---|']
-    cells = []
+    L += ['', '| мера | разность M − A | порог (n = 3) |', '|---|---|---|']
     for e in ES:
         t = pooled_threshold([x['by_class'][e]['kappa'] * 100 for x in R['M-std']], [x['by_class'][e]['kappa'] * 100 for x in R['A-std']])
-        thr = max(t['threshold'], 1.0)
-        cells.append(f"{t['diff']:+.2f} (порог {thr:.2f})")
+        L.append(f"| κ, E = {e} | {t['diff']:+.2f} | {max(t['threshold'], 1.0):.2f} |")
     t = pooled_threshold([x['val_loss'] for x in R['M-std']], [x['val_loss'] for x in R['A-std']])
-    L.append('| M − A (порог ревизии) | ' + ' | '.join(cells) + f" | {t['diff']:+.4f} (порог {t['threshold']:.4f}) |")
+    L.append(f"| val | {t['diff']:+.4f} | {t['threshold']:.4f} |")
     L += ['', '## Разгрузка (val на одном срезе 4a)', '', '| рука | поток | val | разность с A-std |', '|---|---|---|---|']
     base = st.mean([x['val_loss'] for x in R['A-std']])
     unl = [('A-std (s1–s3)', 'текст 750M + биографии 242M + вопросы 75M', base),
@@ -102,6 +100,95 @@ def r3(root):
             L.append(f'| {a} | κ(E), val | `{T()}/{r}/result.json` | `by_class[E].kappa`, `val_loss` |')
             L.append(f'| {a} | PopQA | `{T()}/{r}/popqa_fixed.json` | `accuracy` |')
             L.append(f"| {a} | ток/с | `{T()}/{r}/{TPS['file']}` | {TPS['key']} |")
+    return '\n'.join(L) + '\n'
+
+
+def c1_4a(root):
+    """ (paper/unused since 28.10) the looped backbone out of the main text -- the arms of phase 4a on the loop 3⊗4 (d = 1856, one seed each)
+    next to the standard 12 × 960 (n = 3) at about the same number of parameters """
+    rows = [('A', 'петля 3⊗4, d = 1856', ['p4_A']), ('M', 'петля 3⊗4, d = 1856', ['p4_M']), ('G', 'петля 3⊗4, d = 1856', ['p4_G']),
+            ('A-std', '12 × 960', ['p4_A_std', 'p4_A_std_s2', 'p4_A_std_s3']), ('M-std', '12 × 960', ['p4_M_std', 'p4_M_std_s2', 'p4_M_std_s3'])]
+    L = ['# Таб. C1_4a — фаза 4a: петлевой ствол против стандартного при равных параметрах', '',
+         '| рука | ствол | параметры, M | κ, E = 10 | 30 | 100 | 300 | val | ток/с |', '|---|---|---|---|---|---|---|---|---|']
+    for nm, bb, runs in rows:
+        rs = [jload(root, r) for r in runs]
+        cs = [jload(root, r, 'config.json') for r in runs]
+        L.append(f'| {nm} | {bb} | {cs[0]["params"] / 1e6:.1f} | ' + ' | '.join(ms([x['by_class'][e]['kappa'] for x in rs]) for e in ES)
+                 + f" | {ms([x['val_loss'] for x in rs], 1, 4)} | {ms([tps(root, r) for r in runs], 1, 0)} |")
+    L += ['', 'Петля — один сид; 12 × 960 — n = 3 (среднее ± sd). Параметры — модель на карте (с эмбеддингами; строки памяти — на хосте, не входят).', '',
+          '**Трассировка:**', '', '| рука | метрика | файл | ключ |', '|---|---|---|---|']
+    for nm, bb, runs in rows:
+        for r in runs:
+            L.append(f'| {nm} | κ(E), val | `{T()}/{r}/result.json` | `by_class[E].kappa`, `val_loss` |')
+            L.append(f'| {nm} | параметры | `{T()}/{r}/config.json` | `params` |')
+            L.append(f"| {nm} | ток/с | `{T()}/{r}/{TPS['file']}` | {TPS['key']} |")
+    return '\n'.join(L) + '\n'
+
+
+R12_ARMS = [('A', 'нет памяти', ['p35_cal36_N80k_s1', 'p35_A_N80k_s2', 'p35_A_N80k_s3']), ('B', 'нет памяти, ствол шире', ['p35_B_N80k_s1']),
+            ('C', 'оракул: строка на человека', ['p35_C_N80k_s1', 'p35_C_N80k_s2', 'p35_C_N80k_s3']),
+            ('I-sum', 'индекс, сумма кандидатов', ['s4_Isum_N80k_s1', 's4_Isum_N80k_s2', 's4_Isum_N80k_s3']),
+            ('I-att', 'индекс, обучаемый выбор', ['s4_Iatt_N80k_s1']), ('I-att-max', 'индекс, обучаемый выбор (max)', ['s4_Iattmax_N80k_s1'])]
+
+
+def r12(root):
+    """ Tab. R1+R2 (owner 28.10: one table for §5.1): phase 3.5 (A, B, C) and step 4 (I-sum, I-att, I-att-max) at N = 80K on the 1.2M backbone R3′ --
+    κ, recall, the swap; n = 3 where there are three seeds """
+    L = ['# Таб. R1+R2 — bioS 80K, ствол R3′ (1.2M): фаза 3.5 (A, B, C) и шаг 4 (I-sum, I-att, I-att-max)', '',
+         '| рука | адрес | n | параметры ствола / памяти, M | FLOP/ток. к R3′ | recall худший | recall средний | κ | бит/пар. ствола | '
+         'подмена всех строк сущности, био / вопр. | подмена строк полного имени, био / вопр. |', '|---|---|---|---|---|---|---|---|---|---|---|']
+    for nm, addr, runs in R12_ARMS:
+        xs = [bres(root, r) for r in runs]
+        sws = [(jload(root, r, 'swap_index_row.json') or {}) for r in runs]
+        if nm == 'C':                                   # one row per person: all rows of the entity = its row (the address swap)
+            all_ = f"{ms([x['swap']['all']['addr'] for x in xs], 100, 2)} (адрес)"
+        else:
+            a = [w['ckpt.pt#all'] for w in sws if 'ckpt.pt#all' in w]
+            all_ = (f"{ms([w['bio']['all']['row'] for w in a], 100, 1)} / {ms([w['question']['all']['row'] for w in a], 100, 1)}"
+                    + (f' (s1, n = {len(a)})' if len(a) < len(runs) else '')) if a else '—'
+        fn = [w['ckpt.pt'] for w in sws if 'ckpt.pt' in w]
+        full = f"{ms([w['bio']['all']['row'] for w in fn], 100, 1)} / {ms([w['question']['all']['row'] for w in fn], 100, 1)}" if fn else '—'
+        pr = xs[0]['params']
+        L.append(f"| {nm} | {addr} | {len(xs)} | {pr['backbone'] / 1e6:.2f} / {pr['memory'] / 1e6:.2f} | {st.mean(x['flops_rel_r3p'] for x in xs):.3f} | "
+                 f"{ms([x['recall'] for x in xs], 100, 1)} | {ms([x['recall_mean'] for x in xs], 100, 1)} | {ms([x['kappa'] for x in xs], 100, 1)} | "
+                 f"{ms([x['bits_per_backbone_param'] for x in xs], 1, 2)} | {all_} | {full} |")
+    L += ['', 'recall — на bio-only людях при полном бюджете (худший атрибут / среднее по атрибутам); κ — bio-only пары; бит/пар. ствола — оценщик фазы 0 '
+          'на параметр ствола; подмена — доля ответов «по строке» Y в биографии / вопросе про X: у C — адрес по id (одна строка на человека); у индекса — '
+          'все строки имени (в среднем 6.4 на человека) или только строки полного имени (3.1).', '',
+          '**Трассировка:**', '', '| рука | метрика | файл | ключ |', '|---|---|---|---|']
+    for nm, addr, runs in R12_ARMS:
+        for r in runs:
+            L.append(f'| {nm} | recall, κ, параметры, FLOP, биты | {bres_trace(r)} | `recall`, `recall_mean`, `kappa`, `params`, `flops_rel_r3p`, '
+                     f'`bits_per_backbone_param`{", `swap.all.addr`" if nm == "C" else ""} |')
+            if nm.startswith('I-'):
+                L.append(f'| {nm} | подмена | `{T()}/{r}/swap_index_row.json` | `ckpt.pt#all` (все строки), `ckpt.pt` (полное имя): `bio|question.all.row` |')
+    return '\n'.join(L) + '\n'
+
+
+C1_ARMS = [('R1', 'плотный, 6 слоёв, d = 128', ['p3c_A_s1', 'p3c_A_s2', 'p3c_A_s3', 'rv_R1_s4']),
+           ('R2′', 'плотный, 3 слоя, d = 182', ['rv_R2p_s1', 'rv_R2p_s2', 'rv_R2p_s3']),
+           ('R3′', 'петля 2⊗3, d = 222', ['rv_R3p_s1_lr1.5e-3', 'rv_R3p_s2_lr1.5e-3', 'rv_R3p_s3_lr1.5e-3'])]
+
+
+def c1(root):
+    """ appendix C (owner 28.10): the loop against dense backbones at equal parameters on bioS 20K -- why the 1.2M backbone of §5.1 is the loop
+    2⊗3 (R3′): the revision of 29.09, all seeds through the knowledge gate """
+    L = ['# Таб. C1 — bioS 20K: петля против плотных стволов при равных параметрах (ревизия 29.09)', '',
+         '| рука | ствол | n | параметры ствола, M | FLOP/ток. к R3′ | recall худший | κ | κ по сидам |', '|---|---|---|---|---|---|---|---|']
+    R = {}
+    for nm, bb, runs in C1_ARMS:
+        xs = R[nm] = [bres(root, r) for r in runs]
+        L.append(f"| {nm} | {bb} | {len(xs)} | {xs[0]['params']['backbone'] / 1e6:.2f} | {st.mean(x['flops_rel_r3p'] for x in xs):.3f} | "
+                 f"{ms([x['recall'] for x in xs], 100, 1)} | {ms([x['kappa'] for x in xs], 100, 1)} | {' / '.join(p1(x['kappa']) for x in xs)} |")
+    L += ['', '| разность | κ | порог |', '|---|---|---|']
+    for a, b in (('R3′', 'R1'), ('R3′', 'R2′')):
+        t = pooled_threshold([x['kappa'] * 100 for x in R[a]], [x['kappa'] * 100 for x in R[b]])
+        L.append(f"| {a} − {b} | {t['diff']:+.1f} | {max(t['threshold'], 1.0):.1f} |")
+    L += ['', 'Все сиды прошли ворота знания (recall ≥ 0.90). Порог — правило ревизии: max(2·sd_pooled·√(1/n₁ + 1/n₂), 1 п.п.).', '',
+          '**Трассировка:**', '', '| рука | метрика | файл | ключ |', '|---|---|---|---|']
+    for nm, bb, runs in C1_ARMS:
+        for r in runs:
+            L.append(f'| {nm} | recall, κ, параметры, FLOP | {bres_trace(r)} | `recall`, `kappa`, `params.backbone`, `flops_rel_r3p` |')
     return '\n'.join(L) + '\n'
 
 
@@ -361,7 +448,7 @@ def r4(root):
 TEX_SUB = [('\\', r'\textbackslash{}'), ('&', r'\&'), ('%', r'\%'), ('#', r'\#'), ('_', r'\_'), ('{', r'\{'), ('}', r'\}'), ('~', r'\~{}'),
            ('^', r'\^{}'), ('±', r'$\pm$'), ('−', r'$-$'), ('≈', r'$\approx$'), ('≥', r'$\geq$'), ('≤', r'$\leq$'), ('×', r'$\times$'),
            ('→', r'$\to$'), ('κ', r'$\kappa$'), ('α', r'$\alpha$'), ('√', r'$\surd$'), ('·', r'$\cdot$'), ('′', r"$'$"), ('‖', r'$\|$'),
-           ('Δ', r'$\Delta$'), ('₁', r'$_1$'), ('₂', r'$_2$'), ('*', r'$^*$'), ('—', '---'), ('–', '--')]
+           ('⊗', r'$\otimes$'), ('Δ', r'$\Delta$'), ('₁', r'$_1$'), ('₂', r'$_2$'), ('*', r'$^*$'), ('—', '---'), ('–', '--')]
 
 
 # English for the paper's LaTeX tables (--tex-lang en): phrases first (longest first), then single words; a Cyrillic letter left over stops
@@ -381,7 +468,25 @@ EN_PHRASES = {
     'κ при T = 1': 'κ at T = 1', 'κ при T = 4': 'κ at T = 4', 'κ bio-only': 'κ bio-only',
     'A-std и M-std (12 × 960), n = 3 (s1–s3), среднее ± sd': 'A-std and M-std (12 × 960), n = 3 (s1–s3), mean ± sd',
     'PopQA (после починки)': 'PopQA (repaired decoding)', 'ток/с (медиана)': 'tokens/s (median)', 'ток/с': 'tokens/s',
-    'разность M − A': 'difference M − A', 'M − A (порог ревизии)': 'M − A (revision threshold)', 'порог': 'threshold',
+    'петлевой ствол против стандартного при равных параметрах': 'the looped backbone against the standard one at equal parameters',
+    'петля 3⊗4, d = 1856': 'loop 3⊗4, d = 1856', 'ствол': 'backbone', 'параметры, M': 'parameters, M',
+    'bioS 80K, ствол R3′ (1.2M): фаза 3.5 (A, B, C) и шаг 4 (I-sum, I-att, I-att-max)': 'bioS 80K, backbone R3′ (1.2M): phase 3.5 (A, B, C) and step 4 (I-sum, I-att, I-att-max)',
+    'нет памяти, ствол шире': 'no memory, wider backbone', 'нет памяти': 'no memory', 'оракул: строка на человека': 'oracle: a row per person',
+    'индекс, сумма кандидатов': 'index, sum of candidates', 'индекс, обучаемый выбор (max)': 'index, learned selection (max)',
+    'индекс, обучаемый выбор': 'index, learned selection', 'адрес': 'address', 'параметры ствола / памяти, M': 'parameters backbone / memory, M',
+    'recall средний': 'recall mean', 'бит/пар. ствола': 'bits/backbone param.', 'подмена всех строк сущности, био / вопр.': 'swap of all the entity\'s rows, bio / question',
+    'подмена строк полного имени, био / вопр.': 'swap of the full-name rows, bio / question', '(адрес)': '(address)',
+    'bioS 20K: петля против плотных стволов при равных параметрах (ревизия 29.09)': 'bioS 20K: the loop against dense backbones at equal parameters (revision 29.09)',
+    'плотный, 6 слоёв, d = 128': 'dense, 6 layers, d = 128', 'плотный, 3 слоя, d = 182': 'dense, 3 layers, d = 182', 'петля 2⊗3, d = 222': 'loop 2⊗3, d = 222',
+    'параметры ствола, M': 'backbone parameters, M', 'κ по сидам': 'κ by seed',
+    'сводка предрегистрации: стенды статьи и весь проект': 'summary of the pre-registration: the stands of the paper and the whole project',
+    'стенды статьи': 'stands of the paper', 'весь проект': 'whole project', 'оценённых предсказаний (ошибка «да» / «нет»)': 'scored predictions',
+    'не сбылись (ошибка владельца «да»)': 'failed', 'направление неверно': 'direction wrong',
+    'величина или порог при верном направлении': 'magnitude or threshold wrong, direction right', 'сравнение не различимо': 'not distinguishable at n = 3',
+    'постановка и условия': 'setup and launch conditions', 'снято (отозвано до чисел)': 'withdrawn before the numbers',
+    'без исхода («не проверено», «в пределах порога»)': 'without an outcome (not checked; within the threshold)',
+    'записаны после чисел (не предсказания)': 'recorded after the numbers (not predictions)',
+    'разность M − A': 'difference M − A', 'M − A (порог ревизии)': 'M − A (revision threshold)', 'порог (n = 3)': 'threshold (n = 3)', 'порог': 'threshold',
     'Разгрузка (val на одном срезе 4a)': 'Unloading (val on the same 4a slice)', 'разность с A-std': 'difference to A-std',
     'текст 750M + биографии 242M + вопросы 75M': 'text 750M + biographies 242M + questions 75M', 'тот же поток + память': 'the same stream + memory',
     'тот же текст 750M без bioS, 4 096 шагов (≈ 1.43 эпохи)': 'the same 750M text without bioS, 4 096 steps (≈ 1.43 epochs)',
@@ -460,6 +565,10 @@ def to_tex(name, md, label, lang='en'):
     return f'% generated by analysis/paper_tables.py from results/ -- do not edit ({name})\n' + '\n\n'.join(parts) + '\n'
 
 
+# not in the paper since the narrow structure (owner 28.10): kept, written to paper/unused/tables next to the tex directory
+TEX_UNUSED = {'R1', 'R2', 'R4', 'R7', 'C1_4a'}
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument('--root', required=True)
@@ -473,7 +582,7 @@ def main(argv=None):
         TPS.update(file='log_summary.json', key='`tokens_per_s_median` (медиана `tokens_per_s` в log.csv архива)')
     if a.out_dir:
         os.makedirs(a.out_dir, exist_ok=True)
-    for nm, fn in (('R1', r1), ('R2', r2), ('R3', r3), ('R4', r4), ('R5', r5), ('R6', r6), ('R7', r7)):
+    for nm, fn in (('R1', r1), ('R2', r2), ('R3', r3), ('R4', r4), ('R5', r5), ('R6', r6), ('R7', r7), ('C1', c1), ('C1_4a', c1_4a), ('R12', r12)):
         md = fn(a.root)
         if a.out_dir:
             open(os.path.join(a.out_dir, f'{nm}.md'), 'w').write(md)
@@ -484,7 +593,9 @@ def main(argv=None):
                 open(os.path.join(a.tex_dir, 'R3.tex'), 'w').write(to_tex('R3', md[:i], 'R3', a.tex_lang))
                 open(os.path.join(a.tex_dir, 'R3_unloading.tex'), 'w').write(to_tex('R3, unloading', md[i:], 'R3u', a.tex_lang))
             else:
-                open(os.path.join(a.tex_dir, f'{nm}.tex'), 'w').write(to_tex(nm, md, nm, a.tex_lang))
+                d = os.path.join(a.tex_dir, '..', 'unused', 'tables') if nm in TEX_UNUSED else a.tex_dir
+                os.makedirs(d, exist_ok=True)
+                open(os.path.join(d, f'{nm}.tex'), 'w').write(to_tex(nm, md, nm, a.tex_lang))
         print(f'{nm} — готово', flush=True)
     return 0
 
