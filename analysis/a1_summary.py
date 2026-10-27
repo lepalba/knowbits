@@ -66,8 +66,8 @@ def table(s):
 
 def main(argv=None):
     ap = argparse.ArgumentParser()
-    ap.add_argument('--a1', default=os.path.join(ROOT, 'docs', 'paper', 'tables', 'A1.md'))
-    ap.add_argument('--out', default=os.path.join(ROOT, 'docs', 'paper', 'tables', 'A1_paper.md'))
+    ap.add_argument('--a1', default=os.path.join(ROOT, 'docs', 'paper', 'tables', 'A1_ru.md'))      # the release: the counts on the original rows
+    ap.add_argument('--out', default='')
     ap.add_argument('--tex-dir', default='', help='also paper/tables/A1_summary.tex: the two summaries in English (paper_tables.to_tex)')
     a = ap.parse_args(argv)
     rs = rows(a.a1)
@@ -88,7 +88,8 @@ def main(argv=None):
         if g != group:
             L.append(f'| | **{g}** | | | | | | | | | |'); group = g
         L.append('| ' + ' | '.join(c) + ' |')
-    open(a.out, 'w').write('\n'.join(L) + '\n')
+    if a.out:
+        open(a.out, 'w').write('\n'.join(L) + '\n')
     if a.tex_dir:
         sys.path.insert(0, ROOT)
         from analysis.paper_tables import to_tex

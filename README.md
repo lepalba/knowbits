@@ -98,6 +98,15 @@ at d = 960, ≈ 31 GB at d = 1536. κ by exposure class E, recall, the row swap,
     python analysis/p4_swap_by_k.py $KNOWBITS_OUT_ROOT/out/p4_4c_M_512      # row swap by the position k of the attribute -> swap_by_k.json
     python analysis/s4_verdict.py ...                                          # the revision rule: max(2·sd_pooled·√(1/n₁+1/n₂), 1 pp)
 
+### Pre-registration and deviations (Appendix A of the paper)
+
+`docs/paper/tables/A1.md` — every pre-registered expectation of the project (phases 0–3b as summary rows; from the revision of 29.09 on, row by
+row): the expectation, its source, whether it was recorded before or after the numbers, the fact, the outcome, the owner's error and its
+type (English; translated row by row, numbers and references as in the original; doubtful places are marked [?]); the original — `A1_ru.md`.
+`A1_paper.md` — the rows of the stands reported in the paper, with both summaries (`python analysis/a1_summary.py`). `A2.md` — the agent's
+deviations from the specifications recorded in the project journal, from phase 3.5 to G-std: phase, spec, what was done, the journal line
+and commit, the effect on the numbers as recorded. The journal and the specs themselves are not in this repository.
+
 ### Runs behind Fig. R2 and Fig. R5 (results only)
 
 The figures also use phase-4a runs whose configurations and stands are not in this repository; `results/<run>/` holds each run's own json
