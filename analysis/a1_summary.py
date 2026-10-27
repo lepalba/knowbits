@@ -64,10 +64,48 @@ def table(s):
             f"| записаны после чисел (не предсказания) | {s['after']} |"]
 
 
+TYPES_EN = ('direction wrong', 'magnitude or threshold wrong, direction right', 'not distinguishable at n = 3', 'setup and launch conditions')
+
+
+def paper_en(a1_en, ids, sp, sa):
+    """ the paper's rows of the English A1 (by #, with their group rows) and the two summaries (counted on the Russian rows) """
+    by_id, group_of, cur, on = {}, {}, None, False
+    for l in open(a1_en).read().split('\n'):
+        if l.startswith('## '):
+            on = l.startswith('## Predictions'); continue
+        if on and l.startswith('| | **'):
+            cur = l; continue
+        if on and l.startswith('| ') and not l.startswith('| # ') and not l.startswith('|---'):
+            i = l.split(' | ')[0].strip('| ').strip(); by_id[i] = l; group_of[i] = cur
+
+    def tab(s):
+        r = s['yes'] / s['scored'] if s['scored'] else 0
+        return [s['scored'], f"{s['yes']} ({r * 100:.0f} %)"] + [s['types'][t] for t in TYPES] + [s['withdrawn'], s['none'], s['after']]
+    names = ['scored predictions', 'failed (owner\'s error "yes")'] + [f'— {t}' for t in TYPES_EN] + \
+            ['withdrawn before the numbers', 'without an outcome (not checked; within the threshold)', 'recorded after the numbers (not predictions)']
+    L = ['# Table A1 (paper) — pre-registration over the stands of the paper: expectation — fact — owner\'s error', '',
+         'A subset of Table A1 (`A1.md`; its rules apply): phase 3.5, step 4, phases 4a, 4b, 4c with their controls, and the release checks; the step-6 '
+         'controls inside the 4c group (RU-25 s2 / s3) are out, as step 6 is. Recounted by `analysis/a1_summary.py` from the rows of A1.', '',
+         '## Summary: the stands of the paper and the whole project', '', '| | stands of the paper | whole project |', '|---|---|---|']
+    L += [f'| {n} | {x} | {y} |' for n, x, y in zip(names, tab(sp), tab(sa))]
+    L += ['', f"Predictions in the block: stands of the paper {sp['predictions']}, whole project {sa['predictions']}. Error rate = yes / (yes + no).", '',
+          '## Predictions over the stands of the paper', '',
+          '| # | phase/step | expectation (verbatim, condensed) | source: spec · journal lines · commit | recorded | fact (number) | record of the fact | '
+          'outcome | owner\'s error | error type | note |', '|---|---|---|---|---|---|---|---|---|---|---|']
+    g = None
+    for i in ids:
+        if group_of[i] != g:
+            L.append(group_of[i]); g = group_of[i]
+        L.append(by_id[i])
+    return '\n'.join(L) + '\n'
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument('--a1', default=os.path.join(ROOT, 'docs', 'paper', 'tables', 'A1_ru.md'))      # the release: the counts on the original rows
     ap.add_argument('--out', default='')
+    ap.add_argument('--a1-en', default=os.path.join(ROOT, 'docs', 'paper', 'tables', 'A1.md'), help='the English A1 (row by row, the same numbers): also writes --out-en, the paper\'s rows in English')
+    ap.add_argument('--out-en', default=os.path.join(ROOT, 'docs', 'paper', 'tables', 'A1_paper.md'))
     ap.add_argument('--tex-dir', default='', help='also paper/tables/A1_summary.tex: the two summaries in English (paper_tables.to_tex)')
     a = ap.parse_args(argv)
     rs = rows(a.a1)
@@ -90,6 +128,8 @@ def main(argv=None):
         L.append('| ' + ' | '.join(c) + ' |')
     if a.out:
         open(a.out, 'w').write('\n'.join(L) + '\n')
+    if a.a1_en:
+        open(a.out_en, 'w').write(paper_en(a.a1_en, [c[0] for _, c in paper], sp, sa))
     if a.tex_dir:
         sys.path.insert(0, ROOT)
         from analysis.paper_tables import to_tex
