@@ -1,0 +1,20 @@
+{
+ "figure": "R2; Tab. R3",
+ "arm": "M+G-std = M-std + the keys of G in one sum under one gate (the index R1 and the hash), 12 × 960, seed 1 (the run of 15–16.10; the owner 28.10: this run is the arm M+G-std)",
+ "journal": "project log 2026-10-15 (spec and expectations), results 2026-10-16",
+ "code": "1e165a5",
+ "log_csv": {
+  "bytes": 145828,
+  "sha256": "4b7bacad3745622cab5bb606d0f41b9f51d4ad0c00b75aba21c3db30736a4d98",
+  "first": "2026-10-16T02:13:36",
+  "last": "2026-10-16T13:01:09"
+ },
+ "source_dir": "$KNOWBITS_OUT_ROOT/out/p4_MG",
+ "files": [
+  "config.json",
+  "log_summary.json",
+  "popqa_fixed.json",
+  "result.json"
+ ],
+ "converted": "2026-10-28: the run's own json files (paths rewritten); not re-run"
+}

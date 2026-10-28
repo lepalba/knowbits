@@ -65,15 +65,22 @@ def f(x, k=100, nd=2):
 
 
 def r3(root):
-    arms = {'A-std': ['p4_A_std', 'p4_A_std_s2', 'p4_A_std_s3'], 'M-std': ['p4_M_std', 'p4_M_std_s2', 'p4_M_std_s3']}
+    """ Tab. R3 (owner 28.10: four arms of one backbone): A-std, M-std (n = 3), G-std, M+G-std (one seed each) """
+    arms = {'A-std': ['p4_A_std', 'p4_A_std_s2', 'p4_A_std_s3'], 'M-std': ['p4_M_std', 'p4_M_std_s2', 'p4_M_std_s3'],
+            'G-std': ['p4_G_std'], 'M+G-std': ['p4_MG']}
     R = {a: [jload(root, r) for r in rs] for a, rs in arms.items()}
-    L = ['# Таб. R3 — фаза 4a: A-std и M-std (12 × 960), n = 3 (s1–s3), среднее ± sd', '',
-         '| рука | κ, E = 10 | 30 | 100 | 300 | val | PopQA (после починки) | ток/с (медиана) |', '|---|---|---|---|---|---|---|---|']
+    L = ['# Таб. R3 — фаза 4a: четыре руки одного ствола (12 × 960); A-std и M-std — n = 3 (s1–s3), среднее ± sd; G-std и M+G-std — один сид', '',
+         '| рука | n | κ, E = 10 | 30 | 100 | 300 | val | PopQA (после починки) | ток/с (медиана) | подмена всех строк имени, E = 10 |',
+         '|---|---|---|---|---|---|---|---|---|---|']
     for a, rs in R.items():
         pq = [(jload(root, r, 'popqa_fixed.json') or {}).get('accuracy') for r in arms[a]]
-        L.append(f"| {a} | " + ' | '.join(ms([x['by_class'][e]['kappa'] for x in rs]) for e in ES)
+        if a == 'G-std':                                   # trained after the repair of the decoding (16.10): result.json is the repaired PopQA
+            pq = [x.get('popqa', {}).get('accuracy') for x in rs]
+        sw = [(x['by_class']['10'].get('swap') or {}).get('all', {}).get('row') for x in rs]
+        L.append(f"| {a} | {len(rs)} | " + ' | '.join(ms([x['by_class'][e]['kappa'] for x in rs]) for e in ES)
                  + f" | {ms([x['val_loss'] for x in rs], 1, 4)} | {ms(pq) if any(p is not None for p in pq) else '—'} | "
-                 f"{ms([tps(root, r) for r in arms[a]], 1, 0)} |")
+                 f"{ms([tps(root, r) for r in arms[a]], 1, 0)} | {ms(sw, 100, 1) if any(v is not None for v in sw) else '—'} |")
+    R = {a: R[a] for a in ('A-std', 'M-std')}
     L += ['', '| мера | разность M − A | порог (n = 3) |', '|---|---|---|']
     for e in ES:
         t = pooled_threshold([x['by_class'][e]['kappa'] * 100 for x in R['M-std']], [x['by_class'][e]['kappa'] * 100 for x in R['A-std']])
@@ -97,8 +104,8 @@ def r3(root):
           '**Трассировка:**', '', '| рука | метрика | файл | ключ |', '|---|---|---|---|']
     for a, rs in arms.items():
         for r in rs:
-            L.append(f'| {a} | κ(E), val | `{T()}/{r}/result.json` | `by_class[E].kappa`, `val_loss` |')
-            L.append(f'| {a} | PopQA | `{T()}/{r}/popqa_fixed.json` | `accuracy` |')
+            L.append(f'| {a} | κ(E), val, подмена | `{T()}/{r}/result.json` | `by_class[E].kappa`, `val_loss`, `by_class.10.swap.all.row` |')
+            L.append(f"| {a} | PopQA | `{T()}/{r}/{'result.json' if a == 'G-std' else 'popqa_fixed.json'}` | `{'popqa.accuracy' if a == 'G-std' else 'accuracy'}` |")
             L.append(f"| {a} | ток/с | `{T()}/{r}/{TPS['file']}` | {TPS['key']} |")
     return '\n'.join(L) + '\n'
 
@@ -486,6 +493,8 @@ EN_PHRASES = {
     'постановка и условия': 'setup and launch conditions', 'снято (отозвано до чисел)': 'withdrawn before the numbers',
     'без исхода («не проверено», «в пределах порога»)': 'without an outcome (not checked; within the threshold)',
     'записаны после чисел (не предсказания)': 'recorded after the numbers (not predictions)',
+    'четыре руки одного ствола (12 × 960); A-std и M-std — n = 3 (s1–s3), среднее ± sd; G-std и M+G-std — один сид': 'four arms of one backbone (12 × 960); A-std and M-std — n = 3 (s1–s3), mean ± sd; G-std and M+G-std — one seed',
+    'подмена всех строк имени, E = 10': 'swap of all name rows, E = 10',
     'разность M − A': 'difference M − A', 'M − A (порог ревизии)': 'M − A (revision threshold)', 'порог (n = 3)': 'threshold (n = 3)', 'порог': 'threshold',
     'Разгрузка (val на одном срезе 4a)': 'Unloading (val on the same 4a slice)', 'разность с A-std': 'difference to A-std',
     'текст 750M + биографии 242M + вопросы 75M': 'text 750M + biographies 242M + questions 75M', 'тот же поток + память': 'the same stream + memory',

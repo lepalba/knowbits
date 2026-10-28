@@ -1,0 +1,19 @@
+{
+ "figure": "R2; Tab. R3",
+ "arm": "G-std = M-std with the keys of G (hashed BPE n-grams 1..3 ending at the token, no admission, the Engram form), 12 × 960, seed 1",
+ "journal": "project log 2026-10-27 / 28 (expectations before the run)",
+ "code": "8607804",
+ "log_csv": {
+  "bytes": 102880,
+  "sha256": "9237a7c37385e206ec0b67a00d4bb5476415f027c2b7bf8d33536c2c9f1114ee",
+  "first": "2026-10-27T23:10:06",
+  "last": "2026-10-28T07:39:07"
+ },
+ "source_dir": "$KNOWBITS_OUT_ROOT/out/p4_G_std",
+ "files": [
+  "config.json",
+  "log_summary.json",
+  "result.json"
+ ],
+ "converted": "2026-10-28: the run's own json files (paths rewritten); not re-run"
+}

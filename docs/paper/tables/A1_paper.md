@@ -6,17 +6,17 @@ A subset of Table A1 (`A1.md`; its rules apply): phase 3.5, step 4, phases 4a, 4
 
 | | stands of the paper | whole project |
 |---|---|---|
-| scored predictions | 218 | 365 |
-| failed (owner's error "yes") | 95 (44 %) | 164 (45 %) |
+| scored predictions | 222 | 369 |
+| failed (owner's error "yes") | 97 (44 %) | 166 (45 %) |
 | — direction wrong | 31 | 54 |
-| — magnitude or threshold wrong, direction right | 51 | 74 |
+| — magnitude or threshold wrong, direction right | 53 | 76 |
 | — not distinguishable at n = 3 | 0 | 6 |
 | — setup and launch conditions | 13 | 30 |
 | withdrawn before the numbers | 10 | 17 |
 | without an outcome (not checked; within the threshold) | 18 | 24 |
-| recorded after the numbers (not predictions) | 1 | 4 |
+| recorded after the numbers (not predictions) | 4 | 7 |
 
-Predictions in the block: stands of the paper 247, whole project 410. Error rate = yes / (yes + no).
+Predictions in the block: stands of the paper 254, whole project 417. Error rate = yes / (yes + no).
 
 ## Predictions over the stands of the paper
 
@@ -200,6 +200,13 @@ Predictions in the block: stands of the paper 247, whole project 410. Error rate
 | 453 | 4a, (c′) | FineWeb: the mean Δ over all tokens = the val difference (≈ 0.04; 0.0409) within 0.01 | journal · L12073, L12075–12077 · `2ee4c33` | before | \|0.0420 − 0.0409\| = 0.0011 | L12390 | yes | no (L12390) | — | |
 | 454 | 4a, (c′) | FineWeb: Δ on the tokens whose predicted word is in an entity key, ≥ 3 × the mean | journal · L12073–12074, L12077 · `2ee4c33` | before | 0.0485 = 1.15 × | L12391 | no | yes (L12391) | magnitude / threshold | owner: "the expectation 'entity ≥ 3×' failed, owner's error" (L12432) |
 | 455 | 4a, (c′) | FineWeb: Δ on the words outside the keys ≥ 0.3 × the mean | journal · L12074, L12077–12078 · `2ee4c33` | before | 0.0289 = 0.69 × | L12392 | yes | no (L12392) | — | |
+| 530 | Phase 4a, G-std | κ(10) = 68 ± 6 (as on the loop: the speed of a row does not depend on the backbone) | journal · L13647 · `8607804` | before | 56.64 | L13816 | no | yes (L13816) | magnitude / threshold | below the band by 5.36; G on the loop — 67.68 |
+| 531 | Phase 4a, G-std | κ(300) ≤ 88 (the collision ceiling persists) | journal · L13647 · `8607804` | before | 82.92 | L13817 | yes | no (L13817) | — | the branch "κ(300) ≥ 92 → owner's error" did not fire |
+| 532 | Phase 4a, G-std | val below A-std by 0.05–0.10 | journal · L13647 · `8607804` | before | 3.0862; A-std − G-std = 0.1018 (A-std 3.1880, n = 3) | L13818 | no | yes (L13818) | magnitude / threshold | above the band by 0.0018 |
+| 533 | Phase 4a, G-std | the gate is open on text (> 0.5) | journal · L13647 · `8607804` | before | α text 0.677 (last step) | L13819 | yes | no (L13819) | — | |
+| 534 | Phase 4a, M+G-std | κ below M-std by 5–20 pp at every E | journal · L13650 · `8607804` | after | −20.36 / −14.68 / −10.91 / −7.60 | L13822 | no | yes (L13822) | magnitude / threshold | recorded after the numbers of `p4_MG` (16.10); E = 10 outside the band by 0.36 |
+| 535 | Phase 4a, M+G-std | val better than all arms | journal · L13650 · `8607804` | after | 3.0882; G-std 3.0862 (−0.0020) | L13822 | within the threshold | — | — | val threshold 0.01; one seed for both arms |
+| 536 | Phase 4a, M+G-std | share of hash rows in the sum 25–45 % | journal · L13650 · `8607804` | after | text 28.7 %, bioS 42.6 % | L13822 | yes | no (L13822) | — | |
 | | **Phase 4b (real rare facts; M-std-al, -w, -wm)** | | | | | | | | | |
 | 456 | 4b / download watchdog | If tok/s of M-std s3 is below 63 893 (−5 % of the mean of s1–s2) — stop the download | journal · L11564–11565 · `fc62066` | before | the download ended 20:00:31 before M-std s3; "it has nothing to trigger on" | L11935–11936 | not checked | — | — | later the tok/s of M-std s3 — 62 395 (L12226), but there was no download anymore |
 | 457 | 4b, the normalization backlog condition | normalization — into the backlog "with a condition: if the gap between the forms > 15 pp for M-std-al" | journal · L12009–12010 · `7714008` | before | gap label − forms in bucket 1 — 7.0–7.1 pp | L12805–12806 | no | yes (L12805–12806) | setup and conditions: a backlog launch condition, not a forecast | a backlog launch condition, not a forecast; "the condition … '> 15 pp' — no" |
