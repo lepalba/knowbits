@@ -98,6 +98,13 @@ at d = 960, ≈ 31 GB at d = 1536. κ by exposure class E, recall, the row swap,
     python analysis/p4_swap_by_k.py $KNOWBITS_OUT_ROOT/out/p4_4c_M_512      # row swap by the position k of the attribute -> swap_by_k.json
     python analysis/s4_verdict.py ...                                          # the revision rule: max(2·sd_pooled·√(1/n₁+1/n₂), 1 pp)
 
+### Throughput behind the bus and the hot-row cache (Tab. R8)
+
+`results/cache_check/` — M-std-960 for 2 000 steps (`train_p4 --stop_after=2000`) without and with the cache of hot rows on the GPU
+(`--mem_cache_rows`, `memory_bus.CacheBus`: copies only, the host update unchanged; identity tested byte for byte, `tests/test_cache_bus.py`),
+with the breakdown of the step (`bus_timing` of `result.json`) and the summary `cache_check.json` (`analysis/cache_check.py`). Result: 69 958
+against 69 971 tokens/s at a hit rate of 74.8 %; the step waits for the 8-bit Adam update of the rows on the host.
+
 ### Pre-registration and deviations (Appendix A of the paper)
 
 `docs/paper/tables/A1.md` — every pre-registered expectation of the project (phases 0–3b as summary rows; from the revision of 29.09 on, row by

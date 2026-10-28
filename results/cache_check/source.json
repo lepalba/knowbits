@@ -1,0 +1,32 @@
+{
+ "table": "R8 (\u00a76.3)",
+ "what": "M-std-960 (config p4_M_std) for 2 000 steps (train_p4 --stop_after=2000) without and with the hot-row cache (C = 2 000 000 rows, window 16 steps); summarized by analysis/cache_check.py",
+ "code": {
+  "nocache": "a64ef22",
+  "cache": "ba69a0d (the timers fixed; the first cache run failed at step 10 on the timers)"
+ },
+ "log_csv": {
+  "nocache": {
+   "bytes": 49469,
+   "sha256": "fea3f171fb4d4f69e91e36ba0bdcd5ee2e007ee60c309721d81e60d2d7bdfba4",
+   "rows": 200,
+   "first": "2026-10-28T08:07:49",
+   "last": "2026-10-28T10:12:13"
+  },
+  "cache": {
+   "bytes": 53244,
+   "sha256": "2ef5407b8c002e96ad27d2f6805c33d4f7bf0c4774eb33f4ba470cac312e3abe",
+   "rows": 200,
+   "first": "2026-10-28T10:59:47",
+   "last": "2026-10-28T13:04:27"
+  }
+ },
+ "date": "2026-10-28",
+ "files": [
+  "cache_check.json",
+  "nocache/result.json",
+  "nocache/config.json",
+  "cache/result.json",
+  "cache/config.json"
+ ]
+}

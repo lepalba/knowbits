@@ -199,6 +199,33 @@ def c1(root):
     return '\n'.join(L) + '\n'
 
 
+def r8(root):
+    """ Tab. R8 (§6.3, owner 28.10): the step of M-std-960 behind the bus, without and with the hot-row cache (2 000 steps each), the breakdown
+    of the step and the tokens per second against A-std -- from cache_check.json (analysis/cache_check.py) """
+    c = jload(root, 'cache_check', 'cache_check.json')
+    a, b = c['nocache'], c['cache']
+    ta, tb = a['bus_timing'], b['bus_timing']
+    ms_ = lambda t, k: f"{t[k]:.1f}" if t.get(k) is not None else '—'
+    L = [f"# Таб. R8 — фаза 4a, M-std-960 за шиной: шаг без кэша и с кэшем горячих строк (2 000 шагов, медианы шагов ≥ 100)", '',
+         '| | без кэша | с кэшем |', '|---|---|---|',
+         f"| ток/с | {a['tokens_per_s_median']:.0f} | {b['tokens_per_s_median']:.0f} |",
+         f"| доля от A-std ({c['a_std_tokens_per_s']:.0f} ток/с) | {c['verdict']['ratio_nocache_to_a_std']:.3f} | {c['verdict']['ratio_to_a_std']:.3f} |",
+         f"| попадание в кэш | — | {b['cache']['hit_rate'] * 100:.1f} % |",
+         f"| строк в кэше / окно, шагов | — | {b['cache']['rows']:,} / {b['cache']['window']} |".replace(f"{b['cache']['rows']:,}", f"{b['cache']['rows']:,}".replace(',', ' ')),
+         f"| шаг, мс | {ms_(ta, 'step_ms')} | {ms_(tb, 'step_ms')} |",
+         f"| ожидание обновления строк на хосте, мс | {ms_(ta, 'wait_step_ms')} | {ms_(tb, 'wait_step_ms')} |",
+         f"| 8-битный Adam на хосте, мс | {ms_(ta, 'adam_ms')} | {ms_(tb, 'adam_ms')} |",
+         f"| сбор строк на хосте, мс | {ms_(ta, 'gather_ms')} | {ms_(tb, 'gather_ms')} |",
+         f"| копирование строк на карту, мс | {ms_(ta, 'h2d_ms')} | {ms_(tb, 'h2d_ms')} |",
+         f"| градиенты строк на хост, мс | {ms_(ta, 'd2h_ms')} | {ms_(tb, 'd2h_ms')} |",
+         f"| ожидание строк микробатча, мс | {ms_(ta, 'wait_take_ms')} | {ms_(tb, 'wait_take_ms')} |",
+         f"| обновление кэша (окно, выбор, догрузка), мс | — | {ms_(tb, 'refresh_ms')} |"]
+    L += ['', 'Ожидания главного потока ложатся на шаг; время сбора, копирования и Adam — в фоновых потоках и на боковом потоке карты, перекрывается с вычислением '
+          'ствола. Порог владельца — 0.80 × A-std при попадании ≥ 90 %.', '', '**Трассировка:**', '', '| величина | файл | ключ |', '|---|---|---|',
+          f'| всё | `{T()}/cache_check/cache_check.json` | `nocache`, `cache`: `tokens_per_s_median`, `bus_timing`, `cache.hit_rate`; `verdict` |']
+    return '\n'.join(L) + '\n'
+
+
 def k64(ev, part, b):
     t = ev[part]['n_fact']
     v = [t[a][b]['k64']['kappa'] for a in t if b in t[a] and t[a][b].get('k64', {}).get('n')]
@@ -495,6 +522,12 @@ EN_PHRASES = {
     'записаны после чисел (не предсказания)': 'recorded after the numbers (not predictions)',
     'четыре руки одного ствола (12 × 960); A-std и M-std — n = 3 (s1–s3), среднее ± sd; G-std и M+G-std — один сид': 'four arms of one backbone (12 × 960); A-std and M-std — n = 3 (s1–s3), mean ± sd; G-std and M+G-std — one seed',
     'подмена всех строк имени, E = 10': 'swap of all name rows, E = 10',
+    'фаза 4a, M-std-960 за шиной: шаг без кэша и с кэшем горячих строк (2 000 шагов, медианы шагов ≥ 100)': 'phase 4a, M-std-960 behind the bus: the step without and with the hot-row cache (2 000 steps, medians of steps ≥ 100)',
+    'без кэша': 'no cache', 'с кэшем': 'with the cache', 'доля от A-std': 'ratio to A-std', 'попадание в кэш': 'cache hit rate',
+    'строк в кэше / окно, шагов': 'rows in the cache / window, steps', 'шаг, мс': 'step, ms', 'ожидание обновления строк на хосте, мс': 'wait for the host update of the rows, ms',
+    '8-битный Adam на хосте, мс': '8-bit Adam on the host, ms', 'сбор строк на хосте, мс': 'gather of rows on the host, ms', 'копирование строк на карту, мс': 'copy of rows to the GPU, ms',
+    'градиенты строк на хост, мс': 'row gradients to the host, ms', 'ожидание строк микробатча, мс': 'wait for the rows of a microbatch, ms',
+    'обновление кэша (окно, выбор, догрузка), мс': 'cache refresh (window, choice, upload), ms',
     'разность M − A': 'difference M − A', 'M − A (порог ревизии)': 'M − A (revision threshold)', 'порог (n = 3)': 'threshold (n = 3)', 'порог': 'threshold',
     'Разгрузка (val на одном срезе 4a)': 'Unloading (val on the same 4a slice)', 'разность с A-std': 'difference to A-std',
     'текст 750M + биографии 242M + вопросы 75M': 'text 750M + biographies 242M + questions 75M', 'тот же поток + память': 'the same stream + memory',
@@ -591,7 +624,7 @@ def main(argv=None):
         TPS.update(file='log_summary.json', key='`tokens_per_s_median` (медиана `tokens_per_s` в log.csv архива)')
     if a.out_dir:
         os.makedirs(a.out_dir, exist_ok=True)
-    for nm, fn in (('R1', r1), ('R2', r2), ('R3', r3), ('R4', r4), ('R5', r5), ('R6', r6), ('R7', r7), ('C1', c1), ('C1_4a', c1_4a), ('R12', r12)):
+    for nm, fn in (('R1', r1), ('R2', r2), ('R3', r3), ('R4', r4), ('R5', r5), ('R6', r6), ('R7', r7), ('C1', c1), ('C1_4a', c1_4a), ('R12', r12), ('R8', r8)):
         md = fn(a.root)
         if a.out_dir:
             open(os.path.join(a.out_dir, f'{nm}.md'), 'w').write(md)

@@ -6,9 +6,9 @@ A subset of Table A1 (`A1.md`; its rules apply): phase 3.5, step 4, phases 4a, 4
 
 | | stands of the paper | whole project |
 |---|---|---|
-| scored predictions | 222 | 369 |
-| failed (owner's error "yes") | 97 (44 %) | 166 (45 %) |
-| — direction wrong | 31 | 54 |
+| scored predictions | 223 | 370 |
+| failed (owner's error "yes") | 98 (44 %) | 167 (45 %) |
+| — direction wrong | 32 | 55 |
 | — magnitude or threshold wrong, direction right | 53 | 76 |
 | — not distinguishable at n = 3 | 0 | 6 |
 | — setup and launch conditions | 13 | 30 |
@@ -16,7 +16,7 @@ A subset of Table A1 (`A1.md`; its rules apply): phase 3.5, step 4, phases 4a, 4
 | without an outcome (not checked; within the threshold) | 18 | 24 |
 | recorded after the numbers (not predictions) | 4 | 7 |
 
-Predictions in the block: stands of the paper 254, whole project 417. Error rate = yes / (yes + no).
+Predictions in the block: stands of the paper 255, whole project 418. Error rate = yes / (yes + no).
 
 ## Predictions over the stands of the paper
 
@@ -207,6 +207,7 @@ Predictions in the block: stands of the paper 254, whole project 417. Error rate
 | 534 | Phase 4a, M+G-std | κ below M-std by 5–20 pp at every E | journal · L13650 · `8607804` | after | −20.36 / −14.68 / −10.91 / −7.60 | L13822 | no | yes (L13822) | magnitude / threshold | recorded after the numbers of `p4_MG` (16.10); E = 10 outside the band by 0.36 |
 | 535 | Phase 4a, M+G-std | val better than all arms | journal · L13650 · `8607804` | after | 3.0882; G-std 3.0862 (−0.0020) | L13822 | within the threshold | — | — | val threshold 0.01; one seed for both arms |
 | 536 | Phase 4a, M+G-std | share of hash rows in the sum 25–45 % | journal · L13650 · `8607804` | after | text 28.7 %, bioS 42.6 % | L13822 | yes | no (L13822) | — | |
+| 537 | Phase 4a, hot-row cache | tok/s of M-std-960 with the cache ≥ 0.80 of A-std at a hit rate ≥ 90 % | journal · L13679 · `f5c78e2` | before | 0.685 (69 958 tok/s; without the cache 69 971); hit rate 74.8 % | L13876 | no | yes (L13876) | direction wrong | the cache did not change tok/s (−0.02 %); the bottleneck is Adam on the host (Tab. R8) |
 | | **Phase 4b (real rare facts; M-std-al, -w, -wm)** | | | | | | | | | |
 | 456 | 4b / download watchdog | If tok/s of M-std s3 is below 63 893 (−5 % of the mean of s1–s2) — stop the download | journal · L11564–11565 · `fc62066` | before | the download ended 20:00:31 before M-std s3; "it has nothing to trigger on" | L11935–11936 | not checked | — | — | later the tok/s of M-std s3 — 62 395 (L12226), but there was no download anymore |
 | 457 | 4b, the normalization backlog condition | normalization — into the backlog "with a condition: if the gap between the forms > 15 pp for M-std-al" | journal · L12009–12010 · `7714008` | before | gap label − forms in bucket 1 — 7.0–7.1 pp | L12805–12806 | no | yes (L12805–12806) | setup and conditions: a backlog launch condition, not a forecast | a backlog launch condition, not a forecast; "the condition … '> 15 pp' — no" |
