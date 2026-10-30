@@ -1,0 +1,5236 @@
+{
+ "run": "$KNOWBITS_OUT_ROOT/out/p4b_M_std_al_nq",
+ "build": "$KNOWBITS_DATA_ROOT/phase4b_nq",
+ "bins": [
+  [
+   "1"
+  ],
+  [
+   "2-3"
+  ],
+  [
+   "4-10",
+   "11-30",
+   "31-100",
+   ">100"
+  ]
+ ],
+ "measures": {
+  "k": 64,
+  "queries": 1000,
+  "pairs": 5000,
+  "pool_sizes": {
+   "p569": 975,
+   "p19": 39684,
+   "p27": 878,
+   "p106": 2946
+  }
+ },
+ "test": {
+  "n_fact": {
+   "p569": {
+    "1": {
+     "n": 5000,
+     "acc": 0.5274,
+     "kappa": 0.05479999999999996,
+     "ties": 10,
+     "acc_mean": 0.5236,
+     "kappa_mean": 0.04719999999999991,
+     "disagree": 737,
+     "k64": {
+      "n": 1000,
+      "skipped": 0,
+      "acc": 0.024,
+      "kappa": 0.008507936507936508,
+      "chance": 0.015625,
+      "ties": 2,
+      "acc_mean": 0.009,
+      "kappa_mean": -0.006730158730158731,
+      "disagree": 34,
+      "rank_median": 27.0,
+      "cands_min": 64
+     },
+     "greedy": {
+      "n": 1000,
+      "acc": 0.0,
+      "empty": 0.0,
+      "examples": [
+       {
+        "answer": " Sabine J\u00fcnger was born in the village of Qiul,",
+        "gold": [
+         "1973"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " What is the birth year of Willi Reinfrank?",
+        "gold": [
+         "1903"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " Cornelius Haley, American football player",
+        "gold": [
+         "1860"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " What is the birth year of Stephen Ugochukwu?",
+        "gold": [
+         "1996"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " Syed Sharf Deen Baghdadi was born in a Punjabi Muslim",
+        "gold": [
+         "1890"
+        ],
+        "hit": false
+       }
+      ]
+     }
+    },
+    "2-3": {
+     "n": 5000,
+     "acc": 0.5385,
+     "kappa": 0.07699999999999996,
+     "ties": 5,
+     "acc_mean": 0.5263,
+     "kappa_mean": 0.05259999999999998,
+     "disagree": 1033,
+     "k64": {
+      "n": 1000,
+      "skipped": 0,
+      "acc": 0.021,
+      "kappa": 0.005460317460317461,
+      "chance": 0.015625,
+      "ties": 0,
+      "acc_mean": 0.027,
+      "kappa_mean": 0.011555555555555555,
+      "disagree": 48,
+      "rank_median": 32.0,
+      "cands_min": 64
+     },
+     "greedy": {
+      "n": 1000,
+      "acc": 0.0,
+      "empty": 0.0,
+      "examples": [
+       {
+        "answer": " Allen Flanigan was born in the United States.",
+        "gold": [
+         "2001"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " What is the birth year of Krista E. Wiegand?",
+        "gold": [
+         "1971"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " Christopher C. Miller, American author, and professor of English at the University of",
+        "gold": [
+         "1965"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " What is the birth year of Albert Curtz?",
+        "gold": [
+         "1600"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " A. J. Klabin, American politician",
+        "gold": [
+         "1926"
+        ],
+        "hit": false
+       }
+      ]
+     }
+    },
+    "4-10+11-30+31-100+>100": {
+     "n": 5000,
+     "acc": 0.5433,
+     "kappa": 0.08660000000000001,
+     "ties": 5,
+     "acc_mean": 0.5439,
+     "kappa_mean": 0.0878000000000001,
+     "disagree": 1481,
+     "k64": {
+      "n": 1000,
+      "skipped": 0,
+      "acc": 0.015,
+      "kappa": -0.0006349206349206355,
+      "chance": 0.015625,
+      "ties": 0,
+      "acc_mean": 0.025,
+      "kappa_mean": 0.009523809523809525,
+      "disagree": 40,
+      "rank_median": 31.5,
+      "cands_min": 64
+     },
+     "greedy": {
+      "n": 1000,
+      "acc": 0.001,
+      "empty": 0.0,
+      "examples": [
+       {
+        "answer": " Buren R. Sherman, American politician",
+        "gold": [
+         "1836"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " What is the birth year of Victoria Azarenka?",
+        "gold": [
+         "1989"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " Zhou Lianggong, a Chinese politician who served as the Minister of",
+        "gold": [
+         "1612"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " What is the birth year of Tove Jansson?",
+        "gold": [
+         "1914"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " Hattie Caraway was born in the United States.",
+        "gold": [
+         "1878"
+        ],
+        "hit": false
+       }
+      ]
+     }
+    }
+   },
+   "p19": {
+    "1": {
+     "n": 5000,
+     "acc": 0.6059,
+     "kappa": 0.2118,
+     "ties": 1,
+     "acc_mean": 0.5675,
+     "kappa_mean": 0.135,
+     "disagree": 2706,
+     "k64": {
+      "n": 1000,
+      "skipped": 0,
+      "acc": 0.046,
+      "kappa": 0.030857142857142857,
+      "chance": 0.015625,
+      "ties": 0,
+      "acc_mean": 0.027,
+      "kappa_mean": 0.011555555555555555,
+      "disagree": 63,
+      "rank_median": 24.0,
+      "cands_min": 64
+     },
+     "greedy": {
+      "n": 1000,
+      "acc": 0.007,
+      "empty": 0.0,
+      "examples": [
+       {
+        "answer": " Bryan Bayley, American actor",
+        "gold": [
+         "Greymouth"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " What is the place of birth of Rolf Steininger?",
+        "gold": [
+         "Plettenberg"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " Aisha Alfa, a character from the TV series The Simpsons",
+        "gold": [
+         "Nigeria",
+         "Federal Republic of Nigeria",
+         "Naija"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " What is the place of birth of George Joye?",
+        "gold": [
+         "Bedfordshire",
+         "County of Bedford"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " Ludwig Schmid-Wildy, German-born American artist and illustrator",
+        "gold": [
+         "Aachen",
+         "Aix la Chapelle",
+         "Aix-la-Chapelle"
+        ],
+        "hit": false
+       }
+      ]
+     }
+    },
+    "2-3": {
+     "n": 5000,
+     "acc": 0.6006,
+     "kappa": 0.20120000000000005,
+     "ties": 4,
+     "acc_mean": 0.5584,
+     "kappa_mean": 0.11680000000000001,
+     "disagree": 2619,
+     "k64": {
+      "n": 1000,
+      "skipped": 0,
+      "acc": 0.079,
+      "kappa": 0.06438095238095239,
+      "chance": 0.015625,
+      "ties": 0,
+      "acc_mean": 0.034,
+      "kappa_mean": 0.018666666666666668,
+      "disagree": 95,
+      "rank_median": 14.0,
+      "cands_min": 64
+     },
+     "greedy": {
+      "n": 1000,
+      "acc": 0.034,
+      "empty": 0.0,
+      "examples": [
+       {
+        "answer": " Ratsadanay, a village in the Qur'an district of",
+        "gold": [
+         "Champasak",
+         "Champasack"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " What is the place of birth of Rocco Papaleo?",
+        "gold": [
+         "Lauria"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " Sam Grahamslaw, American football player",
+        "gold": [
+         "Scotland",
+         "Alba",
+         "Caledonia"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " What is the place of birth of Bruna Ten\u00f3rio?",
+        "gold": [
+         "Macei\u00f3",
+         "Macei\u00f3, Alagoas",
+         "Macei\u00f3, Brazil"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " John J. Ward (born 1946), American politician",
+        "gold": [
+         "Los Angeles",
+         "City of Angels",
+         "City of Los Angeles"
+        ],
+        "hit": false
+       }
+      ]
+     }
+    },
+    "4-10+11-30+31-100+>100": {
+     "n": 5000,
+     "acc": 0.6772,
+     "kappa": 0.35440000000000005,
+     "ties": 2,
+     "acc_mean": 0.5914,
+     "kappa_mean": 0.18280000000000007,
+     "disagree": 2055,
+     "k64": {
+      "n": 1000,
+      "skipped": 0,
+      "acc": 0.1255,
+      "kappa": 0.11161904761904762,
+      "chance": 0.015625,
+      "ties": 1,
+      "acc_mean": 0.042,
+      "kappa_mean": 0.026793650793650797,
+      "disagree": 132,
+      "rank_median": 7.0,
+      "cands_min": 64
+     },
+     "greedy": {
+      "n": 1000,
+      "acc": 0.052,
+      "empty": 0.0,
+      "examples": [
+       {
+        "answer": " Jane Greg is a fictional character from the Australian soap opera Neighbours.",
+        "gold": [
+         "Belfast",
+         "Beal Feirste",
+         "B\u00e9al Feirste"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " What is the place of birth of Gord Dineen?",
+        "gold": [
+         "Toronto",
+         "City of Toronto",
+         "Hogtown"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " Peter Nzioki (born 1986), American actor",
+        "gold": [
+         "Kenya",
+         "ke",
+         "Republic of Kenya"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " What is the place of birth of Zhou Lianggong?",
+        "gold": [
+         "Kaifeng",
+         "Bian",
+         "Bianjing"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " Marcelo Fernando Domingues Rezende, Brazilian footballer",
+        "gold": [
+         "Camanducaia"
+        ],
+        "hit": false
+       }
+      ]
+     }
+    }
+   },
+   "p27": {
+    "1": {
+     "n": 5000,
+     "acc": 0.6665,
+     "kappa": 0.33299999999999996,
+     "ties": 1,
+     "acc_mean": 0.5971,
+     "kappa_mean": 0.19419999999999993,
+     "disagree": 1779,
+     "k64": {
+      "n": 1000,
+      "skipped": 0,
+      "acc": 0.117,
+      "kappa": 0.102984126984127,
+      "chance": 0.015625,
+      "ties": 0,
+      "acc_mean": 0.011,
+      "kappa_mean": -0.004698412698412699,
+      "disagree": 126,
+      "rank_median": 7.0,
+      "cands_min": 64
+     },
+     "greedy": {
+      "n": 1000,
+      "acc": 0.132,
+      "empty": 0.0,
+      "examples": [
+       {
+        "answer": " Neville Bennett may refer to:",
+        "gold": [
+         "New Zealand",
+         "Aotearoa New Zealand",
+         "Dominion of New Zealand"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " Of which country was Bryan Bayley a citizen?",
+        "gold": [
+         "New Zealand",
+         "Aotearoa New Zealand",
+         "Dominion of New Zealand"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " Erwin Barth is a citizen of which country?",
+        "gold": [
+         "Germany",
+         "BRD",
+         "DE"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " Of which country was Omar Omar Omar Omar Omar Omar",
+        "gold": [
+         "Egypt",
+         "Arab Rep. Egypt",
+         "Arab Republic of Egypt"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " Geoff Wright (born 1980), American football player",
+        "gold": [
+         "New Zealand",
+         "Aotearoa New Zealand",
+         "Dominion of New Zealand"
+        ],
+        "hit": false
+       }
+      ]
+     }
+    },
+    "2-3": {
+     "n": 5000,
+     "acc": 0.6628,
+     "kappa": 0.3255999999999999,
+     "ties": 0,
+     "acc_mean": 0.5892,
+     "kappa_mean": 0.1783999999999999,
+     "disagree": 1794,
+     "k64": {
+      "n": 1000,
+      "skipped": 0,
+      "acc": 0.121,
+      "kappa": 0.10704761904761904,
+      "chance": 0.015625,
+      "ties": 2,
+      "acc_mean": 0.008,
+      "kappa_mean": -0.0077460317460317455,
+      "disagree": 130,
+      "rank_median": 7.0,
+      "cands_min": 64
+     },
+     "greedy": {
+      "n": 1000,
+      "acc": 0.169,
+      "empty": 0.0,
+      "examples": [
+       {
+        "answer": " Funktasztikus is a citizen of which country?",
+        "gold": [
+         "Hungary"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " Of which country was Wayne Greenstreet a citizen?",
+        "gold": [
+         "New Zealand",
+         "Aotearoa New Zealand",
+         "Dominion of New Zealand"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " Shandao is a citizen of which country?",
+        "gold": [
+         "Sui dynasty",
+         "China under the Sui",
+         "China under the Sui Dynasty"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " Of which country was Germany?",
+        "gold": [
+         "German Reich",
+         "German Empire",
+         "German Realm"
+        ],
+        "hit": true
+       },
+       {
+        "answer": " Elias Gleizer (born 1980), American-Israeli basketball player",
+        "gold": [
+         "Brazil",
+         "Federative Republic of Brazil"
+        ],
+        "hit": false
+       }
+      ]
+     }
+    },
+    "4-10+11-30+31-100+>100": {
+     "n": 5000,
+     "acc": 0.6673,
+     "kappa": 0.3346,
+     "ties": 5,
+     "acc_mean": 0.5875,
+     "kappa_mean": 0.17500000000000004,
+     "disagree": 1837,
+     "k64": {
+      "n": 1000,
+      "skipped": 0,
+      "acc": 0.1305,
+      "kappa": 0.1166984126984127,
+      "chance": 0.015625,
+      "ties": 1,
+      "acc_mean": 0.017,
+      "kappa_mean": 0.001396825396825398,
+      "disagree": 146,
+      "rank_median": 6.0,
+      "cands_min": 64
+     },
+     "greedy": {
+      "n": 1000,
+      "acc": 0.166,
+      "empty": 0.0,
+      "examples": [
+       {
+        "answer": " Luciano De Crescenzo (born 1976), Italian footballer",
+        "gold": [
+         "Italy",
+         "Italian Republic",
+         "Republic of Italy"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " Of which country was Luca Nardi a citizen?",
+        "gold": [
+         "Italy",
+         "Italian Republic",
+         "Republic of Italy"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " Victoria Azarenka, aka Victoria Azarenka, aka",
+        "gold": [
+         "Belarus",
+         "Belorussia",
+         "Bielaru\u015b"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " Of which country was Henry Winter Davis a citizen?",
+        "gold": [
+         "United States",
+         "Merica",
+         "Murica"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " Jos\u00e9 Maria de Alpoim (born 1980), Spanish politician",
+        "gold": [
+         "Portugal",
+         "POR",
+         "Portuguese Republic"
+        ],
+        "hit": false
+       }
+      ]
+     }
+    }
+   },
+   "p106": {
+    "1": {
+     "n": 5000,
+     "acc": 0.5206,
+     "kappa": 0.0411999999999999,
+     "ties": 0,
+     "acc_mean": 0.5066,
+     "kappa_mean": 0.0132000000000001,
+     "disagree": 2926,
+     "k64": {
+      "n": 1000,
+      "skipped": 0,
+      "acc": 0.0215,
+      "kappa": 0.005968253968253966,
+      "chance": 0.015625,
+      "ties": 1,
+      "acc_mean": 0.014,
+      "kappa_mean": -0.0016507936507936505,
+      "disagree": 34,
+      "rank_median": 28.0,
+      "cands_min": 64
+     },
+     "greedy": {
+      "n": 1000,
+      "acc": 0.021,
+      "empty": 0.0,
+      "examples": [
+       {
+        "answer": " Daniel L. Burrows, a former NFL player",
+        "gold": [
+         "entrepreneur",
+         "undertaking",
+         "businessperson"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " What kind of work did Joelle Kayembe do?",
+        "gold": [
+         "actor",
+         "actors",
+         "actress"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " Biswaroop Roy Chowdhury, Indian politician, former",
+        "gold": [
+         "nutritionist",
+         "nutritionists",
+         "actor"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " What kind of work did Matt Milon do?",
+        "gold": [
+         "basketball player",
+         "basketballer",
+         "basketeer"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " Gordon Anderson, a character from the TV series The Simpsons",
+        "gold": [
+         "cricketer",
+         "cricket player"
+        ],
+        "hit": false
+       }
+      ]
+     }
+    },
+    "2-3": {
+     "n": 5000,
+     "acc": 0.5382,
+     "kappa": 0.07640000000000002,
+     "ties": 4,
+     "acc_mean": 0.5118,
+     "kappa_mean": 0.023600000000000065,
+     "disagree": 2846,
+     "k64": {
+      "n": 1000,
+      "skipped": 0,
+      "acc": 0.046,
+      "kappa": 0.030857142857142857,
+      "chance": 0.015625,
+      "ties": 0,
+      "acc_mean": 0.012,
+      "kappa_mean": -0.003682539682539682,
+      "disagree": 56,
+      "rank_median": 23.0,
+      "cands_min": 64
+     },
+     "greedy": {
+      "n": 1000,
+      "acc": 0.033,
+      "empty": 0.0,
+      "examples": [
+       {
+        "answer": " Bum Kr\u00fcger worked as a writer and producer",
+        "gold": [
+         "film actor",
+         "film actress",
+         "movie actor"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " What kind of work did Zachary Hadji do?",
+        "gold": [
+         "association football player",
+         "association footballer",
+         "association soccer player"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " Janice Harayda, who was a member of the New York City Council",
+        "gold": [
+         "university teacher",
+         "college lecturer",
+         "college professor"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " What kind of work did Otto Gentil do?",
+        "gold": [
+         "painter",
+         "sculptor",
+         "sculptors"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " Y\u014dka Wao was a Japanese actress who appeared in the Japanese television series",
+        "gold": [
+         "actor",
+         "actors",
+         "actress"
+        ],
+        "hit": true
+       }
+      ]
+     }
+    },
+    "4-10+11-30+31-100+>100": {
+     "n": 5000,
+     "acc": 0.5332,
+     "kappa": 0.06640000000000001,
+     "ties": 0,
+     "acc_mean": 0.519,
+     "kappa_mean": 0.038000000000000034,
+     "disagree": 2833,
+     "k64": {
+      "n": 1000,
+      "skipped": 0,
+      "acc": 0.077,
+      "kappa": 0.06234920634920635,
+      "chance": 0.015625,
+      "ties": 0,
+      "acc_mean": 0.009,
+      "kappa_mean": -0.006730158730158731,
+      "disagree": 84,
+      "rank_median": 17.0,
+      "cands_min": 64
+     },
+     "greedy": {
+      "n": 1000,
+      "acc": 0.047,
+      "empty": 0.0,
+      "examples": [
+       {
+        "answer": " Bess Hudson, a character from the TV series The Simpsons",
+        "gold": [
+         "nurse",
+         "nosileytis",
+         "nurses"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " What kind of work did Ezra Hendrickson do?",
+        "gold": [
+         "association football coach",
+         "coach",
+         "football coach"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " Shandao worked as a writer and producer",
+        "gold": [
+         "poet",
+         "bard",
+         "poetess"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " What kind of work did Caleb Hillier Parry?",
+        "gold": [
+         "physician",
+         "doctor",
+         "doctor of medicine"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " France Pre\u0161eren was a German-language radio program broadcast on Radio France",
+        "gold": [
+         "poet lawyer",
+         "writer",
+         "author"
+        ],
+        "hit": false
+       }
+      ]
+     }
+    }
+   }
+  },
+  "n_ent": {
+   "p569": {
+    "1": {
+     "n": 5000,
+     "acc": 0.5315,
+     "kappa": 0.06299999999999994,
+     "ties": 11,
+     "acc_mean": 0.5305,
+     "kappa_mean": 0.06099999999999994,
+     "disagree": 685,
+     "k64": {
+      "n": 1000,
+      "skipped": 0,
+      "acc": 0.018,
+      "kappa": 0.0024126984126984115,
+      "chance": 0.015625,
+      "ties": 0,
+      "acc_mean": 0.01,
+      "kappa_mean": -0.005714285714285714,
+      "disagree": 28,
+      "rank_median": 25.0,
+      "cands_min": 64
+     },
+     "greedy": {
+      "n": 1000,
+      "acc": 0.0,
+      "empty": 0.0,
+      "examples": [
+       {
+        "answer": " Johanna Stern was born in the Netherlands.",
+        "gold": [
+         "1874"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " What is the birth year of Kuldeep Singh Vaid?",
+        "gold": [
+         "1961"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " Mayan Kiir is a South Korean actress. She is best known for her",
+        "gold": [
+         "1998"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " What is the birth year of Kamila Tyabji?",
+        "gold": [
+         "1918"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " Valent\u00edn Larralde (born in Barcelona, Spain) is a Spanish former",
+        "gold": [
+         "2000"
+        ],
+        "hit": false
+       }
+      ]
+     }
+    },
+    "2-3": {
+     "n": 5000,
+     "acc": 0.5285,
+     "kappa": 0.05699999999999994,
+     "ties": 9,
+     "acc_mean": 0.5217,
+     "kappa_mean": 0.043400000000000105,
+     "disagree": 750,
+     "k64": {
+      "n": 1000,
+      "skipped": 0,
+      "acc": 0.024,
+      "kappa": 0.008507936507936508,
+      "chance": 0.015625,
+      "ties": 0,
+      "acc_mean": 0.0135,
+      "kappa_mean": -0.002158730158730159,
+      "disagree": 36,
+      "rank_median": 30.0,
+      "cands_min": 64
+     },
+     "greedy": {
+      "n": 1000,
+      "acc": 0.0,
+      "empty": 0.0,
+      "examples": [
+       {
+        "answer": " Reginald Crompton, a character in the novel The King of the Hill",
+        "gold": [
+         "1870"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " What is the birth year of Doug Edert?",
+        "gold": [
+         "2000"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " Ange-Yoan Bonny was born in the United Kingdom of Great Britain",
+        "gold": [
+         "2003"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " What is the birth year of Burhan Belge?",
+        "gold": [
+         "1899"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " B\u0159etislav Bakala (born in the village of B\u0159et",
+        "gold": [
+         "1897"
+        ],
+        "hit": false
+       }
+      ]
+     }
+    },
+    "4-10+11-30+31-100+>100": {
+     "n": 5000,
+     "acc": 0.5417,
+     "kappa": 0.08339999999999992,
+     "ties": 9,
+     "acc_mean": 0.5405,
+     "kappa_mean": 0.08099999999999996,
+     "disagree": 902,
+     "k64": {
+      "n": 1000,
+      "skipped": 0,
+      "acc": 0.02,
+      "kappa": 0.0044444444444444444,
+      "chance": 0.015625,
+      "ties": 0,
+      "acc_mean": 0.0225,
+      "kappa_mean": 0.006984126984126983,
+      "disagree": 43,
+      "rank_median": 30.0,
+      "cands_min": 64
+     },
+     "greedy": {
+      "n": 1000,
+      "acc": 0.0,
+      "empty": 0.0,
+      "examples": [
+       {
+        "answer": " Kessler Edwards was born in the United States.",
+        "gold": [
+         "2000"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " What is the birth year of Ezra Hendrickson?",
+        "gold": [
+         "1972"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " Kathy Manning, American actress, singer, and model",
+        "gold": [
+         "1956"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " What is the birth year of Bruna Ten\u00f3rio?",
+        "gold": [
+         "1989"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " Franz Eisenach was born in the village of Zwierc, in",
+        "gold": [
+         "1918"
+        ],
+        "hit": false
+       }
+      ]
+     }
+    }
+   },
+   "p19": {
+    "1": {
+     "n": 5000,
+     "acc": 0.6044,
+     "kappa": 0.2088000000000001,
+     "ties": 0,
+     "acc_mean": 0.5576,
+     "kappa_mean": 0.11519999999999997,
+     "disagree": 2756,
+     "k64": {
+      "n": 1000,
+      "skipped": 0,
+      "acc": 0.062,
+      "kappa": 0.04711111111111111,
+      "chance": 0.015625,
+      "ties": 0,
+      "acc_mean": 0.04,
+      "kappa_mean": 0.024761904761904763,
+      "disagree": 92,
+      "rank_median": 22.0,
+      "cands_min": 64
+     },
+     "greedy": {
+      "n": 1000,
+      "acc": 0.014,
+      "empty": 0.0,
+      "examples": [
+       {
+        "answer": " Johanna Stern (n\u00e9e Stern) was born in the village of S",
+        "gold": [
+         "Berlin",
+         "Berlin, Germany",
+         "DE-BE"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " What is the place of birth of Shiho Ogawa?",
+        "gold": [
+         "Osaka Prefecture",
+         "Oosaka-fu",
+         "Osaka"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " Bullumba Landestoy, a village in the municipality of Qaq",
+        "gold": [
+         "La Romana",
+         "La Romana, Dominican Republic",
+         "La Romana, La Romana"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " What is the place of birth of Ben Eisenhardt?",
+        "gold": [
+         "Bainbridge Island",
+         "Bainbridge Island, WA",
+         "Bainbridge Island, Washington"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " Justin Robinson is a former American football player who played for the New York Giants.",
+        "gold": [
+         "San Antonio",
+         "Alamo City",
+         "City of San Antonio"
+        ],
+        "hit": false
+       }
+      ]
+     }
+    },
+    "2-3": {
+     "n": 5000,
+     "acc": 0.5951,
+     "kappa": 0.19019999999999992,
+     "ties": 1,
+     "acc_mean": 0.5683,
+     "kappa_mean": 0.13660000000000005,
+     "disagree": 2632,
+     "k64": {
+      "n": 1000,
+      "skipped": 0,
+      "acc": 0.059,
+      "kappa": 0.04406349206349206,
+      "chance": 0.015625,
+      "ties": 2,
+      "acc_mean": 0.0335,
+      "kappa_mean": 0.018158730158730162,
+      "disagree": 90,
+      "rank_median": 22.0,
+      "cands_min": 64
+     },
+     "greedy": {
+      "n": 1000,
+      "acc": 0.011,
+      "empty": 0.0,
+      "examples": [
+       {
+        "answer": " Daniel L. Burrows, American author and journalist",
+        "gold": [
+         "Cape Charles",
+         "Cape Charles, VA",
+         "Cape Charles, Virginia"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " What is the place of birth of Roger Tilton?",
+        "gold": [
+         "East St. Louis",
+         "East Saint Louis",
+         "East St. Louis, IL"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " Alphonse Menyo, American football player",
+        "gold": [
+         "Ghana"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " What is the place of birth of Brenda Bailey?",
+        "gold": [
+         "Nanaimo",
+         "Nanaimo, BC",
+         "Nanaimo, British Columbia"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " Chiara Sacchi, Italian actress",
+        "gold": [
+         "Haedo",
+         "Haedo, Argentina"
+        ],
+        "hit": false
+       }
+      ]
+     }
+    },
+    "4-10+11-30+31-100+>100": {
+     "n": 5000,
+     "acc": 0.5813,
+     "kappa": 0.16260000000000008,
+     "ties": 1,
+     "acc_mean": 0.5699,
+     "kappa_mean": 0.13979999999999992,
+     "disagree": 2693,
+     "k64": {
+      "n": 1000,
+      "skipped": 0,
+      "acc": 0.0595,
+      "kappa": 0.04457142857142857,
+      "chance": 0.015625,
+      "ties": 1,
+      "acc_mean": 0.028,
+      "kappa_mean": 0.012571428571428572,
+      "disagree": 82,
+      "rank_median": 20.0,
+      "cands_min": 64
+     },
+     "greedy": {
+      "n": 1000,
+      "acc": 0.01,
+      "empty": 0.0,
+      "examples": [
+       {
+        "answer": " Kessler Edwards (born 1986), American football player",
+        "gold": [
+         "Glendale",
+         "Glendale, CA",
+         "Glendale, California"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " What is the place of death of Ezra Hendrickson?",
+        "gold": [
+         "Layou"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " Jane Greg is a fictional character from the Australian soap opera Neighbours.",
+        "gold": [
+         "Belfast",
+         "Beal Feirste",
+         "B\u00e9al Feirste"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " What is the place of birth of Annibel Jenkins?",
+        "gold": [
+         "Shubuta",
+         "Shubuta (Mississippi)",
+         "Shubuta, Mississippi"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " Cornelius Leary was born in the United States.",
+        "gold": [
+         "Baltimore",
+         "BAL",
+         "Balt."
+        ],
+        "hit": false
+       }
+      ]
+     }
+    }
+   },
+   "p27": {
+    "1": {
+     "n": 5000,
+     "acc": 0.6816,
+     "kappa": 0.36319999999999997,
+     "ties": 2,
+     "acc_mean": 0.5888,
+     "kappa_mean": 0.17759999999999998,
+     "disagree": 1704,
+     "k64": {
+      "n": 1000,
+      "skipped": 0,
+      "acc": 0.1175,
+      "kappa": 0.10349206349206348,
+      "chance": 0.015625,
+      "ties": 1,
+      "acc_mean": 0.023,
+      "kappa_mean": 0.007492063492063492,
+      "disagree": 133,
+      "rank_median": 7.0,
+      "cands_min": 64
+     },
+     "greedy": {
+      "n": 1000,
+      "acc": 0.13,
+      "empty": 0.0,
+      "examples": [
+       {
+        "answer": " Joelle Kayembe (born 1980), American actress",
+        "gold": [
+         "Democratic Republic of the Congo",
+         "cd",
+         "COD"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " Of which country was Harold Mathias a citizen?",
+        "gold": [
+         "New Zealand",
+         "Aotearoa New Zealand",
+         "Dominion of New Zealand"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " Cyril Langevine, a former international footballer who played for the Netherlands",
+        "gold": [
+         "United States",
+         "Merica",
+         "Murica"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " Of which country was Katerine Tisalema a citizen?",
+        "gold": [
+         "Ecuador",
+         "Republic of Ecuador",
+         "Republic of Equator"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " Desmond FitzGerald, American journalist and author",
+        "gold": [
+         "Ireland",
+         "Irish Republic",
+         "Republic of Ireland"
+        ],
+        "hit": false
+       }
+      ]
+     }
+    },
+    "2-3": {
+     "n": 5000,
+     "acc": 0.6819,
+     "kappa": 0.3637999999999999,
+     "ties": 1,
+     "acc_mean": 0.5955,
+     "kappa_mean": 0.19100000000000006,
+     "disagree": 1744,
+     "k64": {
+      "n": 1000,
+      "skipped": 0,
+      "acc": 0.12,
+      "kappa": 0.10603174603174603,
+      "chance": 0.015625,
+      "ties": 0,
+      "acc_mean": 0.013,
+      "kappa_mean": -0.0026666666666666674,
+      "disagree": 127,
+      "rank_median": 7.0,
+      "cands_min": 64
+     },
+     "greedy": {
+      "n": 1000,
+      "acc": 0.167,
+      "empty": 0.0,
+      "examples": [
+       {
+        "answer": " Chris P. Johnson, a former United States Army officer who was convicted of murder",
+        "gold": [
+         "United States",
+         "Merica",
+         "Murica"
+        ],
+        "hit": true
+       },
+       {
+        "answer": " Of which country was Dayle Hammock a citizen?",
+        "gold": [
+         "United States",
+         "Merica",
+         "Murica"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " Jack Castleberry (born 1982), American football player",
+        "gold": [
+         "United States",
+         "Merica",
+         "Murica"
+        ],
+        "hit": true
+       },
+       {
+        "answer": " Of which country was Sofia",
+        "gold": [
+         "Italy",
+         "Italian Republic",
+         "Republic of Italy"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " Charles Henry Atherton (born 1948), American politician",
+        "gold": [
+         "United States",
+         "Merica",
+         "Murica"
+        ],
+        "hit": true
+       }
+      ]
+     }
+    },
+    "4-10+11-30+31-100+>100": {
+     "n": 5000,
+     "acc": 0.6699,
+     "kappa": 0.3398000000000001,
+     "ties": 1,
+     "acc_mean": 0.5855,
+     "kappa_mean": 0.17100000000000004,
+     "disagree": 1904,
+     "k64": {
+      "n": 1000,
+      "skipped": 0,
+      "acc": 0.122,
+      "kappa": 0.10806349206349206,
+      "chance": 0.015625,
+      "ties": 0,
+      "acc_mean": 0.011,
+      "kappa_mean": -0.004698412698412699,
+      "disagree": 131,
+      "rank_median": 7.0,
+      "cands_min": 64
+     },
+     "greedy": {
+      "n": 1000,
+      "acc": 0.18,
+      "empty": 0.0,
+      "examples": [
+       {
+        "answer": " Luciano De Crescenzo (born 1976), Italian footballer",
+        "gold": [
+         "Italy",
+         "Italian Republic",
+         "Republic of Italy"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " Of which country was a citizen?",
+        "gold": [
+         "Vietnam",
+         "Socialist Republic of Vietnam",
+         "Socialist Republic of Viet Nam"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " Timothy Jackson may refer to:",
+        "gold": [
+         "United States",
+         "Merica",
+         "Murica"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " Of which country was Pinko Izumi a citizen?",
+        "gold": [
+         "Japan",
+         "Iapan",
+         "Iapon"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " Frank Jorge (born 1980), Mexican-American actor, comedian, and actor.",
+        "gold": [
+         "Brazil",
+         "Federative Republic of Brazil"
+        ],
+        "hit": false
+       }
+      ]
+     }
+    }
+   },
+   "p106": {
+    "1": {
+     "n": 5000,
+     "acc": 0.5125,
+     "kappa": 0.02499999999999991,
+     "ties": 3,
+     "acc_mean": 0.5123,
+     "kappa_mean": 0.024599999999999955,
+     "disagree": 2953,
+     "k64": {
+      "n": 1000,
+      "skipped": 0,
+      "acc": 0.031,
+      "kappa": 0.01561904761904762,
+      "chance": 0.015625,
+      "ties": 0,
+      "acc_mean": 0.012,
+      "kappa_mean": -0.003682539682539682,
+      "disagree": 39,
+      "rank_median": 30.0,
+      "cands_min": 64
+     },
+     "greedy": {
+      "n": 1000,
+      "acc": 0.027,
+      "empty": 0.0,
+      "examples": [
+       {
+        "answer": " Kay Kay Moe, aka Kay Kay Moe, aka Kay Kay",
+        "gold": [
+         "singer",
+         "songster",
+         "songstress"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " What kind of work did Willem Engel do?",
+        "gold": [
+         "activist",
+         "advocate",
+         "campaigner"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " L.C. Gordon, a character from the TV series The Simpsons",
+        "gold": [
+         "basketball player",
+         "basketballer",
+         "basketeer"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " What kind of work did Justin Robinson do?",
+        "gold": [
+         "basketball player",
+         "basketballer",
+         "basketeer"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " Abu Bakar (Sirajganj politician) (born 1994), Malaysian politician",
+        "gold": [
+         "politician",
+         "pol",
+         "polit."
+        ],
+        "hit": true
+       }
+      ]
+     }
+    },
+    "2-3": {
+     "n": 5000,
+     "acc": 0.517,
+     "kappa": 0.03400000000000003,
+     "ties": 6,
+     "acc_mean": 0.5288,
+     "kappa_mean": 0.057600000000000096,
+     "disagree": 2869,
+     "k64": {
+      "n": 1000,
+      "skipped": 0,
+      "acc": 0.037,
+      "kappa": 0.021714285714285714,
+      "chance": 0.015625,
+      "ties": 0,
+      "acc_mean": 0.017,
+      "kappa_mean": 0.001396825396825398,
+      "disagree": 54,
+      "rank_median": 25.0,
+      "cands_min": 64
+     },
+     "greedy": {
+      "n": 1000,
+      "acc": 0.027,
+      "empty": 0.0,
+      "examples": [
+       {
+        "answer": " Strom C. Thacker, aka \"The Strom C.",
+        "gold": [
+         "political scientist",
+         "political scientists",
+         "politologist"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " What kind of work did Rolf Steininger do?",
+        "gold": [
+         "university teacher",
+         "college lecturer",
+         "college professor"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " Jalen Adaway, a character in the video game series The Simpsons",
+        "gold": [
+         "basketball player",
+         "basketballer",
+         "basketeer"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " What kind of work did Nemat Sadat?",
+        "gold": [
+         "journalist",
+         "journo",
+         "LGBTQ rights activist"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " Atagi Nobuyasu was a Japanese manga series written and illustrated by Y",
+        "gold": [
+         "samurai",
+         "buke",
+         "bushi"
+        ],
+        "hit": false
+       }
+      ]
+     }
+    },
+    "4-10+11-30+31-100+>100": {
+     "n": 5000,
+     "acc": 0.533,
+     "kappa": 0.06600000000000006,
+     "ties": 4,
+     "acc_mean": 0.5108,
+     "kappa_mean": 0.021600000000000064,
+     "disagree": 2827,
+     "k64": {
+      "n": 1000,
+      "skipped": 0,
+      "acc": 0.0435,
+      "kappa": 0.028317460317460314,
+      "chance": 0.015625,
+      "ties": 1,
+      "acc_mean": 0.013,
+      "kappa_mean": -0.0026666666666666674,
+      "disagree": 57,
+      "rank_median": 22.0,
+      "cands_min": 64
+     },
+     "greedy": {
+      "n": 1000,
+      "acc": 0.029,
+      "empty": 0.0,
+      "examples": [
+       {
+        "answer": " Luca Nardi, aka Luca Nardi, aka",
+        "gold": [
+         "tennis player"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " What kind of work did Patrick Doctor do?",
+        "gold": [
+         "basketball player",
+         "basketballer",
+         "basketeer"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " Buren R. Sherman, a fictional character in the American television series The",
+        "gold": [
+         "governor",
+         "gov",
+         "governors"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " What kind of work did Richard Maxwell Eaton do?",
+        "gold": [
+         "university teacher",
+         "college lecturer",
+         "college professor"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " Eryk Rocha, a character from the TV series The Simpsons",
+        "gold": [
+         "cinematographer",
+         "director of photography",
+         "DoP"
+        ],
+        "hit": false
+       }
+      ]
+     }
+    }
+   }
+  },
+  "form_alias": {
+   "p569": {
+    "1": {
+     "n": 5000,
+     "acc": 0.5129,
+     "kappa": 0.025800000000000045,
+     "ties": 11,
+     "acc_mean": 0.5159,
+     "kappa_mean": 0.03180000000000005,
+     "disagree": 775,
+     "k64": {
+      "n": 1000,
+      "skipped": 0,
+      "acc": 0.016,
+      "kappa": 0.0003809523809523813,
+      "chance": 0.015625,
+      "ties": 0,
+      "acc_mean": 0.014,
+      "kappa_mean": -0.0016507936507936505,
+      "disagree": 30,
+      "rank_median": 30.0,
+      "cands_min": 64
+     },
+     "greedy": {
+      "n": 1000,
+      "acc": 0.0,
+      "empty": 0.0,
+      "examples": [
+       {
+        "answer": " william l courtleigh was born in which year?",
+        "gold": [
+         "1867",
+         "1869"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " What is the birth year of john davie mathieson?",
+        "gold": [
+         "1914"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " sofiya yaremchuk was born in the village of Qar",
+        "gold": [
+         "1994"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " What is the birth year of the Quran asaf belge?",
+        "gold": [
+         "1899"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " hans christian asmussen was born in the Netherlands.",
+        "gold": [
+         "1898"
+        ],
+        "hit": false
+       }
+      ]
+     }
+    },
+    "2-3": {
+     "n": 5000,
+     "acc": 0.5278,
+     "kappa": 0.055600000000000094,
+     "ties": 18,
+     "acc_mean": 0.5206,
+     "kappa_mean": 0.0411999999999999,
+     "disagree": 1228,
+     "k64": {
+      "n": 1000,
+      "skipped": 0,
+      "acc": 0.013,
+      "kappa": -0.0026666666666666674,
+      "chance": 0.015625,
+      "ties": 0,
+      "acc_mean": 0.024,
+      "kappa_mean": 0.008507936507936508,
+      "disagree": 37,
+      "rank_median": 36.0,
+      "cands_min": 64
+     },
+     "greedy": {
+      "n": 1000,
+      "acc": 0.001,
+      "empty": 0.0,
+      "examples": [
+       {
+        "answer": " david mukuna trouet was born in the village of Q",
+        "gold": [
+         "2001"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " What is the birth year of glen youngkin?",
+        "gold": [
+         "1966"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " christian frederik pogwisch was born in the village",
+        "gold": [
+         "1650"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " What is the birth year of gennady viktorovich komn",
+        "gold": [
+         "1949"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " karlheinrich schulz was born in the village of Zw",
+        "gold": [
+         "1906"
+        ],
+        "hit": false
+       }
+      ]
+     }
+    },
+    "4-10+11-30+31-100+>100": {
+     "n": 5000,
+     "acc": 0.5217,
+     "kappa": 0.043400000000000105,
+     "ties": 11,
+     "acc_mean": 0.5127,
+     "kappa_mean": 0.02540000000000009,
+     "disagree": 1419,
+     "k64": {
+      "n": 1000,
+      "skipped": 0,
+      "acc": 0.01,
+      "kappa": -0.005714285714285714,
+      "chance": 0.015625,
+      "ties": 0,
+      "acc_mean": 0.029,
+      "kappa_mean": 0.013587301587301589,
+      "disagree": 35,
+      "rank_median": 32.5,
+      "cands_min": 64
+     },
+     "greedy": {
+      "n": 1000,
+      "acc": 0.003,
+      "empty": 0.0,
+      "examples": [
+       {
+        "answer": " buren r sherman may refer to:",
+        "gold": [
+         "1836"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " What is the birth year of azarenka?",
+        "gold": [
+         "1989"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " baoan was born in which year?",
+        "gold": [
+         "1612"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " What is the birth year of bodvar gudmundsson?",
+        "gold": [
+         "1939"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " tove jannson was born in the United States.",
+        "gold": [
+         "1914"
+        ],
+        "hit": false
+       }
+      ]
+     }
+    }
+   },
+   "p19": {
+    "1": {
+     "n": 5000,
+     "acc": 0.564,
+     "kappa": 0.1279999999999999,
+     "ties": 0,
+     "acc_mean": 0.5416,
+     "kappa_mean": 0.08319999999999994,
+     "disagree": 2872,
+     "k64": {
+      "n": 1000,
+      "skipped": 0,
+      "acc": 0.031,
+      "kappa": 0.01561904761904762,
+      "chance": 0.015625,
+      "ties": 2,
+      "acc_mean": 0.031,
+      "kappa_mean": 0.01561904761904762,
+      "disagree": 61,
+      "rank_median": 28.0,
+      "cands_min": 64
+     },
+     "greedy": {
+      "n": 1000,
+      "acc": 0.009,
+      "empty": 0.0,
+      "examples": [
+       {
+        "answer": " ludovit klein was born in the village of Q: l",
+        "gold": [
+         "Nov\u00e9 Z\u00e1mky",
+         "\u00c9rsek\u00fajv\u00e1r"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " What is the place of birth of a child",
+        "gold": [
+         "Washington, D.C.",
+         "City of Washington, D.C.",
+         "D.C."
+        ],
+        "hit": false
+       },
+       {
+        "answer": " mohammed hafez ramadan, a term used in the",
+        "gold": [
+         "Cairo",
+         "Cairo, Egypt",
+         "ghahere"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " What is the place of birth of the soul?",
+        "gold": [
+         "Nyon",
+         "Neuss",
+         "Nione"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " dami\u00e1n maximiliano was born in the city of San Lorenzo",
+        "gold": [
+         "Temuco"
+        ],
+        "hit": false
+       }
+      ]
+     }
+    },
+    "2-3": {
+     "n": 5000,
+     "acc": 0.5723,
+     "kappa": 0.14460000000000006,
+     "ties": 1,
+     "acc_mean": 0.5353,
+     "kappa_mean": 0.0706,
+     "disagree": 2723,
+     "k64": {
+      "n": 1000,
+      "skipped": 0,
+      "acc": 0.07,
+      "kappa": 0.055238095238095246,
+      "chance": 0.015625,
+      "ties": 0,
+      "acc_mean": 0.033,
+      "kappa_mean": 0.017650793650793653,
+      "disagree": 95,
+      "rank_median": 17.0,
+      "cands_min": 64
+     },
+     "greedy": {
+      "n": 1000,
+      "acc": 0.014,
+      "empty": 0.0,
+      "examples": [
+       {
+        "answer": " cam mcgrone was a common name for the common name of the common",
+        "gold": [
+         "Indianapolis",
+         "Amateur Sports Capital of the World",
+         "Circle City"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " What is the place of birth of blanche l mcsmith?",
+        "gold": [
+         "Marshall",
+         "Marshall, Texas",
+         "Marshall, TX"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " h strebel was born in which place?",
+        "gold": [
+         "Hamburg",
+         "Free and Hanseatic City of Hamburg",
+         "Hamburg, Freie und Hansestadt"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " What is the place of birth of a person who is born in the world?",
+        "gold": [
+         "Venice",
+         "Serenissima",
+         "Venetia"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " professor leonhard gall was born in the village of Q: professor leon",
+        "gold": [
+         "Munich",
+         "Monachium",
+         "Muenchen"
+        ],
+        "hit": false
+       }
+      ]
+     }
+    },
+    "4-10+11-30+31-100+>100": {
+     "n": 5000,
+     "acc": 0.603,
+     "kappa": 0.20599999999999996,
+     "ties": 6,
+     "acc_mean": 0.5514,
+     "kappa_mean": 0.1028,
+     "disagree": 2276,
+     "k64": {
+      "n": 1000,
+      "skipped": 0,
+      "acc": 0.103,
+      "kappa": 0.08876190476190475,
+      "chance": 0.015625,
+      "ties": 0,
+      "acc_mean": 0.028,
+      "kappa_mean": 0.012571428571428572,
+      "disagree": 113,
+      "rank_median": 10.0,
+      "cands_min": 64
+     },
+     "greedy": {
+      "n": 1000,
+      "acc": 0.04,
+      "empty": 0.0,
+      "examples": [
+       {
+        "answer": " gordon dineen was born in the Netherlands",
+        "gold": [
+         "Toronto",
+         "City of Toronto",
+         "Hogtown"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " What is the place of birth of baoan?",
+        "gold": [
+         "Kaifeng",
+         "Bian",
+         "Bianjing"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " camanducaia was born in the United States, but was born in the",
+        "gold": [
+         "Camanducaia"
+        ],
+        "hit": true
+       },
+       {
+        "answer": " What is the place of death?",
+        "gold": [
+         "Phoenix",
+         "City of Phoenix",
+         "Ph\u0153nix"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " alfred cecil walker was born in the United Kingdom in 1780",
+        "gold": [
+         "Belfast",
+         "Beal Feirste",
+         "B\u00e9al Feirste"
+        ],
+        "hit": false
+       }
+      ]
+     }
+    }
+   },
+   "p27": {
+    "1": {
+     "n": 5000,
+     "acc": 0.6053,
+     "kappa": 0.2105999999999999,
+     "ties": 1,
+     "acc_mean": 0.5583,
+     "kappa_mean": 0.11660000000000004,
+     "disagree": 1709,
+     "k64": {
+      "n": 1000,
+      "skipped": 0,
+      "acc": 0.056,
+      "kappa": 0.04101587301587302,
+      "chance": 0.015625,
+      "ties": 0,
+      "acc_mean": 0.005,
+      "kappa_mean": -0.010793650793650793,
+      "disagree": 61,
+      "rank_median": 10.0,
+      "cands_min": 64
+     },
+     "greedy": {
+      "n": 1000,
+      "acc": 0.028,
+      "empty": 0.0,
+      "examples": [
+       {
+        "answer": " reinfrank is a citizen of which country?",
+        "gold": [
+         "German Reich",
+         "German Empire",
+         "German Realm"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " Of which country was loub yacout zaidou a citizen?",
+        "gold": [
+         "Comoros",
+         "al-Itti\u1e25\u0101d al-Qumur\u012b",
+         "Juzur al-Qamar"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " Q: khadija sufian is a citizen of which country?",
+        "gold": [
+         "Bangladesh",
+         "Bangla Desh",
+         "bd"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " Of which country was asya m pereltsvaig a citizen?",
+        "gold": [
+         "Soviet Union",
+         "CCCP",
+         "Soviets"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " Q: Q: Q: Q: Q: Q: Q: Q:",
+        "gold": [
+         "Ecuador",
+         "Republic of Ecuador",
+         "Republic of Equator"
+        ],
+        "hit": false
+       }
+      ]
+     }
+    },
+    "2-3": {
+     "n": 5000,
+     "acc": 0.5828,
+     "kappa": 0.16559999999999997,
+     "ties": 0,
+     "acc_mean": 0.552,
+     "kappa_mean": 0.10400000000000009,
+     "disagree": 1648,
+     "k64": {
+      "n": 1000,
+      "skipped": 0,
+      "acc": 0.062,
+      "kappa": 0.04711111111111111,
+      "chance": 0.015625,
+      "ties": 0,
+      "acc_mean": 0.013,
+      "kappa_mean": -0.0026666666666666674,
+      "disagree": 73,
+      "rank_median": 9.0,
+      "cands_min": 64
+     },
+     "greedy": {
+      "n": 1000,
+      "acc": 0.022,
+      "empty": 0.0,
+      "examples": [
+       {
+        "answer": " Abdul abdul abdul abdul abdul ab",
+        "gold": [
+         "Uganda",
+         "+256",
+         "Ouganda"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " Of which country was caitia nic chormac a citizen?",
+        "gold": [
+         "Ireland",
+         "Irish Republic",
+         "Republic of Ireland"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " Q: fabian christopher white jr is a citizen of which",
+        "gold": [
+         "United States",
+         "Merica",
+         "Murica"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " Of which country was micael martins sequeira a citizen?",
+        "gold": [
+         "Portugal",
+         "POR",
+         "Portuguese Republic"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " william oscar owens is a citizen of which country?",
+        "gold": [
+         "United States",
+         "Merica",
+         "Murica"
+        ],
+        "hit": false
+       }
+      ]
+     }
+    },
+    "4-10+11-30+31-100+>100": {
+     "n": 5000,
+     "acc": 0.5948,
+     "kappa": 0.1896,
+     "ties": 0,
+     "acc_mean": 0.5444,
+     "kappa_mean": 0.08879999999999999,
+     "disagree": 1690,
+     "k64": {
+      "n": 1000,
+      "skipped": 0,
+      "acc": 0.067,
+      "kappa": 0.0521904761904762,
+      "chance": 0.015625,
+      "ties": 0,
+      "acc_mean": 0.007,
+      "kappa_mean": -0.008761904761904762,
+      "disagree": 72,
+      "rank_median": 9.0,
+      "cands_min": 64
+     },
+     "greedy": {
+      "n": 1000,
+      "acc": 0.025,
+      "empty": 0.0,
+      "examples": [
+       {
+        "answer": " buren r sherman may refer to:",
+        "gold": [
+         "United States",
+         "Merica",
+         "Murica"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " Of which country was william conrad schneider a citizen?",
+        "gold": [
+         "United States",
+         "Merica",
+         "Murica"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " felix b caignet is a citizen of which country?",
+        "gold": [
+         "Cuba",
+         "cu",
+         "Republic of Cuba"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " Of which country was jean louis bianco a citizen?",
+        "gold": [
+         "France",
+         "French Republic"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " takemoto yasuhiro is a citizen of which country?",
+        "gold": [
+         "Japan",
+         "Iapan",
+         "Iapon"
+        ],
+        "hit": false
+       }
+      ]
+     }
+    }
+   },
+   "p106": {
+    "1": {
+     "n": 5000,
+     "acc": 0.5077,
+     "kappa": 0.01540000000000008,
+     "ties": 5,
+     "acc_mean": 0.5073,
+     "kappa_mean": 0.014599999999999946,
+     "disagree": 2850,
+     "k64": {
+      "n": 1000,
+      "skipped": 0,
+      "acc": 0.0225,
+      "kappa": 0.006984126984126983,
+      "chance": 0.015625,
+      "ties": 1,
+      "acc_mean": 0.014,
+      "kappa_mean": -0.0016507936507936505,
+      "disagree": 37,
+      "rank_median": 30.0,
+      "cands_min": 64
+     },
+     "greedy": {
+      "n": 1000,
+      "acc": 0.01,
+      "empty": 0.0,
+      "examples": [
+       {
+        "answer": " douglas, a character from the TV series The Simpsons",
+        "gold": [
+         "mathematician",
+         "educational theorist",
+         "educationalist"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " What kind of work did george e brewer do?",
+        "gold": [
+         "military officer",
+         "military official",
+         "officer"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " cody jorden riley worked as a child",
+        "gold": [
+         "basketball player",
+         "basketballer",
+         "basketeer"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " What kind of work did robin l dunnigan?",
+        "gold": [
+         "diplomat"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " richard m eaton was a popular song in the United States in the 1930",
+        "gold": [
+         "university teacher",
+         "college lecturer",
+         "college professor"
+        ],
+        "hit": false
+       }
+      ]
+     }
+    },
+    "2-3": {
+     "n": 5000,
+     "acc": 0.5286,
+     "kappa": 0.05719999999999992,
+     "ties": 4,
+     "acc_mean": 0.4968,
+     "kappa_mean": -0.006399999999999961,
+     "disagree": 2811,
+     "k64": {
+      "n": 1000,
+      "skipped": 0,
+      "acc": 0.0505,
+      "kappa": 0.035428571428571434,
+      "chance": 0.015625,
+      "ties": 1,
+      "acc_mean": 0.007,
+      "kappa_mean": -0.008761904761904762,
+      "disagree": 58,
+      "rank_median": 22.0,
+      "cands_min": 64
+     },
+     "greedy": {
+      "n": 1000,
+      "acc": 0.008,
+      "empty": 0.0,
+      "examples": [
+       {
+        "answer": " k e wiegand worked as a way to make a living, a living",
+        "gold": [
+         "political scientist",
+         "political scientists",
+         "politologist"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " What kind of work did remi vita do?",
+        "gold": [
+         "association football player",
+         "association footballer",
+         "association soccer player"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " Q: q: q: q: q: q",
+        "gold": [
+         "mathematician"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " What kind of work did hattie carraway?",
+        "gold": [
+         "teacher",
+         "educator",
+         "professor"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " leandro carlos silveira niehues worked as a child",
+        "gold": [
+         "association football coach",
+         "coach",
+         "football coach"
+        ],
+        "hit": false
+       }
+      ]
+     }
+    },
+    "4-10+11-30+31-100+>100": {
+     "n": 5000,
+     "acc": 0.5259,
+     "kappa": 0.05180000000000007,
+     "ties": 5,
+     "acc_mean": 0.5069,
+     "kappa_mean": 0.013800000000000034,
+     "disagree": 2601,
+     "k64": {
+      "n": 1000,
+      "skipped": 0,
+      "acc": 0.08,
+      "kappa": 0.0653968253968254,
+      "chance": 0.015625,
+      "ties": 0,
+      "acc_mean": 0.017,
+      "kappa_mean": 0.001396825396825398,
+      "disagree": 89,
+      "rank_median": 19.0,
+      "cands_min": 64
+     },
+     "greedy": {
+      "n": 1000,
+      "acc": 0.026,
+      "empty": 0.0,
+      "examples": [
+       {
+        "answer": " azarenka worked as a child",
+        "gold": [
+         "tennis player"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " What kind of work did shantao do?",
+        "gold": [
+         "poet",
+         "bard",
+         "poetess"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " annemarie warnkross was a popular choice for the American public,",
+        "gold": [
+         "presenter",
+         "host",
+         "hostess"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " What kind of work did inigo martinez do?",
+        "gold": [
+         "association football player",
+         "association footballer",
+         "association soccer player"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " jean louis bianco worked as a young man in the United",
+        "gold": [
+         "mining engineer",
+         "mine engineer",
+         "magistrate"
+        ],
+        "hit": false
+       }
+      ]
+     }
+    }
+   }
+  },
+  "form_surname": {
+   "p569": {
+    "1": {
+     "n": 5000,
+     "acc": 0.4968,
+     "kappa": -0.006399999999999961,
+     "ties": 10,
+     "acc_mean": 0.499,
+     "kappa_mean": -0.0020000000000000018,
+     "disagree": 757,
+     "k64": {
+      "n": 1000,
+      "skipped": 0,
+      "acc": 0.015,
+      "kappa": -0.0006349206349206355,
+      "chance": 0.015625,
+      "ties": 0,
+      "acc_mean": 0.01,
+      "kappa_mean": -0.005714285714285714,
+      "disagree": 25,
+      "rank_median": 29.0,
+      "cands_min": 64
+     },
+     "greedy": {
+      "n": 1000,
+      "acc": 0.0,
+      "empty": 0.0,
+      "examples": [
+       {
+        "answer": " J\u00fcnger was born in the city of Zhengzhou, Z",
+        "gold": [
+         "1973"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " What is the birth year of the first woman born in the United States",
+        "gold": [
+         "1903"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " Haley was born in the United States.",
+        "gold": [
+         "1860"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " What is the birth year of Ugochukwu?",
+        "gold": [
+         "1996"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " Baghdadi is a village in the Khyber Pakhtunkhwa",
+        "gold": [
+         "1890"
+        ],
+        "hit": false
+       }
+      ]
+     }
+    },
+    "2-3": {
+     "n": 5000,
+     "acc": 0.5043,
+     "kappa": 0.008599999999999941,
+     "ties": 15,
+     "acc_mean": 0.5021,
+     "kappa_mean": 0.0041999999999999815,
+     "disagree": 1083,
+     "k64": {
+      "n": 1000,
+      "skipped": 0,
+      "acc": 0.012,
+      "kappa": -0.003682539682539682,
+      "chance": 0.015625,
+      "ties": 0,
+      "acc_mean": 0.026,
+      "kappa_mean": 0.010539682539682538,
+      "disagree": 38,
+      "rank_median": 34.0,
+      "cands_min": 64
+     },
+     "greedy": {
+      "n": 1000,
+      "acc": 0.0,
+      "empty": 0.0,
+      "examples": [
+       {
+        "answer": " Flanigan was born in the United States.",
+        "gold": [
+         "2001"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " What is the birth year of Wiegand?",
+        "gold": [
+         "1971"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " Miller was born in the United States.",
+        "gold": [
+         "1965"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " What is the birth year of Curtz?",
+        "gold": [
+         "1600"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " Klabin was born in the United States.",
+        "gold": [
+         "1926"
+        ],
+        "hit": false
+       }
+      ]
+     }
+    },
+    "4-10+11-30+31-100+>100": {
+     "n": 5000,
+     "acc": 0.5106,
+     "kappa": 0.021200000000000108,
+     "ties": 4,
+     "acc_mean": 0.5224,
+     "kappa_mean": 0.04479999999999995,
+     "disagree": 1535,
+     "k64": {
+      "n": 1000,
+      "skipped": 0,
+      "acc": 0.017,
+      "kappa": 0.001396825396825398,
+      "chance": 0.015625,
+      "ties": 0,
+      "acc_mean": 0.027,
+      "kappa_mean": 0.011555555555555555,
+      "disagree": 44,
+      "rank_median": 35.0,
+      "cands_min": 64
+     },
+     "greedy": {
+      "n": 1000,
+      "acc": 0.0,
+      "empty": 0.0,
+      "examples": [
+       {
+        "answer": " Sherman was a professional wrestler from the United States.",
+        "gold": [
+         "1836"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " What is the birth year of Azarenka?",
+        "gold": [
+         "1989"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " Lianggong, a South Korean actress",
+        "gold": [
+         "1612"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " What is the birth year of Jansson?",
+        "gold": [
+         "1914"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " Caraway was born in the United States.",
+        "gold": [
+         "1878"
+        ],
+        "hit": false
+       }
+      ]
+     }
+    }
+   },
+   "p19": {
+    "1": {
+     "n": 5000,
+     "acc": 0.572,
+     "kappa": 0.1439999999999999,
+     "ties": 2,
+     "acc_mean": 0.5422,
+     "kappa_mean": 0.08440000000000003,
+     "disagree": 2769,
+     "k64": {
+      "n": 1000,
+      "skipped": 0,
+      "acc": 0.0365,
+      "kappa": 0.021206349206349204,
+      "chance": 0.015625,
+      "ties": 1,
+      "acc_mean": 0.022,
+      "kappa_mean": 0.006476190476190475,
+      "disagree": 51,
+      "rank_median": 29.0,
+      "cands_min": 64
+     },
+     "greedy": {
+      "n": 1000,
+      "acc": 0.005,
+      "empty": 0.0,
+      "examples": [
+       {
+        "answer": " Bayley was born in the United Kingdom, and was born in the United States",
+        "gold": [
+         "Greymouth"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " What is the place of birth of the child of the child of the child of",
+        "gold": [
+         "Plettenberg"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " Alfa was a Brazilian football club from S\u00e3o Paulo, Brazil.",
+        "gold": [
+         "Nigeria",
+         "Federal Republic of Nigeria",
+         "Naija"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " What is the place of birth of Joye?",
+        "gold": [
+         "Bedfordshire",
+         "County of Bedford"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " Schmid-Wildy, a German-American actress",
+        "gold": [
+         "Aachen",
+         "Aix la Chapelle",
+         "Aix-la-Chapelle"
+        ],
+        "hit": false
+       }
+      ]
+     }
+    },
+    "2-3": {
+     "n": 5000,
+     "acc": 0.5596,
+     "kappa": 0.11919999999999997,
+     "ties": 2,
+     "acc_mean": 0.5392,
+     "kappa_mean": 0.07840000000000003,
+     "disagree": 2658,
+     "k64": {
+      "n": 1000,
+      "skipped": 0,
+      "acc": 0.069,
+      "kappa": 0.05422222222222223,
+      "chance": 0.015625,
+      "ties": 0,
+      "acc_mean": 0.033,
+      "kappa_mean": 0.017650793650793653,
+      "disagree": 72,
+      "rank_median": 18.0,
+      "cands_min": 64
+     },
+     "greedy": {
+      "n": 1000,
+      "acc": 0.026,
+      "empty": 0.0,
+      "examples": [
+       {
+        "answer": " Ratsadanay, a village in the Qur'an district of",
+        "gold": [
+         "Champasak",
+         "Champasack"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " What is the place of birth of the Papaleo?",
+        "gold": [
+         "Lauria"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " Grahamslaw was born in the United States.",
+        "gold": [
+         "Scotland",
+         "Alba",
+         "Caledonia"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " What is the place of birth of Ten\u00f3rio?",
+        "gold": [
+         "Macei\u00f3",
+         "Macei\u00f3, Alagoas",
+         "Macei\u00f3, Brazil"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " Ward is a ward in the London Borough of Southwark, England.",
+        "gold": [
+         "Los Angeles",
+         "City of Angels",
+         "City of Los Angeles"
+        ],
+        "hit": false
+       }
+      ]
+     }
+    },
+    "4-10+11-30+31-100+>100": {
+     "n": 5000,
+     "acc": 0.6164,
+     "kappa": 0.2327999999999999,
+     "ties": 4,
+     "acc_mean": 0.5646,
+     "kappa_mean": 0.12919999999999998,
+     "disagree": 2175,
+     "k64": {
+      "n": 1000,
+      "skipped": 0,
+      "acc": 0.1065,
+      "kappa": 0.09231746031746031,
+      "chance": 0.015625,
+      "ties": 1,
+      "acc_mean": 0.041,
+      "kappa_mean": 0.025777777777777778,
+      "disagree": 98,
+      "rank_median": 9.0,
+      "cands_min": 64
+     },
+     "greedy": {
+      "n": 1000,
+      "acc": 0.033,
+      "empty": 0.0,
+      "examples": [
+       {
+        "answer": " Greg is a former American football player",
+        "gold": [
+         "Belfast",
+         "Beal Feirste",
+         "B\u00e9al Feirste"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " What is the place of death of Dineen?",
+        "gold": [
+         "Toronto",
+         "City of Toronto",
+         "Hogtown"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " Nzioki is a Japanese actress and model. She is best known for",
+        "gold": [
+         "Kenya",
+         "ke",
+         "Republic of Kenya"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " What is the place of birth of Lianggong?",
+        "gold": [
+         "Kaifeng",
+         "Bian",
+         "Bianjing"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " Rezende is a German-language surname.",
+        "gold": [
+         "Camanducaia"
+        ],
+        "hit": false
+       }
+      ]
+     }
+    }
+   },
+   "p27": {
+    "1": {
+     "n": 5000,
+     "acc": 0.595,
+     "kappa": 0.18999999999999995,
+     "ties": 0,
+     "acc_mean": 0.5596,
+     "kappa_mean": 0.11919999999999997,
+     "disagree": 1699,
+     "k64": {
+      "n": 1000,
+      "skipped": 0,
+      "acc": 0.064,
+      "kappa": 0.04914285714285714,
+      "chance": 0.015625,
+      "ties": 0,
+      "acc_mean": 0.01,
+      "kappa_mean": -0.005714285714285714,
+      "disagree": 70,
+      "rank_median": 10.0,
+      "cands_min": 64
+     },
+     "greedy": {
+      "n": 1000,
+      "acc": 0.039,
+      "empty": 0.0,
+      "examples": [
+       {
+        "answer": " Bennett is a citizen of which country?",
+        "gold": [
+         "New Zealand",
+         "Aotearoa New Zealand",
+         "Dominion of New Zealand"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " Of which country was a citizen?",
+        "gold": [
+         "New Zealand",
+         "Aotearoa New Zealand",
+         "Dominion of New Zealand"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " Barth is a citizen of which country?",
+        "gold": [
+         "Germany",
+         "BRD",
+         "DE"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " Of which country was Oraby a citizen?",
+        "gold": [
+         "Egypt",
+         "Arab Rep. Egypt",
+         "Arab Republic of Egypt"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " Wright is a citizen of which the United States of America is a citizen of which",
+        "gold": [
+         "New Zealand",
+         "Aotearoa New Zealand",
+         "Dominion of New Zealand"
+        ],
+        "hit": false
+       }
+      ]
+     }
+    },
+    "2-3": {
+     "n": 5000,
+     "acc": 0.5874,
+     "kappa": 0.17480000000000007,
+     "ties": 2,
+     "acc_mean": 0.5542,
+     "kappa_mean": 0.10840000000000005,
+     "disagree": 1646,
+     "k64": {
+      "n": 1000,
+      "skipped": 0,
+      "acc": 0.0725,
+      "kappa": 0.057777777777777775,
+      "chance": 0.015625,
+      "ties": 1,
+      "acc_mean": 0.006,
+      "kappa_mean": -0.009777777777777778,
+      "disagree": 79,
+      "rank_median": 10.0,
+      "cands_min": 64
+     },
+     "greedy": {
+      "n": 1000,
+      "acc": 0.037,
+      "empty": 0.0,
+      "examples": [
+       {
+        "answer": " Funktasztikus (municipality)",
+        "gold": [
+         "Hungary"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " Of which country was Greenstreet a citizen?",
+        "gold": [
+         "New Zealand",
+         "Aotearoa New Zealand",
+         "Dominion of New Zealand"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " Shandao is a citizen of which country?",
+        "gold": [
+         "Sui dynasty",
+         "China under the Sui",
+         "China under the Sui Dynasty"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " Of which country was Berliner a citizen?",
+        "gold": [
+         "German Reich",
+         "German Empire",
+         "German Realm"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " Gleizer is a citizen of which country?",
+        "gold": [
+         "Brazil",
+         "Federative Republic of Brazil"
+        ],
+        "hit": false
+       }
+      ]
+     }
+    },
+    "4-10+11-30+31-100+>100": {
+     "n": 5000,
+     "acc": 0.5892,
+     "kappa": 0.1783999999999999,
+     "ties": 2,
+     "acc_mean": 0.5472,
+     "kappa_mean": 0.09440000000000004,
+     "disagree": 1698,
+     "k64": {
+      "n": 1000,
+      "skipped": 0,
+      "acc": 0.077,
+      "kappa": 0.06234920634920635,
+      "chance": 0.015625,
+      "ties": 0,
+      "acc_mean": 0.014,
+      "kappa_mean": -0.0016507936507936505,
+      "disagree": 83,
+      "rank_median": 9.0,
+      "cands_min": 64
+     },
+     "greedy": {
+      "n": 1000,
+      "acc": 0.051,
+      "empty": 0.0,
+      "examples": [
+       {
+        "answer": " Crescenzo is a citizen of which the person is a citizen of which",
+        "gold": [
+         "Italy",
+         "Italian Republic",
+         "Republic of Italy"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " Of which country was Nardi a citizen?",
+        "gold": [
+         "Italy",
+         "Italian Republic",
+         "Republic of Italy"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " Azarenka is a citizen of which the country is located",
+        "gold": [
+         "Belarus",
+         "Belorussia",
+         "Bielaru\u015b"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " Of which country was a citizen?",
+        "gold": [
+         "United States",
+         "Merica",
+         "Murica"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " Alpoim is a citizen of which country?",
+        "gold": [
+         "Portugal",
+         "POR",
+         "Portuguese Republic"
+        ],
+        "hit": false
+       }
+      ]
+     }
+    }
+   },
+   "p106": {
+    "1": {
+     "n": 5000,
+     "acc": 0.5035,
+     "kappa": 0.006999999999999895,
+     "ties": 1,
+     "acc_mean": 0.5001,
+     "kappa_mean": 0.00019999999999997797,
+     "disagree": 2957,
+     "k64": {
+      "n": 1000,
+      "skipped": 0,
+      "acc": 0.023,
+      "kappa": 0.007492063492063492,
+      "chance": 0.015625,
+      "ties": 0,
+      "acc_mean": 0.012,
+      "kappa_mean": -0.003682539682539682,
+      "disagree": 31,
+      "rank_median": 30.5,
+      "cands_min": 64
+     },
+     "greedy": {
+      "n": 1000,
+      "acc": 0.024,
+      "empty": 0.0,
+      "examples": [
+       {
+        "answer": " Burrows worked as a writer for the BBC, BBC Radio 4, BBC Radio",
+        "gold": [
+         "entrepreneur",
+         "undertaking",
+         "businessperson"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " What kind of work did Kayembe do?",
+        "gold": [
+         "actor",
+         "actors",
+         "actress"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " Chowdhury, a character in the novel The Last of the N",
+        "gold": [
+         "nutritionist",
+         "nutritionists",
+         "actor"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " What kind of work did Milon?",
+        "gold": [
+         "basketball player",
+         "basketballer",
+         "basketeer"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " Anderson was a member of the band The Dixie Dixie Band,",
+        "gold": [
+         "cricketer",
+         "cricket player"
+        ],
+        "hit": false
+       }
+      ]
+     }
+    },
+    "2-3": {
+     "n": 5000,
+     "acc": 0.5211,
+     "kappa": 0.042200000000000015,
+     "ties": 1,
+     "acc_mean": 0.5033,
+     "kappa_mean": 0.006599999999999939,
+     "disagree": 2879,
+     "k64": {
+      "n": 1000,
+      "skipped": 0,
+      "acc": 0.047,
+      "kappa": 0.03187301587301587,
+      "chance": 0.015625,
+      "ties": 0,
+      "acc_mean": 0.01,
+      "kappa_mean": -0.005714285714285714,
+      "disagree": 53,
+      "rank_median": 25.0,
+      "cands_min": 64
+     },
+     "greedy": {
+      "n": 1000,
+      "acc": 0.055,
+      "empty": 0.0,
+      "examples": [
+       {
+        "answer": " Kr\u00fcger worked as a journalist in the German-speaking world, and as",
+        "gold": [
+         "film actor",
+         "film actress",
+         "movie actor"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " What kind of work did Hadji do?",
+        "gold": [
+         "association football player",
+         "association footballer",
+         "association soccer player"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " Harayda worked as a writer and producer",
+        "gold": [
+         "university teacher",
+         "college lecturer",
+         "college professor"
+        ],
+        "hit": true
+       },
+       {
+        "answer": " What kind of work did Gentil do?",
+        "gold": [
+         "painter",
+         "sculptor",
+         "sculptors"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " Wao was a Chinese television series produced by China Television. It aired on TV",
+        "gold": [
+         "actor",
+         "actors",
+         "actress"
+        ],
+        "hit": false
+       }
+      ]
+     }
+    },
+    "4-10+11-30+31-100+>100": {
+     "n": 5000,
+     "acc": 0.5138,
+     "kappa": 0.02760000000000007,
+     "ties": 2,
+     "acc_mean": 0.5106,
+     "kappa_mean": 0.021200000000000108,
+     "disagree": 2844,
+     "k64": {
+      "n": 1000,
+      "skipped": 0,
+      "acc": 0.066,
+      "kappa": 0.05117460317460318,
+      "chance": 0.015625,
+      "ties": 0,
+      "acc_mean": 0.009,
+      "kappa_mean": -0.006730158730158731,
+      "disagree": 73,
+      "rank_median": 21.0,
+      "cands_min": 64
+     },
+     "greedy": {
+      "n": 1000,
+      "acc": 0.069,
+      "empty": 0.0,
+      "examples": [
+       {
+        "answer": " Hudson was a member of the New York City Council of New York City from 2001",
+        "gold": [
+         "nurse",
+         "nosileytis",
+         "nurses"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " What kind of work did Hendrickson do?",
+        "gold": [
+         "association football coach",
+         "coach",
+         "football coach"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " Shandao worked as a writer and producer",
+        "gold": [
+         "poet",
+         "bard",
+         "poetess"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " What kind of work did Parry?",
+        "gold": [
+         "physician",
+         "doctor",
+         "doctor of medicine"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " Pre\u0161eren worked as a journalist in the 1980s and 1990s,",
+        "gold": [
+         "poet lawyer",
+         "writer",
+         "author"
+        ],
+        "hit": false
+       }
+      ]
+     }
+    }
+   }
+  },
+  "cloze": {
+   "p569": {
+    "1": {
+     "n": 5000,
+     "acc": 0.6115,
+     "kappa": 0.2230000000000001,
+     "ties": 131,
+     "acc_mean": 0.6081,
+     "kappa_mean": 0.21619999999999995,
+     "disagree": 545,
+     "k64": {
+      "n": 1000,
+      "skipped": 0,
+      "acc": 0.040333333333333325,
+      "kappa": 0.025100529100529092,
+      "chance": 0.015625,
+      "ties": 10,
+      "acc_mean": 0.029,
+      "kappa_mean": 0.013587301587301589,
+      "disagree": 37,
+      "rank_median": 21.0,
+      "cands_min": 64
+     },
+     "greedy": {
+      "n": 1000,
+      "acc": 0.011,
+      "empty": 0.0,
+      "examples": [
+       {
+        "answer": " 1790 in the village of Sabine in the Austrian state of Lower Austria",
+        "gold": [
+         "1973"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " 1933 in the German Democratic Republic. He was a student at the University of T",
+        "gold": [
+         "1903"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " of 18, 1825, in the United States. He was the son of",
+        "gold": [
+         "1860"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " 2000 in the United States. He is a Nigerian-American and Nigerian-American",
+        "gold": [
+         "1996"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " 1933 in the year 1933 in the year 1933 in the year 1933 in the year",
+        "gold": [
+         "1890"
+        ],
+        "hit": false
+       }
+      ]
+     }
+    },
+    "2-3": {
+     "n": 5000,
+     "acc": 0.6157,
+     "kappa": 0.23140000000000005,
+     "ties": 107,
+     "acc_mean": 0.6115,
+     "kappa_mean": 0.2230000000000001,
+     "disagree": 781,
+     "k64": {
+      "n": 1000,
+      "skipped": 0,
+      "acc": 0.033416666666666664,
+      "kappa": 0.018074074074074072,
+      "chance": 0.015625,
+      "ties": 10,
+      "acc_mean": 0.03375,
+      "kappa_mean": 0.018412698412698415,
+      "disagree": 43,
+      "rank_median": 20.0,
+      "cands_min": 64
+     },
+     "greedy": {
+      "n": 1000,
+      "acc": 0.005,
+      "empty": 0.0,
+      "examples": [
+       {
+        "answer": " 1933 in the United States. He was a member of the United States Army Air",
+        "gold": [
+         "2001"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " 2000 in the United States. She is a graduate of the University of California,",
+        "gold": [
+         "1971"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " 1933 in the United States. He graduated from the University of Michigan in 1939.",
+        "gold": [
+         "1965"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " 1933 in the United States. He was a member of the United States Army Air",
+        "gold": [
+         "1600"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " 2000 in Israel. He is a graduate of the Israel Military Academy and the Israel",
+        "gold": [
+         "1926"
+        ],
+        "hit": false
+       }
+      ]
+     }
+    },
+    "4-10+11-30+31-100+>100": {
+     "n": 5000,
+     "acc": 0.6418,
+     "kappa": 0.2836000000000001,
+     "ties": 84,
+     "acc_mean": 0.642,
+     "kappa_mean": 0.28400000000000003,
+     "disagree": 987,
+     "k64": {
+      "n": 1000,
+      "skipped": 0,
+      "acc": 0.030333333333333334,
+      "kappa": 0.014941798941798942,
+      "chance": 0.015625,
+      "ties": 9,
+      "acc_mean": 0.0405,
+      "kappa_mean": 0.025269841269841272,
+      "disagree": 45,
+      "rank_median": 21.0,
+      "cands_min": 64
+     },
+     "greedy": {
+      "n": 1000,
+      "acc": 0.006,
+      "empty": 0.0,
+      "examples": [
+       {
+        "answer": " 1811, and was the son of John Sherman Sherman, a prominent",
+        "gold": [
+         "1836"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " 1933 in the village of Vratska, in the village of Vr",
+        "gold": [
+         "1989"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " of the year of the year of the year of the year of the year of",
+        "gold": [
+         "1612"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " 1790 in Stockholm, Sweden. He was the son of the Swedish diplomat and",
+        "gold": [
+         "1914"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " 1790 in New York City. She was the daughter of John Caraway and",
+        "gold": [
+         "1878"
+        ],
+        "hit": false
+       }
+      ]
+     }
+    }
+   },
+   "p19": {
+    "1": {
+     "n": 5000,
+     "acc": 0.688,
+     "kappa": 0.3759999999999999,
+     "ties": 0,
+     "acc_mean": 0.6808,
+     "kappa_mean": 0.3615999999999999,
+     "disagree": 1722,
+     "k64": {
+      "n": 1000,
+      "skipped": 0,
+      "acc": 0.135,
+      "kappa": 0.12126984126984128,
+      "chance": 0.015625,
+      "ties": 0,
+      "acc_mean": 0.088,
+      "kappa_mean": 0.07352380952380952,
+      "disagree": 133,
+      "rank_median": 16.0,
+      "cands_min": 64
+     },
+     "greedy": {
+      "n": 1000,
+      "acc": 0.037,
+      "empty": 0.0,
+      "examples": [
+       {
+        "answer": " the United Kingdom in 1780. He was the son of John Bayley and",
+        "gold": [
+         "Greymouth"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " Rostock, Germany. He was a student of the German philologist Hans",
+        "gold": [
+         "Plettenberg"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " the United Arab Emirates in 1967. She was the first woman to be a",
+        "gold": [
+         "Nigeria",
+         "Federal Republic of Nigeria",
+         "Naija"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " London, England, and was educated at the University of London, where he studied",
+        "gold": [
+         "Bedfordshire",
+         "County of Bedford"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " Berlin, Germany, in 1933. He was a member of the Berliner Phil",
+        "gold": [
+         "Aachen",
+         "Aix la Chapelle",
+         "Aix-la-Chapelle"
+        ],
+        "hit": false
+       }
+      ]
+     }
+    },
+    "2-3": {
+     "n": 5000,
+     "acc": 0.7075,
+     "kappa": 0.41500000000000004,
+     "ties": 1,
+     "acc_mean": 0.7059,
+     "kappa_mean": 0.41179999999999994,
+     "disagree": 1666,
+     "k64": {
+      "n": 1000,
+      "skipped": 0,
+      "acc": 0.1985,
+      "kappa": 0.1857777777777778,
+      "chance": 0.015625,
+      "ties": 1,
+      "acc_mean": 0.09,
+      "kappa_mean": 0.07555555555555556,
+      "disagree": 191,
+      "rank_median": 8.0,
+      "cands_min": 64
+     },
+     "greedy": {
+      "n": 1000,
+      "acc": 0.093,
+      "empty": 0.0,
+      "examples": [
+       {
+        "answer": " the village of Ratsadanay in the Indian state of Bihar",
+        "gold": [
+         "Champasak",
+         "Champasack"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " San Antonio, Texas, United States. He attended the University of Texas at Austin",
+        "gold": [
+         "Lauria"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " New York City, the son of Sam Graham and Mary Graham. He attended the",
+        "gold": [
+         "Scotland",
+         "Alba",
+         "Caledonia"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " S\u00e3o Paulo, Brazil. She was a member of the Brazilian National Team, and",
+        "gold": [
+         "Macei\u00f3",
+         "Macei\u00f3, Alagoas",
+         "Macei\u00f3, Brazil"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " New York City on January 1, 1811. He was the son of John",
+        "gold": [
+         "Los Angeles",
+         "City of Angels",
+         "City of Los Angeles"
+        ],
+        "hit": false
+       }
+      ]
+     }
+    },
+    "4-10+11-30+31-100+>100": {
+     "n": 5000,
+     "acc": 0.7811,
+     "kappa": 0.5622,
+     "ties": 3,
+     "acc_mean": 0.7585,
+     "kappa_mean": 0.5169999999999999,
+     "disagree": 1241,
+     "k64": {
+      "n": 1000,
+      "skipped": 0,
+      "acc": 0.345,
+      "kappa": 0.33460317460317457,
+      "chance": 0.015625,
+      "ties": 4,
+      "acc_mean": 0.129,
+      "kappa_mean": 0.11517460317460318,
+      "disagree": 290,
+      "rank_median": 3.0,
+      "cands_min": 64
+     },
+     "greedy": {
+      "n": 1000,
+      "acc": 0.146,
+      "empty": 0.0,
+      "examples": [
+       {
+        "answer": " New York City, New York, United States. She was raised in the Bron",
+        "gold": [
+         "Belfast",
+         "Beal Feirste",
+         "B\u00e9al Feirste"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " the Netherlands, and grew up in the Netherlands. He was a student of the",
+        "gold": [
+         "Toronto",
+         "City of Toronto",
+         "Hogtown"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " the Soviet Union in 1942. He was a member of the Soviet Union's Communist",
+        "gold": [
+         "Kenya",
+         "ke",
+         "Republic of Kenya"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " the city of Zhejiang, China. He was a student of the Chinese",
+        "gold": [
+         "Kaifeng",
+         "Bian",
+         "Bianjing"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " Santiago, Chile on August 2, 1973. He is a former footballer who played",
+        "gold": [
+         "Camanducaia"
+        ],
+        "hit": false
+       }
+      ]
+     }
+    }
+   },
+   "p27": {
+    "1": {
+     "n": 5000,
+     "acc": 0.7291,
+     "kappa": 0.45819999999999994,
+     "ties": 5,
+     "acc_mean": 0.8087,
+     "kappa_mean": 0.6174,
+     "disagree": 1528,
+     "k64": {
+      "n": 1000,
+      "skipped": 0,
+      "acc": 0.24133333333333332,
+      "kappa": 0.22929100529100527,
+      "chance": 0.015625,
+      "ties": 7,
+      "acc_mean": 0.126,
+      "kappa_mean": 0.11212698412698413,
+      "disagree": 173,
+      "rank_median": 7.5,
+      "cands_min": 64
+     },
+     "greedy": {
+      "n": 1000,
+      "acc": 0.362,
+      "empty": 0.0,
+      "examples": [
+       {
+        "answer": " the United Kingdom who was convicted of murder and sentenced to death by hanging.",
+        "gold": [
+         "New Zealand",
+         "Aotearoa New Zealand",
+         "Dominion of New Zealand"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " the United States who was born in the United States of America. He was born",
+        "gold": [
+         "New Zealand",
+         "Aotearoa New Zealand",
+         "Dominion of New Zealand"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " the United States who was born in the United States in the early 1920s.",
+        "gold": [
+         "Germany",
+         "BRD",
+         "DE"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " the United States who was born in the United States in the 1970s. He",
+        "gold": [
+         "Egypt",
+         "Arab Rep. Egypt",
+         "Arab Republic of Egypt"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " the United Kingdom who was born in the United Kingdom. He was born in the",
+        "gold": [
+         "New Zealand",
+         "Aotearoa New Zealand",
+         "Dominion of New Zealand"
+        ],
+        "hit": false
+       }
+      ]
+     }
+    },
+    "2-3": {
+     "n": 5000,
+     "acc": 0.7308,
+     "kappa": 0.4616,
+     "ties": 0,
+     "acc_mean": 0.8014,
+     "kappa_mean": 0.6028,
+     "disagree": 1499,
+     "k64": {
+      "n": 1000,
+      "skipped": 0,
+      "acc": 0.2255,
+      "kappa": 0.2132063492063492,
+      "chance": 0.015625,
+      "ties": 7,
+      "acc_mean": 0.118,
+      "kappa_mean": 0.104,
+      "disagree": 157,
+      "rank_median": 9.0,
+      "cands_min": 64
+     },
+     "greedy": {
+      "n": 1000,
+      "acc": 0.412,
+      "empty": 0.0,
+      "examples": [
+       {
+        "answer": " the United States who was born in the United States in the United States in the",
+        "gold": [
+         "Hungary"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " the United States who was convicted of murdering a woman in the United States in",
+        "gold": [
+         "New Zealand",
+         "Aotearoa New Zealand",
+         "Dominion of New Zealand"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " the United States of America who was born in New York City, New York,",
+        "gold": [
+         "Sui dynasty",
+         "China under the Sui",
+         "China under the Sui Dynasty"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " the United States who was a member of the German-American branch of the German",
+        "gold": [
+         "German Reich",
+         "German Empire",
+         "German Realm"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " the United States who was born in the United States of America. He was born",
+        "gold": [
+         "Brazil",
+         "Federative Republic of Brazil"
+        ],
+        "hit": false
+       }
+      ]
+     }
+    },
+    "4-10+11-30+31-100+>100": {
+     "n": 5000,
+     "acc": 0.7124,
+     "kappa": 0.42480000000000007,
+     "ties": 0,
+     "acc_mean": 0.7962,
+     "kappa_mean": 0.5924,
+     "disagree": 1545,
+     "k64": {
+      "n": 1000,
+      "skipped": 0,
+      "acc": 0.231,
+      "kappa": 0.21879365079365082,
+      "chance": 0.015625,
+      "ties": 4,
+      "acc_mean": 0.124,
+      "kappa_mean": 0.1100952380952381,
+      "disagree": 151,
+      "rank_median": 11.0,
+      "cands_min": 64
+     },
+     "greedy": {
+      "n": 1000,
+      "acc": 0.46,
+      "empty": 0.0,
+      "examples": [
+       {
+        "answer": " the United States who was born in the United States of America. He was born",
+        "gold": [
+         "Italy",
+         "Italian Republic",
+         "Republic of Italy"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " the United Kingdom of Italy, who was born in the United Kingdom of Italy.",
+        "gold": [
+         "Italy",
+         "Italian Republic",
+         "Republic of Italy"
+        ],
+        "hit": true
+       },
+       {
+        "answer": " the United States who was born in the United States in the United States. She",
+        "gold": [
+         "Belarus",
+         "Belorussia",
+         "Bielaru\u015b"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " the United States who served in the United States Army during World War II. He",
+        "gold": [
+         "United States",
+         "Merica",
+         "Murica"
+        ],
+        "hit": true
+       },
+       {
+        "answer": " the Kingdom of Portugal, who was born in the Kingdom of Portugal in 1540",
+        "gold": [
+         "Portugal",
+         "POR",
+         "Portuguese Republic"
+        ],
+        "hit": true
+       }
+      ]
+     }
+    }
+   },
+   "p106": {
+    "1": {
+     "n": 5000,
+     "acc": 0.5472,
+     "kappa": 0.09440000000000004,
+     "ties": 0,
+     "acc_mean": 0.562,
+     "kappa_mean": 0.12400000000000011,
+     "disagree": 1972,
+     "k64": {
+      "n": 1000,
+      "skipped": 0,
+      "acc": 0.0205,
+      "kappa": 0.004952380952380953,
+      "chance": 0.015625,
+      "ties": 1,
+      "acc_mean": 0.018,
+      "kappa_mean": 0.0024126984126984115,
+      "disagree": 29,
+      "rank_median": 26.5,
+      "cands_min": 64
+     },
+     "greedy": {
+      "n": 1000,
+      "acc": 0.036,
+      "empty": 0.0,
+      "examples": [
+       {
+        "answer": " professor of psychology at the University of California, Berkeley from 1984 to 1987. He",
+        "gold": [
+         "entrepreneur",
+         "undertaking",
+         "businessperson"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " journalist in the United States, and as a journalist in the United States. She",
+        "gold": [
+         "actor",
+         "actors",
+         "actress"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " teacher in the state of Bihar. He was a member of the B",
+        "gold": [
+         "nutritionist",
+         "nutritionists",
+         "actor"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " writer on the television series The Simpsons.",
+        "gold": [
+         "basketball player",
+         "basketballer",
+         "basketeer"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " journalist for the BBC, BBC Radio 4, BBC Radio 4, BBC Radio 4",
+        "gold": [
+         "cricketer",
+         "cricket player"
+        ],
+        "hit": false
+       }
+      ]
+     }
+    },
+    "2-3": {
+     "n": 5000,
+     "acc": 0.5548,
+     "kappa": 0.10959999999999992,
+     "ties": 2,
+     "acc_mean": 0.5612,
+     "kappa_mean": 0.12240000000000006,
+     "disagree": 1858,
+     "k64": {
+      "n": 1000,
+      "skipped": 0,
+      "acc": 0.0405,
+      "kappa": 0.025269841269841272,
+      "chance": 0.015625,
+      "ties": 1,
+      "acc_mean": 0.022,
+      "kappa_mean": 0.006476190476190475,
+      "disagree": 45,
+      "rank_median": 23.0,
+      "cands_min": 64
+     },
+     "greedy": {
+      "n": 1000,
+      "acc": 0.064,
+      "empty": 0.0,
+      "examples": [
+       {
+        "answer": " journalist in the German-speaking world. He was a member of the German-",
+        "gold": [
+         "film actor",
+         "film actress",
+         "movie actor"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " child prodigy in the early 1970s. He was a member of",
+        "gold": [
+         "association football player",
+         "association footballer",
+         "association soccer player"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " teacher at the University of the South Pacific from 1987 to 1989. She was a",
+        "gold": [
+         "university teacher",
+         "college lecturer",
+         "college professor"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " journalist for the German newspaper Die Zeitung.",
+        "gold": [
+         "painter",
+         "sculptor",
+         "sculptors"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " journalist in the Japanese-American community in the United States. She was a member",
+        "gold": [
+         "actor",
+         "actors",
+         "actress"
+        ],
+        "hit": false
+       }
+      ]
+     }
+    },
+    "4-10+11-30+31-100+>100": {
+     "n": 5000,
+     "acc": 0.5737,
+     "kappa": 0.14739999999999998,
+     "ties": 3,
+     "acc_mean": 0.5813,
+     "kappa_mean": 0.16260000000000008,
+     "disagree": 1708,
+     "k64": {
+      "n": 1000,
+      "skipped": 0,
+      "acc": 0.0375,
+      "kappa": 0.02222222222222222,
+      "chance": 0.015625,
+      "ties": 1,
+      "acc_mean": 0.028,
+      "kappa_mean": 0.012571428571428572,
+      "disagree": 56,
+      "rank_median": 19.0,
+      "cands_min": 64
+     },
+     "greedy": {
+      "n": 1000,
+      "acc": 0.106,
+      "empty": 0.0,
+      "examples": [
+       {
+        "answer": " writer for the New York Times from the late 1970s to the early 1980s",
+        "gold": [
+         "nurse",
+         "nosileytis",
+         "nurses"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " professor of philosophy at the University of Oxford from 2000 to 2004. He was a",
+        "gold": [
+         "association football coach",
+         "coach",
+         "football coach"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " journalist for the BBC, and was a regular contributor to the BBC's Sunday",
+        "gold": [
+         "poet",
+         "bard",
+         "poetess"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " teacher at the school in the town of Caleb Hill in the early 1960s",
+        "gold": [
+         "physician",
+         "doctor",
+         "doctor of medicine"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " journalist for the French newspaper Le Monde.",
+        "gold": [
+         "poet lawyer",
+         "writer",
+         "author"
+        ],
+        "hit": false
+       }
+      ]
+     }
+    }
+   }
+  },
+  "swap": {
+   "p569": {
+    "1": {
+     "row_share": 0.5275,
+     "n": 1000,
+     "skipped": 522
+    },
+    "2-3": {
+     "row_share": 0.4875,
+     "n": 1000,
+     "skipped": 749
+    },
+    "4-10+11-30+31-100+>100": {
+     "row_share": 0.4735,
+     "n": 1000,
+     "skipped": 1106
+    }
+   },
+   "p19": {
+    "1": {
+     "row_share": 0.427,
+     "n": 1000,
+     "skipped": 463
+    },
+    "2-3": {
+     "row_share": 0.4565,
+     "n": 1000,
+     "skipped": 637
+    },
+    "4-10+11-30+31-100+>100": {
+     "row_share": 0.448,
+     "n": 1000,
+     "skipped": 943
+    }
+   },
+   "p27": {
+    "1": {
+     "row_share": 0.413,
+     "n": 1000,
+     "skipped": 498
+    },
+    "2-3": {
+     "row_share": 0.423,
+     "n": 1000,
+     "skipped": 612
+    },
+    "4-10+11-30+31-100+>100": {
+     "row_share": 0.414,
+     "n": 1000,
+     "skipped": 643
+    }
+   },
+   "p106": {
+    "1": {
+     "row_share": 0.474,
+     "n": 1000,
+     "skipped": 519
+    },
+    "2-3": {
+     "row_share": 0.4985,
+     "n": 1000,
+     "skipped": 598
+    },
+    "4-10+11-30+31-100+>100": {
+     "row_share": 0.512,
+     "n": 1000,
+     "skipped": 704
+    }
+   }
+  }
+ },
+ "qa": {
+  "n_fact": {
+   "p569": {
+    "1": {
+     "n": 5000,
+     "acc": 0.5258,
+     "kappa": 0.05160000000000009,
+     "ties": 10,
+     "acc_mean": 0.5186,
+     "kappa_mean": 0.0371999999999999,
+     "disagree": 742,
+     "k64": {
+      "n": 1000,
+      "skipped": 0,
+      "acc": 0.023,
+      "kappa": 0.007492063492063492,
+      "chance": 0.015625,
+      "ties": 0,
+      "acc_mean": 0.014,
+      "kappa_mean": -0.0016507936507936505,
+      "disagree": 37,
+      "rank_median": 27.0,
+      "cands_min": 64
+     },
+     "greedy": {
+      "n": 1000,
+      "acc": 0.0,
+      "empty": 0.0,
+      "examples": [
+       {
+        "answer": " Kurt R. Grossmann (born 1945), American politician",
+        "gold": [
+         "1897"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " What is the birth year of Lance Payne?",
+        "gold": [
+         "1933"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " Jimmy Obleda, American singer-songwriter, songwriter, and producer",
+        "gold": [
+         "1972"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " What is the birth year of Alena Saili?",
+        "gold": [
+         "1998"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " Alton Beckford, American musician, singer, and songwriter",
+        "gold": [
+         "1986"
+        ],
+        "hit": false
+       }
+      ]
+     }
+    },
+    "2-3": {
+     "n": 5000,
+     "acc": 0.5358,
+     "kappa": 0.07160000000000011,
+     "ties": 12,
+     "acc_mean": 0.5284,
+     "kappa_mean": 0.05679999999999996,
+     "disagree": 1019,
+     "k64": {
+      "n": 1000,
+      "skipped": 0,
+      "acc": 0.018,
+      "kappa": 0.0024126984126984115,
+      "chance": 0.015625,
+      "ties": 0,
+      "acc_mean": 0.028,
+      "kappa_mean": 0.012571428571428572,
+      "disagree": 46,
+      "rank_median": 31.0,
+      "cands_min": 64
+     },
+     "greedy": {
+      "n": 1000,
+      "acc": 0.0,
+      "empty": 0.0,
+      "examples": [
+       {
+        "answer": " Evelyn Houghton was born in the United Kingdom.",
+        "gold": [
+         "1908"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " What is the birth year of Clarke Rosenberg?",
+        "gold": [
+         "1993"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " Hermann von B\u00f6nninghausen was born in the village of B\u00f6nning",
+        "gold": [
+         "1888"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " What is the birth year of H\u00e9l\u00e8ne Diarra?",
+        "gold": [
+         "1955"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " Leslie Alcock was born in the United Kingdom.",
+        "gold": [
+         "1925"
+        ],
+        "hit": false
+       }
+      ]
+     }
+    },
+    "4-10+11-30+31-100+>100": {
+     "n": 5000,
+     "acc": 0.5428,
+     "kappa": 0.0855999999999999,
+     "ties": 10,
+     "acc_mean": 0.5244,
+     "kappa_mean": 0.048799999999999955,
+     "disagree": 1376,
+     "k64": {
+      "n": 1000,
+      "skipped": 0,
+      "acc": 0.023,
+      "kappa": 0.007492063492063492,
+      "chance": 0.015625,
+      "ties": 0,
+      "acc_mean": 0.026,
+      "kappa_mean": 0.010539682539682538,
+      "disagree": 47,
+      "rank_median": 30.0,
+      "cands_min": 64
+     },
+     "greedy": {
+      "n": 1000,
+      "acc": 0.001,
+      "empty": 0.0,
+      "examples": [
+       {
+        "answer": " John Hervey, 1st Baron Hervey, was a British peer",
+        "gold": [
+         "1696"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " What is the birth year of Oye Owolewa?",
+        "gold": [
+         "1989"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " Benoit Mandelbrot, American actor, comedian, and actor.",
+        "gold": [
+         "1924"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " What is the birth year of Dick Van Arsdale?",
+        "gold": [
+         "1943"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " Charlie Parker (born 1969), American musician, songwriter, and producer",
+        "gold": [
+         "1920"
+        ],
+        "hit": false
+       }
+      ]
+     }
+    }
+   },
+   "p19": {
+    "1": {
+     "n": 5000,
+     "acc": 0.594,
+     "kappa": 0.18799999999999994,
+     "ties": 0,
+     "acc_mean": 0.5628,
+     "kappa_mean": 0.12559999999999993,
+     "disagree": 2688,
+     "k64": {
+      "n": 1000,
+      "skipped": 0,
+      "acc": 0.034,
+      "kappa": 0.018666666666666668,
+      "chance": 0.015625,
+      "ties": 0,
+      "acc_mean": 0.033,
+      "kappa_mean": 0.017650793650793653,
+      "disagree": 65,
+      "rank_median": 23.0,
+      "cands_min": 64
+     },
+     "greedy": {
+      "n": 1000,
+      "acc": 0.008,
+      "empty": 0.0,
+      "examples": [
+       {
+        "answer": " Abdul Hamid Talukder, Pakistani politician",
+        "gold": [
+         "Sirajganj District"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " What is the place of birth of Albert Dakin?",
+        "gold": [
+         "Melbourne",
+         "Greater Melbourne",
+         "Melbourne, AUS"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " Hans Siemensmeyer, German-born American artist and illustrator",
+        "gold": [
+         "Oberhausen"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " What is the place of birth of Remo Steiner?",
+        "gold": [
+         "Switzerland",
+         "Confoederatio Helvetica",
+         "Swiss"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " Edwin Calnick, American author and journalist",
+        "gold": [
+         "Kingston",
+         "Kingston, Jamaica",
+         "Kingston, Surrey"
+        ],
+        "hit": false
+       }
+      ]
+     }
+    },
+    "2-3": {
+     "n": 5000,
+     "acc": 0.617,
+     "kappa": 0.23399999999999999,
+     "ties": 0,
+     "acc_mean": 0.5632,
+     "kappa_mean": 0.12640000000000007,
+     "disagree": 2641,
+     "k64": {
+      "n": 1000,
+      "skipped": 0,
+      "acc": 0.071,
+      "kappa": 0.05625396825396825,
+      "chance": 0.015625,
+      "ties": 0,
+      "acc_mean": 0.038,
+      "kappa_mean": 0.02273015873015873,
+      "disagree": 101,
+      "rank_median": 15.0,
+      "cands_min": 64
+     },
+     "greedy": {
+      "n": 1000,
+      "acc": 0.016,
+      "empty": 0.0,
+      "examples": [
+       {
+        "answer": " Wilhelm Degode, German-born American artist, author, and educator",
+        "gold": [
+         "Oldenburg",
+         "Oldenburg (Oldb)"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " What is the place of birth of a woman?",
+        "gold": [
+         "Shakopee",
+         "Shakopee, Minnesota",
+         "Shakopee, MN"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " Alfred Loritz (born 1947), American artist and writer",
+        "gold": [
+         "Munich",
+         "Monachium",
+         "Muenchen"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " What is the place of birth of Randy E. Bennett?",
+        "gold": [
+         "Brooklyn",
+         "Brooklyn, New York",
+         "Brooklyn, New York City"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " Thomas Schweicker (born 1969), American actor",
+        "gold": [
+         "Schw\u00e4bisch Hall",
+         "Schwabisch Hall"
+        ],
+        "hit": false
+       }
+      ]
+     }
+    },
+    "4-10+11-30+31-100+>100": {
+     "n": 5000,
+     "acc": 0.6737,
+     "kappa": 0.34739999999999993,
+     "ties": 3,
+     "acc_mean": 0.5867,
+     "kappa_mean": 0.1734,
+     "disagree": 2053,
+     "k64": {
+      "n": 1000,
+      "skipped": 0,
+      "acc": 0.148,
+      "kappa": 0.13447619047619047,
+      "chance": 0.015625,
+      "ties": 0,
+      "acc_mean": 0.049,
+      "kappa_mean": 0.03390476190476191,
+      "disagree": 147,
+      "rank_median": 8.0,
+      "cands_min": 64
+     },
+     "greedy": {
+      "n": 1000,
+      "acc": 0.075,
+      "empty": 0.0,
+      "examples": [
+       {
+        "answer": " Oye Owolewa was born in the United States.",
+        "gold": [
+         "Nigeria",
+         "Federal Republic of Nigeria",
+         "Naija"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " What is the place of birth of Ram\u00f3n Luis Valc\u00e1rcel Sis",
+        "gold": [
+         "Murcia"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " Charles Pierrepont Henry Gilbert (1857\u20131934), English cricketer",
+        "gold": [
+         "Manhattan",
+         "Borough of Manhattan",
+         "Manhattan borough, New York City"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " What is the place of birth of Paul II?",
+        "gold": [
+         "Venice",
+         "Serenissima",
+         "Venetia"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " Earl Sweatshirt, American singer-songwriter, songwriter, and producer",
+        "gold": [
+         "Chicago",
+         "Chicago, IL",
+         "Chicago, Illinois"
+        ],
+        "hit": false
+       }
+      ]
+     }
+    }
+   },
+   "p27": {
+    "1": {
+     "n": 5000,
+     "acc": 0.6818,
+     "kappa": 0.3635999999999999,
+     "ties": 2,
+     "acc_mean": 0.598,
+     "kappa_mean": 0.19599999999999995,
+     "disagree": 1701,
+     "k64": {
+      "n": 1000,
+      "skipped": 0,
+      "acc": 0.0985,
+      "kappa": 0.08419047619047619,
+      "chance": 0.015625,
+      "ties": 1,
+      "acc_mean": 0.022,
+      "kappa_mean": 0.006476190476190475,
+      "disagree": 119,
+      "rank_median": 7.0,
+      "cands_min": 64
+     },
+     "greedy": {
+      "n": 1000,
+      "acc": 0.134,
+      "empty": 0.0,
+      "examples": [
+       {
+        "answer": " Kurt R. Grossmann, a former U.S. Army officer who was",
+        "gold": [
+         "Germany",
+         "BRD",
+         "DE"
+        ],
+        "hit": true
+       },
+       {
+        "answer": " Of which country was Lance Payne a citizen?",
+        "gold": [
+         "New Zealand",
+         "Aotearoa New Zealand",
+         "Dominion of New Zealand"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " Mukwelle Akale, a Nigerian citizen",
+        "gold": [
+         "United States",
+         "Merica",
+         "Murica"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " Of which country was Bruce Larson a citizen?",
+        "gold": [
+         "United States",
+         "Merica",
+         "Murica"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " John Howell may refer to:",
+        "gold": [
+         "New Zealand",
+         "Aotearoa New Zealand",
+         "Dominion of New Zealand"
+        ],
+        "hit": false
+       }
+      ]
+     }
+    },
+    "2-3": {
+     "n": 5000,
+     "acc": 0.6707,
+     "kappa": 0.3413999999999999,
+     "ties": 3,
+     "acc_mean": 0.5947,
+     "kappa_mean": 0.1894,
+     "disagree": 1760,
+     "k64": {
+      "n": 1000,
+      "skipped": 0,
+      "acc": 0.115,
+      "kappa": 0.10095238095238096,
+      "chance": 0.015625,
+      "ties": 0,
+      "acc_mean": 0.014,
+      "kappa_mean": -0.0016507936507936505,
+      "disagree": 127,
+      "rank_median": 7.0,
+      "cands_min": 64
+     },
+     "greedy": {
+      "n": 1000,
+      "acc": 0.157,
+      "empty": 0.0,
+      "examples": [
+       {
+        "answer": " Len Jenkin may refer to:",
+        "gold": [
+         "United States",
+         "Merica",
+         "Murica"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " Of which country was Willi Agatz a citizen?",
+        "gold": [
+         "Germany",
+         "BRD",
+         "DE"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " Barry Sullivan (born 1969), American politician",
+        "gold": [
+         "United States",
+         "Merica",
+         "Murica"
+        ],
+        "hit": true
+       },
+       {
+        "answer": " A person who was a citizen of the United Arab Emirates who was a citizen",
+        "gold": [
+         "Pakistan",
+         "H\u1ed3i Qu\u1ed1c",
+         "Islamic Republic of Pakistan"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " Sabinus Seidelin (born 1980), American-Israeli basketball player",
+        "gold": [
+         "Kingdom of Denmark",
+         "Danish Commonwealth",
+         "Danish Realm"
+        ],
+        "hit": false
+       }
+      ]
+     }
+    },
+    "4-10+11-30+31-100+>100": {
+     "n": 5000,
+     "acc": 0.6611,
+     "kappa": 0.32220000000000004,
+     "ties": 1,
+     "acc_mean": 0.5863,
+     "kappa_mean": 0.1726000000000001,
+     "disagree": 1890,
+     "k64": {
+      "n": 1000,
+      "skipped": 0,
+      "acc": 0.121,
+      "kappa": 0.10704761904761904,
+      "chance": 0.015625,
+      "ties": 4,
+      "acc_mean": 0.01,
+      "kappa_mean": -0.005714285714285714,
+      "disagree": 133,
+      "rank_median": 7.0,
+      "cands_min": 64
+     },
+     "greedy": {
+      "n": 1000,
+      "acc": 0.152,
+      "empty": 0.0,
+      "examples": [
+       {
+        "answer": " Diana Harshbarger, American actress",
+        "gold": [
+         "United States",
+         "Merica",
+         "Murica"
+        ],
+        "hit": true
+       },
+       {
+        "answer": " Of which country was Oye Owolewa a citizen?",
+        "gold": [
+         "United States",
+         "Merica",
+         "Murica"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " Burr Steers is a fictional character from the American soap opera, The W",
+        "gold": [
+         "United States",
+         "Merica",
+         "Murica"
+        ],
+        "hit": true
+       },
+       {
+        "answer": " Q: Q: Q: Q: Q: Q: Q: Q:",
+        "gold": [
+         "Canada",
+         "CA",
+         "CAN"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " May Wright Sewall, American author and journalist",
+        "gold": [
+         "United States",
+         "Merica",
+         "Murica"
+        ],
+        "hit": true
+       }
+      ]
+     }
+    }
+   },
+   "p106": {
+    "1": {
+     "n": 5000,
+     "acc": 0.5291,
+     "kappa": 0.05820000000000003,
+     "ties": 1,
+     "acc_mean": 0.5181,
+     "kappa_mean": 0.03620000000000001,
+     "disagree": 2927,
+     "k64": {
+      "n": 1000,
+      "skipped": 0,
+      "acc": 0.03,
+      "kappa": 0.014603174603174602,
+      "chance": 0.015625,
+      "ties": 0,
+      "acc_mean": 0.01,
+      "kappa_mean": -0.005714285714285714,
+      "disagree": 40,
+      "rank_median": 29.0,
+      "cands_min": 64
+     },
+     "greedy": {
+      "n": 1000,
+      "acc": 0.033,
+      "empty": 0.0,
+      "examples": [
+       {
+        "answer": " Charles Allard, American actor, writer, and director",
+        "gold": [
+         "cricketer",
+         "cricket player"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " What kind of work did Peter Edmund van Vuuren do?",
+        "gold": [
+         "politician",
+         "pol",
+         "polit."
+        ],
+        "hit": false
+       },
+       {
+        "answer": " Alfa Demmellash was a Swedish pop group, formed in 1989 by",
+        "gold": [
+         "entrepreneur",
+         "undertaking"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " What kind of work did Willy Kouassi do?",
+        "gold": [
+         "basketball player",
+         "basketballer",
+         "basketeer"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " Colin Atkinson, a British journalist, writer and broadcaster",
+        "gold": [
+         "cricketer",
+         "cricket player"
+        ],
+        "hit": false
+       }
+      ]
+     }
+    },
+    "2-3": {
+     "n": 5000,
+     "acc": 0.5296,
+     "kappa": 0.05919999999999992,
+     "ties": 6,
+     "acc_mean": 0.5082,
+     "kappa_mean": 0.01639999999999997,
+     "disagree": 2883,
+     "k64": {
+      "n": 1000,
+      "skipped": 0,
+      "acc": 0.051,
+      "kappa": 0.03593650793650793,
+      "chance": 0.015625,
+      "ties": 0,
+      "acc_mean": 0.007,
+      "kappa_mean": -0.008761904761904762,
+      "disagree": 58,
+      "rank_median": 22.0,
+      "cands_min": 64
+     },
+     "greedy": {
+      "n": 1000,
+      "acc": 0.022,
+      "empty": 0.0,
+      "examples": [
+       {
+        "answer": " Elinor Cahn, who worked as a writer and producer",
+        "gold": [
+         "photographer",
+         "photog"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " What kind of work did Hugo Ekitike do?",
+        "gold": [
+         "association football player",
+         "association footballer",
+         "association soccer player"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " Jafari worked as a journalist in the United States, and was a member",
+        "gold": [
+         "singer",
+         "songster",
+         "songstress"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " What kind of work did Robert Andrew Gray do?",
+        "gold": [
+         "politician",
+         "pol",
+         "polit."
+        ],
+        "hit": false
+       },
+       {
+        "answer": " Eric Morrison, aka \"The Man Who Wouldn't Be Wrong",
+        "gold": [
+         "politician",
+         "pol",
+         "polit."
+        ],
+        "hit": false
+       }
+      ]
+     }
+    },
+    "4-10+11-30+31-100+>100": {
+     "n": 5000,
+     "acc": 0.552,
+     "kappa": 0.10400000000000009,
+     "ties": 4,
+     "acc_mean": 0.527,
+     "kappa_mean": 0.05400000000000005,
+     "disagree": 2719,
+     "k64": {
+      "n": 1000,
+      "skipped": 0,
+      "acc": 0.088,
+      "kappa": 0.07352380952380952,
+      "chance": 0.015625,
+      "ties": 0,
+      "acc_mean": 0.013,
+      "kappa_mean": -0.0026666666666666674,
+      "disagree": 101,
+      "rank_median": 20.0,
+      "cands_min": 64
+     },
+     "greedy": {
+      "n": 1000,
+      "acc": 0.048,
+      "empty": 0.0,
+      "examples": [
+       {
+        "answer": " Lisa Raymond, a character from the TV series The Simpsons",
+        "gold": [
+         "tennis player"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " What kind of work did Buronson do?",
+        "gold": [
+         "mangaka",
+         "Japanese comics artist",
+         "manga artist"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " Chaitan Bharadwaj worked as a writer and producer",
+        "gold": [
+         "composer",
+         "composed by",
+         "music by"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " What kind of work did Alcock's work?",
+        "gold": [
+         "university teacher",
+         "college lecturer",
+         "college professor"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " Galeazzo Benti's debut album, released in 2005, is a",
+        "gold": [
+         "television actor",
+         "actor",
+         "actress"
+        ],
+        "hit": false
+       }
+      ]
+     }
+    }
+   }
+  }
+ }
+}

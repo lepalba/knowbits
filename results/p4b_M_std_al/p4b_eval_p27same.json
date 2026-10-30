@@ -1,0 +1,487 @@
+{
+ "run": "$KNOWBITS_OUT_ROOT/out/p4b_M_std_al",
+ "build": "$KNOWBITS_DATA_ROOT/phase4b",
+ "bins": [
+  [
+   "1"
+  ],
+  [
+   "2-3"
+  ],
+  [
+   "4-10",
+   "11-30",
+   "31-100",
+   ">100"
+  ]
+ ],
+ "measures": {
+  "k": 64,
+  "queries": 1000,
+  "pairs": 5000,
+  "pool_sizes": {
+   "p569": 975,
+   "p19": 39684,
+   "p27": 881,
+   "p106": 2946
+  }
+ },
+ "p27_same": {
+  "other": "$KNOWBITS_DATA_ROOT/phase4b_nq",
+  "entities": 74248,
+  "test_p27_scored": 92604,
+  "by_bucket": {
+   "4-10+11-30+31-100+>100": 6757,
+   "2-3": 16758,
+   "1": 50733
+  },
+  "test": {
+   "n_fact": {
+    "p27": {
+     "1": {
+      "n": 5000,
+      "acc": 0.8238,
+      "kappa": 0.6476,
+      "ties": 2,
+      "acc_mean": 0.8084,
+      "kappa_mean": 0.6168,
+      "disagree": 681,
+      "k64": {
+       "n": 1000,
+       "skipped": 0,
+       "acc": 0.354,
+       "kappa": 0.34374603174603174,
+       "chance": 0.015625,
+       "ties": 4,
+       "acc_mean": 0.3615,
+       "kappa_mean": 0.3513650793650794,
+       "disagree": 144,
+       "rank_median": 3.0,
+       "cands_min": 64
+      },
+      "greedy": {
+       "n": 1000,
+       "acc": 0.361,
+       "empty": 0.0,
+       "examples": [
+        {
+         "answer": " Australia.",
+         "gold": [
+          "New Zealand",
+          "Aotearoa New Zealand",
+          "Dominion of New Zealand"
+         ],
+         "hit": false
+        },
+        {
+         "answer": " Algeria.",
+         "gold": [
+          "Egypt",
+          "Arab Rep. Egypt",
+          "Arab Republic of Egypt"
+         ],
+         "hit": false
+        },
+        {
+         "answer": " United States.",
+         "gold": [
+          "United States",
+          "Merica",
+          "Murica"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " Australia.",
+         "gold": [
+          "New Zealand",
+          "Aotearoa New Zealand",
+          "Dominion of New Zealand"
+         ],
+         "hit": false
+        },
+        {
+         "answer": " Czech Republic.",
+         "gold": [
+          "Czech Republic",
+          "Czechia",
+          "the Czech Republic"
+         ],
+         "hit": true
+        }
+       ]
+      }
+     },
+     "2-3": {
+      "n": 5000,
+      "acc": 0.8246,
+      "kappa": 0.6492,
+      "ties": 8,
+      "acc_mean": 0.8008,
+      "kappa_mean": 0.6015999999999999,
+      "disagree": 703,
+      "k64": {
+       "n": 1000,
+       "skipped": 0,
+       "acc": 0.383,
+       "kappa": 0.3732063492063492,
+       "chance": 0.015625,
+       "ties": 2,
+       "acc_mean": 0.3775,
+       "kappa_mean": 0.3676190476190476,
+       "disagree": 146,
+       "rank_median": 3.0,
+       "cands_min": 64
+      },
+      "greedy": {
+       "n": 1000,
+       "acc": 0.378,
+       "empty": 0.0,
+       "examples": [
+        {
+         "answer": " France.",
+         "gold": [
+          "France",
+          "French Republic"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " Germany.",
+         "gold": [
+          "Germany",
+          "BRD",
+          "DE"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " Sri Lanka.",
+         "gold": [
+          "India",
+          "Al Hind",
+          "Bharata"
+         ],
+         "hit": false
+        },
+        {
+         "answer": " United States.",
+         "gold": [
+          "United States",
+          "Merica",
+          "Murica"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " Brazil.",
+         "gold": [
+          "Angola",
+          "ao",
+          "Ngola"
+         ],
+         "hit": false
+        }
+       ]
+      }
+     },
+     "4-10+11-30+31-100+>100": {
+      "n": 5000,
+      "acc": 0.8179,
+      "kappa": 0.6357999999999999,
+      "ties": 7,
+      "acc_mean": 0.7999,
+      "kappa_mean": 0.5998000000000001,
+      "disagree": 670,
+      "k64": {
+       "n": 1000,
+       "skipped": 0,
+       "acc": 0.4238333333333334,
+       "kappa": 0.41468783068783077,
+       "chance": 0.015625,
+       "ties": 2,
+       "acc_mean": 0.431,
+       "kappa_mean": 0.42196825396825394,
+       "disagree": 153,
+       "rank_median": 2.0,
+       "cands_min": 64
+      },
+      "greedy": {
+       "n": 1000,
+       "acc": 0.427,
+       "empty": 0.0,
+       "examples": [
+        {
+         "answer": " France.",
+         "gold": [
+          "France",
+          "French Republic"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " France.",
+         "gold": [
+          "United States",
+          "Merica",
+          "Murica"
+         ],
+         "hit": false
+        },
+        {
+         "answer": " Argentina.",
+         "gold": [
+          "Brazil",
+          "Federative Republic of Brazil"
+         ],
+         "hit": false
+        },
+        {
+         "answer": " India.",
+         "gold": [
+          "British Raj",
+          "British Indian Empire",
+          "Crown rule in India"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " Sweden.",
+         "gold": [
+          "Sweden",
+          "Kingdom of Sweden",
+          "se"
+         ],
+         "hit": true
+        }
+       ]
+      }
+     }
+    }
+   },
+   "cloze": {
+    "p27": {
+     "1": {
+      "n": 5000,
+      "acc": 0.7517,
+      "kappa": 0.5034000000000001,
+      "ties": 5,
+      "acc_mean": 0.8271,
+      "kappa_mean": 0.6541999999999999,
+      "disagree": 1251,
+      "k64": {
+       "n": 1000,
+       "skipped": 0,
+       "acc": 0.251,
+       "kappa": 0.2391111111111111,
+       "chance": 0.015625,
+       "ties": 6,
+       "acc_mean": 0.187,
+       "kappa_mean": 0.1740952380952381,
+       "disagree": 114,
+       "rank_median": 8.0,
+       "cands_min": 64
+      },
+      "greedy": {
+       "n": 1000,
+       "acc": 0.198,
+       "empty": 0.0,
+       "examples": [
+        {
+         "answer": " the United Kingdom who served as a member of the House of Commons of the United",
+         "gold": [
+          "New Zealand",
+          "Aotearoa New Zealand",
+          "Dominion of New Zealand"
+         ],
+         "hit": false
+        },
+        {
+         "answer": "?",
+         "gold": [
+          "Egypt",
+          "Arab Rep. Egypt",
+          "Arab Republic of Egypt"
+         ],
+         "hit": false
+        },
+        {
+         "answer": " the United States who served as a United States representative from the state of Texas.",
+         "gold": [
+          "United States",
+          "Merica",
+          "Murica"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " the United Kingdom.",
+         "gold": [
+          "New Zealand",
+          "Aotearoa New Zealand",
+          "Dominion of New Zealand"
+         ],
+         "hit": false
+        },
+        {
+         "answer": "?",
+         "gold": [
+          "Czech Republic",
+          "Czechia",
+          "the Czech Republic"
+         ],
+         "hit": false
+        }
+       ]
+      }
+     },
+     "2-3": {
+      "n": 5000,
+      "acc": 0.7468,
+      "kappa": 0.49360000000000004,
+      "ties": 8,
+      "acc_mean": 0.8184,
+      "kappa_mean": 0.6368,
+      "disagree": 1250,
+      "k64": {
+       "n": 1000,
+       "skipped": 0,
+       "acc": 0.2615,
+       "kappa": 0.2497777777777778,
+       "chance": 0.015625,
+       "ties": 3,
+       "acc_mean": 0.2085,
+       "kappa_mean": 0.19593650793650794,
+       "disagree": 98,
+       "rank_median": 8.0,
+       "cands_min": 64
+      },
+      "greedy": {
+       "n": 1000,
+       "acc": 0.191,
+       "empty": 0.0,
+       "examples": [
+        {
+         "answer": "?",
+         "gold": [
+          "France",
+          "French Republic"
+         ],
+         "hit": false
+        },
+        {
+         "answer": "?",
+         "gold": [
+          "Germany",
+          "BRD",
+          "DE"
+         ],
+         "hit": false
+        },
+        {
+         "answer": " India. He was born in the village of B. Venkataramiah",
+         "gold": [
+          "India",
+          "Al Hind",
+          "Bharata"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " the United States. He was born in New York City. He was a member",
+         "gold": [
+          "United States",
+          "Merica",
+          "Murica"
+         ],
+         "hit": true
+        },
+        {
+         "answer": "?",
+         "gold": [
+          "Angola",
+          "ao",
+          "Ngola"
+         ],
+         "hit": false
+        }
+       ]
+      }
+     },
+     "4-10+11-30+31-100+>100": {
+      "n": 5000,
+      "acc": 0.7344,
+      "kappa": 0.4688000000000001,
+      "ties": 4,
+      "acc_mean": 0.8358,
+      "kappa_mean": 0.6716,
+      "disagree": 1337,
+      "k64": {
+       "n": 1000,
+       "skipped": 0,
+       "acc": 0.2575,
+       "kappa": 0.24571428571428572,
+       "chance": 0.015625,
+       "ties": 7,
+       "acc_mean": 0.203,
+       "kappa_mean": 0.19034920634920635,
+       "disagree": 104,
+       "rank_median": 11.0,
+       "cands_min": 64
+      },
+      "greedy": {
+       "n": 1000,
+       "acc": 0.257,
+       "empty": 0.0,
+       "examples": [
+        {
+         "answer": " France.",
+         "gold": [
+          "France",
+          "French Republic"
+         ],
+         "hit": true
+        },
+        {
+         "answer": "?",
+         "gold": [
+          "United States",
+          "Merica",
+          "Murica"
+         ],
+         "hit": false
+        },
+        {
+         "answer": " Spain. He was born in Madrid, Spain.",
+         "gold": [
+          "Brazil",
+          "Federative Republic of Brazil"
+         ],
+         "hit": false
+        },
+        {
+         "answer": " India. He was born in the village of Kottayam in the Indian",
+         "gold": [
+          "British Raj",
+          "British Indian Empire",
+          "Crown rule in India"
+         ],
+         "hit": true
+        },
+        {
+         "answer": "?",
+         "gold": [
+          "Sweden",
+          "Kingdom of Sweden",
+          "se"
+         ],
+         "hit": false
+        }
+       ]
+      }
+     }
+    }
+   }
+  }
+ }
+}

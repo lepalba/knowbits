@@ -226,7 +226,8 @@ def r8(root):
     if h:
         arms = [(k, nm) for k, nm in (('nocache', 'M-std-960 без кэша'), ('cache', 'M-std-960 с кэшем'), ('M_std_cache', 'M-std-cache')) if k in h]
         f0 = lambda x: f'{x:,.0f}'.replace(',', ' ')
-        L += ['', '| обновление на хосте | ' + ' | '.join(nm for _, nm in arms) + ' |', '|---|' + '---|' * len(arms),
+        L += ['', '**обновление на хосте за шаг: M-std-960 — 2 000 шагов, M-std-cache — весь прогон (медианы шагов ≥ 100)**', '',
+              '| обновление на хосте | ' + ' | '.join(nm for _, nm in arms) + ' |', '|---|' + '---|' * len(arms),
               '| строк на микробатч (медиана) | ' + ' | '.join(f0(h[k]['rows_per_micro_median']) for k, _ in arms) + ' |',
               '| строк на шаг, с повторами по микробатчам | ' + ' | '.join(f0(h[k]['rows_per_step_with_repeats']) for k, _ in arms) + ' |',
               '| 8-битный Adam на хосте, мс | ' + ' | '.join(f"{h[k]['adam_ms']:.1f}" for k, _ in arms) + ' |',
@@ -509,6 +510,9 @@ TEX_SUB = [('\\', r'\textbackslash{}'), ('&', r'\&'), ('%', r'\%'), ('#', r'\#')
 # the generation, so a new Russian header cannot slip into the paper untranslated. docs/paper/tables/*.md stay in Russian.
 EN_PHRASES = {
     'один сид': 'one seed', 'см. §7': 'see §7',
+    'обновление на хосте за шаг: M-std-960 — 2 000 шагов, M-std-cache — весь прогон (медианы шагов ≥ 100)': 'the host update per step: M-std-960 — 2 000 steps, M-std-cache — the whole run (medians of steps ≥ 100)',
+    'обновление на хосте': 'host update', 'строк на микробатч (медиана)': 'rows per micro-batch (median)',
+    'строк на шаг, с повторами по микробатчам': 'rows per step, with repeats across micro-batches', 'Adam, мс на 1 000 строк шага': 'Adam, ms per 1 000 rows of a step',
     'Таб. ': '', 'фаза 3.5 при': 'phase 3.5 at', 'руки': 'arms', 'шаг 4: индекс без оракула': 'step 4: the index without an oracle',
     'против оракула': 'against the oracle', 'против': 'vs', 'фаза 4a:': 'phase 4a:', 'фаза 4b:': 'phase 4b:', 'фаза 4c:': 'phase 4c:',
     'шаг 5: накопление 20K новых людей на чекпойнте I-sum s1': 'step 5: accumulating 20K new people on the I-sum s1 checkpoint',

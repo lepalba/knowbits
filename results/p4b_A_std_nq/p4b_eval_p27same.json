@@ -1,0 +1,487 @@
+{
+ "run": "$KNOWBITS_OUT_ROOT/out/p4b_A_std_nq",
+ "build": "$KNOWBITS_DATA_ROOT/phase4b_nq",
+ "bins": [
+  [
+   "1"
+  ],
+  [
+   "2-3"
+  ],
+  [
+   "4-10",
+   "11-30",
+   "31-100",
+   ">100"
+  ]
+ ],
+ "measures": {
+  "k": 64,
+  "queries": 1000,
+  "pairs": 5000,
+  "pool_sizes": {
+   "p569": 975,
+   "p19": 39684,
+   "p27": 878,
+   "p106": 2946
+  }
+ },
+ "p27_same": {
+  "other": "$KNOWBITS_DATA_ROOT/phase4b",
+  "entities": 74248,
+  "test_p27_scored": 140207,
+  "by_bucket": {
+   "4-10+11-30+31-100+>100": 6757,
+   "2-3": 16758,
+   "1": 50733
+  },
+  "test": {
+   "n_fact": {
+    "p27": {
+     "1": {
+      "n": 5000,
+      "acc": 0.7243,
+      "kappa": 0.4486000000000001,
+      "ties": 3,
+      "acc_mean": 0.6403,
+      "kappa_mean": 0.28059999999999996,
+      "disagree": 1668,
+      "k64": {
+       "n": 1000,
+       "skipped": 0,
+       "acc": 0.184,
+       "kappa": 0.17104761904761903,
+       "chance": 0.015625,
+       "ties": 4,
+       "acc_mean": 0.015,
+       "kappa_mean": -0.0006349206349206355,
+       "disagree": 197,
+       "rank_median": 6.0,
+       "cands_min": 64
+      },
+      "greedy": {
+       "n": 1000,
+       "acc": 0.122,
+       "empty": 0.0,
+       "examples": [
+        {
+         "answer": " Bryan Bayley, American actor, comedian, and actor",
+         "gold": [
+          "New Zealand",
+          "Aotearoa New Zealand",
+          "Dominion of New Zealand"
+         ],
+         "hit": false
+        },
+        {
+         "answer": " Of which country was Habiba Marzouk a citizen?",
+         "gold": [
+          "Egypt",
+          "Arab Rep. Egypt",
+          "Arab Republic of Egypt"
+         ],
+         "hit": false
+        },
+        {
+         "answer": " Loren Jenkins, American actress, singer, and actress.",
+         "gold": [
+          "United States",
+          "Merica",
+          "Murica"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " Of which country was Geoff Wright a citizen?",
+         "gold": [
+          "New Zealand",
+          "Aotearoa New Zealand",
+          "Dominion of New Zealand"
+         ],
+         "hit": false
+        },
+        {
+         "answer": " Ond\u0159ej Lieser (born 1989), Czech footballer",
+         "gold": [
+          "Czech Republic",
+          "Czechia",
+          "the Czech Republic"
+         ],
+         "hit": false
+        }
+       ]
+      }
+     },
+     "2-3": {
+      "n": 5000,
+      "acc": 0.7364,
+      "kappa": 0.4728000000000001,
+      "ties": 0,
+      "acc_mean": 0.6436,
+      "kappa_mean": 0.2871999999999999,
+      "disagree": 1624,
+      "k64": {
+       "n": 1000,
+       "skipped": 0,
+       "acc": 0.2015,
+       "kappa": 0.18882539682539684,
+       "chance": 0.015625,
+       "ties": 1,
+       "acc_mean": 0.012,
+       "kappa_mean": -0.003682539682539682,
+       "disagree": 210,
+       "rank_median": 5.0,
+       "cands_min": 64
+      },
+      "greedy": {
+       "n": 1000,
+       "acc": 0.157,
+       "empty": 0.0,
+       "examples": [
+        {
+         "answer": " Fran\u00e7ois Hanriot, a French politician, former Minister of Foreign Affairs and former",
+         "gold": [
+          "France",
+          "French Republic"
+         ],
+         "hit": false
+        },
+        {
+         "answer": " Of which country was Ingrun Helgard M\u00f6ckel a citizen?",
+         "gold": [
+          "Germany",
+          "BRD",
+          "DE"
+         ],
+         "hit": false
+        },
+        {
+         "answer": " B. Venkataramiah Nagarathna, a citizen of India",
+         "gold": [
+          "India",
+          "Al Hind",
+          "Bharata"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " Of which country was Bryan Slaton a citizen?",
+         "gold": [
+          "United States",
+          "Merica",
+          "Murica"
+         ],
+         "hit": false
+        },
+        {
+         "answer": " David Z\u00e9, a former member of the National Assembly of the People's Republic",
+         "gold": [
+          "Angola",
+          "ao",
+          "Ngola"
+         ],
+         "hit": false
+        }
+       ]
+      }
+     },
+     "4-10+11-30+31-100+>100": {
+      "n": 5000,
+      "acc": 0.7151,
+      "kappa": 0.4301999999999999,
+      "ties": 3,
+      "acc_mean": 0.6393,
+      "kappa_mean": 0.27859999999999996,
+      "disagree": 1693,
+      "k64": {
+       "n": 1000,
+       "skipped": 0,
+       "acc": 0.227,
+       "kappa": 0.21473015873015874,
+       "chance": 0.015625,
+       "ties": 2,
+       "acc_mean": 0.012,
+       "kappa_mean": -0.003682539682539682,
+       "disagree": 236,
+       "rank_median": 5.0,
+       "cands_min": 64
+      },
+      "greedy": {
+       "n": 1000,
+       "acc": 0.174,
+       "empty": 0.0,
+       "examples": [
+        {
+         "answer": " Fran\u00e7ois Fillon, French politician",
+         "gold": [
+          "France",
+          "French Republic"
+         ],
+         "hit": false
+        },
+        {
+         "answer": " Of which country was Ernest Borgnine a citizen?",
+         "gold": [
+          "United States",
+          "Merica",
+          "Murica"
+         ],
+         "hit": false
+        },
+        {
+         "answer": " Fernando Diniz, a former footballer who played as a midfielder for the club.",
+         "gold": [
+          "Brazil",
+          "Federative Republic of Brazil"
+         ],
+         "hit": false
+        },
+        {
+         "answer": " Of which country was Ravi Shankar a citizen?",
+         "gold": [
+          "British Raj",
+          "British Indian Empire",
+          "Crown rule in India"
+         ],
+         "hit": false
+        },
+        {
+         "answer": " Carl Stenborg (born 1972), Danish politician",
+         "gold": [
+          "Sweden",
+          "Kingdom of Sweden",
+          "se"
+         ],
+         "hit": false
+        }
+       ]
+      }
+     }
+    }
+   },
+   "cloze": {
+    "p27": {
+     "1": {
+      "n": 5000,
+      "acc": 0.7644,
+      "kappa": 0.5287999999999999,
+      "ties": 8,
+      "acc_mean": 0.8044,
+      "kappa_mean": 0.6088,
+      "disagree": 1356,
+      "k64": {
+       "n": 1000,
+       "skipped": 0,
+       "acc": 0.219,
+       "kappa": 0.2066031746031746,
+       "chance": 0.015625,
+       "ties": 6,
+       "acc_mean": 0.12,
+       "kappa_mean": 0.10603174603174603,
+       "disagree": 154,
+       "rank_median": 6.0,
+       "cands_min": 64
+      },
+      "greedy": {
+       "n": 1000,
+       "acc": 0.32,
+       "empty": 0.0,
+       "examples": [
+        {
+         "answer": " the United Kingdom who was a member of the House of Commons of the United Kingdom",
+         "gold": [
+          "New Zealand",
+          "Aotearoa New Zealand",
+          "Dominion of New Zealand"
+         ],
+         "hit": false
+        },
+        {
+         "answer": " the Ottoman Empire who was a member of the Ottoman Empire's delegation to the",
+         "gold": [
+          "Egypt",
+          "Arab Rep. Egypt",
+          "Arab Republic of Egypt"
+         ],
+         "hit": false
+        },
+        {
+         "answer": " the United States who was born in the United States.",
+         "gold": [
+          "United States",
+          "Merica",
+          "Murica"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " the United States who was born in New York City. He was a member of",
+         "gold": [
+          "New Zealand",
+          "Aotearoa New Zealand",
+          "Dominion of New Zealand"
+         ],
+         "hit": false
+        },
+        {
+         "answer": " the Czech Republic who was a member of the Czech National Assembly from the late 19",
+         "gold": [
+          "Czech Republic",
+          "Czechia",
+          "the Czech Republic"
+         ],
+         "hit": true
+        }
+       ]
+      }
+     },
+     "2-3": {
+      "n": 5000,
+      "acc": 0.756,
+      "kappa": 0.512,
+      "ties": 4,
+      "acc_mean": 0.7892,
+      "kappa_mean": 0.5784,
+      "disagree": 1324,
+      "k64": {
+       "n": 1000,
+       "skipped": 0,
+       "acc": 0.254,
+       "kappa": 0.24215873015873016,
+       "chance": 0.015625,
+       "ties": 4,
+       "acc_mean": 0.139,
+       "kappa_mean": 0.12533333333333335,
+       "disagree": 175,
+       "rank_median": 6.0,
+       "cands_min": 64
+      },
+      "greedy": {
+       "n": 1000,
+       "acc": 0.316,
+       "empty": 0.0,
+       "examples": [
+        {
+         "answer": " the French Empire who was a member of the House of Hanriot. He",
+         "gold": [
+          "France",
+          "French Republic"
+         ],
+         "hit": false
+        },
+        {
+         "answer": " the German Democratic Republic (DDR) who was a member of the German Bund",
+         "gold": [
+          "Germany",
+          "BRD",
+          "DE"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " the state of Kerala, India. He was a member of the Kerala Legislative Assembly",
+         "gold": [
+          "India",
+          "Al Hind",
+          "Bharata"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " the United States who was a member of the United States House of Representatives from the",
+         "gold": [
+          "United States",
+          "Merica",
+          "Murica"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " the United States who was born in the United States.",
+         "gold": [
+          "Angola",
+          "ao",
+          "Ngola"
+         ],
+         "hit": false
+        }
+       ]
+      }
+     },
+     "4-10+11-30+31-100+>100": {
+      "n": 5000,
+      "acc": 0.7216,
+      "kappa": 0.44320000000000004,
+      "ties": 4,
+      "acc_mean": 0.7984,
+      "kappa_mean": 0.5968,
+      "disagree": 1454,
+      "k64": {
+       "n": 1000,
+       "skipped": 0,
+       "acc": 0.21933333333333335,
+       "kappa": 0.20694179894179895,
+       "chance": 0.015625,
+       "ties": 5,
+       "acc_mean": 0.092,
+       "kappa_mean": 0.07758730158730158,
+       "disagree": 170,
+       "rank_median": 9.0,
+       "cands_min": 64
+      },
+      "greedy": {
+       "n": 1000,
+       "acc": 0.37,
+       "empty": 0.0,
+       "examples": [
+        {
+         "answer": " the French Navy who served in the French Navy during the French Revolutionary Wars.",
+         "gold": [
+          "France",
+          "French Republic"
+         ],
+         "hit": false
+        },
+        {
+         "answer": " the United States who was a member of the United States House of Representatives from the",
+         "gold": [
+          "United States",
+          "Merica",
+          "Murica"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " the Republic of the Congo who was a member of the National Assembly of the Republic",
+         "gold": [
+          "Brazil",
+          "Federative Republic of Brazil"
+         ],
+         "hit": false
+        },
+        {
+         "answer": " the Indian state of Andhra Pradesh. He was a member of the Andhra",
+         "gold": [
+          "British Raj",
+          "British Indian Empire",
+          "Crown rule in India"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " the Danish West Indies. He was the son of Carl Stenborg (18",
+         "gold": [
+          "Sweden",
+          "Kingdom of Sweden",
+          "se"
+         ],
+         "hit": false
+        }
+       ]
+      }
+     }
+    }
+   }
+  }
+ }
+}

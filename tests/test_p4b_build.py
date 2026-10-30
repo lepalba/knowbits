@@ -190,6 +190,14 @@ def test_train_and_eval_4b(tmp_path, monkeypatch):
                     assert k['n'] == 0 or k['chance'] >= 1 / 8
         assert ev['measures']['k'] == 8 and ev['measures']['queries'] == 4
         assert ('swap' in ev['test']) == (name == 'Mal')
+        if name == 'A':                                                  # owner 29.10: p27 on the unchanged attestation (the build against itself: all; the tiny stand may have none -- the selection is tested apart, test_p4b_p27same)
+            p = subprocess.run([sys.executable, os.path.join(ROOT, 'analysis/p4b_eval.py'), str(tmp_path / name), '--build', str(out),
+                                '--raw', str(raw), '--device', 'cpu', '--pairs', '20', '--queries', '4', '--k', '8', '--p27-same', str(out)],
+                               capture_output=True, text=True, env=env, cwd=ROOT)
+            assert p.returncode == 0, p.stdout[-2000:] + p.stderr[-3000:]
+            s27 = json.load(open(tmp_path / name / 'p4b_eval_p27same.json'))['p27_same']
+            assert s27['entities'] == s27['test_p27_scored'] and set(s27['test']) == {'n_fact', 'cloze'}
+            assert set(s27['test']['n_fact']) <= {'p27'} and sum(s27['by_bucket'].values()) == s27['entities']
         if name == 'Mal':                                                # owner 17.10 (б): the row swap on the QA entities only
             p = subprocess.run([sys.executable, os.path.join(ROOT, 'analysis/p4b_eval.py'), str(tmp_path / name), '--build', str(out),
                                 '--raw', str(raw), '--device', 'cpu', '--swap-pairs', '5', '--swap-part', 'qa'],

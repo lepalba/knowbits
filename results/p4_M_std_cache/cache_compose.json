@@ -1,0 +1,55 @@
+{
+ "run": "p4_M_std_cache",
+ "promoted": 5087645,
+ "promoted_hub_at_end": 4740,
+ "promoted_read": 5082905,
+ "admitted_4a": 5083630,
+ "both": 5082734,
+ "promoted_not_in_4a": 4911,
+ "promoted_not_in_4a_share": 0.000965279613652289,
+ "admitted_not_promoted": 896,
+ "admitted_not_promoted_share": 0.00017625200889915277,
+ "read_not_in_4a_share": 3.3838916918573136e-05,
+ "reasons_promoted_not_in_4a": {
+  "n": 4911,
+  "not_counted": 0,
+  "above_df_max": 4739,
+  "below_k_min": 172,
+  "admissible": 0,
+  "by_class": {
+   "name_bios": 0,
+   "value_bios": 76,
+   "other_bios": 4,
+   "entity_text": 182,
+   "lower_text": 4649
+  }
+ },
+ "reasons_admitted_not_promoted": {
+  "n": 896,
+  "not_counted": 0,
+  "above_df_max": 0,
+  "below_k_min": 0,
+  "admissible": 896,
+  "by_class": {
+   "name_bios": 0,
+   "value_bios": 0,
+   "other_bios": 0,
+   "entity_text": 67,
+   "lower_text": 829
+  }
+ },
+ "classes_both": {
+  "name_bios": 202645,
+  "value_bios": 1867,
+  "other_bios": 0,
+  "entity_text": 398128,
+  "lower_text": 4480094
+ },
+ "admission": {
+  "k_text": 4,
+  "k_bio": 2,
+  "df_max": 0.02,
+  "n_docs_text": 635868,
+  "n_docs_bio": 5844080
+ }
+}

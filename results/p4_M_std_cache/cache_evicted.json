@@ -1,0 +1,148 @@
+{
+ "run": "p4_M_std_cache",
+ "people": 74000,
+ "ever_evicted_keys": 5044996,
+ "name_keys_distinct": 202645,
+ "by_class": {
+  "10": {
+   "all": {
+    "n": 40000,
+    "no_name_keys": 0,
+    "name_keys_mean": 6.0,
+    "evicted_any_share": 0.0,
+    "evicted_any": 0,
+    "evicted_keys_share_mean": 0.0,
+    "all_permanent_share": 1.0,
+    "hub_any_share": 0.0,
+    "not_promoted_any_share": 0.0
+   },
+   "qa": {
+    "n": 20000,
+    "no_name_keys": 0,
+    "name_keys_mean": 6.0,
+    "evicted_any_share": 0.0,
+    "evicted_any": 0,
+    "evicted_keys_share_mean": 0.0,
+    "all_permanent_share": 1.0,
+    "hub_any_share": 0.0,
+    "not_promoted_any_share": 0.0
+   },
+   "bio": {
+    "n": 20000,
+    "no_name_keys": 0,
+    "name_keys_mean": 6.0,
+    "evicted_any_share": 0.0,
+    "evicted_any": 0,
+    "evicted_keys_share_mean": 0.0,
+    "all_permanent_share": 1.0,
+    "hub_any_share": 0.0,
+    "not_promoted_any_share": 0.0
+   }
+  },
+  "30": {
+   "all": {
+    "n": 20000,
+    "no_name_keys": 0,
+    "name_keys_mean": 6.0,
+    "evicted_any_share": 0.0,
+    "evicted_any": 0,
+    "evicted_keys_share_mean": 0.0,
+    "all_permanent_share": 1.0,
+    "hub_any_share": 0.0,
+    "not_promoted_any_share": 0.0
+   },
+   "qa": {
+    "n": 10000,
+    "no_name_keys": 0,
+    "name_keys_mean": 6.0,
+    "evicted_any_share": 0.0,
+    "evicted_any": 0,
+    "evicted_keys_share_mean": 0.0,
+    "all_permanent_share": 1.0,
+    "hub_any_share": 0.0,
+    "not_promoted_any_share": 0.0
+   },
+   "bio": {
+    "n": 10000,
+    "no_name_keys": 0,
+    "name_keys_mean": 6.0,
+    "evicted_any_share": 0.0,
+    "evicted_any": 0,
+    "evicted_keys_share_mean": 0.0,
+    "all_permanent_share": 1.0,
+    "hub_any_share": 0.0,
+    "not_promoted_any_share": 0.0
+   }
+  },
+  "100": {
+   "all": {
+    "n": 10000,
+    "no_name_keys": 0,
+    "name_keys_mean": 6.0,
+    "evicted_any_share": 0.0,
+    "evicted_any": 0,
+    "evicted_keys_share_mean": 0.0,
+    "all_permanent_share": 1.0,
+    "hub_any_share": 0.0,
+    "not_promoted_any_share": 0.0
+   },
+   "qa": {
+    "n": 5000,
+    "no_name_keys": 0,
+    "name_keys_mean": 6.0,
+    "evicted_any_share": 0.0,
+    "evicted_any": 0,
+    "evicted_keys_share_mean": 0.0,
+    "all_permanent_share": 1.0,
+    "hub_any_share": 0.0,
+    "not_promoted_any_share": 0.0
+   },
+   "bio": {
+    "n": 5000,
+    "no_name_keys": 0,
+    "name_keys_mean": 6.0,
+    "evicted_any_share": 0.0,
+    "evicted_any": 0,
+    "evicted_keys_share_mean": 0.0,
+    "all_permanent_share": 1.0,
+    "hub_any_share": 0.0,
+    "not_promoted_any_share": 0.0
+   }
+  },
+  "300": {
+   "all": {
+    "n": 4000,
+    "no_name_keys": 0,
+    "name_keys_mean": 6.0,
+    "evicted_any_share": 0.0,
+    "evicted_any": 0,
+    "evicted_keys_share_mean": 0.0,
+    "all_permanent_share": 1.0,
+    "hub_any_share": 0.0,
+    "not_promoted_any_share": 0.0
+   },
+   "qa": {
+    "n": 2000,
+    "no_name_keys": 0,
+    "name_keys_mean": 6.0,
+    "evicted_any_share": 0.0,
+    "evicted_any": 0,
+    "evicted_keys_share_mean": 0.0,
+    "all_permanent_share": 1.0,
+    "hub_any_share": 0.0,
+    "not_promoted_any_share": 0.0
+   },
+   "bio": {
+    "n": 2000,
+    "no_name_keys": 0,
+    "name_keys_mean": 6.0,
+    "evicted_any_share": 0.0,
+    "evicted_any": 0,
+    "evicted_keys_share_mean": 0.0,
+    "all_permanent_share": 1.0,
+    "hub_any_share": 0.0,
+    "not_promoted_any_share": 0.0
+   }
+  }
+ }
+}

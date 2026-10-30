@@ -1,0 +1,54 @@
+{
+ "mix": "mix",
+ "lexicon": {
+  "token_tuples": 6927503,
+  "words": 5046313,
+  "entity_words": 3591579,
+  "lower_words": 1454734
+ },
+ "n_articles": 1330029,
+ "n_qa_docs": 0,
+ "keys_counted": 40640358,
+ "df_max": 0.02,
+ "max_rows": 12000000,
+ "rule": "occurrences",
+ "m_ent": 2,
+ "k_ent": null,
+ "k_other": 4,
+ "rows": 8571936,
+ "tried": [
+  {
+   "m_ent": 2,
+   "k_other": 4,
+   "rows": 8571936,
+   "entity_multi_rows": 4272674,
+   "labels_losing_row": 73088,
+   "by_class": {
+    "names": 216794,
+    "values": 42712,
+    "entity_text": 4719926,
+    "lower": 3592504,
+    "other": 0
+   }
+  }
+ ],
+ "correction": null,
+ "labels_in_articles": 281148,
+ "entity_multi_rows": 4272674,
+ "entity_multi_rows_df1": 791407,
+ "by_class": {
+  "names": 216794,
+  "values": 42712,
+  "entity_text": 4719926,
+  "lower": 3592504,
+  "other": 0
+ },
+ "labels": 363768,
+ "labels_over_3_words": 14242,
+ "labels_with_full_row": 208060,
+ "mixed_occurrences": 341850969,
+ "lower3_occurrences": 247174025,
+ "mixed_distinct_on_1pct_text_docs": 2021281,
+ "lower3_distinct_on_1pct_text_docs": 1477768,
+ "seconds": 1328.8
+}

@@ -1,0 +1,9 @@
+{
+ "qa_tokens_4b": 29393942,
+ "extra_articles": 37303,
+ "extra_tokens_with_eot": 29394107,
+ "first_rank": 1305461,
+ "last_rank": 1342763,
+ "after_rank": 1305460,
+ "extra_overlap_train_or_val": 0
+}

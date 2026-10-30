@@ -251,6 +251,17 @@ files the runs left (no new evaluation). `manifests/bios_N20000_N40000.json` —
     python eval/route_by_form.py $R --data $D; python eval/route_cos.py $R --data $D   # I-att, I-att-max: routing by form -> route_*.json
     python eval/aliases.py $R --data $D                     # I-sum s1, step 4′: aliases and homonyms without training -> aliases.json
 
+### Runs not reported in the paper (referenced by Table A1)
+
+Their expectations and outcomes are rows of Table A1 (`docs/paper/tables/A1.md`); the runs are kept here so that every row can be traced to its files.
+
+| run | what | Tab. A1 | results |
+|---|---|---|---|
+| p4b_nq: A-std-nq, M-std-al-nq | the 4b arms on the 4b corpus without the QA documents (their tokens replaced by Wikipedia text of the same sample); κ-real@64 by bucket in the question and the cloze form, the citizenship also on the entities with an unchanged attestation (`analysis/p4b_eval.py --p27-same`) — the format control | 538–542 | `results/p4b_A_std_nq/`, `results/p4b_M_std_al_nq/`, `results/p4b_nq_build/` (the stand) |
+| M-std-cache | M-std (4a) with the df admission replaced by an online admission (count-min sketch, a temporary table, promotion at k_min, eviction); the composition of the promoted keys against the df table (`analysis/p4_cache_compose.py`), the share of the entities whose name row was evicted before promotion (`analysis/p4_cache_evicted.py`), the host update per step (`analysis/host_rows.py`, also in Tab. R8) | 551–554 | `results/p4_M_std_cache/`, `results/cache_check/host_rows.json` |
+
+The code of the online admission and of the p4b_nq stand build is not in this repository (see `source.json` of each directory); the record scripts above run on the files of a run.
+
 ## 3. Wikipedia rare facts: A-std / M-std-al / M-std-al-wm (phase 4b, table R5)
 
 The stand: ≈ 1B tokens of English Wikipedia articles of people (P31 = Q5 with an en.wikipedia article) in a 16K BPE tokenizer, one epoch,

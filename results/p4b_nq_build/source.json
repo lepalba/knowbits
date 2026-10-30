@@ -1,0 +1,20 @@
+{
+ "what": "the stand p4b_nq (4b without the QA documents): the summaries of its build, as results/p4b_build for 4b",
+ "code": "executables/python/p4b_nq_build.py at 6e157de / a1126c0 (not in this repository)",
+ "source_dir": "$KNOWBITS_DATA_ROOT/phase4b_nq",
+ "files": [
+  "attest_info.json",
+  "bins.json (a copy of the 4b bins.json, the scheme 1 / 2-3 / 4+)",
+  "extra.json",
+  "forms_info.json",
+  "tables.json",
+  "index_r1.json",
+  "index_alias.json",
+  "index_r1_cand_w128.json",
+  "r3_popqa.json"
+ ],
+ "also": {
+  "results/p4b_A_std/p4b_eval_p27same.json, results/p4b_M_std_al/p4b_eval_p27same.json": "p27 of the 4b arms on the test entities whose citizenship attestation, scored value and bucket are the same in 4b and p4b_nq (analysis/p4b_eval.py --p27-same, 5f29d31 tree, 2026-10-29)"
+ },
+ "converted": "2026-10-30: the build's own json files (paths rewritten)"
+}

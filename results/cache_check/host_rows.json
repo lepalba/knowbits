@@ -1,0 +1,42 @@
+{
+ "bus_pool_workers": 3,
+ "adam_tasks_per_step": 1,
+ "torch_intra_op_threads": 16,
+ "note": "rows of a step with repeats across micro-batches (unique rows per step not logged): an upper bound of the unique rows, so the cost per 1 000 rows is a lower bound of the cost per 1 000 unique rows",
+ "nocache": {
+  "rows_per_micro_median": 2810.203125,
+  "accum": 32,
+  "rows_per_step_with_repeats": 89926.5,
+  "adam_ms": 1025.1789430039935,
+  "adam_ms_per_1000_rows": 11.400187297448399,
+  "logged_steps": 190,
+  "log_csv": {
+   "bytes": 49469,
+   "sha256": "fea3f171fb4d4f69e91e36ba0bdcd5ee2e007ee60c309721d81e60d2d7bdfba4"
+  }
+ },
+ "cache": {
+  "rows_per_micro_median": 2810.203125,
+  "accum": 32,
+  "rows_per_step_with_repeats": 89926.5,
+  "adam_ms": 1013.904764491599,
+  "adam_ms_per_1000_rows": 11.27481626096422,
+  "logged_steps": 190,
+  "log_csv": {
+   "bytes": 53244,
+   "sha256": "2ef5407b8c002e96ad27d2f6805c33d4f7bf0c4774eb33f4ba470cac312e3abe"
+  }
+ },
+ "M_std_cache": {
+  "rows_per_micro_median": 2746.75,
+  "accum": 32,
+  "rows_per_step_with_repeats": 87896.0,
+  "adam_ms": 992.054486006964,
+  "adam_ms_per_1000_rows": 11.286685241728451,
+  "logged_steps": 401,
+  "log_csv": {
+   "bytes": 101706,
+   "sha256": "d4088859bb530fca4940ed0a567d160b95a9ef8b6a4bbdd6cfcd954c4c0114b7"
+  }
+ }
+}

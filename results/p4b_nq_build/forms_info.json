@@ -1,0 +1,19 @@
+{
+ "people_export": 2154344,
+ "forms_export": 5078797,
+ "hub_forms": 165203,
+ "stand_entities": 363768,
+ "stand_forms": 872525,
+ "stand_forms_in_hubs": 80597,
+ "redirect_titles": 2181939,
+ "labels_from_title": 9695,
+ "attested": {
+  "p569": 309010,
+  "p19": 212069,
+  "p27": 283117,
+  "p106": 285770
+ },
+ "p569_weak": 309010,
+ "p569_strict": 291322,
+ "citizenship_canon": "labels + aliases + en demonyms (P1549, QLever 28.10)"
+}

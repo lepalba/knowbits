@@ -1,0 +1,23 @@
+{
+ "table": "not in the paper (Tab. A1, rows 551-554); Tab. R8 (the host update block, host_rows.json in results/cache_check)",
+ "arm": "M-std (4a, 12 × 960, seed 1) with the df admission replaced by an online admission: candidate keys of the 4a shapes, a temporary row at the second encounter (count-min sketch), promotion at k_min (text 4, bioS 2), a temporary table of 2M rows (LRU when full), W_evict 2 000 steps, hubs by df > 2 % of the documents seen",
+ "journal": "project log 2026-10-28 / 30 (expectations before the runs)",
+ "code": "5f29d31 (run); the records -- analysis/p4_cache_evicted.py, analysis/p4_cache_compose.py (36f31b3), analysis/host_rows.py (36f31b3)",
+ "log_csv": {
+  "bytes": 101706,
+  "sha256": "d4088859bb530fca4940ed0a567d160b95a9ef8b6a4bbdd6cfcd954c4c0114b7",
+  "first": "2026-10-29T15:30:33",
+  "last": "2026-10-29T22:13:56"
+ },
+ "source_dir": "$KNOWBITS_OUT_ROOT/out/p4_M_std_cache",
+ "files": [
+  "config.json",
+  "log_summary.json",
+  "result.json",
+  "online.csv",
+  "cache_evicted.json",
+  "cache_compose.json"
+ ],
+ "note": "online_state.npz (the end state of the online tables, 154 MB) is not included; the code of the online admission (data/phase4/online_index.py, train_p4 --mem_keys online) is not in this repository",
+ "converted": "2026-10-30: the runs' own json files (paths rewritten); not re-run"
+}

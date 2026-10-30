@@ -1,0 +1,487 @@
+{
+ "run": "$KNOWBITS_OUT_ROOT/out/p4b_M_std_al_nq",
+ "build": "$KNOWBITS_DATA_ROOT/phase4b_nq",
+ "bins": [
+  [
+   "1"
+  ],
+  [
+   "2-3"
+  ],
+  [
+   "4-10",
+   "11-30",
+   "31-100",
+   ">100"
+  ]
+ ],
+ "measures": {
+  "k": 64,
+  "queries": 1000,
+  "pairs": 5000,
+  "pool_sizes": {
+   "p569": 975,
+   "p19": 39684,
+   "p27": 878,
+   "p106": 2946
+  }
+ },
+ "p27_same": {
+  "other": "$KNOWBITS_DATA_ROOT/phase4b",
+  "entities": 74248,
+  "test_p27_scored": 140207,
+  "by_bucket": {
+   "4-10+11-30+31-100+>100": 6757,
+   "2-3": 16758,
+   "1": 50733
+  },
+  "test": {
+   "n_fact": {
+    "p27": {
+     "1": {
+      "n": 5000,
+      "acc": 0.6716,
+      "kappa": 0.34319999999999995,
+      "ties": 2,
+      "acc_mean": 0.6026,
+      "kappa_mean": 0.20520000000000005,
+      "disagree": 1679,
+      "k64": {
+       "n": 1000,
+       "skipped": 0,
+       "acc": 0.105,
+       "kappa": 0.09079365079365079,
+       "chance": 0.015625,
+       "ties": 2,
+       "acc_mean": 0.009,
+       "kappa_mean": -0.006730158730158731,
+       "disagree": 115,
+       "rank_median": 8.0,
+       "cands_min": 64
+      },
+      "greedy": {
+       "n": 1000,
+       "acc": 0.119,
+       "empty": 0.0,
+       "examples": [
+        {
+         "answer": " Bryan Bayley may refer to:",
+         "gold": [
+          "New Zealand",
+          "Aotearoa New Zealand",
+          "Dominion of New Zealand"
+         ],
+         "hit": false
+        },
+        {
+         "answer": " Of which country was a citizen?",
+         "gold": [
+          "Egypt",
+          "Arab Rep. Egypt",
+          "Arab Republic of Egypt"
+         ],
+         "hit": false
+        },
+        {
+         "answer": " Loren Jenkins (born 1980), American actress",
+         "gold": [
+          "United States",
+          "Merica",
+          "Murica"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " Of which country was Geoff Wright a citizen?",
+         "gold": [
+          "New Zealand",
+          "Aotearoa New Zealand",
+          "Dominion of New Zealand"
+         ],
+         "hit": false
+        },
+        {
+         "answer": " Ond\u0159ej Lieser, a citizen of which country?",
+         "gold": [
+          "Czech Republic",
+          "Czechia",
+          "the Czech Republic"
+         ],
+         "hit": false
+        }
+       ]
+      }
+     },
+     "2-3": {
+      "n": 5000,
+      "acc": 0.6903,
+      "kappa": 0.38060000000000005,
+      "ties": 5,
+      "acc_mean": 0.6169,
+      "kappa_mean": 0.2338,
+      "disagree": 1601,
+      "k64": {
+       "n": 1000,
+       "skipped": 0,
+       "acc": 0.1135,
+       "kappa": 0.09942857142857144,
+       "chance": 0.015625,
+       "ties": 1,
+       "acc_mean": 0.011,
+       "kappa_mean": -0.004698412698412699,
+       "disagree": 123,
+       "rank_median": 7.0,
+       "cands_min": 64
+      },
+      "greedy": {
+       "n": 1000,
+       "acc": 0.136,
+       "empty": 0.0,
+       "examples": [
+        {
+         "answer": " Fran\u00e7ois Hanriot (born 1968), French politician",
+         "gold": [
+          "France",
+          "French Republic"
+         ],
+         "hit": false
+        },
+        {
+         "answer": " Of which country was a citizen?",
+         "gold": [
+          "Germany",
+          "BRD",
+          "DE"
+         ],
+         "hit": false
+        },
+        {
+         "answer": " B. Venkataramiah Nagarathna, a citizen of which",
+         "gold": [
+          "India",
+          "Al Hind",
+          "Bharata"
+         ],
+         "hit": false
+        },
+        {
+         "answer": " Of which country was a country?",
+         "gold": [
+          "United States",
+          "Merica",
+          "Murica"
+         ],
+         "hit": false
+        },
+        {
+         "answer": " David Z\u00e9 (born 1980), French-born American artist and filmmaker",
+         "gold": [
+          "Angola",
+          "ao",
+          "Ngola"
+         ],
+         "hit": false
+        }
+       ]
+      }
+     },
+     "4-10+11-30+31-100+>100": {
+      "n": 5000,
+      "acc": 0.6849,
+      "kappa": 0.3697999999999999,
+      "ties": 1,
+      "acc_mean": 0.6163,
+      "kappa_mean": 0.23259999999999992,
+      "disagree": 1691,
+      "k64": {
+       "n": 1000,
+       "skipped": 0,
+       "acc": 0.1465,
+       "kappa": 0.13295238095238093,
+       "chance": 0.015625,
+       "ties": 1,
+       "acc_mean": 0.006,
+       "kappa_mean": -0.009777777777777778,
+       "disagree": 151,
+       "rank_median": 7.0,
+       "cands_min": 64
+      },
+      "greedy": {
+       "n": 1000,
+       "acc": 0.158,
+       "empty": 0.0,
+       "examples": [
+        {
+         "answer": " Fran\u00e7ois Fillon (born 1980), French politician",
+         "gold": [
+          "France",
+          "French Republic"
+         ],
+         "hit": false
+        },
+        {
+         "answer": " Of which country was Ernest Borgnine a citizen?",
+         "gold": [
+          "United States",
+          "Merica",
+          "Murica"
+         ],
+         "hit": false
+        },
+        {
+         "answer": " Fernando Diniz (born 1980), Brazilian footballer",
+         "gold": [
+          "Brazil",
+          "Federative Republic of Brazil"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " Of which country was Ravi Shankar a citizen?",
+         "gold": [
+          "British Raj",
+          "British Indian Empire",
+          "Crown rule in India"
+         ],
+         "hit": false
+        },
+        {
+         "answer": " Carl Stenborg (born 1953), American former professional baseball player",
+         "gold": [
+          "Sweden",
+          "Kingdom of Sweden",
+          "se"
+         ],
+         "hit": true
+        }
+       ]
+      }
+     }
+    }
+   },
+   "cloze": {
+    "p27": {
+     "1": {
+      "n": 5000,
+      "acc": 0.7677,
+      "kappa": 0.5354000000000001,
+      "ties": 3,
+      "acc_mean": 0.8115,
+      "kappa_mean": 0.623,
+      "disagree": 1307,
+      "k64": {
+       "n": 1000,
+       "skipped": 0,
+       "acc": 0.26,
+       "kappa": 0.24825396825396825,
+       "chance": 0.015625,
+       "ties": 12,
+       "acc_mean": 0.1475,
+       "kappa_mean": 0.13396825396825396,
+       "disagree": 176,
+       "rank_median": 6.0,
+       "cands_min": 64
+      },
+      "greedy": {
+       "n": 1000,
+       "acc": 0.319,
+       "empty": 0.0,
+       "examples": [
+        {
+         "answer": " the United States who was born in the United States of America. He was born",
+         "gold": [
+          "New Zealand",
+          "Aotearoa New Zealand",
+          "Dominion of New Zealand"
+         ],
+         "hit": false
+        },
+        {
+         "answer": " the United States who was born in the United States in the United States in the",
+         "gold": [
+          "Egypt",
+          "Arab Rep. Egypt",
+          "Arab Republic of Egypt"
+         ],
+         "hit": false
+        },
+        {
+         "answer": " the United States who was convicted of murder and sentenced to death by hanging.",
+         "gold": [
+          "United States",
+          "Merica",
+          "Murica"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " the United Kingdom who was born in the United Kingdom. He was born in the",
+         "gold": [
+          "New Zealand",
+          "Aotearoa New Zealand",
+          "Dominion of New Zealand"
+         ],
+         "hit": false
+        },
+        {
+         "answer": " the Czech Republic who was executed in Prague in the spring of 1780.",
+         "gold": [
+          "Czech Republic",
+          "Czechia",
+          "the Czech Republic"
+         ],
+         "hit": true
+        }
+       ]
+      }
+     },
+     "2-3": {
+      "n": 5000,
+      "acc": 0.7602,
+      "kappa": 0.5204,
+      "ties": 2,
+      "acc_mean": 0.8078,
+      "kappa_mean": 0.6155999999999999,
+      "disagree": 1238,
+      "k64": {
+       "n": 1000,
+       "skipped": 0,
+       "acc": 0.25825,
+       "kappa": 0.24647619047619046,
+       "chance": 0.015625,
+       "ties": 5,
+       "acc_mean": 0.149,
+       "kappa_mean": 0.1354920634920635,
+       "disagree": 160,
+       "rank_median": 5.0,
+       "cands_min": 64
+      },
+      "greedy": {
+       "n": 1000,
+       "acc": 0.324,
+       "empty": 0.0,
+       "examples": [
+        {
+         "answer": " the United States who was born in the United States in 1780. He was",
+         "gold": [
+          "France",
+          "French Republic"
+         ],
+         "hit": false
+        },
+        {
+         "answer": " the United States who was born in the United States in the United States. He",
+         "gold": [
+          "Germany",
+          "BRD",
+          "DE"
+         ],
+         "hit": false
+        },
+        {
+         "answer": " the United States who was born in the United States in the United States. He",
+         "gold": [
+          "India",
+          "Al Hind",
+          "Bharata"
+         ],
+         "hit": false
+        },
+        {
+         "answer": " the United States who was born in the United States of America. He was born",
+         "gold": [
+          "United States",
+          "Merica",
+          "Murica"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " the United States who was born in the United States of America. He was born",
+         "gold": [
+          "Angola",
+          "ao",
+          "Ngola"
+         ],
+         "hit": false
+        }
+       ]
+      }
+     },
+     "4-10+11-30+31-100+>100": {
+      "n": 5000,
+      "acc": 0.7461,
+      "kappa": 0.49219999999999997,
+      "ties": 1,
+      "acc_mean": 0.8211,
+      "kappa_mean": 0.6422000000000001,
+      "disagree": 1383,
+      "k64": {
+       "n": 1000,
+       "skipped": 0,
+       "acc": 0.277,
+       "kappa": 0.26552380952380955,
+       "chance": 0.015625,
+       "ties": 8,
+       "acc_mean": 0.129,
+       "kappa_mean": 0.11517460317460318,
+       "disagree": 200,
+       "rank_median": 7.0,
+       "cands_min": 64
+      },
+      "greedy": {
+       "n": 1000,
+       "acc": 0.374,
+       "empty": 0.0,
+       "examples": [
+        {
+         "answer": " the United States who was born in the United States in 1780. He was",
+         "gold": [
+          "France",
+          "French Republic"
+         ],
+         "hit": false
+        },
+        {
+         "answer": " the United States who was convicted of murder and sentenced to death by hanging.",
+         "gold": [
+          "United States",
+          "Merica",
+          "Murica"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " the United States of America who was born in Mexico City, Mexico. He was",
+         "gold": [
+          "Brazil",
+          "Federative Republic of Brazil"
+         ],
+         "hit": false
+        },
+        {
+         "answer": " India who was a member of the Indian National Congress party. He was a member",
+         "gold": [
+          "British Raj",
+          "British Indian Empire",
+          "Crown rule in India"
+         ],
+         "hit": true
+        },
+        {
+         "answer": " the United States who was born in New York City. He was born in New",
+         "gold": [
+          "Sweden",
+          "Kingdom of Sweden",
+          "se"
+         ],
+         "hit": false
+        }
+       ]
+      }
+     }
+    }
+   }
+  }
+ }
+}

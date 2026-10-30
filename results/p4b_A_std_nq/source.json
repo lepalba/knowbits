@@ -1,0 +1,22 @@
+{
+ "table": "not in the paper (Tab. A1, rows 538-539, 541)",
+ "arm": "A-std of 4b on the stand p4b_nq: the 4b corpus without the QA documents (their tokens replaced by Wikipedia text of the same sample), the citizenship attested with demonyms; seed as in 4b",
+ "journal": "project log 2026-10-28 / 30 (expectations before the runs)",
+ "code": "21a5967 (run and evaluation)",
+ "log_csv": {
+  "bytes": 58727,
+  "sha256": "efe4b9da697d7fa58d6953abf4b5b77cbd70ecfda8aab333b54678fec62e8996",
+  "first": "2026-10-28T19:45:34",
+  "last": "2026-10-28T22:33:43"
+ },
+ "source_dir": "$KNOWBITS_OUT_ROOT/out/p4b_A_std_nq",
+ "files": [
+  "config.json",
+  "log_summary.json",
+  "result.json",
+  "p4b_eval.json",
+  "p4b_eval_p27same.json"
+ ],
+ "note": "p4b_eval.json is the re-evaluation with the value labels (--raw of the 4b export) and the merged buckets 1 / 2-3 / 4+ (bins.json of 4b); the first evaluation (QIDs instead of the value labels, six unmerged buckets -- a defect of the stand directory) is not included",
+ "converted": "2026-10-30: the runs' own json files (paths rewritten); not re-run"
+}

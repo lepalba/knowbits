@@ -1,5 +1,5 @@
 {
- "table": "R8 (\u00a76.3)",
+ "table": "R8 (§6.3)",
  "what": "M-std-960 (config p4_M_std) for 2 000 steps (train_p4 --stop_after=2000) without and with the hot-row cache (C = 2 000 000 rows, window 16 steps); summarized by analysis/cache_check.py",
  "code": {
   "nocache": "a64ef22",
@@ -27,6 +27,16 @@
   "nocache/result.json",
   "nocache/config.json",
   "cache/result.json",
-  "cache/config.json"
- ]
+  "cache/config.json",
+  "host_rows.json"
+ ],
+ "host_rows": {
+  "what": "the host update per step (owner 29.10): rows per micro-batch (median of the steps from 100 on), rows of a step with their repeats across the micro-batches (an upper bound of the unique rows, which are not logged), host Adam per step and per 1 000 of those rows; the threads of the host update",
+  "code": "analysis/host_rows.py (36f31b3), 2026-10-29",
+  "arms": {
+   "nocache": "the nocache run above (log.csv sha256 as above)",
+   "cache": "the cache run above",
+   "M_std_cache": "results/p4_M_std_cache (log.csv sha256 in its source.json)"
+  }
+ }
 }

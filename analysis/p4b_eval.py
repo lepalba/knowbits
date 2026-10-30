@@ -9,6 +9,9 @@ come from train_p4 (eval_bios False); FineWeb-Edu val -- `--fineweb` (record).
                the value -- ' ' + the label of the scored value (P569 -- the year); verdict by the summed log-probability, per token -- a record
     forms      (record) the same pairs with X's name as an unambiguous alias (if X has one) / as the last word of the label
     cloze      (record) "{X} was born in" style prompts (CLOZE)
+    p27-same   (owner 29.10, stand p4b_nq) `--p27-same OTHER_BUILD`: the citizenship only, on the test entities whose p27 is attested in both
+               builds with the same scored value and the same (merged) bucket of N_fact -- the question and the cloze forms, as above
+               -> p4b_eval_p27same.json (the main evaluation is not run)
     swap       memory arms: X's label rows (slot by slot, as phase 4a; with the alias table every unambiguous form of X reads the canonical
                row, so the label's rows are all of X's rows) replaced by Y's; the share of pairs where log P(v_Y | q_X) > log P(v_X | q_X),
                by bucket; `--swap-pairs` pairs per (attribute, bucket), labels of equal word counts
@@ -61,6 +64,14 @@ def groups_by_bucket(entities, scored, n_of, attr):
         b = bucket(n)
         groups.setdefault(MERGE.get(b, b), []).append(e)
     return groups
+
+
+def p27_same(entities, scored, n_of, scored_other, n_of_other):
+    """ the entities whose p27 is attested in both builds with the same scored value and the same (merged) bucket of N_fact """
+    def b(n):
+        return MERGE.get(bucket(n), bucket(n))
+    return [e for e in entities if scored.get(e, {}).get('p27') is not None and scored_other.get(e, {}).get('p27') == scored[e]['p27']
+            and b(n_of.get((e, 'p27'), 0)) == b(n_of_other.get((e, 'p27'), 0))]
 
 
 def pairs_by_bucket(entities, scored, n_of, attr, n_pairs, seed=1):
@@ -161,6 +172,8 @@ def main():
     ap.add_argument('--swap-pairs', type=int, default=1000, help='pairs per (attribute, bucket) for the row swap (memory arms)')
     ap.add_argument('--queries', type=int, default=1000, help='κ-real@k and greedy: queries per (attribute, bucket) (owner 16.10)')
     ap.add_argument('--k', type=int, default=64)
+    ap.add_argument('--p27-same', default=None, help='the other build (4b <-> p4b_nq): p27 on the test entities with an unchanged attestation '
+                                                       '-> p4b_eval_p27same.json, nothing else')
     ap.add_argument('--swap-part', default=None, choices=('test', 'qa'),
                     help='only the row swap on this part (owner 17.10: QA entities) -> p4b_swap_<part>.json')
     a = ap.parse_args()
@@ -208,6 +221,18 @@ def main():
     pools = {x: value_pool({e: s[x] for e, s in fm['scored'].items()}) for x in ATTRS_4B}
     out['measures'] = {'k': a.k, 'queries': a.queries, 'pairs': a.pairs, 'pool_sizes': {x: len(pools[x][0]) for x in ATTRS_4B}}
     kw = dict(n_queries=a.queries, k=a.k, all_values=all_values, answers=answers, pools=pools)
+    if a.p27_same:
+        same = p27_same(sp['test'], fm['scored'], nf, pickle.load(open(os.path.join(a.p27_same, 'forms.pkl'), 'rb'))['scored'],
+                        pickle.load(open(os.path.join(a.p27_same, 'counts.pkl'), 'rb')).n_fact)
+        sub = {e: {'p27': fm['scored'][e]['p27']} for e in same}
+        res = {'n_fact': evaluate_sets(f, tok, same, sub, nf, vlab, label.get, a.pairs, a.device, a.batch_size, **kw),
+               'cloze': evaluate_sets(f, tok, same, sub, nf, vlab, label.get, a.pairs, a.device, a.batch_size, cloze=True, **kw)}
+        out |= {'p27_same': {'other': a.p27_same, 'entities': len(same), 'test_p27_scored': sum(1 for e in sp['test'] if fm['scored'][e]['p27'] is not None),
+                             'by_bucket': {b: len(es) for b, es in groups_by_bucket(same, sub, nf, 'p27').items()}, 'test': res}}
+        for fam, r in res.items():
+            print(f"p27 неизменная аттестация, {fam}: " + ', '.join(f"{b} {100 * x['k64']['kappa']:.2f} (n {x['k64']['n']})" for b, x in r.get('p27', {}).items() if 'k64' in x), flush=True)
+        json.dump(out, open(os.path.join(a.run, 'p4b_eval_p27same.json'), 'w'), indent=1)
+        return
     for part in ('test', 'qa'):
         ents = sp[part]
         out[part] = {'n_fact': evaluate_sets(f, tok, ents, fm['scored'], nf, vlab, label.get, a.pairs, a.device, a.batch_size, **kw)}
