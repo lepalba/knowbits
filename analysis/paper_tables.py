@@ -221,8 +221,22 @@ def r8(root):
          f"| ожидание строк микробатча, мс | {ms_(ta, 'wait_take_ms')} | {ms_(tb, 'wait_take_ms')} |",
          f"| обновление кэша (окно, выбор, догрузка), мс | — | {ms_(tb, 'refresh_ms')} |"]
     L += ['', 'Ожидания главного потока ложатся на шаг; время сбора, копирования и Adam — в фоновых потоках и на боковом потоке карты, перекрывается с вычислением '
-          'ствола. Порог владельца — 0.80 × A-std при попадании ≥ 90 %.', '', '**Трассировка:**', '', '| величина | файл | ключ |', '|---|---|---|',
+          'ствола. Порог владельца — 0.80 × A-std при попадании ≥ 90 %.']
+    h = jload(root, 'cache_check', 'host_rows.json')      # owner 29.10: the host update per step (analysis/host_rows.py) -- only where it exists
+    if h:
+        arms = [(k, nm) for k, nm in (('nocache', 'M-std-960 без кэша'), ('cache', 'M-std-960 с кэшем'), ('M_std_cache', 'M-std-cache')) if k in h]
+        f0 = lambda x: f'{x:,.0f}'.replace(',', ' ')
+        L += ['', '| обновление на хосте | ' + ' | '.join(nm for _, nm in arms) + ' |', '|---|' + '---|' * len(arms),
+              '| строк на микробатч (медиана) | ' + ' | '.join(f0(h[k]['rows_per_micro_median']) for k, _ in arms) + ' |',
+              '| строк на шаг, с повторами по микробатчам | ' + ' | '.join(f0(h[k]['rows_per_step_with_repeats']) for k, _ in arms) + ' |',
+              '| 8-битный Adam на хосте, мс | ' + ' | '.join(f"{h[k]['adam_ms']:.1f}" for k, _ in arms) + ' |',
+              '| Adam, мс на 1 000 строк шага | ' + ' | '.join(f"{h[k]['adam_ms_per_1000_rows']:.2f}" for k, _ in arms) + ' |', '',
+              f"Уникальные строки шага не логируются: строки шага с повторами — верхняя граница уникальных, мс на 1 000 — нижняя граница стоимости на 1 000 уникальных. "
+              f"Обновление на хосте: пул шины — {h['bus_pool_workers']} потока, Adam шага — одна задача в нём; потоков torch внутри процесса — {h['torch_intra_op_threads']}."]
+    L += ['', '**Трассировка:**', '', '| величина | файл | ключ |', '|---|---|---|',
           f'| всё | `{T()}/cache_check/cache_check.json` | `nocache`, `cache`: `tokens_per_s_median`, `bus_timing`, `cache.hit_rate`; `verdict` |']
+    if h:
+        L.append(f'| обновление на хосте | `{T()}/cache_check/host_rows.json` | `<рука>.rows_per_micro_median`, `rows_per_step_with_repeats`, `adam_ms`, `adam_ms_per_1000_rows`; `bus_pool_workers`, `torch_intra_op_threads` |')
     return '\n'.join(L) + '\n'
 
 
@@ -261,17 +275,21 @@ def r6(root):
     rows = [('512', 'A-std', ['p4_4c_A_512']), ('512', 'M-std', ['p4_4c_M_512']),
             ('960', 'A-std', ['p4_A_std', 'p4_A_std_s2', 'p4_A_std_s3']), ('960', 'M-std', ['p4_M_std', 'p4_M_std_s2', 'p4_M_std_s3']),
             ('1536', 'A-std', ['p4_4c_A_1536']), ('1536', 'M-std', ['p4_4c_M_1536'])]
+    # MOE-38 (owner 29.10): two rows at d = 512 -- E = 13 FFN experts, top-1 (≈ 38M active / ≈ 340M), without and with memory; only where
+    # their results exist (the release before MOE-38 has none: its table stays as it was)
+    rows += [r for r in (('512', 'MoE (E = 13)', ['p4_4c_MoE_512']), ('512', 'MoE (E = 13) + M-std', ['p4_4c_MoE_M_512']))
+             if jload(root, r[2][0]) is not None]
     L = ['# Таб. R6 — фаза 4c: ширина ствола (12 слоёв), A-std и M-std на потоке 4a', '',
          '| d | рука | κ, E = 10 | 30 | 100 | 300 | recall, E = 10 | 30 | 100 | 300 | val | ток/с |', '|---|---|---|---|---|---|---|---|---|---|---|---|']
     for d, nm, runs in rows:
         rs = [jload(root, r) for r in runs]
-        L.append(f'| {d} | {nm} | ' + ' | '.join(ms([x['by_class'][e]['kappa'] for x in rs]) for e in ES) + ' | '
+        L.append(f'| {d} | {nm}{", один сид" if nm.startswith("MoE") else ""}{" (см. §7)" if nm == "MoE (E = 13) + M-std" else ""} | ' + ' | '.join(ms([x['by_class'][e]['kappa'] for x in rs]) for e in ES) + ' | '
                  + ' | '.join(ms([x['by_class'][e]['recall']['mean'] for x in rs], 100, 1) for e in ES)
                  + f" | {ms([x['val_loss'] for x in rs], 1, 4)} | {ms([tps(root, r) for r in runs], 1, 0)} |")
     L += ['', 'd = 960 — фаза 4a, n = 3 (среднее ± sd); d = 512 и 1536 — один сид.', '']
     sw = []
-    for d in ('512', '1536'):
-        z = jload(root, f'p4_4c_M_{d}', 'swap_by_k.json')
+    for d, run in (('512', 'p4_4c_M_512'), ('1536', 'p4_4c_M_1536'), ('512, MoE (E = 13) + M-std', 'p4_4c_MoE_M_512')):
+        z = jload(root, run, 'swap_by_k.json')
         if z:
             for e in ('10', '300'):
                 ks = {int(k): v for k, v in z['by_class'].get(e, {}).get('by_k', {}).items()}
@@ -290,6 +308,8 @@ def r6(root):
             L.append(f'| {nm}-{d} | κ(E), recall(E), val | `{T()}/{r}/result.json` | `by_class[E].kappa`, `by_class[E].recall.mean`, `val_loss` |')
             L.append(f"| {nm}-{d} | ток/с | `{T()}/{r}/{TPS['file']}` | {TPS['key']} |")
     L.append(f'| M-std-512, M-std-1536 | подмена по k | `{T()}/p4_4c_M_{{512,1536}}/swap_by_k.json` | `by_class[E].by_k[k].row` |')
+    if jload(root, 'p4_4c_MoE_M_512', 'swap_by_k.json'):
+        L.append(f'| MoE (E = 13) + M-std-512 | подмена по k | `{T()}/p4_4c_MoE_M_512/swap_by_k.json` | `by_class[E].by_k[k].row` |')
     return '\n'.join(L) + '\n'
 
 
@@ -482,12 +502,13 @@ def r4(root):
 TEX_SUB = [('\\', r'\textbackslash{}'), ('&', r'\&'), ('%', r'\%'), ('#', r'\#'), ('_', r'\_'), ('{', r'\{'), ('}', r'\}'), ('~', r'\~{}'),
            ('^', r'\^{}'), ('±', r'$\pm$'), ('−', r'$-$'), ('≈', r'$\approx$'), ('≥', r'$\geq$'), ('≤', r'$\leq$'), ('×', r'$\times$'),
            ('→', r'$\to$'), ('κ', r'$\kappa$'), ('α', r'$\alpha$'), ('√', r'$\surd$'), ('·', r'$\cdot$'), ('′', r"$'$"), ('‖', r'$\|$'),
-           ('⊗', r'$\otimes$'), ('Δ', r'$\Delta$'), ('₁', r'$_1$'), ('₂', r'$_2$'), ('*', r'$^*$'), ('—', '---'), ('–', '--')]
+           ('⊗', r'$\otimes$'), ('Δ', r'$\Delta$'), ('₁', r'$_1$'), ('₂', r'$_2$'), ('*', r'$^*$'), ('—', '---'), ('–', '--'), ('§', r'\S{}')]
 
 
 # English for the paper's LaTeX tables (--tex-lang en): phrases first (longest first), then single words; a Cyrillic letter left over stops
 # the generation, so a new Russian header cannot slip into the paper untranslated. docs/paper/tables/*.md stay in Russian.
 EN_PHRASES = {
+    'один сид': 'one seed', 'см. §7': 'see §7',
     'Таб. ': '', 'фаза 3.5 при': 'phase 3.5 at', 'руки': 'arms', 'шаг 4: индекс без оракула': 'step 4: the index without an oracle',
     'против оракула': 'against the oracle', 'против': 'vs', 'фаза 4a:': 'phase 4a:', 'фаза 4b:': 'phase 4b:', 'фаза 4c:': 'phase 4c:',
     'шаг 5: накопление 20K новых людей на чекпойнте I-sum s1': 'step 5: accumulating 20K new people on the I-sum s1 checkpoint',

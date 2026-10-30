@@ -15,7 +15,7 @@ import os
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-PAPER_GROUPS = ('Фаза 3.5', 'Шаг 4', 'Фаза 4a', 'Фаза 4b', 'Фаза 4c', 'Релиз')
+PAPER_GROUPS = ('Фаза 3.5', 'Шаг 4', 'Фаза 4a', 'Фаза 4b', 'Фаза 4c', 'Релиз', 'MOE-38')     # MOE-38 -- owner 29.10 (R6, §5.3)
 TYPES = ('направление неверно', 'величина / порог', 'не различимо', 'постановка и условия')
 
 
@@ -84,7 +84,7 @@ def paper_en(a1_en, ids, sp, sa):
     names = ['scored predictions', 'failed (owner\'s error "yes")'] + [f'— {t}' for t in TYPES_EN] + \
             ['withdrawn before the numbers', 'without an outcome (not checked; within the threshold)', 'recorded after the numbers (not predictions)']
     L = ['# Table A1 (paper) — pre-registration over the stands of the paper: expectation — fact — owner\'s error', '',
-         'A subset of Table A1 (`A1.md`; its rules apply): phase 3.5, step 4, phases 4a, 4b, 4c with their controls, and the release checks; the step-6 '
+         'A subset of Table A1 (`A1.md`; its rules apply): phase 3.5, step 4, phases 4a, 4b, 4c with their controls, the release checks and MOE-38; the step-6 '
          'controls inside the 4c group (RU-25 s2 / s3) are out, as step 6 is. Recounted by `analysis/a1_summary.py` from the rows of A1.', '',
          '## Summary: the stands of the paper and the whole project', '', '| | stands of the paper | whole project |', '|---|---|---|']
     L += [f'| {n} | {x} | {y} |' for n, x, y in zip(names, tab(sp), tab(sa))]
@@ -112,7 +112,7 @@ def main(argv=None):
     paper = [(g, c) for g, c in rs if in_paper(g, c)]
     sa, sp = summary(rs), summary(paper)
     L = ['# Таб. A1 (статья) — предрегистрация по стендам статьи: ожидание — факт — ошибка владельца', '',
-         'Подмножество Таб. A1 (`docs/paper/tables/A1.md`, правила — там же): фаза 3.5, шаг 4, фазы 4a, 4b, 4c с контролями и проверки релиза; контроли '
+         'Подмножество Таб. A1 (`docs/paper/tables/A1.md`, правила — там же): фаза 3.5, шаг 4, фазы 4a, 4b, 4c с контролями, проверки релиза и MOE-38; контроли '
          'шага 6 внутри группы 4c (RU-25 s2 / s3) не входят, как и шаг 6. Пересчитано `analysis/a1_summary.py` из строк A1.', '',
          '## Сводка: стенды статьи и весь проект', '', '| | стенды статьи | весь проект |', '|---|---|---|']
     for x, y in zip(table(sp), table(sa)):

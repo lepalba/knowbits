@@ -105,6 +105,51 @@ class MLP(nn.Module):
         x = self.dropout(x)
         return x
 
+class MoE(nn.Module):
+    """ arm MoE-512 (owner 28.10, experiment MOE-38): the MLP of a block replaced by E experts (each the block's MLP), a top-1 router and the
+    load-balance loss of Switch (E · Σ_i f_i · P_i: f -- the share of tokens routed to i, P -- the mean router probability of i), dropless
+    (no capacity limit: every token is served by its expert). The output is p_top · expert_top(x).
+
+    Expert 0 is built where the dense MLP is built, so it takes the same random draws; the router is a plain parameter filled afterwards
+    from its own generator (GPT.__init__), so it takes none -- at E = 1 the arm is the dense model bit for bit (softmax of one logit is
+    exactly 1, and the single-expert path keeps the shapes). The balance loss and the routing statistics of the last forward are kept on
+    the module (`aux`, `stats`); the training loop adds aux to the loss. """
+
+    def __init__(self, config):
+        super().__init__()
+        self.E = int(config.moe_experts)
+        self.experts = nn.ModuleList([MLP(config) for _ in range(self.E)])
+        self.router = nn.Parameter(torch.empty(config.n_embd, self.E))
+        if self.E == 1:                                  # one expert: nothing to route (softmax of one logit is 1); no gradient, so the
+            self.router.requires_grad_(False)            # router stays out of the optimizer and the clip -- the dense arm bit for bit
+        self.aux, self.stats = None, None
+
+    def forward(self, x):
+        B, T, C = x.shape
+        logits = x.reshape(-1, C) @ self.router.to(x.dtype)
+        probs = F.softmax(logits.float(), dim=-1)
+        p, idx = probs.max(-1)
+        n = idx.numel()
+        counts = torch.bincount(idx, minlength=self.E).float()
+        self.aux = self.E * ((counts / n) * probs.mean(0)).sum()
+        with torch.no_grad():
+            ent = -(probs * probs.clamp_min(1e-12).log()).sum(-1).mean()
+            self.stats = (counts.detach(), ent.detach())
+        if self.E == 1:
+            return self.experts[0](x) * p.reshape(B, T, 1)
+        h = x.reshape(-1, C)
+        out = None
+        for e in range(self.E):
+            sel = (idx == e).nonzero(as_tuple=True)[0]
+            if sel.numel() == 0:
+                continue
+            y = self.experts[e](h[sel]) * p[sel, None]
+            if out is None:
+                out = torch.zeros(n, C, dtype=y.dtype, device=y.device)
+            out.index_copy_(0, sel, y.to(out.dtype))
+        return out.reshape(B, T, C)
+
+
 class Block(nn.Module):
     """ nanoGPT's block, plus one addition for the looped arms of phase 2 (the PHASE3 notes (not in this repository)).
 
@@ -121,7 +166,7 @@ class Block(nn.Module):
         self.ln_1 = LayerNorm(config.n_embd, bias=config.bias)
         self.attn = CausalSelfAttention(config)
         self.ln_2 = LayerNorm(config.n_embd, bias=config.bias)
-        self.mlp = MLP(config)
+        self.mlp = MoE(config) if getattr(config, 'moe_experts', 0) else MLP(config)
         extra = max(0, getattr(config, 'loop_iters', 1) - 1)
         # LoopLM shares the norms too (REVISION_2909 section 2): nothing per iteration.
         if getattr(config, 'loop_style', 'rdepth') == 'looplm':
@@ -190,6 +235,10 @@ class GPTConfig:
     # trainable pointwise activation (activations/, the DESIGN notes (not in this repository) section 4).
     # 'gelu' is the baseline and keeps model.py bit-identical to upstream nanoGPT.
     act: str = 'gelu'
+    # MoE (owner 28.10, MOE-38): E experts with a top-1 router in place of every MLP; 0 -- the dense MLP (upstream)
+    moe_experts: int = 0
+    moe_router_std: float = 0.02
+    moe_seed: int = 4242
     # looped depth (the PHASE3 notes (not in this repository)): the same blocks run `loop_iters` times with
     # the input injected before every pass. 1 is the ordinary model, bit-identical
     # to upstream nanoGPT.
@@ -254,6 +303,11 @@ class GPT(nn.Module):
         # apply(_init_weights) is about to use, and a run with memory would start from
         # different backbone weights than the dense baseline (tests/test_memory.py).
         self.memory = make_memory(config) if config.memory else None
+        if getattr(config, 'moe_experts', 0):             # the routers last, from their own generator (MoE: E = 1 is the dense model)
+            g = torch.Generator().manual_seed(int(config.moe_seed))
+            for b in self.transformer.h:
+                with torch.no_grad():
+                    b.mlp.router.copy_(torch.randn(b.mlp.router.shape, generator=g) * config.moe_router_std)
         self.mem_layers = memory_layers(config) if config.memory else ()
 
         # report number of parameters
@@ -431,7 +485,8 @@ class GPT(nn.Module):
         table_ids = set()
         if self.memory is not None:
             table_ids = {id(p) for p in self.memory.table_parameters()}
-        act_ids = {id(p) for b in self.transformer.h for p in b.mlp.gelu.parameters()}
+        act_ids = {id(p) for b in self.transformer.h for m in (b.mlp.experts if hasattr(b.mlp, 'experts') else [b.mlp])
+                   for p in m.gelu.parameters()}
         skip = table_ids | act_ids
         decay_params = [p for n, p in param_dict.items() if p.dim() >= 2 and id(p) not in skip]
         nodecay_params = [p for n, p in param_dict.items()

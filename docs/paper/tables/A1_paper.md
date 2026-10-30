@@ -1,22 +1,22 @@
 # Table A1 (paper) — pre-registration over the stands of the paper: expectation — fact — owner's error
 
-A subset of Table A1 (`A1.md`; its rules apply): phase 3.5, step 4, phases 4a, 4b, 4c with their controls, and the release checks; the step-6 controls inside the 4c group (RU-25 s2 / s3) are out, as step 6 is. Recounted by `analysis/a1_summary.py` from the rows of A1.
+A subset of Table A1 (`A1.md`; its rules apply): phase 3.5, step 4, phases 4a, 4b, 4c with their controls, the release checks and MOE-38; the step-6 controls inside the 4c group (RU-25 s2 / s3) are out, as step 6 is. Recounted by `analysis/a1_summary.py` from the rows of A1.
 
 ## Summary: the stands of the paper and the whole project
 
 | | stands of the paper | whole project |
 |---|---|---|
-| scored predictions | 223 | 370 |
-| failed (owner's error "yes") | 98 (44 %) | 167 (45 %) |
-| — direction wrong | 32 | 55 |
-| — magnitude or threshold wrong, direction right | 53 | 76 |
+| scored predictions | 235 | 391 |
+| failed (owner's error "yes") | 108 (46 %) | 181 (46 %) |
+| — direction wrong | 36 | 61 |
+| — magnitude or threshold wrong, direction right | 59 | 84 |
 | — not distinguishable at n = 3 | 0 | 6 |
 | — setup and launch conditions | 13 | 30 |
 | withdrawn before the numbers | 10 | 17 |
 | without an outcome (not checked; within the threshold) | 18 | 24 |
-| recorded after the numbers (not predictions) | 4 | 7 |
+| recorded after the numbers (not predictions) | 5 | 8 |
 
-Predictions in the block: stands of the paper 255, whole project 418. Error rate = yes / (yes + no).
+Predictions in the block: stands of the paper 268, whole project 440. Error rate = yes / (yes + no).
 
 ## Predictions over the stands of the paper
 
@@ -283,3 +283,17 @@ Predictions in the block: stands of the paper 255, whole project 418. Error rate
 | 527 | release, reproducibility check | rel. discrepancy ΔL / L ≤ 1e-3 at step 300 and the trajectory does not diverge (operationalization: at each logged step 200…300), A-std-512 and M-std-512 from a clean clone | journal · L13494 · `34f8cee` | before | A-512: 2.05e-3 / maximum 4.36e-3; M-512: 3.85e-4 / 4.29e-3 | L13515–13516 | no | yes (L13533) | setup and conditions: threshold below the noise of non-deterministic kernels | owner's record: "corresponds to kernel non-determinism, not to a code divergence; checked by a control" (L13533); the criterion is not revised, the README line stays |
 | 528 | release, noise control | discrepancy of two identical A-std-512 runs at steps 200–300 of the order of 1e-4…5e-3 | journal · L13538 · `49d0305` | before | Y = 7.04e-3 (copy 2 vs copy 1); release X — 4.36e-3 | L13564, L13569 | no | yes (L13569) | magnitude / threshold | above the band; not covered by the owner's rule — README without edits, question to the owner |
 | 529 | release, A₀ lowE (Fig. R5) | κ ≤ 2 in all three (E = 1, 3, 5) | journal · L13550 · `49d0305` | before | 0.00 / −0.56 / 1.60 | L13583, L13588 | yes | no (L13588) | — | |
+| | **MOE-38** | | | | | | | | | |
+| 543 | MOE-38, MoE-512 | κ(10) = 30–45 (between the dense 38M and 340M, closer to 133M) | journal · L14037 · `648040b` | before | 48.36 (A-std-512 2.16, A-std-1536 59.32) | L14223, L14235 | no | yes (L14235) | magnitude / threshold | between the dense ones — yes, above the band; the branch "κ(10) ≥ 60 — owner's error" did not fire (L14239) |
+| 544 | MOE-38, MoE-512 | val = 3.20–3.30 (better than the dense 38M by ≥ 0.1, worse than the dense 340M) | journal · L14037 · `648040b` | before | 3.2319 (A-std-512 3.4355, A-std-1536 3.0455) | L14223, L14237 | yes | no (L14237) | — | |
+| 545 | MOE-38, M-std-512 − MoE-512 | M-std-512 above MoE-512 on facts at E ≤ 30 by ≥ 15 pp | journal · L14037–14038 · `648040b` | before | +18.12 / +6.12 (E = 10 / 30) | L14227, L14238 | partly | yes (L14238) | magnitude / threshold | E = 30 — below the threshold |
+| 546 | MOE-38, MoE-512 + memory | κ within the threshold of M-std-512 at all E | journal · L14038 · `648040b` | before | 20.24 / 60.40 / 65.80 / 64.64 (−46.2 / −35.0 / −32.6 / −34.1) | L14292–14294, L14319 | no | yes (L14319) | direction wrong | the one-seed threshold in 4c — 3 pp (owner 29.10, L14354) |
+| 547 | MOE-38, MoE-512 + memory | val within 0.02 of MoE-512 | journal · L14038 · `648040b` | before | 3.2889 (+0.0570) | L14292, L14320 | no | yes (L14320) | magnitude / threshold | |
+| 548 | MOE-38, MoE-512 + memory | row swap at E = 10 ≥ 60 (k = 0; as M-std-512: 73) | journal · L14252–14253 · `4ac25c4` | before | 71.2 | L14321 | yes | no (L14321) | — | recorded after the arm started, before the swap numbers (L14257–14260) |
+| 549 | MOE-38, MoE-512 + memory | tokens per second of the arm ≈ 0.6 × MoE-512 (host Adam) | journal · L14252 · `4ac25c4` | after | 0.823 (87 347 / 106 124) | L14322 | not checked | — | — | owner's decision: "recorded after the numbers", no band, the ratio is a record (L14266–14268) |
+| 550 | MOE-38, MoE-512 + memory, step breakdown | the absolute time of the host part the same (±10 % of M-std-960), the share smaller because of the longer MoE step | journal · L14269–14270 · `2f2510f` | before | host part 476.4 ms vs. 1 036.2 (−54 %); share of the host wait 0.174 vs. 0.299 | L14304–14317, L14323 | partly | yes (L14323) | magnitude / threshold | the ±10 % band — the owner's (L14278) |
+| 555 | MOE-38, diagnosis of MoE-512 + memory | the failure is concentrated — in 1–2 attributes (κ of an attribute ≈ 0, the others ≈ 95) or in the routing (the router on the question positions of the memory arm differs from MoE-512 more than on the biographies) | journal · L14352–14353 · `a6cecd6` | before | E = 100 / 300: by type 82.1 / 72.3 / 42.9 and 82.0 / 66.7 / 45.2; router D_q / D_b = 2.36 / 2.27, invariant 1.10 / 1.10 | L14560–14576, L14584 | partly | yes (L14584) | magnitude / threshold | attributes — no; routing — literally yes, invariantly no |
+| 556 | MOE-38, diagnosis of MoE-512 + memory | κ on the QA people ≥ 90 | journal · L14353 · `a6cecd6` | before | 80.90 / 87.40 (E = 100 / 300; MoE-512 — 98.60 / 98.30) | L14569, L14586 | no | yes (L14586) | magnitude / threshold | |
+| 557 | MOE-38, diagnosis (е), linear probe | accuracy of the probe on the rows QA / bio-only for MoE + memory ≥ 0.7, for M-std-512 close to chance | journal · L14419–14420 · `f7a0537` | before | 0.825 / 0.781 | L14577, L14588 | partly | yes (L14588) | direction wrong | "close to chance" — ≤ 0.60 (the executor's band); the owner's conclusion — the "dialects" hypothesis withdrawn |
+| 558 | MOE-38, diagnosis (ж), answers same_* | the answer degenerates (one label in ≥ 90 % of cases), hence κ ≈ 0 | journal · L14529 · `6de3796` | before | E = 100 / 300: the most frequent label 53.9 / 52.4 % and 62.6 / 70.6 % | L14579, L14589 | no | yes (L14589) | direction wrong | at E = 10 — degenerate (95.5 / 98.6 % "No"; record) |
+| 559 | MOE-38, diagnosis (з), same_* on the QA people | low if the cause is the degenerate answer; normal if it is the routing of the bio-only people | journal · L14529–14530 · `6de3796` | before | 83.4 / 59.0 and 84.4 / 80.0 (E = 100 / 300; M-std-512 — 99.6 / 100) | L14581, L14590 | no | yes (L14590) | direction wrong | neither branch; "no" — the owner's decision |

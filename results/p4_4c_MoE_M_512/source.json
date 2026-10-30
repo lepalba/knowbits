@@ -1,0 +1,31 @@
+{
+ "table": "R6; §7 (MoE + memory)",
+ "arm": "MoE-512 + memory = M-std-512 with the same 13 experts (the memory of M-std-512: df admission, bus, no cache); 12 × 512, seed 1",
+ "journal": "project log 2026-10-28 / 30 (expectations before the run and before the diagnosis)",
+ "code": "5f29d31 (the run); the diagnosis -- see diagnosis",
+ "log_csv": {
+  "bytes": 125114,
+  "sha256": "97d65f91d17c6761a87ed9ed6d78a6fe788f01f5ef0468109dc8ca92992f98a7",
+  "first": "2026-10-29T10:40:46",
+  "last": "2026-10-29T14:07:10"
+ },
+ "source_dir": "$KNOWBITS_OUT_ROOT/out/p4_4c_MoE_M_512",
+ "files": [
+  "config.json",
+  "log_summary.json",
+  "result.json",
+  "moe_diag_answers.json",
+  "moe_diag_kappa_qa.json",
+  "moe_diag_probe.json",
+  "moe_diag_router_alpha.json",
+  "swap_by_k.json"
+ ],
+ "diagnosis": {
+  "moe_diag_kappa_qa.json": "as MoE-512 (--part kappa,qa, 36f31b3)",
+  "moe_diag_router_alpha.json": "router shares and the memory gate by position kind (--part router,alpha, 36f31b3)",
+  "moe_diag_probe.json": "linear probe on the full-name rows, QA vs. bio-only people (--part probe, 36f31b3)",
+  "moe_diag_answers.json": "the final labels of same_city / same_birth answers (--part answers, b4f0956)",
+  "swap_by_k.json": "the row swap by k (analysis/p4_swap_by_k.py, run tree 5f29d31)"
+ },
+ "converted": "2026-10-30: the run's own json files (paths rewritten); not re-run. The re-evaluation of κ (moe_diag_kappa_qa.json) differs from result.json by up to 6 of 5 000 pairs (non-deterministic kernels; top-1 routing amplifies it); the tables use result.json"
+}

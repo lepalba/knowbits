@@ -19,3 +19,11 @@ def test_scale_configs(monkeypatch):
             assert c['n_embd'] == d and c['n_head'] == d // 64 and c['out_dir'] == f'out/{arm}'
             diff = {k for k in set(base) | set(c) if base.get(k) != c.get(k)}
             assert diff == {'n_embd', 'n_head', 'out_dir'}, diff
+
+
+def test_moe_configs(monkeypatch):
+    """ MOE-38 (owner 28.10): the 4c-512 arms with 13 experts and the Switch balance loss only """
+    for base, arm in (('p4_4c_A_512', 'p4_4c_MoE_512'), ('p4_4c_M_512', 'p4_4c_MoE_M_512')):
+        b, c = _load(base, monkeypatch), _load(arm, monkeypatch)
+        assert {k for k in set(b) | set(c) if b.get(k) != c.get(k)} == {'out_dir', 'moe_experts', 'moe_aux'}
+        assert (c['moe_experts'], c['moe_aux'], c['n_embd'], c['n_layer']) == (13, 0.01, 512, 12)

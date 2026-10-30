@@ -65,6 +65,8 @@ mem_alias = ''                     # phase 4b, M-std-al: the alias table inside 
 mem_seed = 1235
 max_steps = 0                      # 0: the whole epoch
 mem_row_delay = 0                  # 0: exact per-step row update; 1: deterministic one-step delay (owner 11.10: measure both)
+moe_experts = 0                    # MOE-38 (owner 28.10): E experts with a top-1 router in place of every MLP (model.MoE); 0 -- dense
+moe_aux = 0.01                     # the coefficient of the Switch load-balance loss (summed over the layers)
 log_every = 10
 eval_every = 0                     # val loss every k steps (0: only at the end)
 eval_at_end = True
@@ -153,6 +155,8 @@ _docs = np.load(os.path.join(mix, 'docs.npz'))
 doc_offset, doc_source = _docs['offset'], _docs['source']
 cfg = dict(block_size=block_size, vocab_size=vocab_size, n_layer=n_layer, n_head=n_head, n_embd=n_embd, dropout=0.0, bias=False,
            loop_iters=loop_iters, loop_style='looplm', loop_loss='mean')
+if moe_experts:
+    cfg.update(moe_experts=moe_experts)
 if memory:
     cfg.update(memory=True, mem_kind='index', mem_index_read='sum', mem_layers=(1,), mem_pass=0, mem_dim=mem_dim or n_embd, mem_seed=mem_seed,
                mem_index_rows=keys.n_rows, mem_bus=mem_mode in ('bus', 'cardstore'), mem_init_std=mem_init_std, mem_lr_mult=1.0,
@@ -195,7 +199,7 @@ backbone = [p for g in optimizer.param_groups if not g['table'] for p in g['para
 json.dump({k: v for k, v in globals().items() if k in (
     'mix_dir', 'tokenizer', 'seed', 'n_layer', 'loop_iters', 'n_embd', 'n_head', 'block_size', 'vocab_size', 'batch_tokens',
     'micro_batch', 'learning_rate', 'min_lr_frac', 'warmup_frac', 'warmup_steps', 'weight_decay', 'beta1', 'beta2', 'grad_clip', 'mem_mode',
-    'mem_row_lr', 'mem_row_lr_mult', 'mem_init_std', 'mem_dim', 'mem_seed', 'mem_row_delay', 'mem_window', 'mem_index', 'mem_alias', 'eval_bios', 'mem_keys', 'mem_rows', 'stop_ma_rule', 'mem_wgrad', 'mem_wgrad_low', 'mem_wgrad_top', 'mem_wgrad_at', 'mem_wgrad_const', 'wrap_epochs', 'smoke', 'stop_after')} | {'n_steps': n_steps, 'accum': accum, 'warmup': warmup,
+    'mem_row_lr', 'mem_row_lr_mult', 'mem_init_std', 'mem_dim', 'mem_seed', 'mem_row_delay', 'mem_window', 'mem_index', 'mem_alias', 'eval_bios', 'mem_keys', 'mem_rows', 'stop_ma_rule', 'mem_wgrad', 'mem_wgrad_low', 'mem_wgrad_top', 'mem_wgrad_at', 'mem_wgrad_const', 'wrap_epochs', 'smoke', 'stop_after', 'moe_experts', 'moe_aux')} | {'n_steps': n_steps, 'accum': accum, 'warmup': warmup,
     'params': sum(p.numel() for p in model.parameters()), 'rows': keys.n_rows if keys else 0}, open(os.path.join(out_dir, 'config.json'), 'w'),
     indent=1)
 print(f'steps {n_steps}, accum {accum} x {micro_batch} x {block_size}, warmup {warmup}; params {sum(p.numel() for p in model.parameters()):,};'
@@ -262,7 +266,8 @@ class StepGrads:
 train_log = CsvLogger(os.path.join(out_dir, 'log.csv'), ['step', 'tokens', 'loss', 'lr', 'grad_norm', 'ms_per_step', 'tokens_per_s',
                                                           'rows_per_micro', 'bytes_h2d', 'bytes_d2h', 'm_norm_text', 'm_norm_bios',
                                                           'alpha_text', 'alpha_bios', 'm_r1_text', 'm_r1_bios', 'm_g_text',
-                                                          'm_g_bios', 'g_share_text', 'g_share_bios', 'timestamp'])
+                                                          'm_g_bios', 'g_share_text', 'g_share_bios', 'timestamp']
+                      + (['moe_aux', 'moe_entropy', 'moe_max_share'] if moe_experts else []))      # MoE: the balance loss, the router's entropy
 val_log = CsvLogger(os.path.join(out_dir, 'val.csv'), ['step', 'tokens', 'val_loss', 'timestamp'])
 
 
@@ -324,6 +329,8 @@ if bus is None and mem_mode == 'cardstore':
 if bus is not None:
     bus.prefetch(0, cur[2])
 k = 0
+moe_counts = torch.zeros(n_layer, max(moe_experts, 1))          # MoE: tokens per (layer, expert) over the run, and over its last 10 %
+moe_counts_tail = torch.zeros(n_layer, max(moe_experts, 1))
 grads, held = StepGrads(), None         # held: the previous step's gradients (delay 1)
 upd = None                              # the running update (delay 1)
 for step in range(n_steps):
@@ -332,6 +339,7 @@ for step in range(n_steps):
     for g in optimizer.param_groups:
         g['lr'] = g['const_lr'] if g['const_lr'] is not None else lr * g.get('lr_mult', 1.0)
     loss_acc, rows_acc = 0.0, 0
+    moe_aux_acc, moe_ent_acc = 0.0, 0.0
     deferred = None
     diag = dict(m_norm_text='', m_norm_bios='', alpha_text='', alpha_bios='', m_r1_text='', m_r1_bios='', m_g_text='', m_g_bios='',
                 g_share_text='', g_share_bios='')
@@ -379,7 +387,19 @@ for step in range(n_steps):
                     n2 = tr['q_g'].float().norm(dim=-1).cpu()[m]
                     diag[f'm_r1_{nm}'], diag[f'm_g_{nm}'] = float(n1.mean()), float(n2.mean())
                     diag[f'g_share_{nm}'] = float((n2 / (n1 + n2).clamp_min(1e-12)).mean())
-        (loss / accum).backward()
+        if moe_experts:                        # the Switch balance loss of every layer; the logged loss stays the LM loss
+            _blocks = model.transformer.h
+            _aux = sum(b.mlp.aux for b in _blocks)
+            ((loss + moe_aux * _aux) / accum).backward()
+            with torch.no_grad():
+                _c = torch.stack([b.mlp.stats[0] for b in _blocks]).cpu()
+                moe_counts += _c
+                if step >= int(0.9 * n_steps):
+                    moe_counts_tail += _c
+                moe_aux_acc += float(_aux) / accum
+                moe_ent_acc += float(torch.stack([b.mlp.stats[1] for b in _blocks]).mean()) / accum
+        else:
+            (loss / accum).backward()
         if gw is not None:
             model.memory.grad_w = None
         loss_acc += float(loss) / accum
@@ -409,6 +429,9 @@ for step in range(n_steps):
         torch.cuda.synchronize()
     dt = time.time() - t0
     if log_now:
+        if moe_experts:
+            _last = torch.stack([b.mlp.stats[0] for b in model.transformer.h])
+            diag.update(moe_aux=moe_aux_acc, moe_entropy=moe_ent_acc, moe_max_share=float((_last / _last.sum(1, keepdim=True)).max(1).values.mean()))
         train_log.log(**diag, step=step, tokens=(step + 1) * batch_tokens, loss=loss_acc, lr=lr, grad_norm=gn, ms_per_step=1000 * dt,
                       tokens_per_s=batch_tokens / dt, rows_per_micro=rows_acc / accum if memory else 0,
                       bytes_h2d=bus.bytes_h2d if bus else 0, bytes_d2h=bus.bytes_d2h if bus else 0,
@@ -434,6 +457,13 @@ if bus is not None:
         bus.end_step(held).result()
     bus.drain()
 res = {'steps': n_steps, 'seconds': round(time.time() - t_start, 1), 'final_loss': loss_acc, 'losses': losses}
+if moe_experts:                                 # MOE-38: the share of tokens per expert (by layer) and its entropy, the run and its last 10 %
+    def _share(c):
+        s_ = c / c.sum(1, keepdim=True).clamp_min(1)
+        return {'share': s_.tolist(), 'share_entropy_bits': (-(s_ * s_.clamp_min(1e-12).log2()).sum(1)).tolist()}
+    res['moe'] = {'experts': moe_experts, 'aux': moe_aux, 'run': _share(moe_counts), 'last_10pct': _share(moe_counts_tail),
+                  'params_total': sum(p.numel() for p in model.parameters()),
+                  'params_active_per_token': sum(p.numel() for n_, p in model.named_parameters() if '.experts.' not in n_ or '.experts.0.' in n_)}
 if stop_after:
     res['stopped_after'] = step + 1
 if save_ckpt:

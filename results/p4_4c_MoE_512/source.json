@@ -1,0 +1,25 @@
+{
+ "table": "R6; §5.3 (control)",
+ "arm": "MoE-512 = A-std-512 with the MLP of every layer replaced by E = 13 experts of FFN(512), a top-1 router, the Switch balance loss 0.01, dropless; ≈ 340M parameters in all, ≈ 38M active per token; 12 × 512, seed 1",
+ "journal": "project log 2026-10-28 / 30 (expectations before the run and before the diagnosis)",
+ "code": "5f29d31 (the run); the diagnosis -- see diagnosis",
+ "log_csv": {
+  "bytes": 84332,
+  "sha256": "841d9b8154efe37eba2413c105f956e2bedd46d85db89b061146d1011679f883",
+  "first": "2026-10-29T06:40:33",
+  "last": "2026-10-29T09:28:20"
+ },
+ "source_dir": "$KNOWBITS_OUT_ROOT/out/p4_4c_MoE_512",
+ "files": [
+  "config.json",
+  "log_summary.json",
+  "result.json",
+  "moe_diag_kappa_qa.json",
+  "moe_diag_router.json"
+ ],
+ "diagnosis": {
+  "moe_diag_kappa_qa.json": "κ by question type on the held-out pairs; κ on the QA people's held-out pairs (analysis/p4_moe_diag.py --part kappa,qa, code 36f31b3)",
+  "moe_diag_router.json": "the router's expert shares by layer on question / answer / biography positions (--part router, 36f31b3)"
+ },
+ "converted": "2026-10-30: the run's own json files (paths rewritten); not re-run. The re-evaluation of κ (moe_diag_kappa_qa.json) differs from result.json by up to 6 of 5 000 pairs (non-deterministic kernels; top-1 routing amplifies it); the tables use result.json"
+}

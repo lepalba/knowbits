@@ -82,6 +82,7 @@ after the val slice). Regenerate with `python data/phase4/fineweb_manifest.py --
 | R3 / R6 d = 960, M-std, seed 1 / 2 / 3 | `python executables/python/train_p4.py config/p4_M_std.py` (`_s2.py`, `_s3.py`) | `p4_M_std`, `p4_M_std_s2`, `p4_M_std_s3` |
 | R6 d = 512, A-std / M-std | `python executables/python/train_p4.py config/p4_4c_A_512.py` / `config/p4_4c_M_512.py` | `p4_4c_A_512`, `p4_4c_M_512` |
 | R6 d = 1536, A-std / M-std | `python executables/python/train_p4.py config/p4_4c_A_1536.py` / `config/p4_4c_M_1536.py` | `p4_4c_A_1536`, `p4_4c_M_1536` |
+| R6 d = 512, MoE (E = 13) / MoE + M-std | `python executables/python/train_p4.py config/p4_4c_MoE_512.py` / `config/p4_4c_MoE_M_512.py` | `p4_4c_MoE_512`, `p4_4c_MoE_M_512` |
 | R3 unloading, text only 1.07B | `python executables/python/train_p4.py config/p4_A_std_text.py` | `p4_A_std_text` |
 | R3 unloading, text only 750M ×1.43 | `python executables/python/train_p4.py config/p4_A_std_text750.py` | `p4_A_std_text750` |
 
@@ -97,6 +98,14 @@ at d = 960, ≈ 31 GB at d = 1536. κ by exposure class E, recall, the row swap,
         # PopQA with the repaired decoding (the first new token never blank) -> popqa_fixed.json
     python analysis/p4_swap_by_k.py $KNOWBITS_OUT_ROOT/out/p4_4c_M_512      # row swap by the position k of the attribute -> swap_by_k.json
     python analysis/s4_verdict.py ...                                          # the revision rule: max(2·sd_pooled·√(1/n₁+1/n₂), 1 pp)
+
+### MoE against the memory layer (Tab. R6, §7)
+
+`results/p4_4c_MoE_512/`, `results/p4_4c_MoE_M_512/` — the MLP of every layer replaced by 13 experts of FFN(512) with a top-1 router and the Switch
+balance loss 0.01, dropless (`model.MoE`, `train_p4 --moe_experts / --moe_aux`; at E = 1 the dense arm byte for byte, `tests/test_train_p4.py`):
+≈ 340M parameters in all, ≈ 38M active per token; without and with the memory of M-std-512; one seed. The diagnosis of the memory arm, on
+evaluation only (`analysis/p4_moe_diag.py`: κ by question type, κ on the QA people, the router by position kind, the memory gate, a linear
+probe on the rows, the final labels of the answers) — `moe_diag_*.json` in both directories, with `source.json`.
 
 ### Throughput behind the bus and the hot-row cache (Tab. R8)
 

@@ -275,3 +275,42 @@ def test_stop_after(built):
     r = json.load(open(built / 'sa_repro' / 'result.json'))
     assert r['stopped_after'] == 3 and r['steps'] == 6 and r['losses'] == full['losses'][:3]
     assert not os.path.exists(built / 'sa_repro' / 'ckpt.pt') and not os.path.exists(built / 'sa')
+
+
+def test_moe_single_expert_equals_dense(built):
+    """ MOE-38 (owner 28.10): train_p4 with moe_experts = 1 is the dense arm bit for bit over 50 steps (the logged loss is the LM loss;
+    the balance loss of one expert is a constant without gradient) """
+    kw = dict(mem_mode='none', max_steps=50, block_size=64, batch_tokens=256)
+    d = run(built, 'moe_dense', **kw)
+    m = run(built, 'moe_e1', moe_experts=1, **kw)
+    assert len(d['losses']) == 50 and d['losses'] == m['losses']
+    assert m['moe']['experts'] == 1 and m['moe']['run']['share'][0] == [1.0]
+    e3 = run(built, 'moe_e3', moe_experts=3, max_steps=5, block_size=64, batch_tokens=256, mem_mode='none')
+    assert len(e3['moe']['run']['share'][0]) == 3 and abs(sum(e3['moe']['run']['share'][0]) - 1) < 1e-6
+    assert e3['moe']['params_total'] > e3['moe']['params_active_per_token']
+
+
+def test_moe_diag(built):
+    """ analysis/p4_moe_diag.py (owner 29.10): on a MoE arm with memory the κ part reproduces result.json exactly (the same pairs, batch,
+    precision -- the check of the tree on M-std-512); the QA, router and α parts run and are shaped as recorded """
+    from analysis import p4_moe_diag as md
+    r = run(built, 'moe_mem', mem_mode='cardstore', moe_experts=3, block_size=256, batch_tokens=1024, max_steps=3, save_ckpt=True,
+            eval_at_end=True, n_eval_pairs=8)
+    d = r['by_class']['10']
+    assert md.main([str(built / 'moe_mem'), '--device', 'cpu', '--part', 'kappa,qa,router,alpha', '--classes', '10', '--pairs', '8',
+                    '--qa-pairs', '4', '--pos-pairs', '3', '--pos-bio', '2']) == 0
+    o = json.load(open(built / 'moe_mem' / 'moe_diag_kappa_qa_router_alpha.json'))['by_class']['10']
+    assert o['kappa']['kappa'] == d['kappa'] and o['kappa']['result_json'] == d['kappa']
+    assert sum(v['n'] for v in o['kappa']['by_type'].values()) == 8
+    rt = o['positions']['router']
+    assert len(rt['share']['question']) == 1 and abs(sum(rt['share']['biography'][0]) - 1) < 1e-9 and len(rt['tv_question_biography']) == 1
+    assert set(o['positions']['alpha']) >= {'question', 'answer', 'biography'} and 0 <= o['qa']['excluded_share'] <= 1
+    assert md.main([str(built / 'moe_mem'), '--device', 'cpu', '--part', 'kappa,answers', '--classes', '10', '--pairs', '8', '--qa-pairs', '4']) == 0
+    an = json.load(open(built / 'moe_mem' / 'moe_diag_kappa_answers.json'))['by_class']['10']
+    for t, v in an['answers']['bio'].items():                        # the same generation as κ: κ by type equals
+        if v['n']:
+            assert abs(v['kappa'] - an['kappa']['by_type'][t]['kappa']) < 1e-12 and sum(v['got'].values()) == v['n']
+    assert md.main([str(built / 'moe_mem'), '--device', 'cpu', '--part', 'probe', '--classes', '10,30']) == 0
+    pr = json.load(open(built / 'moe_mem' / 'moe_diag_probe.json'))['probe']
+    assert pr['train'] + pr['test'] == pr['balanced'] and pr['balanced'] % 2 == 0 and pr['balanced'] > 0
+    assert 0 <= pr['rows']['pooled'] <= 1 and 0 <= pr['norm']['pooled'] <= 1
