@@ -284,7 +284,7 @@ def r6(root):
              if jload(root, r[2][0]) is not None]
     act = lambda r: (jload(root, r).get('moe') or {}).get('params_active_per_token') or jload(root, r, 'config.json')['params']   # owner 30.10
     f0 = lambda v: f'{v:,}'.replace(',', ' ')
-    L = ['# Таб. R6 — фаза 4c: ширина ствола (12 слоёв), A-std и M-std на потоке 4a', '',
+    L = ['# Таб. R6 — фаза 4c: ширина ствола (12 слоёв), A-std и M-std на потоке 4a' + ('; один сид на руку MoE' if any(nm.startswith('MoE') for _, nm, _ in rows) else ''), '',
          '| d | рука | κ, E = 10 | 30 | 100 | 300 | recall, E = 10 | 30 | 100 | 300 | val | ток/с | активных параметров на токен |', '|---|---|---|---|---|---|---|---|---|---|---|---|---|']
     for d, nm, runs in rows:
         rs = [jload(root, r) for r in runs]
@@ -514,7 +514,7 @@ TEX_SUB = [('\\', r'\textbackslash{}'), ('&', r'\&'), ('%', r'\%'), ('#', r'\#')
 # English for the paper's LaTeX tables (--tex-lang en): phrases first (longest first), then single words; a Cyrillic letter left over stops
 # the generation, so a new Russian header cannot slip into the paper untranslated. docs/paper/tables/*.md stay in Russian.
 EN_PHRASES = {
-    'один сид': 'one seed', 'см. §7': 'see §7', 'общий эксперт': 'shared expert', 'активных параметров на токен': 'active parameters per token',
+    'один сид на руку MoE': 'one seed per MoE arm', 'один сид': 'one seed', 'см. §7': 'see §7', 'общий эксперт': 'shared expert', 'активных параметров на токен': 'active parameters per token',
     'обновление на хосте за шаг: M-std-960 — 2 000 шагов, M-std-cache — весь прогон (медианы шагов ≥ 100)': 'the host update per step: M-std-960 — 2 000 steps, M-std-cache — the whole run (medians of steps ≥ 100)',
     'обновление на хосте': 'host update', 'строк на микробатч (медиана)': 'rows per micro-batch (median)',
     'строк на шаг, с повторами по микробатчам': 'rows per step, with repeats across micro-batches', 'Adam, мс на 1 000 строк шага': 'Adam, ms per 1 000 rows of a step',
