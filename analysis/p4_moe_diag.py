@@ -167,8 +167,11 @@ def forward_positions(model, model_eval, batches, device, want_router, want_alph
     cur = {}
 
     def hook(li):
-        def pre(mod, args):
-            x = args[0]
+        def pre(mod, args, kwargs):
+            if kwargs.get('record', True) is False:          # the memory-free shadow of arm "router before the injection" (30.10): not routing
+                return
+            x = kwargs.get('router_x')
+            x = args[0] if x is None else x                   # the router's own input (that arm: the shadow's state)
             pr = torch.softmax((x.reshape(-1, x.shape[-1]) @ mod.router.to(x.dtype)).float(), -1)
             idx = pr.argmax(-1).cpu().numpy()
             h = (-(pr * pr.clamp_min(1e-12).log()).sum(-1)).cpu().numpy()
@@ -179,7 +182,7 @@ def forward_positions(model, model_eval, batches, device, want_router, want_alph
                     counts[li, kind] += np.bincount(idx[m], minlength=Ex)
                     ent[li, kind] += h[m].sum()
         return pre
-    hs = [m.register_forward_pre_hook(hook(i)) for i, m in enumerate(moe)] if want_router and moe else []
+    hs = [m.register_forward_pre_hook(hook(i), with_kwargs=True) for i, m in enumerate(moe)] if want_router and moe else []
     try:
         order = sorted(range(len(batches)), key=lambda i: len(batches[i][0]))
         for b0 in range(0, len(order), batch_size):

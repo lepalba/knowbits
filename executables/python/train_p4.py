@@ -67,6 +67,10 @@ max_steps = 0                      # 0: the whole epoch
 mem_row_delay = 0                  # 0: exact per-step row update; 1: deterministic one-step delay (owner 11.10: measure both)
 moe_experts = 0                    # MOE-38 (owner 28.10): E experts with a top-1 router in place of every MLP (model.MoE); 0 -- dense
 moe_aux = 0.01                     # the coefficient of the Switch load-balance loss (summed over the layers)
+moe_router_pre = ''                # MOE-38, arm 1 (owner 30.10): blocks (0-based, comma list) whose router reads the residual before the memory
+moe_shared = False                 # MOE-38, arm 2 (owner 30.10): a shared FFN beside the routed experts in every layer
+moe_routed_off = False             # test only: the routed experts off (with moe_shared -- the dense model bit for bit)
+mem_out_scale = 1.0                # test only: the memory's contribution times this (0 -- alpha . W_o m == 0; memory.eval_scale)
 log_every = 10
 eval_every = 0                     # val loss every k steps (0: only at the end)
 eval_at_end = True
@@ -157,6 +161,10 @@ cfg = dict(block_size=block_size, vocab_size=vocab_size, n_layer=n_layer, n_head
            loop_iters=loop_iters, loop_style='looplm', loop_loss='mean')
 if moe_experts:
     cfg.update(moe_experts=moe_experts)
+    if moe_router_pre:
+        cfg.update(moe_router_pre=tuple(int(v) for v in str(moe_router_pre).replace(';', ',').split(',') if v.strip() != ''))   # CLI: '1;2'
+    if moe_shared:
+        cfg.update(moe_shared=True, moe_routed_off=bool(moe_routed_off))
 if memory:
     cfg.update(memory=True, mem_kind='index', mem_index_read='sum', mem_layers=(1,), mem_pass=0, mem_dim=mem_dim or n_embd, mem_seed=mem_seed,
                mem_index_rows=keys.n_rows, mem_bus=mem_mode in ('bus', 'cardstore'), mem_init_std=mem_init_std, mem_lr_mult=1.0,
@@ -166,6 +174,11 @@ if memory:
     else:
         cfg.update(mem_key_rule='r1', mem_wk_hashed=True, mem_wk_tuples=keys.n_tuples, mem_wk_words=keys.W)
 model = GPT(GPTConfig(**cfg))
+if memory and mem_out_scale != 1.0:                  # test only (owner 30.10): the memory's contribution scaled (0 -- alpha . W_o m == 0)
+    model.memory.eval_scale = float(mem_out_scale)
+    if mem_out_scale == 0:                              # its parameters then have zero gradients: out of the optimizer and the clip, so the
+        for p_ in model.memory.parameters():            # norm of the clip sums the same tensors as the arm without memory (as the router at E = 1)
+            p_.requires_grad_(False)
 if memory and mem_keys == 'r1+engram':
     model.memory.split_nmax = keys.r1.nmax              # the trace splits e into the R1 and G parts (owner 15.10)
 if memory:
@@ -199,7 +212,7 @@ backbone = [p for g in optimizer.param_groups if not g['table'] for p in g['para
 json.dump({k: v for k, v in globals().items() if k in (
     'mix_dir', 'tokenizer', 'seed', 'n_layer', 'loop_iters', 'n_embd', 'n_head', 'block_size', 'vocab_size', 'batch_tokens',
     'micro_batch', 'learning_rate', 'min_lr_frac', 'warmup_frac', 'warmup_steps', 'weight_decay', 'beta1', 'beta2', 'grad_clip', 'mem_mode',
-    'mem_row_lr', 'mem_row_lr_mult', 'mem_init_std', 'mem_dim', 'mem_seed', 'mem_row_delay', 'mem_window', 'mem_index', 'mem_alias', 'eval_bios', 'mem_keys', 'mem_rows', 'stop_ma_rule', 'mem_wgrad', 'mem_wgrad_low', 'mem_wgrad_top', 'mem_wgrad_at', 'mem_wgrad_const', 'wrap_epochs', 'smoke', 'stop_after', 'moe_experts', 'moe_aux')} | {'n_steps': n_steps, 'accum': accum, 'warmup': warmup,
+    'mem_row_lr', 'mem_row_lr_mult', 'mem_init_std', 'mem_dim', 'mem_seed', 'mem_row_delay', 'mem_window', 'mem_index', 'mem_alias', 'eval_bios', 'mem_keys', 'mem_rows', 'stop_ma_rule', 'mem_wgrad', 'mem_wgrad_low', 'mem_wgrad_top', 'mem_wgrad_at', 'mem_wgrad_const', 'wrap_epochs', 'smoke', 'stop_after', 'moe_experts', 'moe_aux', 'moe_router_pre', 'moe_shared', 'moe_routed_off', 'mem_out_scale')} | {'n_steps': n_steps, 'accum': accum, 'warmup': warmup,
     'params': sum(p.numel() for p in model.parameters()), 'rows': keys.n_rows if keys else 0}, open(os.path.join(out_dir, 'config.json'), 'w'),
     indent=1)
 print(f'steps {n_steps}, accum {accum} x {micro_batch} x {block_size}, warmup {warmup}; params {sum(p.numel() for p in model.parameters()):,};'
@@ -431,7 +444,7 @@ for step in range(n_steps):
     if log_now:
         if moe_experts:
             _last = torch.stack([b.mlp.stats[0] for b in model.transformer.h])
-            diag.update(moe_aux=moe_aux_acc, moe_entropy=moe_ent_acc, moe_max_share=float((_last / _last.sum(1, keepdim=True)).max(1).values.mean()))
+            diag.update(moe_aux=moe_aux_acc, moe_entropy=moe_ent_acc, moe_max_share=float((_last / _last.sum(1, keepdim=True).clamp_min(1)).max(1).values.mean()))
         train_log.log(**diag, step=step, tokens=(step + 1) * batch_tokens, loss=loss_acc, lr=lr, grad_norm=gn, ms_per_step=1000 * dt,
                       tokens_per_s=batch_tokens / dt, rows_per_micro=rows_acc / accum if memory else 0,
                       bytes_h2d=bus.bytes_h2d if bus else 0, bytes_d2h=bus.bytes_d2h if bus else 0,

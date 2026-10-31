@@ -18,14 +18,16 @@
   "moe_diag_kappa_qa.json",
   "moe_diag_probe.json",
   "moe_diag_router_alpha.json",
-  "swap_by_k.json"
+  "swap_by_k.json",
+  "moe_overlap.json"
  ],
  "diagnosis": {
   "moe_diag_kappa_qa.json": "as MoE-512 (--part kappa,qa, 36f31b3)",
   "moe_diag_router_alpha.json": "router shares and the memory gate by position kind (--part router,alpha, 36f31b3)",
   "moe_diag_probe.json": "linear probe on the full-name rows, QA vs. bio-only people (--part probe, 36f31b3)",
   "moe_diag_answers.json": "the final labels of same_city / same_birth answers (--part answers, b4f0956)",
-  "swap_by_k.json": "the row swap by k (analysis/p4_swap_by_k.py, run tree 5f29d31)"
+  "swap_by_k.json": "the row swap by k (analysis/p4_swap_by_k.py, run tree 5f29d31)",
+  "moe_overlap.json": "Jaccard of the experts of the question and the biography positions by layer (analysis/moe_overlap.py, 79289ec)"
  },
  "converted": "2026-10-30: the run's own json files (paths rewritten); not re-run. The re-evaluation of κ (moe_diag_kappa_qa.json) differs from result.json by up to 6 of 5 000 pairs (non-deterministic kernels; top-1 routing amplifies it); the tables use result.json"
 }

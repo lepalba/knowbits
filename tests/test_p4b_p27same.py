@@ -37,3 +37,10 @@ def test_moe_diag_logreg_matches_sklearn():
     w, b = logreg(X, y)
     ref = sk.LogisticRegression(C=1.0, tol=1e-10, max_iter=10000).fit(X, y)
     assert np.allclose(w.numpy(), ref.coef_[0], atol=1e-5) and abs(float(b) - ref.intercept_[0]) < 1e-5
+
+
+def test_moe_overlap():
+    """ analysis/moe_overlap.overlap (owner 30.10): the experts with a share >= 5 % of each kind of positions, Jaccard """
+    from analysis.moe_overlap import overlap
+    r = overlap([0.5, 0.3, 0.2, 0.0], [0.0, 0.6, 0.04, 0.36], 0.05)
+    assert r['question'] == [0, 1, 2] and r['biography'] == [1, 3] and r['jaccard'] == 1 / 4

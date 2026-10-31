@@ -1,0 +1,9 @@
+{
+ "log_csv": {
+  "bytes": 83933,
+  "sha256": "c81ce70142ec9437bb79288bb5e2392f0a13ed836b7d89b765deaa26dca6116d",
+  "rows": 411
+ },
+ "column": "tokens_per_s",
+ "tokens_per_s_median": 93301.31855779665
+}

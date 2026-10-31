@@ -1,0 +1,28 @@
+{
+ "table": "not in the paper tables (Tab. A1, rows 560-563)",
+ "arm": "MoE-512 + memory with the routers of blocks 1-2 (right after the read point) taking the value of a memory-free shadow of the residual (gradient straight-through the residual); otherwise as MoE-512 + memory; 12 × 512, E = 13, seed 1",
+ "journal": "project log 2026-10-30 / 31 (expectations before the runs)",
+ "code": "068a69e (the runs and the diagnosis)",
+ "log_csv": {
+  "bytes": 124832,
+  "sha256": "88772d449651acb7f413f8b91db58e3ba230b65da94d39fc77a1e8eb8926752a",
+  "first": "2026-10-30T12:21:31",
+  "last": "2026-10-30T15:53:16"
+ },
+ "source_dir": "$KNOWBITS_OUT_ROOT/out/p4_4c_MoE_M_pre_512",
+ "files": [
+  "config.json",
+  "log_summary.json",
+  "moe_diag_kappa_qa.json",
+  "moe_diag_router_alpha.json",
+  "moe_overlap.json",
+  "result.json",
+  "source.json"
+ ],
+ "diagnosis": {
+  "moe_diag_kappa_qa.json": "κ by question type; κ on the QA people's held-out pairs (analysis/p4_moe_diag.py --part kappa,qa, code 068a69e)",
+  "moe_diag_router_alpha.json": "router shares by layer and position kind, the memory gate (--part router,alpha, 068a69e)",
+  "moe_overlap.json": "Jaccard of the experts of the question and the biography positions by layer (analysis/moe_overlap.py, 79289ec)"
+ },
+ "converted": "2026-10-31: the runs' own json files (paths rewritten); not re-run; the re-evaluation of κ may differ from result.json by a few pairs (non-deterministic kernels); the tables use result.json"
+}

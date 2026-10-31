@@ -1,0 +1,30 @@
+{
+ "table": "Tab. R6 (one seed); Tab. A1, rows 564-569",
+ "arm": "MoE-512 + memory with a shared FFN beside the 13 routed experts in every layer (shared + top-1); the memory as in MoE-512 + memory; 12 × 512, E = 13, seed 1",
+ "journal": "project log 2026-10-30 / 31 (expectations before the runs)",
+ "code": "068a69e (the runs and the diagnosis)",
+ "log_csv": {
+  "bytes": 124798,
+  "sha256": "6fd4857f48e343619467d5c6b20c3ae1be620a60ea31785ccb75eacccd07baa1",
+  "first": "2026-10-30T17:26:13",
+  "last": "2026-10-30T21:22:19"
+ },
+ "source_dir": "$KNOWBITS_OUT_ROOT/out/p4_4c_MoE_M_shared_512",
+ "files": [
+  "config.json",
+  "log_summary.json",
+  "moe_diag_kappa_qa.json",
+  "moe_diag_probe.json",
+  "moe_diag_router_alpha.json",
+  "moe_overlap.json",
+  "result.json",
+  "source.json"
+ ],
+ "diagnosis": {
+  "moe_diag_kappa_qa.json": "κ by question type; κ on the QA people's held-out pairs (analysis/p4_moe_diag.py --part kappa,qa, code 068a69e)",
+  "moe_diag_probe.json": "linear probe on the full-name rows, QA vs. bio-only (--part probe, 068a69e)",
+  "moe_diag_router_alpha.json": "router shares by layer and position kind, the memory gate (--part router,alpha, 068a69e)",
+  "moe_overlap.json": "Jaccard of the experts of the question and the biography positions by layer (analysis/moe_overlap.py, 79289ec)"
+ },
+ "converted": "2026-10-31: the runs' own json files (paths rewritten); not re-run; the re-evaluation of κ may differ from result.json by a few pairs (non-deterministic kernels); the tables use result.json"
+}

@@ -1,0 +1,28 @@
+{
+ "table": "Tab. R6 (one seed); Tab. A1, rows 570-571",
+ "arm": "MoE-512 with a shared FFN beside the 13 routed experts, no memory (the control of the shared-expert arm); 12 × 512, E = 13, seed 1",
+ "journal": "project log 2026-10-30 / 31 (expectations before the runs)",
+ "code": "068a69e (the runs and the diagnosis)",
+ "log_csv": {
+  "bytes": 83933,
+  "sha256": "c81ce70142ec9437bb79288bb5e2392f0a13ed836b7d89b765deaa26dca6116d",
+  "first": "2026-10-30T22:52:23",
+  "last": "2026-10-31T02:05:45"
+ },
+ "source_dir": "$KNOWBITS_OUT_ROOT/out/p4_4c_MoE_shared_512",
+ "files": [
+  "config.json",
+  "log_summary.json",
+  "moe_diag_kappa_qa.json",
+  "moe_diag_router.json",
+  "moe_overlap.json",
+  "result.json",
+  "source.json"
+ ],
+ "diagnosis": {
+  "moe_diag_kappa_qa.json": "κ by question type; κ on the QA people's held-out pairs (analysis/p4_moe_diag.py --part kappa,qa, code 068a69e)",
+  "moe_diag_router.json": "router shares (--part router, 068a69e)",
+  "moe_overlap.json": "Jaccard of the experts of the question and the biography positions by layer (analysis/moe_overlap.py, 79289ec)"
+ },
+ "converted": "2026-10-31: the runs' own json files (paths rewritten); not re-run; the re-evaluation of κ may differ from result.json by a few pairs (non-deterministic kernels); the tables use result.json"
+}

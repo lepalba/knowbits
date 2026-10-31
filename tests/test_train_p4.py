@@ -314,3 +314,50 @@ def test_moe_diag(built):
     pr = json.load(open(built / 'moe_mem' / 'moe_diag_probe.json'))['probe']
     assert pr['train'] + pr['test'] == pr['balanced'] and pr['balanced'] % 2 == 0 and pr['balanced'] > 0
     assert 0 <= pr['rows']['pooled'] <= 1 and 0 <= pr['norm']['pooled'] <= 1
+
+
+def test_moe_arms_3010(built):
+    """ MOE-38, the two arms of 30.10 (owner), 50 steps byte for byte: arm 1 (the router of blocks 1, 2 reads the residual before the memory)
+    at alpha == 0 is the MoE arm without memory; arm 2 (a shared expert) at alpha == 0 is its control (MoE + shared expert, no memory); arm 2
+    with the routed experts off is the dense model -- without memory and with it """
+    kw = dict(max_steps=50, block_size=64, batch_tokens=256, n_layer=3, loop_iters=1)
+    moe = run(built, 'a30_moe', mem_mode='none', moe_experts=3, **kw)
+    arm1 = run(built, 'a30_arm1_a0', mem_mode='cardstore', moe_experts=3, moe_router_pre='1;2', mem_out_scale=0.0, **kw)
+    assert len(moe['losses']) == 50 and arm1['losses'] == moe['losses']
+    moe_m = run(built, 'a30_moe_m', mem_mode='cardstore', moe_experts=3, **kw)          # with the memory on, the router of arm 1 reads the shadow
+    arm1_on = run(built, 'a30_arm1', mem_mode='cardstore', moe_experts=3, moe_router_pre='1;2', **kw)
+    assert arm1_on['losses'][0] == moe_m['losses'][0] and arm1_on['losses'] != moe_m['losses']
+    from analysis import p4_moe_diag as md                                               # the diagnosis script runs on arm 1 (routing hooked
+    run(built, 'a30_arm1_d', mem_mode='cardstore', moe_experts=3, moe_router_pre='1;2', n_layer=3, loop_iters=1, block_size=256,
+        batch_tokens=1024, max_steps=3, save_ckpt=True)
+    assert md.main([str(built / 'a30_arm1_d'), '--device', 'cpu', '--part', 'router', '--classes', '10', '--pos-pairs', '3', '--pos-bio', '2']) == 0
+    rt = json.load(open(built / 'a30_arm1_d' / 'moe_diag_router.json'))['by_class']['10']['positions']['router']   # on the router's input)
+    assert len(rt['share']['question']) == 3 and all(abs(sum(v) - 1) < 1e-9 for v in rt['share']['biography'])
+    ctl = run(built, 'a30_ctl', mem_mode='none', moe_experts=3, moe_shared=True, **kw)
+    arm2 = run(built, 'a30_arm2_a0', mem_mode='cardstore', moe_experts=3, moe_shared=True, mem_out_scale=0.0, **kw)
+    assert arm2['losses'] == ctl['losses'] and ctl['losses'] != moe['losses']
+    dense = run(built, 'a30_dense', mem_mode='none', **kw)
+    off = run(built, 'a30_off', mem_mode='none', moe_experts=3, moe_shared=True, moe_routed_off=True, **kw)
+    assert off['losses'] == dense['losses']
+    dense_m = run(built, 'a30_dense_m', mem_mode='cardstore', **kw)
+    off_m = run(built, 'a30_off_m', mem_mode='cardstore', moe_experts=3, moe_shared=True, moe_routed_off=True, **kw)
+    assert off_m['losses'] == dense_m['losses']
+    # the shared expert adds one FFN per layer to the active parameters (8 · d² for the 4d hidden of the block's MLP, no bias)
+    d = 64
+    assert ctl['moe']['params_active_per_token'] - moe['moe']['params_active_per_token'] == 3 * 8 * d * d
+
+
+def test_moe_router_pre_reads_given_input():
+    """ model.MoE with router_x: the routing follows router_x, the experts read x """
+    import torch
+    from model import GPTConfig, MoE
+    torch.manual_seed(0)
+    m = MoE(GPTConfig(n_embd=16, n_head=2, moe_experts=4, bias=False))
+    with torch.no_grad():
+        m.router.copy_(torch.randn(16, 4))
+    x, r = torch.randn(1, 5, 16), torch.randn(1, 5, 16)
+    y1, y2, y3 = m(x), m(x, router_x=x), m(x, router_x=r)
+    assert torch.equal(y1, y2) and not torch.equal(y1, y3)
+    a0 = m.aux.clone()
+    m(r, record=False)                                   # the shadow's forward leaves the balance loss and the stats as they are
+    assert torch.equal(m.aux, a0)

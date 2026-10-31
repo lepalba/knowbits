@@ -6,17 +6,17 @@ A subset of Table A1 (`A1.md`; its rules apply): phase 3.5, step 4, phases 4a, 4
 
 | | stands of the paper | whole project |
 |---|---|---|
-| scored predictions | 235 | 391 |
-| failed (owner's error "yes") | 108 (46 %) | 181 (46 %) |
-| — direction wrong | 36 | 61 |
-| — magnitude or threshold wrong, direction right | 59 | 84 |
+| scored predictions | 246 | 402 |
+| failed (owner's error "yes") | 116 (47 %) | 189 (47 %) |
+| — direction wrong | 38 | 63 |
+| — magnitude or threshold wrong, direction right | 65 | 90 |
 | — not distinguishable at n = 3 | 0 | 6 |
 | — setup and launch conditions | 13 | 30 |
 | withdrawn before the numbers | 10 | 17 |
 | without an outcome (not checked; within the threshold) | 18 | 24 |
-| recorded after the numbers (not predictions) | 5 | 8 |
+| recorded after the numbers (not predictions) | 6 | 9 |
 
-Predictions in the block: stands of the paper 268, whole project 440. Error rate = yes / (yes + no).
+Predictions in the block: stands of the paper 280, whole project 452. Error rate = yes / (yes + no).
 
 ## Predictions over the stands of the paper
 
@@ -297,3 +297,15 @@ Predictions in the block: stands of the paper 268, whole project 440. Error rate
 | 557 | MOE-38, diagnosis (е), linear probe | accuracy of the probe on the rows QA / bio-only for MoE + memory ≥ 0.7, for M-std-512 close to chance | journal · L14419–14420 · `f7a0537` | before | 0.825 / 0.781 | L14577, L14588 | partly | yes (L14588) | direction wrong | "close to chance" — ≤ 0.60 (the executor's band); the owner's conclusion — the "dialects" hypothesis withdrawn |
 | 558 | MOE-38, diagnosis (ж), answers same_* | the answer degenerates (one label in ≥ 90 % of cases), hence κ ≈ 0 | journal · L14529 · `6de3796` | before | E = 100 / 300: the most frequent label 53.9 / 52.4 % and 62.6 / 70.6 % | L14579, L14589 | no | yes (L14589) | direction wrong | at E = 10 — degenerate (95.5 / 98.6 % "No"; record) |
 | 559 | MOE-38, diagnosis (з), same_* on the QA people | low if the cause is the degenerate answer; normal if it is the routing of the bio-only people | journal · L14529–14530 · `6de3796` | before | 83.4 / 59.0 and 84.4 / 80.0 (E = 100 / 300; M-std-512 — 99.6 / 100) | L14581, L14590 | no | yes (L14590) | direction wrong | neither branch; "no" — the owner's decision |
+| 560 | MOE-38, arm 1 (the router of blocks 1–2 on the state without the injection) | κ within 3 pp of M-std-512 at all E (66.5 / 95.4 / 98.4 / 98.7) | journal · L14652 · `bfef6aa` | before | 26.00 / 64.04 / 70.04 / 60.92 (−40.5 / −31.4 / −28.3 / −37.8) | L14710, L14730 | no | yes (L14730) | direction wrong | |
+| 561 | MOE-38, arm 1 | κ on the QA people ≥ 95 | journal · L14652 · `bfef6aa` | before | 90.30 / 95.00 (E = 100 / 300) | L14731 | no | yes (L14731) | magnitude / threshold | at E = 300 — yes |
+| 562 | MOE-38, arm 1 | val within 0.02 of MoE-512 (3.232) | journal · L14652 · `bfef6aa` | before | 3.2914 (+0.0595) | L14710, L14732 | no | yes (L14732) | magnitude / threshold | |
+| 563 | MOE-38, arm 1 | the expert assignments on the questions differ from MoE-512 no more than on the biographies (D_q / D_b ≤ 1.3) | journal · L14652–14653 · `bfef6aa` | before | 1.82 / 1.82 (E = 100 / 300) | L14733 | no | yes (L14733) | magnitude / threshold | layer 0 (before the read point) — 0.61 / 0.39 |
+| 564 | MOE-38, arm 2 (shared expert) | κ within 3 pp of M-std-512 at all E (66.5 / 95.4 / 98.4 / 98.7) | journal · L14652 · `bfef6aa` | before | 51.60 / 92.96 / 97.92 / 98.68 (−14.9 / −2.5 / −0.4 / −0.0) | L14786, L14808 | no | yes (L14808) | magnitude / threshold | within at E ≥ 30 |
+| 565 | MOE-38, arm 2 | κ on the QA people ≥ 95 | journal · L14652 · `bfef6aa` | before | 98.40 / 98.40 (E = 100 / 300) | L14809 | yes | no (L14809) | — | |
+| 566 | MOE-38, arm 2 | val within 0.02 of MoE-512 (3.232) | journal · L14652 · `bfef6aa` | before | 3.1913 (better by 0.0406) | L14786, L14810 | no | yes (L14810) | magnitude / threshold | outside the band on the better side |
+| 567 | MOE-38, arm 2 | the expert assignments on the questions differ from MoE-512 no more than on the biographies (D_q / D_b ≤ 1.3) | journal · L14652–14653 · `bfef6aa` | before | 2.30 / 2.28 (E = 100 / 300) | L14811 | no | yes (L14811) | magnitude / threshold | the largest shift — layer 0 (0.94 / 0.53) |
+| 568 | MOE-38, arm 2, the main sign of the owner's version | κ of the bio-only people approaches the QA people (gap ≤ 3 pp at E ≥ 100) | journal · L14749 · `e71be23` | before | 0.48 / 0.28 (E = 100 / 300) | L14790, L14812 | yes | no (L14812) | — | E = 30 — 6.24, E = 10 — 44.90 (record) |
+| 569 | MOE-38, Jaccard of MoE-512 | in layers 1–11 the question / biography overlap is lower than in layer 0 (≤ 0.33 in most layers) | journal · L14764 · `29ee58d` | after | in none of the 11 layers (min. 0.38 / 0.46); layer 0 is the lowest (0.33) | L14814 | no | yes (L14814) | direction wrong | recorded after the numbers (the executor had them) — the owner's decision |
+| 570 | MOE-38, control of arm 2 (MoE-512 + shared expert, no memory) | κ as MoE-512 ± 3 at all E (the shared expert adds no facts by itself) | journal · L14750 · `e71be23` | before | 33.88 / 73.92 / 90.12 / 94.76 (−14.5 / −15.4 / −7.0 / −3.9) | L14839, L14848 | no | yes (L14848) | direction wrong | the control below MoE-512 at all E |
+| 571 | MOE-38, control of arm 2 | val better than MoE-512 by 0.00–0.03 | journal · L14750 · `e71be23` | before | 3.2174 (better by 0.0145) | L14839, L14849 | yes | no (L14849) | — | |

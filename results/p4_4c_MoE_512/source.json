@@ -15,11 +15,13 @@
   "log_summary.json",
   "result.json",
   "moe_diag_kappa_qa.json",
-  "moe_diag_router.json"
+  "moe_diag_router.json",
+  "moe_overlap.json"
  ],
  "diagnosis": {
   "moe_diag_kappa_qa.json": "κ by question type on the held-out pairs; κ on the QA people's held-out pairs (analysis/p4_moe_diag.py --part kappa,qa, code 36f31b3)",
-  "moe_diag_router.json": "the router's expert shares by layer on question / answer / biography positions (--part router, 36f31b3)"
+  "moe_diag_router.json": "the router's expert shares by layer on question / answer / biography positions (--part router, 36f31b3)",
+  "moe_overlap.json": "Jaccard of the experts of the question and the biography positions by layer (analysis/moe_overlap.py, 79289ec)"
  },
  "converted": "2026-10-30: the run's own json files (paths rewritten); not re-run. The re-evaluation of κ (moe_diag_kappa_qa.json) differs from result.json by up to 6 of 5 000 pairs (non-deterministic kernels; top-1 routing amplifies it); the tables use result.json"
 }

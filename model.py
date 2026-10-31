@@ -118,15 +118,42 @@ class MoE(nn.Module):
     def __init__(self, config):
         super().__init__()
         self.E = int(config.moe_experts)
-        self.experts = nn.ModuleList([MLP(config) for _ in range(self.E)])
+        self.shared_on = bool(getattr(config, 'moe_shared', False))
+        self.routed_off = bool(getattr(config, 'moe_routed_off', False))
+        if self.shared_on:                               # MOE-38, arm "shared expert" (owner 30.10): a FFN every token passes, built where the
+            self.shared = MLP(config)                    # dense MLP is built (the same random draws); the routed experts take no draws of the
+            with torch.random.fork_rng(devices=[]):      # backbone -- filled afterwards from their own generator (GPT.__init__), so with the
+                self.experts = nn.ModuleList([MLP(config) for _ in range(self.E)])     # routed experts off the arm is the dense model bit for bit
+            for m in self.experts.modules():
+                m._own_init = True
+        else:
+            self.experts = nn.ModuleList([MLP(config) for _ in range(self.E)])
         self.router = nn.Parameter(torch.empty(config.n_embd, self.E))
         if self.E == 1:                                  # one expert: nothing to route (softmax of one logit is 1); no gradient, so the
             self.router.requires_grad_(False)            # router stays out of the optimizer and the clip -- the dense arm bit for bit
+        if self.routed_off:                              # test only (owner 30.10): the routed experts off -- the shared expert alone
+            assert self.shared_on, 'moe_routed_off needs moe_shared'
+            self.router.requires_grad_(False)
+            for p_ in self.experts.parameters():
+                p_.requires_grad_(False)
         self.aux, self.stats = None, None
 
-    def forward(self, x):
+    def forward(self, x, router_x=None, record=True):
+        """ router_x (MOE-38, arm "router before the injection", owner 30.10): the input of the router instead of x; record False -- a
+        forward that leaves aux and stats as they are (the memory-free shadow of that arm) """
         B, T, C = x.shape
-        logits = x.reshape(-1, C) @ self.router.to(x.dtype)
+        if not record:
+            keep = (self.aux, self.stats)
+            try:
+                return self.forward(x, router_x)
+            finally:
+                self.aux, self.stats = keep
+        if self.routed_off:
+            self.aux = torch.zeros((), device=x.device)
+            self.stats = (torch.zeros(self.E, device=x.device), torch.zeros((), device=x.device))
+            return self.shared(x)
+        r = x if router_x is None else router_x
+        logits = r.reshape(-1, C) @ self.router.to(x.dtype)
         probs = F.softmax(logits.float(), dim=-1)
         p, idx = probs.max(-1)
         n = idx.numel()
@@ -138,6 +165,11 @@ class MoE(nn.Module):
         if self.E == 1:
             return self.experts[0](x) * p.reshape(B, T, 1)
         h = x.reshape(-1, C)
+        if self.shared_on:
+            return self._routed(h, idx, p, n, C).reshape(B, T, C) + self.shared(x)
+        return self._routed(h, idx, p, n, C).reshape(B, T, C)
+
+    def _routed(self, h, idx, p, n, C):
         out = None
         for e in range(self.E):
             sel = (idx == e).nonzero(as_tuple=True)[0]
@@ -147,7 +179,7 @@ class MoE(nn.Module):
             if out is None:
                 out = torch.zeros(n, C, dtype=y.dtype, device=y.device)
             out.index_copy_(0, sel, y.to(out.dtype))
-        return out.reshape(B, T, C)
+        return out
 
 
 class Block(nn.Module):
@@ -177,7 +209,7 @@ class Block(nn.Module):
                                LayerNorm(config.n_embd, bias=config.bias)])
                 for _ in range(extra))
 
-    def forward(self, x, k=0):
+    def forward(self, x, k=0, router_h=None):
         """ `k` is the loop iteration.  Past the iterations the model was built with, the
         last LayerNorm set is reused -- that is what lets a model trained at 3 iterations be
         evaluated at 4 without inventing parameters it never trained. """
@@ -185,6 +217,21 @@ class Block(nn.Module):
             ln_1, ln_2 = self.ln_1, self.ln_2
         else:
             ln_1, ln_2 = self.ln_loop[min(k, len(self.ln_loop)) - 1]
+        if router_h is not None and isinstance(self.mlp, MoE):
+            # MOE-38, arm 1 (owner 30.10): the router's logits take the VALUE of this layer's state as it would be without the memory's
+            # injection -- a shadow of the residual that skipped the injection runs through the block without gradient -- and the
+            # router's GRADIENT into the backbone flows through the residual itself, as in the MoE arm (straight-through:
+            # value ln_2(shadow), derivative of ln_2(x)); the experts read the residual. With alpha == 0 the shadow is the residual and the
+            # arm is the MoE arm bit for bit (tests/test_train_p4.py). -> (x, the shadow after the block)
+            with torch.no_grad():
+                s_ = router_h + self.attn(ln_1(router_h))
+                rs = ln_2(s_)
+            x = x + self.attn(ln_1(x))
+            xn = ln_2(x)
+            x = x + self.mlp(xn, router_x=rs + (xn - xn.detach()))
+            with torch.no_grad():
+                s_ = s_ + self.mlp(rs, record=False)
+            return x, s_
         x = x + self.attn(ln_1(x))
         x = x + self.mlp(ln_2(x))
         return x
@@ -239,6 +286,11 @@ class GPTConfig:
     moe_experts: int = 0
     moe_router_std: float = 0.02
     moe_seed: int = 4242
+    # MOE-38, the two arms of 30.10 (owner): the blocks (0-based) whose router reads the residual before the memory's injection; a shared
+    # expert beside the routed ones; the routed experts off (test only)
+    moe_router_pre: tuple = ()
+    moe_shared: bool = False
+    moe_routed_off: bool = False
     # looped depth (the PHASE3 notes (not in this repository)): the same blocks run `loop_iters` times with
     # the input injected before every pass. 1 is the ordinary model, bit-identical
     # to upstream nanoGPT.
@@ -294,8 +346,9 @@ class GPT(nn.Module):
         # init all weights
         self.apply(self._init_weights)
         # apply special scaled init to the residual projections, per GPT-2 paper
+        own = {id(p_) for m in self.modules() if getattr(m, '_own_init', False) for p_ in m.parameters(recurse=False)}
         for pn, p in self.named_parameters():
-            if pn.endswith('c_proj.weight'):
+            if pn.endswith('c_proj.weight') and id(p) not in own:      # the routed experts of the shared-expert arm: their own generator below
                 torch.nn.init.normal_(p, mean=0.0, std=0.02/math.sqrt(2 * config.n_layer))
 
         # The memory is built last, after the backbone is fully initialised, and seeds its
@@ -308,6 +361,16 @@ class GPT(nn.Module):
             for b in self.transformer.h:
                 with torch.no_grad():
                     b.mlp.router.copy_(torch.randn(b.mlp.router.shape, generator=g) * config.moe_router_std)
+            if getattr(config, 'moe_shared', False):      # the routed experts of the shared-expert arm, as _init_weights + the c_proj rule
+                g2 = torch.Generator().manual_seed(int(config.moe_seed) + 1)
+                with torch.no_grad():
+                    for b in self.transformer.h:
+                        for pn, p in b.mlp.experts.named_parameters():
+                            if p.dim() == 2:
+                                std = 0.02 / math.sqrt(2 * config.n_layer) if pn.endswith('c_proj.weight') else 0.02
+                                p.copy_(torch.randn(p.shape, generator=g2) * std)
+                            else:
+                                p.zero_()
         self.mem_layers = memory_layers(config) if config.memory else ()
 
         # report number of parameters
@@ -326,6 +389,8 @@ class GPT(nn.Module):
         return n_params
 
     def _init_weights(self, module):
+        if getattr(module, '_own_init', False):          # the routed experts of the shared-expert arm (GPT.__init__)
+            return
         if isinstance(module, nn.Linear):
             torch.nn.init.normal_(module.weight, mean=0.0, std=0.02)
             if module.bias is not None:
@@ -361,12 +426,20 @@ class GPT(nn.Module):
         for k in range(n_iter):
             if inject:
                 x = x + e
+            pre = getattr(self.config, 'moe_router_pre', ())   # MOE-38: blocks whose router reads the memory-free shadow of the residual
+            shadow = None
             if self.memory is not None and k == mem_pass and 0 in self.mem_layers:
+                shadow = x if pre else None
                 x = self.memory(x, idx, k) if mem_events is None else self.memory(x, idx, k, mem_events)
             for i, block in enumerate(self.transformer.h):
-                x = block(x, k)
+                if shadow is not None and i in pre:
+                    x, shadow = block(x, k, router_h=shadow)
+                else:
+                    x = block(x, k)
+                    shadow = None
                 reads = k == mem_pass or self.config.mem_reread
                 if self.memory is not None and reads and (i + 1) in self.mem_layers:
+                    shadow = x if pre else None
                     x = self.memory(x, idx, k) if mem_events is None else self.memory(x, idx, k, mem_events)
             if every_pass and k < n_iter - 1:
                 logits_k = self.lm_head(self.transformer.ln_f(x))

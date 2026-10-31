@@ -278,15 +278,19 @@ def r6(root):
             ('1536', 'A-std', ['p4_4c_A_1536']), ('1536', 'M-std', ['p4_4c_M_1536'])]
     # MOE-38 (owner 29.10): two rows at d = 512 -- E = 13 FFN experts, top-1 (≈ 38M active / ≈ 340M), without and with memory; only where
     # their results exist (the release before MOE-38 has none: its table stays as it was)
-    rows += [r for r in (('512', 'MoE (E = 13)', ['p4_4c_MoE_512']), ('512', 'MoE (E = 13) + M-std', ['p4_4c_MoE_M_512']))
+    rows += [r for r in (('512', 'MoE (E = 13)', ['p4_4c_MoE_512']), ('512', 'MoE (E = 13) + M-std', ['p4_4c_MoE_M_512']),
+                         ('512', 'MoE (E = 13) + общий эксперт', ['p4_4c_MoE_shared_512']),           # owner 30.10: the shared-expert arm and its control
+                         ('512', 'MoE (E = 13) + общий эксперт + M-std', ['p4_4c_MoE_M_shared_512']))
              if jload(root, r[2][0]) is not None]
+    act = lambda r: (jload(root, r).get('moe') or {}).get('params_active_per_token') or jload(root, r, 'config.json')['params']   # owner 30.10
+    f0 = lambda v: f'{v:,}'.replace(',', ' ')
     L = ['# Таб. R6 — фаза 4c: ширина ствола (12 слоёв), A-std и M-std на потоке 4a', '',
-         '| d | рука | κ, E = 10 | 30 | 100 | 300 | recall, E = 10 | 30 | 100 | 300 | val | ток/с |', '|---|---|---|---|---|---|---|---|---|---|---|---|']
+         '| d | рука | κ, E = 10 | 30 | 100 | 300 | recall, E = 10 | 30 | 100 | 300 | val | ток/с | активных параметров на токен |', '|---|---|---|---|---|---|---|---|---|---|---|---|---|']
     for d, nm, runs in rows:
         rs = [jload(root, r) for r in runs]
         L.append(f'| {d} | {nm}{", один сид" if nm.startswith("MoE") else ""}{" (см. §7)" if nm == "MoE (E = 13) + M-std" else ""} | ' + ' | '.join(ms([x['by_class'][e]['kappa'] for x in rs]) for e in ES) + ' | '
                  + ' | '.join(ms([x['by_class'][e]['recall']['mean'] for x in rs], 100, 1) for e in ES)
-                 + f" | {ms([x['val_loss'] for x in rs], 1, 4)} | {ms([tps(root, r) for r in runs], 1, 0)} |")
+                 + f" | {ms([x['val_loss'] for x in rs], 1, 4)} | {ms([tps(root, r) for r in runs], 1, 0)} | {f0(act(runs[0]))} |")
     L += ['', 'd = 960 — фаза 4a, n = 3 (среднее ± sd); d = 512 и 1536 — один сид.', '']
     sw = []
     for d, run in (('512', 'p4_4c_M_512'), ('1536', 'p4_4c_M_1536'), ('512, MoE (E = 13) + M-std', 'p4_4c_MoE_M_512')):
@@ -307,6 +311,7 @@ def r6(root):
     for d, nm, runs in rows:
         for r in runs:
             L.append(f'| {nm}-{d} | κ(E), recall(E), val | `{T()}/{r}/result.json` | `by_class[E].kappa`, `by_class[E].recall.mean`, `val_loss` |')
+            L.append(f'| {nm}-{d} | активных параметров на токен | `{T()}/{r}/result.json`, `config.json` | `moe.params_active_per_token` (MoE), иначе `params` |') if r == runs[0] else None
             L.append(f"| {nm}-{d} | ток/с | `{T()}/{r}/{TPS['file']}` | {TPS['key']} |")
     L.append(f'| M-std-512, M-std-1536 | подмена по k | `{T()}/p4_4c_M_{{512,1536}}/swap_by_k.json` | `by_class[E].by_k[k].row` |')
     if jload(root, 'p4_4c_MoE_M_512', 'swap_by_k.json'):
@@ -509,7 +514,7 @@ TEX_SUB = [('\\', r'\textbackslash{}'), ('&', r'\&'), ('%', r'\%'), ('#', r'\#')
 # English for the paper's LaTeX tables (--tex-lang en): phrases first (longest first), then single words; a Cyrillic letter left over stops
 # the generation, so a new Russian header cannot slip into the paper untranslated. docs/paper/tables/*.md stay in Russian.
 EN_PHRASES = {
-    'один сид': 'one seed', 'см. §7': 'see §7',
+    'один сид': 'one seed', 'см. §7': 'see §7', 'общий эксперт': 'shared expert', 'активных параметров на токен': 'active parameters per token',
     'обновление на хосте за шаг: M-std-960 — 2 000 шагов, M-std-cache — весь прогон (медианы шагов ≥ 100)': 'the host update per step: M-std-960 — 2 000 steps, M-std-cache — the whole run (medians of steps ≥ 100)',
     'обновление на хосте': 'host update', 'строк на микробатч (медиана)': 'rows per micro-batch (median)',
     'строк на шаг, с повторами по микробатчам': 'rows per step, with repeats across micro-batches', 'Adam, мс на 1 000 строк шага': 'Adam, ms per 1 000 rows of a step',
