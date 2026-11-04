@@ -27,3 +27,16 @@ def test_moe_configs(monkeypatch):
         b, c = _load(base, monkeypatch), _load(arm, monkeypatch)
         assert {k for k in set(b) | set(c) if b.get(k) != c.get(k)} == {'out_dir', 'moe_experts', 'moe_aux'}
         assert (c['moe_experts'], c['moe_aux'], c['n_embd'], c['n_layer']) == (13, 0.01, 512, 12)
+
+def test_seed_configs_512(monkeypatch):
+    """ MOE-38, seeds 2 and 3: the four 512 arms of seed 1 with only the seeds changed -- seed = k, mem_seed = 1234 + k
+    (memory arms, as the seeds of 4a), moe_seed = 4242 + 2(k − 1) (MoE arms; + 1 is taken by the experts of the shared-expert arm) """
+    for arm, mem, moe in (('p4_4c_A_512', 0, 0), ('p4_4c_M_512', 1, 0), ('p4_4c_MoE_512', 0, 1), ('p4_4c_MoE_M_shared_512', 1, 1)):
+        b = _load(arm, monkeypatch)
+        for k in (2, 3):
+            c = _load(f'{arm}_s{k}', monkeypatch)
+            want = {'out_dir', 'seed'} | ({'mem_seed'} if mem else set()) | ({'moe_seed'} if moe else set())
+            assert {x for x in set(b) | set(c) if b.get(x) != c.get(x)} == want
+            assert c['seed'] == k and c['out_dir'] == f'out/{arm}_s{k}'
+            assert c.get('mem_seed') == (1234 + k if mem else None) and c.get('moe_seed') == (4242 + 2 * (k - 1) if moe else None)
+

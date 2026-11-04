@@ -1,0 +1,20 @@
+{
+ "table": "Tab. R6 (d = 512, n = 3: seeds 1–3; tokens/s — seed 1); Tab. A1, rows 572-575",
+ "arm": "MoE-512: A-std-512 with the MLP of every layer replaced by E = 13 FFN experts, top-1 router, Switch balance loss 0.01; seed 3 (seed = 3, moe_seed = 4246); the config of seed 1 with only the seeds changed",
+ "journal": "project log 2026-11-03 / 04 (expectations before the runs)",
+ "code": "466d2ae (the runs)",
+ "log_csv": {
+  "bytes": 84225,
+  "sha256": "937981f70082e2ada7d253c187661af96a66e7f352906bd533f7321e487784de",
+  "first": "2026-11-04T03:48:59",
+  "last": "2026-11-04T06:40:17"
+ },
+ "source_dir": "$KNOWBITS_OUT_ROOT/out/p4_4c_MoE_512_s3",
+ "files": [
+  "config.json",
+  "log_summary.json",
+  "result.json",
+  "source.json"
+ ],
+ "converted": "2026-11-04: the runs' own json files; not re-run"
+}

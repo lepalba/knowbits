@@ -6,17 +6,17 @@ A subset of Table A1 (`A1.md`; its rules apply): phase 3.5, step 4, phases 4a, 4
 
 | | stands of the paper | whole project |
 |---|---|---|
-| scored predictions | 246 | 402 |
-| failed (owner's error "yes") | 116 (47 %) | 189 (47 %) |
+| scored predictions | 250 | 406 |
+| failed (owner's error "yes") | 119 (48 %) | 192 (47 %) |
 | — direction wrong | 38 | 63 |
-| — magnitude or threshold wrong, direction right | 65 | 90 |
-| — not distinguishable at n = 3 | 0 | 6 |
+| — magnitude or threshold wrong, direction right | 67 | 92 |
+| — not distinguishable at n = 3 | 1 | 7 |
 | — setup and launch conditions | 13 | 30 |
 | withdrawn before the numbers | 10 | 17 |
 | without an outcome (not checked; within the threshold) | 18 | 24 |
 | recorded after the numbers (not predictions) | 6 | 9 |
 
-Predictions in the block: stands of the paper 280, whole project 452. Error rate = yes / (yes + no).
+Predictions in the block: stands of the paper 284, whole project 456. Error rate = yes / (yes + no).
 
 ## Predictions over the stands of the paper
 
@@ -309,3 +309,7 @@ Predictions in the block: stands of the paper 280, whole project 452. Error rate
 | 569 | MOE-38, Jaccard of MoE-512 | in layers 1–11 the question / biography overlap is lower than in layer 0 (≤ 0.33 in most layers) | journal · L14764 · `29ee58d` | after | in none of the 11 layers (min. 0.38 / 0.46); layer 0 is the lowest (0.33) | L14814 | no | yes (L14814) | direction wrong | recorded after the numbers (the executor had them) — the owner's decision |
 | 570 | MOE-38, control of arm 2 (MoE-512 + shared expert, no memory) | κ as MoE-512 ± 3 at all E (the shared expert adds no facts by itself) | journal · L14750 · `e71be23` | before | 33.88 / 73.92 / 90.12 / 94.76 (−14.5 / −15.4 / −7.0 / −3.9) | L14839, L14848 | no | yes (L14848) | direction wrong | the control below MoE-512 at all E |
 | 571 | MOE-38, control of arm 2 | val better than MoE-512 by 0.00–0.03 | journal · L14750 · `e71be23` | before | 3.2174 (better by 0.0145) | L14839, L14849 | yes | no (L14849) | — | |
+| 572 | MOE-38, seeds s2–s3 of the d = 512 arms | the means at n = 3 within ±3 pp of seed 1 in κ at all E for all four arms (A-std-512, M-std-512, MoE-512, MoE + shared expert + memory) | journal · L14899 · `466d2ae` | before | 11 of 16; A-std-512 −3.53 / −7.73 / −3.73 (E = 30 / 100 / 300), MoE-512 −6.65 / −4.72 (E = 10 / 30); M-std-512 and arm 2 within | L15008 | no | yes (L15008) | magnitude / threshold | |
+| 573 | MOE-38, seeds s2–s3 of the d = 512 arms | sd of κ over the seeds at E = 10 ≤ 4 for the memory arms, ≤ 6 for A-std-512 and MoE-512 | journal · L14899 · `466d2ae` | before | M-std-512 4.72, arm 2 4.67, A-std-512 1.84, MoE-512 9.71 (1 of 4) | L15010 | no | yes (L15010) | magnitude / threshold | |
+| 574 | MOE-38, seeds s2–s3, C10 | the distinguishability threshold of M-std-512 (n = 3) against A-std-1536 (n = 1) at E = 10 ≤ 7.2 — C10 at E = 10 distinguishable | journal · L14899–14900 · `466d2ae` | before | threshold 10.91; 63.81 − 59.32 = +4.49 — not distinguishable | L15011 | no | yes (L15011) | not distinguishable | E = 30 — +6.55 at threshold 1.43 (record) |
+| 575 | MOE-38, seeds s2–s3 of the d = 512 arms | val: MoE + shared expert + memory − MoE-512 ≤ −0.03 at n = 3 | journal · L14900 · `466d2ae` | before | −0.0425 (by seed −0.0407 / −0.0106 / −0.0764) | L15013 | yes | no (L15013) | — | |

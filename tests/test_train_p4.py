@@ -347,6 +347,17 @@ def test_moe_arms_3010(built):
     assert ctl['moe']['params_active_per_token'] - moe['moe']['params_active_per_token'] == 3 * 8 * d * d
 
 
+def test_moe_seed(built):
+    """ MOE-38, seeds 2 and 3: moe_seed = 4242 is the default bit for bit (seed 1 of the MoE arms); another moe_seed changes
+    the routers (and the routed experts of the shared-expert arm) and nothing else is touched -- step 0 of the dense part is the same """
+    kw = dict(max_steps=5, block_size=64, batch_tokens=256, n_layer=2, loop_iters=1, mem_mode='cardstore', moe_experts=3, moe_shared=True)
+    d = run(built, 'ms_default', **kw)
+    a = run(built, 'ms_4242', moe_seed=4242, **kw)
+    b = run(built, 'ms_4244', moe_seed=4244, **kw)
+    assert d['losses'] == a['losses'] and b['losses'] != a['losses']
+    assert json.load(open(built / 'ms_4244' / 'config.json'))['moe_seed'] == 4244
+
+
 def test_moe_router_pre_reads_given_input():
     """ model.MoE with router_x: the routing follows router_x, the experts read x """
     import torch

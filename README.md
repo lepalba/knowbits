@@ -108,13 +108,19 @@ balance loss 0.01, dropless (`model.MoE`, `train_p4 --moe_experts / --moe_aux`; 
 evaluation only (`analysis/p4_moe_diag.py`: κ by question type, κ on the QA people, the router by position kind, the memory gate, a linear
 probe on the rows, the final labels of the answers) — `moe_diag_*.json` in both directories, with `source.json`.
 
-Four MoE arms in Tab. R6 (one seed each; the active parameters per token in their own column): MoE-512; MoE-512 + memory; MoE-512 with a
+Four MoE arms in Tab. R6 (the active parameters per token in their own column; MoE-512 and the shared-FFN arm with memory — seeds 1–3, the other two — one seed): MoE-512; MoE-512 + memory; MoE-512 with a
 shared FFN beside the 13 routed experts in every layer (`--moe_shared`; the routed experts and the routers drawn from their own generators,
 so with the routed experts off the arm is the dense model byte for byte, `tests/test_train_p4.py::test_moe_arms_3010`); the same with
 memory. A further arm, not in the tables (`results/p4_4c_MoE_M_pre_512/`, Tab. A1): the routers of the two blocks after the read point take
 the value of a memory-free shadow of the residual (`--moe_router_pre`; at a zero memory contribution the arm is MoE-512 byte for byte). For
 every MoE arm, `moe_overlap.json` (`analysis/moe_overlap.py`) holds the Jaccard overlap of the experts that the question and the
 biography positions go to, by layer.
+
+Seeds 2 and 3 of the four d = 512 arms (A-std-512, M-std-512, MoE-512, MoE-512 with a shared FFN and memory): `results/p4_4c_*_512_s{2,3}/`,
+`config/p4_4c_*_512_s{2,3}.py` — the configs of seed 1 with only the seeds changed: seed = k, mem_seed = 1234 + k (the memory arms, as the seeds
+of 4a), moe_seed = 4242 + 2(k − 1) (the MoE arms; `train_p4 --moe_seed`, 4242 is seed 1 byte for byte, `tests/test_train_p4.py::test_moe_seed`).
+Tab. R6 gives these arms as mean ± sd at n = 3 (tokens per second — seed 1) and, for M-std-512 against A-std-1536, the distinguishability
+threshold at each E (the revision rule, max(2·sd_pooled·√(1/n₁ + 1/n₂), 1 pp)).
 
 ### Throughput behind the bus and the hot-row cache (Tab. R8)
 

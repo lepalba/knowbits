@@ -70,6 +70,7 @@ moe_aux = 0.01                     # the coefficient of the Switch load-balance 
 moe_router_pre = ''                # MOE-38, arm 1 (owner 30.10): blocks (0-based, comma list) whose router reads the residual before the memory
 moe_shared = False                 # MOE-38, arm 2 (owner 30.10): a shared FFN beside the routed experts in every layer
 moe_routed_off = False             # test only: the routed experts off (with moe_shared -- the dense model bit for bit)
+moe_seed = 4242                    # MOE-38, seeds 2 and 3: the routers' generator (arm 2: + 1 -- the routed experts); 4242 -- seed 1
 mem_out_scale = 1.0                # test only: the memory's contribution times this (0 -- alpha . W_o m == 0; memory.eval_scale)
 log_every = 10
 eval_every = 0                     # val loss every k steps (0: only at the end)
@@ -160,7 +161,7 @@ doc_offset, doc_source = _docs['offset'], _docs['source']
 cfg = dict(block_size=block_size, vocab_size=vocab_size, n_layer=n_layer, n_head=n_head, n_embd=n_embd, dropout=0.0, bias=False,
            loop_iters=loop_iters, loop_style='looplm', loop_loss='mean')
 if moe_experts:
-    cfg.update(moe_experts=moe_experts)
+    cfg.update(moe_experts=moe_experts, moe_seed=moe_seed)
     if moe_router_pre:
         cfg.update(moe_router_pre=tuple(int(v) for v in str(moe_router_pre).replace(';', ',').split(',') if v.strip() != ''))   # CLI: '1;2'
     if moe_shared:
@@ -212,7 +213,7 @@ backbone = [p for g in optimizer.param_groups if not g['table'] for p in g['para
 json.dump({k: v for k, v in globals().items() if k in (
     'mix_dir', 'tokenizer', 'seed', 'n_layer', 'loop_iters', 'n_embd', 'n_head', 'block_size', 'vocab_size', 'batch_tokens',
     'micro_batch', 'learning_rate', 'min_lr_frac', 'warmup_frac', 'warmup_steps', 'weight_decay', 'beta1', 'beta2', 'grad_clip', 'mem_mode',
-    'mem_row_lr', 'mem_row_lr_mult', 'mem_init_std', 'mem_dim', 'mem_seed', 'mem_row_delay', 'mem_window', 'mem_index', 'mem_alias', 'eval_bios', 'mem_keys', 'mem_rows', 'stop_ma_rule', 'mem_wgrad', 'mem_wgrad_low', 'mem_wgrad_top', 'mem_wgrad_at', 'mem_wgrad_const', 'wrap_epochs', 'smoke', 'stop_after', 'moe_experts', 'moe_aux', 'moe_router_pre', 'moe_shared', 'moe_routed_off', 'mem_out_scale')} | {'n_steps': n_steps, 'accum': accum, 'warmup': warmup,
+    'mem_row_lr', 'mem_row_lr_mult', 'mem_init_std', 'mem_dim', 'mem_seed', 'mem_row_delay', 'mem_window', 'mem_index', 'mem_alias', 'eval_bios', 'mem_keys', 'mem_rows', 'stop_ma_rule', 'mem_wgrad', 'mem_wgrad_low', 'mem_wgrad_top', 'mem_wgrad_at', 'mem_wgrad_const', 'wrap_epochs', 'smoke', 'stop_after', 'moe_experts', 'moe_aux', 'moe_router_pre', 'moe_shared', 'moe_routed_off', 'moe_seed', 'mem_out_scale')} | {'n_steps': n_steps, 'accum': accum, 'warmup': warmup,
     'params': sum(p.numel() for p in model.parameters()), 'rows': keys.n_rows if keys else 0}, open(os.path.join(out_dir, 'config.json'), 'w'),
     indent=1)
 print(f'steps {n_steps}, accum {accum} x {micro_batch} x {block_size}, warmup {warmup}; params {sum(p.numel() for p in model.parameters()):,};'

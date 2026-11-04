@@ -1,0 +1,20 @@
+{
+ "table": "Tab. R6 (d = 512, n = 3: seeds 1–3; tokens/s — seed 1); Tab. A1, rows 572-575",
+ "arm": "M-std-512: A-std-512 with the memory layer (the index and the row recipe of 4a); seed 3 (seed = 3, mem_seed = 1237); the config of seed 1 with only the seeds changed",
+ "journal": "project log 2026-11-03 / 04 (expectations before the runs)",
+ "code": "466d2ae (the runs)",
+ "log_csv": {
+  "bytes": 102235,
+  "sha256": "c5e12a4303b48b8460c2ad060f3083f32da9bf261848baa89f562270708eb59e",
+  "first": "2026-11-04T01:41:07",
+  "last": "2026-11-04T03:34:50"
+ },
+ "source_dir": "$KNOWBITS_OUT_ROOT/out/p4_4c_M_512_s3",
+ "files": [
+  "config.json",
+  "log_summary.json",
+  "result.json",
+  "source.json"
+ ],
+ "converted": "2026-11-04: the runs' own json files; not re-run"
+}

@@ -18,6 +18,7 @@ import argparse
 import csv
 import re
 import json
+import math
 import os
 import statistics as st
 import sys
@@ -272,26 +273,46 @@ def r5(root):
     return '\n'.join(L) + '\n'
 
 
+def r6_threshold(a, b):
+    """ the revision rule, max(2 · sd_pooled · √(1/n_a + 1/n_b), 1 pp), sd pooled over the arms with more than one seed (n = 3 against 1: the
+    sd of the first) -- in the units of κ (fractions; the floor 0.01) """
+    dof = sum(len(x) - 1 for x in (a, b))
+    sd = math.sqrt(sum((len(x) - 1) * st.variance(x) for x in (a, b) if len(x) > 1) / dof) if dof else 0.0
+    return max(2 * sd * math.sqrt(1 / len(a) + 1 / len(b)), 0.01)
+
+
 def r6(root):
-    rows = [('512', 'A-std', ['p4_4c_A_512']), ('512', 'M-std', ['p4_4c_M_512']),
+    seeds = lambda base: [r for r in (base, base + '_s2', base + '_s3') if jload(root, r) is not None]     # owner 04.11: seeds 2, 3 where present
+    rows = [('512', 'A-std', seeds('p4_4c_A_512')), ('512', 'M-std', seeds('p4_4c_M_512')),
             ('960', 'A-std', ['p4_A_std', 'p4_A_std_s2', 'p4_A_std_s3']), ('960', 'M-std', ['p4_M_std', 'p4_M_std_s2', 'p4_M_std_s3']),
-            ('1536', 'A-std', ['p4_4c_A_1536']), ('1536', 'M-std', ['p4_4c_M_1536'])]
+            ('1536', 'A-std', seeds('p4_4c_A_1536')), ('1536', 'M-std', seeds('p4_4c_M_1536'))]
     # MOE-38 (owner 29.10): two rows at d = 512 -- E = 13 FFN experts, top-1 (≈ 38M active / ≈ 340M), without and with memory; only where
     # their results exist (the release before MOE-38 has none: its table stays as it was)
-    rows += [r for r in (('512', 'MoE (E = 13)', ['p4_4c_MoE_512']), ('512', 'MoE (E = 13) + M-std', ['p4_4c_MoE_M_512']),
+    rows += [r for r in (('512', 'MoE (E = 13)', seeds('p4_4c_MoE_512')), ('512', 'MoE (E = 13) + M-std', ['p4_4c_MoE_M_512']),
                          ('512', 'MoE (E = 13) + общий эксперт', ['p4_4c_MoE_shared_512']),           # owner 30.10: the shared-expert arm and its control
-                         ('512', 'MoE (E = 13) + общий эксперт + M-std', ['p4_4c_MoE_M_shared_512']))
-             if jload(root, r[2][0]) is not None]
+                         ('512', 'MoE (E = 13) + общий эксперт + M-std', seeds('p4_4c_MoE_M_shared_512')))
+             if r[2] and jload(root, r[2][0]) is not None]
+    multi = [nm for d, nm, runs in rows if d == '512' and len(runs) > 1]      # owner 04.11: d = 512 at n = 3; tokens/s stays seed 1 (the cost)
+    m_runs, a_runs = seeds('p4_4c_M_512'), seeds('p4_4c_A_1536')
+    kk = lambda runs, e: [jload(root, r)['by_class'][e]['kappa'] for r in runs]
+    thr = {e: r6_threshold(kk(m_runs, e), kk(a_runs, e)) for e in ES}
     act = lambda r: (jload(root, r).get('moe') or {}).get('params_active_per_token') or jload(root, r, 'config.json')['params']   # owner 30.10
     f0 = lambda v: f'{v:,}'.replace(',', ' ')
-    L = ['# Таб. R6 — фаза 4c: ширина ствола (12 слоёв), A-std и M-std на потоке 4a' + ('; один сид на руку MoE' if any(nm.startswith('MoE') for _, nm, _ in rows) else ''), '',
+    if multi:
+        sfx = (f'; d = 512 — n = {len(m_runs)} (среднее ± sd) у ' + ', '.join(multi) + ', ток/с — сид 1; прочие руки MoE — один сид; '
+               f'порог различимости M-std-512 / A-std-1536 (n = {len(m_runs)} против {len(a_runs)}), E = 10 / 30 / 100 / 300: ' + ' / '.join(f'{thr[e] * 100:.2f}' for e in ES))
+    else:
+        sfx = '; один сид на руку MoE' if any(nm.startswith('MoE') for _, nm, _ in rows) else ''
+    L = ['# Таб. R6 — фаза 4c: ширина ствола (12 слоёв), A-std и M-std на потоке 4a' + sfx, '',
          '| d | рука | κ, E = 10 | 30 | 100 | 300 | recall, E = 10 | 30 | 100 | 300 | val | ток/с | активных параметров на токен |', '|---|---|---|---|---|---|---|---|---|---|---|---|---|']
     for d, nm, runs in rows:
         rs = [jload(root, r) for r in runs]
-        L.append(f'| {d} | {nm}{", один сид" if nm.startswith("MoE") else ""}{" (см. §7)" if nm == "MoE (E = 13) + M-std" else ""} | ' + ' | '.join(ms([x['by_class'][e]['kappa'] for x in rs]) for e in ES) + ' | '
+        tp = runs[:1] if d == '512' and len(runs) > 1 else runs
+        L.append(f'| {d} | {nm}{", один сид" if nm.startswith("MoE") and len(runs) == 1 else ""}{" (см. §7)" if nm == "MoE (E = 13) + M-std" else ""} | ' + ' | '.join(ms([x['by_class'][e]['kappa'] for x in rs]) for e in ES) + ' | '
                  + ' | '.join(ms([x['by_class'][e]['recall']['mean'] for x in rs], 100, 1) for e in ES)
-                 + f" | {ms([x['val_loss'] for x in rs], 1, 4)} | {ms([tps(root, r) for r in runs], 1, 0)} | {f0(act(runs[0]))} |")
-    L += ['', 'd = 960 — фаза 4a, n = 3 (среднее ± sd); d = 512 и 1536 — один сид.', '']
+                 + f" | {ms([x['val_loss'] for x in rs], 1, 4)} | {ms([tps(root, r) for r in tp], 1, 0)} | {f0(act(runs[0]))} |")
+    L += ['', ('d = 960 — фаза 4a, n = 3 (среднее ± sd); d = 512 — n = 3 у ' + ', '.join(multi) + ' (ток/с — сид 1), прочие руки 512 и d = 1536 — один сид.') if multi
+          else 'd = 960 — фаза 4a, n = 3 (среднее ± sd); d = 512 и 1536 — один сид.', '']
     sw = []
     for d, run in (('512', 'p4_4c_M_512'), ('1536', 'p4_4c_M_1536'), ('512, MoE (E = 13) + M-std', 'p4_4c_MoE_M_512')):
         z = jload(root, run, 'swap_by_k.json')
@@ -302,11 +323,18 @@ def r6(root):
                     sw.append(f"| {d} | {e} | {f(ks.get(0, {}).get('row'), 100, 1)} | {f(ks.get(5, {}).get('row'), 100, 1)} |")
     if sw:
         L += ['| d | E | подмена по строке, k = 0 | k = 5 |', '|---|---|---|---|'] + sw + ['']
-    L += ['**C10 — M-std-512 (≈ 38M + строки) против A-std-1536 (≈ 340M), κ по E:**', '', '| E | M-std-512 | A-std-1536 | разность |', '|---|---|---|---|']
-    m, a = jload(root, 'p4_4c_M_512'), jload(root, 'p4_4c_A_1536')
-    for e in ES:
-        x, y = m['by_class'][e]['kappa'], a['by_class'][e]['kappa']
-        L.append(f'| {e} | {x * 100:.2f} | {y * 100:.2f} | {(x - y) * 100:+.2f} |')
+    if len(m_runs) > 1 or len(a_runs) > 1:                                   # owner 04.11: means and the distinguishability threshold
+        L += [f'**C10 — M-std-512 (≈ 38M + строки, n = {len(m_runs)}) против A-std-1536 (≈ 340M, n = {len(a_runs)}), κ по E:**', '',
+              '| E | M-std-512 | A-std-1536 | разность | порог |', '|---|---|---|---|---|']
+        for e in ES:
+            x, y = kk(m_runs, e), kk(a_runs, e)
+            L.append(f'| {e} | {ms(x)} | {ms(y)} | {(st.mean(x) - st.mean(y)) * 100:+.2f} | {thr[e] * 100:.2f} |')
+    else:
+        L += ['**C10 — M-std-512 (≈ 38M + строки) против A-std-1536 (≈ 340M), κ по E:**', '', '| E | M-std-512 | A-std-1536 | разность |', '|---|---|---|---|']
+        m, a = jload(root, 'p4_4c_M_512'), jload(root, 'p4_4c_A_1536')
+        for e in ES:
+            x, y = m['by_class'][e]['kappa'], a['by_class'][e]['kappa']
+            L.append(f'| {e} | {x * 100:.2f} | {y * 100:.2f} | {(x - y) * 100:+.2f} |')
     L += ['', '**Трассировка:**', '', '| рука | метрика | файл | ключ |', '|---|---|---|---|']
     for d, nm, runs in rows:
         for r in runs:
@@ -514,7 +542,8 @@ TEX_SUB = [('\\', r'\textbackslash{}'), ('&', r'\&'), ('%', r'\%'), ('#', r'\#')
 # English for the paper's LaTeX tables (--tex-lang en): phrases first (longest first), then single words; a Cyrillic letter left over stops
 # the generation, so a new Russian header cannot slip into the paper untranslated. docs/paper/tables/*.md stay in Russian.
 EN_PHRASES = {
-    'один сид на руку MoE': 'one seed per MoE arm', 'один сид': 'one seed', 'см. §7': 'see §7', 'общий эксперт': 'shared expert', 'активных параметров на токен': 'active parameters per token',
+    'один сид на руку MoE': 'one seed per MoE arm', '(среднее ± sd) у': '(mean ± sd) for', 'ток/с — сид 1': 'tokens/s — seed 1', 'прочие руки MoE — один сид': 'the other MoE arms — one seed',
+    'порог различимости': 'distinguishability threshold', '≈ 38M + строки, n =': '≈ 38M + rows, n =', 'κ по E': 'κ by E', 'один сид': 'one seed', 'см. §7': 'see §7', 'общий эксперт': 'shared expert', 'активных параметров на токен': 'active parameters per token',
     'обновление на хосте за шаг: M-std-960 — 2 000 шагов, M-std-cache — весь прогон (медианы шагов ≥ 100)': 'the host update per step: M-std-960 — 2 000 steps, M-std-cache — the whole run (medians of steps ≥ 100)',
     'обновление на хосте': 'host update', 'строк на микробатч (медиана)': 'rows per micro-batch (median)',
     'строк на шаг, с повторами по микробатчам': 'rows per step, with repeats across micro-batches', 'Adam, мс на 1 000 строк шага': 'Adam, ms per 1 000 rows of a step',
