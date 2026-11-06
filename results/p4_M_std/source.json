@@ -1,0 +1,15 @@
+{
+ "table": "Tab. B1 (g_load.json; the run itself — Tab. R3, manifests/run_logs.json)",
+ "arm": "M-std s1 (12 × 960, the R1 index, window 128) — the control of the row-load diagnosis",
+ "journal": "project log 2026-11-05 (expectations before the numbers)",
+ "code": "5ae6526 (analysis/g_load.py; evaluation only)",
+ "source_dir": "$KNOWBITS_OUT_ROOT/out/p4_M_std",
+ "files": [
+  "g_load.json",
+  "source.json"
+ ],
+ "diagnosis": {
+  "g_load.json": "the load of the name rows (other people with the same R1 key, df_text of the rows; foreign n-grams — 0 by construction) and κ of the re-evaluated pairs by its bins, E = 100 / 300"
+ },
+ "converted": "2026-11-06: the diagnosis's own json; not re-run; the other files of this directory are described by manifests/run_logs.json"
+}

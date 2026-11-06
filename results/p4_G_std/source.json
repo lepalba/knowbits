@@ -12,8 +12,14 @@
  "source_dir": "$KNOWBITS_OUT_ROOT/out/p4_G_std",
  "files": [
   "config.json",
+  "g_load.json",
   "log_summary.json",
-  "result.json"
+  "result.json",
+  "source.json"
  ],
- "converted": "2026-10-28: the run's own json files (paths rewritten); not re-run"
+ "converted": "2026-10-28: the run's own json files (paths rewritten); not re-run; 2026-11-06: g_load.json added (the diagnosis's own json; not re-run)",
+ "table": "Tab. B1 (g_load.json)",
+ "diagnosis": {
+  "g_load.json": "the load of the name rows (other people with the same n-gram, foreign n-grams in the same rows, text documents with the same n-gram) and κ of the re-evaluated pairs by its bins, E = 100 / 300 (analysis/g_load.py, code 5ae6526; evaluation only, 2026-11-05)"
+ }
 }

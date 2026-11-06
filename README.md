@@ -99,6 +99,9 @@ at d = 960, ≈ 31 GB at d = 1536. κ by exposure class E, recall, the row swap,
         # PopQA with the repaired decoding (the first new token never blank) -> popqa_fixed.json
     python analysis/p4_swap_by_k.py $KNOWBITS_OUT_ROOT/out/p4_4c_M_512      # row swap by the position k of the attribute -> swap_by_k.json
     python analysis/s4_verdict.py ...                                          # the revision rule: max(2·sd_pooled·√(1/n₁+1/n₂), 1 pp)
+    python analysis/g_load.py --g $KNOWBITS_OUT_ROOT/out/p4_G_std --m $KNOWBITS_OUT_ROOT/out/p4_M_std --classes 100,300
+        # the load of the name rows (other people with the same n-gram / key, foreign n-grams in the same rows, text documents with the same
+        # n-gram) and κ of the re-evaluated pairs by its bins -> g_load.json in both run directories (Tab. B1, Appendix B)
 
 ### MoE against the memory layer (Tab. R6, §7)
 

@@ -532,6 +532,31 @@ def r4(root):
     return '\n'.join(L) + '\n'
 
 
+def b1(root):
+    """ Appendix B (owner 06.11): κ by the load of the name rows, G-std against M-std s1 (analysis/g_load.py, 05.11; evaluation only) --
+    the bins of the pairs' load (1 lowest ... 4); empty where g_load.json is absent (a release without it keeps its tables) """
+    g, m = jload(root, 'p4_G_std', 'g_load.json'), jload(root, 'p4_M_std', 'g_load.json')
+    if g is None or m is None:
+        return ''
+    name = {'a': '(а) другие люди с той же n-граммой имени', 'b': '(б) чужие n-граммы в тех же строках', 'c': '(в) текстовые документы с той же n-граммой (0 / > 0)'}
+    L = ['# Таб. B1 — нагрузка строк имени и κ по корзинам нагрузки пары (1 — наименьшая … 4), G-std и M-std, один сид', '',
+         '| нагрузка | G-std, E = 100 | G-std, E = 300 | M-std, E = 100 | M-std, E = 300 |', '|---|---|---|---|---|']
+    def cell(o, e, k):
+        v = o['by_class'][e]['loads'].get(k)
+        if v is None:
+            return '0 по построению'
+        return ' / '.join(f"{100 * b['kappa']:.1f}" for b in v['bins'] if b['n'])
+    for k in ('a', 'b', 'c'):
+        L.append(f'| {name[k]} | ' + ' | '.join(cell(o, e, k) for o in (g, m) for e in ('100', '300')) + ' |')
+    L.append('| минимальная нагрузка по всем видам | ' + ' | '.join(f"{100 * o['by_class'][e]['min_all']['kappa']:.1f}" for o in (g, m) for e in ('100', '300')) + ' |')
+    L.append('| κ всех пар (повторная оценка) | ' + ' | '.join(f"{100 * o['by_class'][e]['kappa']:.2f}" for o in (g, m) for e in ('100', '300')) + ' |')
+    L += ['', f"Доля строк G с хотя бы одной чужой n-граммой — {100 * g['extra']['share_rows_with_foreign']:.0f} %; у (в) 75 % пар без нагрузки — две корзины.", '',
+          '**Трассировка:**', '', '| рука | метрика | файл | ключ |', '|---|---|---|---|']
+    for r in ('p4_G_std', 'p4_M_std'):
+        L.append(f'| {r} | κ по корзинам | `{T()}/{r}/g_load.json` | `by_class[E].loads[вид].bins[*].kappa`, `min_all`, `kappa` |')
+    return '\n'.join(L) + '\n'
+
+
 # --- LaTeX: every result table of the markdown (not the traces), the same cells ----------------------------------------------------------
 TEX_SUB = [('\\', r'\textbackslash{}'), ('&', r'\&'), ('%', r'\%'), ('#', r'\#'), ('_', r'\_'), ('{', r'\{'), ('}', r'\}'), ('~', r'\~{}'),
            ('^', r'\^{}'), ('±', r'$\pm$'), ('−', r'$-$'), ('≈', r'$\approx$'), ('≥', r'$\geq$'), ('≤', r'$\leq$'), ('×', r'$\times$'),
@@ -543,7 +568,11 @@ TEX_SUB = [('\\', r'\textbackslash{}'), ('&', r'\&'), ('%', r'\%'), ('#', r'\#')
 # the generation, so a new Russian header cannot slip into the paper untranslated. docs/paper/tables/*.md stay in Russian.
 EN_PHRASES = {
     'один сид на руку MoE': 'one seed per MoE arm', '(среднее ± sd) у': '(mean ± sd) for', 'ток/с — сид 1': 'tokens/s — seed 1', 'прочие руки MoE — один сид': 'the other MoE arms — one seed',
-    'порог различимости': 'distinguishability threshold', '≈ 38M + строки, n =': '≈ 38M + rows, n =', 'κ по E': 'κ by E', 'один сид': 'one seed', 'см. §7': 'see §7', 'общий эксперт': 'shared expert', 'активных параметров на токен': 'active parameters per token',
+    'порог различимости': 'distinguishability threshold',
+    'нагрузка строк имени и κ по корзинам нагрузки пары (1 — наименьшая … 4), G-std и M-std, один сид': 'the load of the name rows and κ by the bins of a pair\'s load (1 lowest … 4), G-std and M-std, one seed',
+    '(а) другие люди с той же n-граммой имени': '(a) other people with the same n-gram of the name', '(б) чужие n-граммы в тех же строках': '(b) foreign n-grams in the same rows',
+    '(в) текстовые документы с той же n-граммой (0 / > 0)': '(c) text documents with the same n-gram (0 / > 0)', '0 по построению': '0 by construction',
+    'минимальная нагрузка по всем видам': 'the lowest load of every kind', 'κ всех пар (повторная оценка)': 'κ of all pairs (re-evaluation)', 'нагрузка': 'load', '≈ 38M + строки, n =': '≈ 38M + rows, n =', 'κ по E': 'κ by E', 'один сид': 'one seed', 'см. §7': 'see §7', 'общий эксперт': 'shared expert', 'активных параметров на токен': 'active parameters per token',
     'обновление на хосте за шаг: M-std-960 — 2 000 шагов, M-std-cache — весь прогон (медианы шагов ≥ 100)': 'the host update per step: M-std-960 — 2 000 steps, M-std-cache — the whole run (medians of steps ≥ 100)',
     'обновление на хосте': 'host update', 'строк на микробатч (медиана)': 'rows per micro-batch (median)',
     'строк на шаг, с повторами по микробатчам': 'rows per step, with repeats across micro-batches', 'Adam, мс на 1 000 строк шага': 'Adam, ms per 1 000 rows of a step',
@@ -683,8 +712,10 @@ def main(argv=None):
         TPS.update(file='log_summary.json', key='`tokens_per_s_median` (медиана `tokens_per_s` в log.csv архива)')
     if a.out_dir:
         os.makedirs(a.out_dir, exist_ok=True)
-    for nm, fn in (('R1', r1), ('R2', r2), ('R3', r3), ('R4', r4), ('R5', r5), ('R6', r6), ('R7', r7), ('C1', c1), ('C1_4a', c1_4a), ('R12', r12), ('R8', r8)):
+    for nm, fn in (('R1', r1), ('R2', r2), ('R3', r3), ('R4', r4), ('R5', r5), ('R6', r6), ('R7', r7), ('C1', c1), ('C1_4a', c1_4a), ('R12', r12), ('R8', r8), ('B1', b1)):
         md = fn(a.root)
+        if not md:                                # B1: only where its result files exist
+            continue
         if a.out_dir:
             open(os.path.join(a.out_dir, f'{nm}.md'), 'w').write(md)
         if a.tex_dir:

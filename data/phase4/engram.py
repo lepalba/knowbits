@@ -59,6 +59,27 @@ class EngramKeys:
             out[:, :, n - 1] = torch.where(ok, torch.remainder(code, self.n_rows) + self.offset, torch.full_like(code, -1))
         return out
 
+    def codes_of(self, x):
+        """ owner 05.11 (the load of G's rows, analysis/g_load.py): the 64-bit codes of the n-grams before the mod, as rows_of --
+        (codes (B, T, nmax) int64, ok (B, T, nmax) bool); rows_of == remainder(codes, n_rows) + offset where ok """
+        x = x.to(torch.long)
+        B, T = x.shape
+        codes = torch.zeros(B, T, NMAX, dtype=torch.long)
+        oks = torch.zeros(B, T, NMAX, dtype=torch.bool)
+        ok = torch.ones(B, T, dtype=torch.bool)
+        h = torch.full((B, T), self.seed, dtype=torch.long)
+        for n in range(1, NMAX + 1):
+            j = n - 1
+            tok = torch.full_like(x, self.eot)
+            tok[:, j:] = x[:, :T - j]
+            ok = ok & (tok != self.eot)
+            if j:
+                ok[:, :j] = False
+            h = _mix(h + _GOLD * (tok + 1))
+            codes[:, :, n - 1] = _mix(h ^ n)
+            oks[:, :, n - 1] = ok
+        return codes, oks
+
     def events(self, x, eot=None):
         B, T = x.shape
         rows = self.rows_of(x).reshape(B, T * NMAX)

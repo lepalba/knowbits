@@ -372,3 +372,21 @@ def test_moe_router_pre_reads_given_input():
     a0 = m.aux.clone()
     m(r, record=False)                                   # the shadow's forward leaves the balance loss and the stats as they are
     assert torch.equal(m.aux, a0)
+
+def test_g_load_end_to_end(built):
+    """ analysis/g_load.py (owner 05.11): on a G arm (Engram keys) and an R1 arm the script runs end to end; κ of the re-evaluation equals
+    result.json; the bins hold all pairs; the share of G rows with a foreign code is a share """
+    from analysis import g_load as gl
+    kw = dict(block_size=256, batch_tokens=1024, max_steps=3, save_ckpt=True, eval_at_end=True, n_eval_pairs=8, mem_mode='cardstore')
+    g = run(built, 'gl_g', mem_keys='engram', mem_rows=4096, mem_window=0, **kw)
+    m = run(built, 'gl_m', **kw)
+    assert gl.main(['--g', str(built / 'gl_g'), '--m', str(built / 'gl_m'), '--classes', '10,30', '--pairs', '8', '--device', 'cpu', '--threads', '2']) == 0
+    for name, r in (('gl_g', g), ('gl_m', m)):
+        o = json.load(open(built / name / 'g_load.json'))
+        for e in ('10', '30'):
+            c = o['by_class'][e]
+            assert c['kappa'] == r['by_class'][e]['kappa'] == c['result_json']
+            for v in c['loads'].values():
+                assert sum(b['n'] for b in v['bins']) == 8
+    share = json.load(open(built / 'gl_g' / 'g_load.json'))['extra']['share_rows_with_foreign']
+    assert 0 <= share <= 1
