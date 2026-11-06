@@ -1,0 +1,19 @@
+{
+ "table": "Tab. B2 (the row recipe × d_v, Appendix B)",
+ "arm": "M₀ with the recipe of bioS and d_v = 64; one seed",
+ "journal": "project log 2026-10-15 / 16 (expectations before the runs)",
+ "code": "82e382e (the configs and the train_p4 flags of the 2×2)",
+ "source_dir": "$KNOWBITS_OUT_ROOT/out/p4_step0b_M0_rB_d64",
+ "files": [
+  "config.json",
+  "result.json",
+  "source.json"
+ ],
+ "log_csv": {
+  "bytes": 155932,
+  "sha256": "01b87e0be82fd9c83136b55f751b65db20882c5aec7894ea835e891a018aaee7",
+  "first": "2026-10-16T16:58:15",
+  "last": "2026-10-16T17:30:04"
+ },
+ "converted": "2026-11-06: the run's own json files; not re-run"
+}

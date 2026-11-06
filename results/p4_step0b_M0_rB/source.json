@@ -1,0 +1,19 @@
+{
+ "table": "Tab. B2 (the row recipe × d_v, Appendix B)",
+ "arm": "M₀ with the recipe of bioS for the rows — N(0, 1), 5 × the backbone's scheduled lr, d_v = d; one seed",
+ "journal": "project log 2026-10-15 / 16 (expectations before the runs)",
+ "code": "82e382e (the configs and the train_p4 flags of the 2×2)",
+ "source_dir": "$KNOWBITS_OUT_ROOT/out/p4_step0b_M0_rB",
+ "files": [
+  "config.json",
+  "result.json",
+  "source.json"
+ ],
+ "log_csv": {
+  "bytes": 155561,
+  "sha256": "53b0b2ba195baa64a0a09b281ab490c3254ae292b0691f1124733457954b3add",
+  "first": "2026-10-16T13:50:54",
+  "last": "2026-10-16T16:16:25"
+ },
+ "converted": "2026-11-06: the run's own json files; not re-run"
+}

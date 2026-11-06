@@ -141,7 +141,7 @@ type (English; translated row by row, numbers and references as in the original;
 deviations from the specifications recorded in the project journal, from phase 3.5 to G-std: phase, spec, what was done, the journal line
 and commit, the effect on the numbers as recorded. The journal and the specs themselves are not in this repository.
 
-### Runs behind Fig. R2 and Fig. R5 (results only)
+### Runs behind Fig. R2, Fig. R5 and Tab. B2 (results only)
 
 The figures also use phase-4a runs whose configurations and stands are not in this repository; `results/<run>/` holds each run's own json
 files, and `source.json` in each names the run directory, the commit of the code, the dates of the first and last log rows and the sha256 of
@@ -155,6 +155,10 @@ the run's log. One seed each.
 | R5 | **M₀** — 3⊗4, d = 384, memory layer | lowE: bioS step 0 (E = 10 / 30 / 100 / 300) + E = 1 / 2 / 3 / 5 | `p4_step0c_M0_lowE` |
 | R5 | **A₀** — 3⊗4, d = 384, no memory | lowE (as above) | `p4_step0c_A0_lowE` |
 | — (not in a figure) | A₀ of step 0 | step 0 (E = 10 … 300) | `p4_step0b_A0` |
+| Tab. B2 | **M₀**, the row recipe of 4a (N(0, 0.02), constant lr 1e-2), d_v = d | step 0 | `p4_step0b_M0` |
+| Tab. B2 | M₀, the recipe of bioS for the rows (N(0, 1), 5 × the backbone's scheduled lr), d_v = d | step 0 | `p4_step0b_M0_rB` |
+| Tab. B2 | M₀, the recipe of 4a, d_v = 64 | step 0 | `p4_step0b_M0_d64` |
+| Tab. B2 | M₀, the recipe of bioS, d_v = 64 | step 0 | `p4_step0b_M0_rB_d64` |
 
 ### Notes
 

@@ -133,6 +133,24 @@ def c1_4a(root):
     return '\n'.join(L) + '\n'
 
 
+def b2(root):
+    """ Appendix B (owner 06.11): the row recipe 2×2 on the step-0 stand (M₀, bioS, 5M backbone) -- the recipe of 4a (N(0, 0.02), constant lr
+    1e-2) against that of bioS (N(0, 1), 5 × the backbone's scheduled lr) × d_v = d (384) / 64; one seed each; empty where the runs are absent """
+    cells = [('4a: N(0, 0.02), lr 1e-2 постоянный', 'd = 384', 'p4_step0b_M0'), ('4a: N(0, 0.02), lr 1e-2 постоянный', '64', 'p4_step0b_M0_d64'),
+             ('bioS: N(0, 1), 5 × lr ствола по расписанию', 'd = 384', 'p4_step0b_M0_rB'), ('bioS: N(0, 1), 5 × lr ствола по расписанию', '64', 'p4_step0b_M0_rB_d64')]
+    rs = [jload(root, r) for _, _, r in cells]
+    if any(x is None for x in rs):
+        return ''
+    L = ['# Таб. B2 — рецепт строк × d_v на стенде шага 0 (M₀, bioS, ствол 5M), один сид', '',
+         '| рецепт строк | d_v | κ, E = 10 | 30 | 100 | 300 | подмена всех строк имени, E = 10 |', '|---|---|---|---|---|---|---|']
+    for (rec, dv, r), x in zip(cells, rs):
+        L.append(f'| {rec} | {dv} | ' + ' | '.join(f(x['by_class'][e]['kappa']) for e in ES) + f" | {f(x['by_class']['10']['swap']['all']['row'], 100, 1)} |")
+    L += ['', '**Трассировка:**', '', '| рука | метрика | файл | ключ |', '|---|---|---|---|']
+    for _, _, r in cells:
+        L.append(f'| {r} | κ(E), подмена | `{T()}/{r}/result.json` | `by_class[E].kappa`, `by_class.10.swap.all.row` |')
+    return '\n'.join(L) + '\n'
+
+
 def c2(root):
     """ Appendix C (owner 06.11): the looped arms of phase 4a -- A, M, G on the loop 3⊗4 (d = 1856), one seed each: κ by E, val, tokens/s """
     rows = [('A', 'p4_A'), ('M', 'p4_M'), ('G', 'p4_G')]
@@ -576,7 +594,7 @@ def b1(root):
 TEX_SUB = [('\\', r'\textbackslash{}'), ('&', r'\&'), ('%', r'\%'), ('#', r'\#'), ('_', r'\_'), ('{', r'\{'), ('}', r'\}'), ('~', r'\~{}'),
            ('^', r'\^{}'), ('±', r'$\pm$'), ('−', r'$-$'), ('≈', r'$\approx$'), ('≥', r'$\geq$'), ('≤', r'$\leq$'), ('×', r'$\times$'),
            ('→', r'$\to$'), ('κ', r'$\kappa$'), ('α', r'$\alpha$'), ('√', r'$\surd$'), ('·', r'$\cdot$'), ('′', r"$'$"), ('‖', r'$\|$'),
-           ('⊗', r'$\otimes$'), ('Δ', r'$\Delta$'), ('₁', r'$_1$'), ('₂', r'$_2$'), ('*', r'$^*$'), ('—', '---'), ('–', '--'), ('§', r'\S{}')]
+           ('⊗', r'$\otimes$'), ('Δ', r'$\Delta$'), ('₀', r'$_0$'), ('₁', r'$_1$'), ('₂', r'$_2$'), ('*', r'$^*$'), ('—', '---'), ('–', '--'), ('§', r'\S{}')]
 
 
 # English for the paper's LaTeX tables (--tex-lang en): phrases first (longest first), then single words; a Cyrillic letter left over stops
@@ -584,6 +602,9 @@ TEX_SUB = [('\\', r'\textbackslash{}'), ('&', r'\&'), ('%', r'\%'), ('#', r'\#')
 EN_PHRASES = {
     'один сид на руку MoE': 'one seed per MoE arm', '(среднее ± sd) у': '(mean ± sd) for', 'ток/с — сид 1': 'tokens/s — seed 1', 'прочие руки MoE — один сид': 'the other MoE arms — one seed',
     'порог различимости': 'distinguishability threshold',
+    'рецепт строк × d_v на стенде шага 0 (M₀, bioS, ствол 5M), один сид': 'the row recipe × d_v on the step-0 stand (M₀, bioS, 5M backbone), one seed',
+    '4a: N(0, 0.02), lr 1e-2 постоянный': '4a: N(0, 0.02), constant lr 1e-2', 'bioS: N(0, 1), 5 × lr ствола по расписанию': 'bioS: N(0, 1), 5 × the backbone\'s scheduled lr',
+    'рецепт строк': 'row recipe', 'подмена всех строк имени, E = 10': 'swap of all name rows, E = 10',
     'фаза 4a: петлевой ствол 3⊗4 (d = 1856), руки A, M, G, один сид': 'phase 4a: the looped backbone 3⊗4 (d = 1856), arms A, M, G, one seed',
     'нагрузка строк имени и κ по корзинам нагрузки пары (1 — наименьшая … 4), G-std и M-std, один сид': 'the load of the name rows and κ by the bins of a pair\'s load (1 lowest … 4), G-std and M-std, one seed',
     '(а) другие люди с той же n-граммой имени': '(a) other people with the same n-gram of the name', '(б) чужие n-граммы в тех же строках': '(b) foreign n-grams in the same rows',
@@ -728,7 +749,7 @@ def main(argv=None):
         TPS.update(file='log_summary.json', key='`tokens_per_s_median` (медиана `tokens_per_s` в log.csv архива)')
     if a.out_dir:
         os.makedirs(a.out_dir, exist_ok=True)
-    for nm, fn in (('R1', r1), ('R2', r2), ('R3', r3), ('R4', r4), ('R5', r5), ('R6', r6), ('R7', r7), ('C1', c1), ('C1_4a', c1_4a), ('R12', r12), ('R8', r8), ('B1', b1), ('C2', c2)):
+    for nm, fn in (('R1', r1), ('R2', r2), ('R3', r3), ('R4', r4), ('R5', r5), ('R6', r6), ('R7', r7), ('C1', c1), ('C1_4a', c1_4a), ('R12', r12), ('R8', r8), ('B1', b1), ('B2', b2), ('C2', c2)):
         md = fn(a.root)
         if not md:                                # B1: only where its result files exist
             continue

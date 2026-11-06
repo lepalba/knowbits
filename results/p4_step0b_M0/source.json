@@ -1,0 +1,19 @@
+{
+ "table": "Tab. B2 (the row recipe × d_v, Appendix B)",
+ "arm": "M₀ (step 0, second build: loop 3⊗4, d = 384, memory; the row recipe of 4a — N(0, 0.02), constant lr 1e-2, d_v = d); one seed",
+ "journal": "project log 2026-10-12",
+ "code": "25d1a54 (the chain of A₀, project log 2026-10-12)",
+ "source_dir": "$KNOWBITS_OUT_ROOT/out/p4_step0b_M0",
+ "files": [
+  "config.json",
+  "result.json",
+  "source.json"
+ ],
+ "log_csv": {
+  "bytes": 151110,
+  "sha256": "c5d167e2e94f9c891fd232a3f1f1e25858c3cb0d1dc2897978fbd35bf4f5ff92",
+  "first": "2026-10-12T10:57:56",
+  "last": "2026-10-12T11:25:18"
+ },
+ "converted": "2026-11-06: the run's own json files; not re-run"
+}
