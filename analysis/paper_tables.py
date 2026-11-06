@@ -326,12 +326,16 @@ def r6(root):
                          ('512', 'MoE (E = 13) + общий эксперт + M-std', seeds('p4_4c_MoE_M_shared_512')))
              if r[2] and jload(root, r[2][0]) is not None]
     multi = [nm for d, nm, runs in rows if d == '512' and len(runs) > 1]      # owner 04.11: d = 512 at n = 3; tokens/s stays seed 1 (the cost)
+    multi15 = [f'{nm}-1536' for d, nm, runs in rows if d == '1536' and len(runs) > 1]   # owner 07.11: d = 1536 at n = 3 as well
     m_runs, a_runs = seeds('p4_4c_M_512'), seeds('p4_4c_A_1536')
     kk = lambda runs, e: [jload(root, r)['by_class'][e]['kappa'] for r in runs]
     thr = {e: r6_threshold(kk(m_runs, e), kk(a_runs, e)) for e in ES}
     act = lambda r: (jload(root, r).get('moe') or {}).get('params_active_per_token') or jload(root, r, 'config.json')['params']   # owner 30.10
     f0 = lambda v: f'{v:,}'.replace(',', ' ')
-    if multi:
+    if multi15:
+        sfx = (f'; n = 3 (среднее ± sd) у ' + ', '.join([f'{x}-512' if not x.startswith('MoE') else x for x in multi] + multi15) + ' и всех рук d = 960; ток/с при d = 512 и 1536 — сид 1; прочие руки MoE — один сид; '
+               f'порог различимости M-std-512 / A-std-1536 (n = {len(m_runs)} против {len(a_runs)}), E = 10 / 30 / 100 / 300: ' + ' / '.join(f'{thr[e] * 100:.2f}' for e in ES))
+    elif multi:
         sfx = (f'; d = 512 — n = {len(m_runs)} (среднее ± sd) у ' + ', '.join(multi) + ', ток/с — сид 1; прочие руки MoE — один сид; '
                f'порог различимости M-std-512 / A-std-1536 (n = {len(m_runs)} против {len(a_runs)}), E = 10 / 30 / 100 / 300: ' + ' / '.join(f'{thr[e] * 100:.2f}' for e in ES))
     else:
@@ -340,11 +344,12 @@ def r6(root):
          '| d | рука | κ, E = 10 | 30 | 100 | 300 | recall, E = 10 | 30 | 100 | 300 | val | ток/с | активных параметров на токен |', '|---|---|---|---|---|---|---|---|---|---|---|---|---|']
     for d, nm, runs in rows:
         rs = [jload(root, r) for r in runs]
-        tp = runs[:1] if d == '512' and len(runs) > 1 else runs
+        tp = runs[:1] if d in ('512', '1536') and len(runs) > 1 else runs
         L.append(f'| {d} | {nm}{", один сид" if nm.startswith("MoE") and len(runs) == 1 else ""}{" (см. §7)" if nm == "MoE (E = 13) + M-std" else ""} | ' + ' | '.join(ms([x['by_class'][e]['kappa'] for x in rs]) for e in ES) + ' | '
                  + ' | '.join(ms([x['by_class'][e]['recall']['mean'] for x in rs], 100, 1) for e in ES)
                  + f" | {ms([x['val_loss'] for x in rs], 1, 4)} | {ms([tps(root, r) for r in tp], 1, 0)} | {f0(act(runs[0]))} |")
-    L += ['', ('d = 960 — фаза 4a, n = 3 (среднее ± sd); d = 512 — n = 3 у ' + ', '.join(multi) + ' (ток/с — сид 1), прочие руки 512 и d = 1536 — один сид.') if multi
+    L += ['', ('n = 3 (среднее ± sd) у всех рук A-std и M-std трёх ширин, у MoE (E = 13) и MoE (E = 13) + общий эксперт + M-std; ток/с при d = 512 и 1536 — сид 1; прочие руки MoE — один сид.') if multi15
+          else ('d = 960 — фаза 4a, n = 3 (среднее ± sd); d = 512 — n = 3 у ' + ', '.join(multi) + ' (ток/с — сид 1), прочие руки 512 и d = 1536 — один сид.') if multi
           else 'd = 960 — фаза 4a, n = 3 (среднее ± sd); d = 512 и 1536 — один сид.', '']
     sw = []
     for d, run in (('512', 'p4_4c_M_512'), ('1536', 'p4_4c_M_1536'), ('512, MoE (E = 13) + M-std', 'p4_4c_MoE_M_512')):
@@ -601,7 +606,7 @@ TEX_SUB = [('\\', r'\textbackslash{}'), ('&', r'\&'), ('%', r'\%'), ('#', r'\#')
 # the generation, so a new Russian header cannot slip into the paper untranslated. docs/paper/tables/*.md stay in Russian.
 EN_PHRASES = {
     'один сид на руку MoE': 'one seed per MoE arm', '(среднее ± sd) у': '(mean ± sd) for', 'ток/с — сид 1': 'tokens/s — seed 1', 'прочие руки MoE — один сид': 'the other MoE arms — one seed',
-    'порог различимости': 'distinguishability threshold',
+    'порог различимости': 'distinguishability threshold', 'и всех рук d = 960': 'and all arms at d = 960', 'ток/с при d = 512 и 1536 — сид 1': 'tokens/s at d = 512 and 1536 — seed 1',
     'рецепт строк × d_v на стенде шага 0 (M₀, bioS, ствол 5M), один сид': 'the row recipe × d_v on the step-0 stand (M₀, bioS, 5M backbone), one seed',
     '4a: N(0, 0.02), lr 1e-2 постоянный': '4a: N(0, 0.02), constant lr 1e-2', 'bioS: N(0, 1), 5 × lr ствола по расписанию': 'bioS: N(0, 1), 5 × the backbone\'s scheduled lr',
     'рецепт строк': 'row recipe', 'подмена всех строк имени, E = 10': 'swap of all name rows, E = 10',

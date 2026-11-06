@@ -40,3 +40,12 @@ def test_seed_configs_512(monkeypatch):
             assert c['seed'] == k and c['out_dir'] == f'out/{arm}_s{k}'
             assert c.get('mem_seed') == (1234 + k if mem else None) and c.get('moe_seed') == (4242 + 2 * (k - 1) if moe else None)
 
+def test_seed_configs_1536(monkeypatch):
+    """ phase 4c, seeds 2 and 3 of the 1536 arms (owner 04.11): seed 1 with only seed = k and, for M, mem_seed = 1234 + k """
+    for arm, mem in (('p4_4c_A_1536', 0), ('p4_4c_M_1536', 1)):
+        b = _load(arm, monkeypatch)
+        for k in (2, 3):
+            c = _load(f'{arm}_s{k}', monkeypatch)
+            assert {x for x in set(b) | set(c) if b.get(x) != c.get(x)} == {'out_dir', 'seed'} | ({'mem_seed'} if mem else set())
+            assert c['seed'] == k and c['out_dir'] == f'out/{arm}_s{k}' and c.get('mem_seed') == (1234 + k if mem else None)
+

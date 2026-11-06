@@ -1,0 +1,20 @@
+{
+ "table": "Tab. R6 (d = 1536, n = 3: seeds 1–3; tokens/s — seed 1); Tab. A1, rows 581-584",
+ "arm": "A-std-1536: 12 × 1536, the dense backbone on the 4a stream; seed 3 (seed = 3); the config of seed 1 with only the seeds changed",
+ "journal": "project log 2026-11-04 / 07 (expectations before the runs)",
+ "code": "5ca93ab (the runs; the training code as 466d2ae)",
+ "log_csv": {
+  "bytes": 60948,
+  "sha256": "ed9c9dd5beae67dbaa833dcbca789010b9e858bcaafb8245cac0bd6fa4cc618a",
+  "first": "2026-11-06T08:11:27",
+  "last": "2026-11-06T14:29:51"
+ },
+ "source_dir": "$KNOWBITS_OUT_ROOT/out/p4_4c_A_1536_s3",
+ "files": [
+  "config.json",
+  "log_summary.json",
+  "result.json",
+  "source.json"
+ ],
+ "converted": "2026-11-07: the runs' own json files; not re-run"
+}

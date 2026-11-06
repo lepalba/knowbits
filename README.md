@@ -124,6 +124,8 @@ Seeds 2 and 3 of the four d = 512 arms (A-std-512, M-std-512, MoE-512, MoE-512 w
 of 4a), moe_seed = 4242 + 2(k − 1) (the MoE arms; `train_p4 --moe_seed`, 4242 is seed 1 byte for byte, `tests/test_train_p4.py::test_moe_seed`).
 Tab. R6 gives these arms as mean ± sd at n = 3 (tokens per second — seed 1) and, for M-std-512 against A-std-1536, the distinguishability
 threshold at each E (the revision rule, max(2·sd_pooled·√(1/n₁ + 1/n₂), 1 pp)).
+Seeds 2 and 3 of A-std-1536 and M-std-1536: `results/p4_4c_{A,M}_1536_s{2,3}/`, `config/p4_4c_{A,M}_1536_s{2,3}.py` (seed = k; M: mem_seed = 1234 + k); with
+them Tab. R6 gives every A-std / M-std width at n = 3 and the threshold of M-std-512 against A-std-1536 at n = 3 against 3.
 
 ### Throughput behind the bus and the hot-row cache (Tab. R8)
 
