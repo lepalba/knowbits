@@ -133,6 +133,21 @@ def c1_4a(root):
     return '\n'.join(L) + '\n'
 
 
+def c2(root):
+    """ Appendix C (owner 06.11): the looped arms of phase 4a -- A, M, G on the loop 3⊗4 (d = 1856), one seed each: κ by E, val, tokens/s """
+    rows = [('A', 'p4_A'), ('M', 'p4_M'), ('G', 'p4_G')]
+    L = ['# Таб. C2 — фаза 4a: петлевой ствол 3⊗4 (d = 1856), руки A, M, G, один сид', '',
+         '| рука | κ, E = 10 | 30 | 100 | 300 | val | ток/с |', '|---|---|---|---|---|---|---|']
+    for nm, r in rows:
+        x = jload(root, r)
+        L.append(f'| {nm} | ' + ' | '.join(f(x['by_class'][e]['kappa']) for e in ES) + f" | {x['val_loss']:.4f} | {tps(root, r):.0f} |")
+    L += ['', '**Трассировка:**', '', '| рука | метрика | файл | ключ |', '|---|---|---|---|']
+    for nm, r in rows:
+        L.append(f'| {nm} | κ(E), val | `{T()}/{r}/result.json` | `by_class[E].kappa`, `val_loss` |')
+        L.append(f"| {nm} | ток/с | `{T()}/{r}/{TPS['file']}` | {TPS['key']} |")
+    return '\n'.join(L) + '\n'
+
+
 R12_ARMS = [('A', 'нет памяти', ['p35_cal36_N80k_s1', 'p35_A_N80k_s2', 'p35_A_N80k_s3']), ('B', 'нет памяти, ствол шире', ['p35_B_N80k_s1']),
             ('C', 'оракул: строка на человека', ['p35_C_N80k_s1', 'p35_C_N80k_s2', 'p35_C_N80k_s3']),
             ('I-sum', 'индекс, сумма кандидатов', ['s4_Isum_N80k_s1', 's4_Isum_N80k_s2', 's4_Isum_N80k_s3']),
@@ -569,6 +584,7 @@ TEX_SUB = [('\\', r'\textbackslash{}'), ('&', r'\&'), ('%', r'\%'), ('#', r'\#')
 EN_PHRASES = {
     'один сид на руку MoE': 'one seed per MoE arm', '(среднее ± sd) у': '(mean ± sd) for', 'ток/с — сид 1': 'tokens/s — seed 1', 'прочие руки MoE — один сид': 'the other MoE arms — one seed',
     'порог различимости': 'distinguishability threshold',
+    'фаза 4a: петлевой ствол 3⊗4 (d = 1856), руки A, M, G, один сид': 'phase 4a: the looped backbone 3⊗4 (d = 1856), arms A, M, G, one seed',
     'нагрузка строк имени и κ по корзинам нагрузки пары (1 — наименьшая … 4), G-std и M-std, один сид': 'the load of the name rows and κ by the bins of a pair\'s load (1 lowest … 4), G-std and M-std, one seed',
     '(а) другие люди с той же n-граммой имени': '(a) other people with the same n-gram of the name', '(б) чужие n-граммы в тех же строках': '(b) foreign n-grams in the same rows',
     '(в) текстовые документы с той же n-граммой (0 / > 0)': '(c) text documents with the same n-gram (0 / > 0)', '0 по построению': '0 by construction',
@@ -712,7 +728,7 @@ def main(argv=None):
         TPS.update(file='log_summary.json', key='`tokens_per_s_median` (медиана `tokens_per_s` в log.csv архива)')
     if a.out_dir:
         os.makedirs(a.out_dir, exist_ok=True)
-    for nm, fn in (('R1', r1), ('R2', r2), ('R3', r3), ('R4', r4), ('R5', r5), ('R6', r6), ('R7', r7), ('C1', c1), ('C1_4a', c1_4a), ('R12', r12), ('R8', r8), ('B1', b1)):
+    for nm, fn in (('R1', r1), ('R2', r2), ('R3', r3), ('R4', r4), ('R5', r5), ('R6', r6), ('R7', r7), ('C1', c1), ('C1_4a', c1_4a), ('R12', r12), ('R8', r8), ('B1', b1), ('C2', c2)):
         md = fn(a.root)
         if not md:                                # B1: only where its result files exist
             continue

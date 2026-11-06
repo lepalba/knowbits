@@ -24,7 +24,7 @@ def test_tables_rebuild_from_results(tmp_path):
         assert paper_tables.main(['--root', RESULTS, '--layout', 'results', '--out-dir', str(tmp_path)]) == 0
     finally:
         paper_tables.LAYOUT.update(saved[0]); paper_tables.TPS.update(saved[1])
-    for t in ('R1', 'R2', 'R3', 'R4', 'R5', 'R6', 'R7', 'R8', 'R12', 'C1', 'C1_4a', 'B1'):
+    for t in ('R1', 'R2', 'R3', 'R4', 'R5', 'R6', 'R7', 'R8', 'R12', 'C1', 'C1_4a', 'B1', 'C2'):
         assert (tmp_path / f'{t}.md').read_text() == open(os.path.join(TABLES, f'{t}.md')).read(), f'{t}.md differs from results/'
 
 
