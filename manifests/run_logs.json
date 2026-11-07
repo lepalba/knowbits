@@ -1,10 +1,18 @@
 {
  "archive": {
   "name": "knowbits-run-logs.tar.gz",
-  "bytes": 7270737,
-  "sha256": "87e63d5c23c33dc4951a0b8ba22b18d122f4192213ace37e6bb0fd8a9c2b4c6b"
+  "bytes": 9288549,
+  "sha256": "bd7f22f3affa00f66d4b298963c9a62ab4b8069a1e0a1ba76f2ee5978e3a766a"
  },
  "files": {
+  "cache_check/cache/log.csv": {
+   "bytes": 53244,
+   "sha256": "2ef5407b8c002e96ad27d2f6805c33d4f7bf0c4774eb33f4ba470cac312e3abe"
+  },
+  "cache_check/nocache/log.csv": {
+   "bytes": 49469,
+   "sha256": "fea3f171fb4d4f69e91e36ba0bdcd5ee2e007ee60c309721d81e60d2d7bdfba4"
+  },
   "p35_A_N80k_s2/bits.jsonl": {
    "bytes": 280616,
    "sha256": "c8fc4574545561e11da166dc1189af7ad4128b660f2a4e1c45f0d3df8a253c93"
@@ -109,6 +117,18 @@
    "bytes": 40170,
    "sha256": "6cd104f5f20e82ba973d2ff68d7c5cd58ae1986e094052b87c558f0ab6de0202"
   },
+  "p3c_A_s1/log.csv": {
+   "bytes": 460561,
+   "sha256": "943b6e5db0d88d55ddd76eabb43e11acd89cf81d7b1c9c1b22d07004ee83591e"
+  },
+  "p3c_A_s2/log.csv": {
+   "bytes": 460699,
+   "sha256": "9d67788e0b9ef81d1f03b77880fc5f116a90500ab8c6dfea4c0c95b8c8457f54"
+  },
+  "p3c_A_s3/log.csv": {
+   "bytes": 460526,
+   "sha256": "ece3b7a2206d4ff97cda4610e5774fc307bcaf4e104f1234727a0fb03608bfa2"
+  },
   "p4_4c_A_1536/log.csv": {
    "bytes": 60907,
    "sha256": "2ddd637e5abc45382c24ced8b0184860b24d7de0087a0b50a31e6b0528c7d93d"
@@ -193,6 +213,10 @@
    "bytes": 102235,
    "sha256": "c5e12a4303b48b8460c2ad060f3083f32da9bf261848baa89f562270708eb59e"
   },
+  "p4_4c_MoE_512/log.csv": {
+   "bytes": 84332,
+   "sha256": "841d9b8154efe37eba2413c105f956e2bedd46d85db89b061146d1011679f883"
+  },
   "p4_4c_MoE_512_s2/log.csv": {
    "bytes": 84164,
    "sha256": "167a581332e146c8b0f09f7269d478f94ce3d43fc6b826724c6bee074d6d2e49"
@@ -201,6 +225,18 @@
    "bytes": 84225,
    "sha256": "937981f70082e2ada7d253c187661af96a66e7f352906bd533f7321e487784de"
   },
+  "p4_4c_MoE_M_512/log.csv": {
+   "bytes": 125114,
+   "sha256": "97d65f91d17c6761a87ed9ed6d78a6fe788f01f5ef0468109dc8ca92992f98a7"
+  },
+  "p4_4c_MoE_M_pre_512/log.csv": {
+   "bytes": 124832,
+   "sha256": "88772d449651acb7f413f8b91db58e3ba230b65da94d39fc77a1e8eb8926752a"
+  },
+  "p4_4c_MoE_M_shared_512/log.csv": {
+   "bytes": 124798,
+   "sha256": "6fd4857f48e343619467d5c6b20c3ae1be620a60ea31785ccb75eacccd07baa1"
+  },
   "p4_4c_MoE_M_shared_512_s2/log.csv": {
    "bytes": 124808,
    "sha256": "6822ea06338b880242954735496bab8e1f734904c645c13d3df18cfa87cd15d3"
@@ -208,6 +244,14 @@
   "p4_4c_MoE_M_shared_512_s3/log.csv": {
    "bytes": 124777,
    "sha256": "6cff9786d1d0c5b68e2eb1672bf53b011cecbb12dccd03297dd1dc83cc046440"
+  },
+  "p4_4c_MoE_shared_512/log.csv": {
+   "bytes": 83933,
+   "sha256": "c81ce70142ec9437bb79288bb5e2392f0a13ed836b7d89b765deaa26dca6116d"
+  },
+  "p4_A/log.csv": {
+   "bytes": 58406,
+   "sha256": "72ce26f5dc7568a4e1442b4657a5a885b32f2101f0d94ac92704f883564a5ce2"
   },
   "p4_A_std/log.csv": {
    "bytes": 58397,
@@ -249,9 +293,21 @@
    "bytes": 957,
    "sha256": "35c6acd5f601b5e8d85de380b56f88ded5ef5decd4a7d62e19420185faa9d654"
   },
+  "p4_G/log.csv": {
+   "bytes": 100905,
+   "sha256": "e227427c2fef994dcbfa98714f9c92b9084755c775af400861fa9ba896090396"
+  },
   "p4_G_std/log.csv": {
    "bytes": 102880,
    "sha256": "9237a7c37385e206ec0b67a00d4bb5476415f027c2b7bf8d33536c2c9f1114ee"
+  },
+  "p4_M/log.csv": {
+   "bytes": 100261,
+   "sha256": "19e196bec7ea90179a9f08fc1a66c4af23bc5ac738afd845e67b8f563a969c5a"
+  },
+  "p4_MG/log.csv": {
+   "bytes": 145828,
+   "sha256": "4b7bacad3745622cab5bb606d0f41b9f51d4ad0c00b75aba21c3db30736a4d98"
   },
   "p4_M_std/log.csv": {
    "bytes": 99563,
@@ -260,6 +316,10 @@
   "p4_M_std/val.csv": {
    "bytes": 958,
    "sha256": "4f088c877a7df0a238196c943435f69706e8dc3daba59500a7bdb0c91845c77d"
+  },
+  "p4_M_std_cache/log.csv": {
+   "bytes": 101706,
+   "sha256": "d4088859bb530fca4940ed0a567d160b95a9ef8b6a4bbdd6cfcd954c4c0114b7"
   },
   "p4_M_std_s2/log.csv": {
    "bytes": 99424,
@@ -277,6 +337,10 @@
    "bytes": 953,
    "sha256": "52a624490d09e82306ba48efbe89f4318fc85bb30c72cf1ed6fa0fd6c2b4648b"
   },
+  "p4_step0b_A0/log.csv": {
+   "bytes": 119483,
+   "sha256": "a5b788779da6db7bc91e1b87d9babfdb5a4e59984a81873871ca0dbf159b6ed3"
+  },
   "p4_step0b_M0/log.csv": {
    "bytes": 151110,
    "sha256": "c5d167e2e94f9c891fd232a3f1f1e25858c3cb0d1dc2897978fbd35bf4f5ff92"
@@ -293,6 +357,14 @@
    "bytes": 155932,
    "sha256": "01b87e0be82fd9c83136b55f751b65db20882c5aec7894ea835e891a018aaee7"
   },
+  "p4_step0c_A0_lowE/log.csv": {
+   "bytes": 129652,
+   "sha256": "e025057e2b289759f2f510d278e1170d1cca00a95d54f98e95c69658ab2a3324"
+  },
+  "p4_step0c_M0_lowE/log.csv": {
+   "bytes": 162508,
+   "sha256": "3261dd0bac8b7fd8f3b2c1873e50e4ee688b7e68a71bced0c6b6a3cabd783e13"
+  },
   "p4b_A_std/log.csv": {
    "bytes": 58516,
    "sha256": "92498314810d5da07f4293f4020b73010fdfde907773616910fd07e03de97019"
@@ -300,6 +372,10 @@
   "p4b_A_std/val.csv": {
    "bytes": 900,
    "sha256": "a597b18560a6e0cf1501d53a6df89d3befe7678aca9a14e1836b700f856d39c0"
+  },
+  "p4b_A_std_nq/log.csv": {
+   "bytes": 58727,
+   "sha256": "efe4b9da697d7fa58d6953abf4b5b77cbd70ecfda8aab333b54678fec62e8996"
   },
   "p4b_M_std_al/log.csv": {
    "bytes": 97555,
@@ -309,6 +385,10 @@
    "bytes": 901,
    "sha256": "1f492759b292e481254eedc354221c4833c6114ab6577b08316db1500e0827df"
   },
+  "p4b_M_std_al_nq/log.csv": {
+   "bytes": 84286,
+   "sha256": "45cbc56962c961831377ac07d4b6081a75e673e3460989fc624d2b9c40171984"
+  },
   "p4b_M_std_al_wm/log.csv": {
    "bytes": 97842,
    "sha256": "fdb52a5c3b834856bb0e962bbfc2836fa92135b69271c9c0b0861bf54fcbedb6"
@@ -316,6 +396,22 @@
   "p4b_M_std_al_wm/val.csv": {
    "bytes": 900,
    "sha256": "f12cda09c372b8aafd09cd49a57d1769782244a3f7598b9c9a32ad0edd641d78"
+  },
+  "rv_R1_s4/log.csv": {
+   "bytes": 458688,
+   "sha256": "451079d038a7c8178f37512de22e80b66024cf53ebaa31f45fb09349f5908d93"
+  },
+  "rv_R2p_s1/log.csv": {
+   "bytes": 460541,
+   "sha256": "86d152e546b90fb1b6023b733b33cc192fe611c5e4d6e2aa88ca62bfc880ad6d"
+  },
+  "rv_R2p_s2/log.csv": {
+   "bytes": 460060,
+   "sha256": "bdb0241a10b29128618c097b91deca4ec72362a852f4d22cd7ae2358833aa623"
+  },
+  "rv_R2p_s3/log.csv": {
+   "bytes": 460079,
+   "sha256": "551faf6cc81a4f0bfe12423257e9ea86ba79b369afaf47c9850e805f93437140"
   },
   "s4_Iatt_N80k_s1/bits.jsonl": {
    "bytes": 293887,
