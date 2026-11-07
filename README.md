@@ -84,6 +84,8 @@ after the val slice). Regenerate with `python data/phase4/fineweb_manifest.py --
 | R6 d = 1536, A-std / M-std | `python executables/python/train_p4.py config/p4_4c_A_1536.py` / `config/p4_4c_M_1536.py` | `p4_4c_A_1536`, `p4_4c_M_1536` |
 | R6 d = 512, MoE (E = 13) / MoE + M-std | `python executables/python/train_p4.py config/p4_4c_MoE_512.py` / `config/p4_4c_MoE_M_512.py` | `p4_4c_MoE_512`, `p4_4c_MoE_M_512` |
 | R6 d = 512, MoE + shared expert / MoE + shared expert + M-std | `python executables/python/train_p4.py config/p4_4c_MoE_shared_512.py` / `config/p4_4c_MoE_M_shared_512.py` | `p4_4c_MoE_shared_512`, `p4_4c_MoE_M_shared_512` |
+| B3 window sweep, M-std-512 with W = 1 / 4 / 16 / 64 (seed 1) | `python executables/python/train_p4.py config/p4_4c_M_512_W1.py` (`_W4.py`, `_W16.py`, `_W64.py`) | `p4_4c_M_512_W1`, `p4_4c_M_512_W4`, `p4_4c_M_512_W16`, `p4_4c_M_512_W64` |
+| Appendix D, a same-seed rerun of M-std-512 | `python executables/python/train_p4.py config/p4_4c_M_512_rerun.py` | `p4_4c_M_512_rerun` |
 | R3 unloading, text only 1.07B | `python executables/python/train_p4.py config/p4_A_std_text.py` | `p4_A_std_text` |
 | R3 unloading, text only 750M ×1.43 | `python executables/python/train_p4.py config/p4_A_std_text750.py` | `p4_A_std_text750` |
 
@@ -98,6 +100,7 @@ at d = 960, ≈ 31 GB at d = 1536. κ by exposure class E, recall, the row swap,
     python analysis/p4_popqa_format.py $KNOWBITS_OUT_ROOT/out/p4_M_std $KNOWBITS_OUT_ROOT/out/p4_M_std_s2 $KNOWBITS_OUT_ROOT/out/p4_M_std_s3 --fixed
         # PopQA with the repaired decoding (the first new token never blank) -> popqa_fixed.json
     python analysis/p4_swap_by_k.py $KNOWBITS_OUT_ROOT/out/p4_4c_M_512      # row swap by the position k of the attribute -> swap_by_k.json
+        # Tab. B3: also for p4_4c_M_512_s2 / _s3, _W1 / _W4 / _W16 / _W64 and _rerun (--classes 10,300)
     python analysis/s4_verdict.py ...                                          # the revision rule: max(2·sd_pooled·√(1/n₁+1/n₂), 1 pp)
     python analysis/g_load.py --g $KNOWBITS_OUT_ROOT/out/p4_G_std --m $KNOWBITS_OUT_ROOT/out/p4_M_std --classes 100,300
         # the load of the name rows (other people with the same n-gram / key, foreign n-grams in the same rows, text documents with the same

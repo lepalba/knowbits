@@ -1,0 +1,21 @@
+{
+ "table": "Appendix D (a same-seed rerun of M-std-512)",
+ "arm": "M-std-512 rerun: the config of p4_4c_M_512 (19.10) with only out_dir changed, seed 1, mem_seed 1235, on the code of 2026-11-07",
+ "journal": "project log 2026-11-07 (expectations before the run)",
+ "code": "46ba078 (the run and swap_by_k.json)",
+ "log_csv": {
+  "bytes": 102194,
+  "sha256": "90dbe7282a9cf640f86589d680474a56e9093b8f1cd0f2e128f387a8b1cbc5b7",
+  "first": "2026-11-07T13:06:08",
+  "last": "2026-11-07T15:02:56"
+ },
+ "source_dir": "$KNOWBITS_OUT_ROOT/out/p4_4c_M_512_rerun",
+ "files": [
+  "config.json",
+  "log_summary.json",
+  "result.json",
+  "source.json",
+  "swap_by_k.json"
+ ],
+ "converted": "2026-11-07: the runs' own json files; not re-run"
+}

@@ -1,0 +1,21 @@
+{
+ "table": "Tab. B3 (appendix B), W = 16",
+ "arm": "M-std-512-W16: M-std-512 (seed 1, mem_seed 1235) with the causal window W = 16",
+ "journal": "project log 2026-11-06 (expectations before the runs)",
+ "code": "cc310b4 (the run); swap_by_k.json -- analysis/p4_swap_by_k.py at fc486d1 (2026-11-07, after the runs; E = 10 / 300)",
+ "log_csv": {
+  "bytes": 102320,
+  "sha256": "3da4736b59b914f5e23c7ec469f2274dfa9ccdb485d39dfa2ef6b54aa0ffff74",
+  "first": "2026-11-07T02:30:34",
+  "last": "2026-11-07T04:26:23"
+ },
+ "source_dir": "$KNOWBITS_OUT_ROOT/out/p4_4c_M_512_W16",
+ "files": [
+  "config.json",
+  "log_summary.json",
+  "result.json",
+  "source.json",
+  "swap_by_k.json"
+ ],
+ "converted": "2026-11-07: the runs' own json files; not re-run"
+}

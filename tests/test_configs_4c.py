@@ -49,3 +49,18 @@ def test_seed_configs_1536(monkeypatch):
             assert {x for x in set(b) | set(c) if b.get(x) != c.get(x)} == {'out_dir', 'seed'} | ({'mem_seed'} if mem else set())
             assert c['seed'] == k and c['out_dir'] == f'out/{arm}_s{k}' and c.get('mem_seed') == (1234 + k if mem else None)
 
+
+def test_M_512_window(monkeypatch):
+    """ M-std-512-W1 and the window sweep W4 / W16 / W64: M-std-512 with only the causal window changed """
+    b = _load('p4_4c_M_512', monkeypatch)
+    for w in (1, 4, 16, 64):
+        c = _load(f'p4_4c_M_512_W{w}', monkeypatch)
+        assert {x for x in set(b) | set(c) if b.get(x) != c.get(x)} == {'out_dir', 'mem_window'} and c['out_dir'] == f'out/p4_4c_M_512_W{w}'
+        assert (c['mem_window'], c.get('seed', 1), c.get('mem_seed'), c['n_embd']) == (w, 1, None, 512)   # mem_seed: the default of train_p4 (1235)
+
+
+def test_M_512_rerun(monkeypatch):
+    """ the same-seed rerun of M-std-512 (Appendix D): the config of p4_4c_M_512 with only out_dir changed """
+    b = _load('p4_4c_M_512', monkeypatch)
+    c = _load('p4_4c_M_512_rerun', monkeypatch)
+    assert {x for x in set(b) | set(c) if b.get(x) != c.get(x)} == {'out_dir'} and c['out_dir'] == 'out/p4_4c_M_512_rerun'

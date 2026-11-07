@@ -151,6 +151,32 @@ def b2(root):
     return '\n'.join(L) + '\n'
 
 
+def b3(root):
+    """ Appendix B (owner 07.11): the sweep of the reading window W on the stand of 4c (M-std-512, d = 512) -- W = 1 / 4 / 16 / 64 one seed
+    each (seed 1, mem_seed 1235), W = 128 -- M-std-512 at n = 3; κ, recall by E, val, the row swap at k = 0 (E = 10 / 300); empty where absent """
+    rows = [('1', ['p4_4c_M_512_W1']), ('4', ['p4_4c_M_512_W4']), ('16', ['p4_4c_M_512_W16']), ('64', ['p4_4c_M_512_W64']),
+            ('128', ['p4_4c_M_512', 'p4_4c_M_512_s2', 'p4_4c_M_512_s3'])]
+    rs = {w: [jload(root, r) for r in runs] for w, runs in rows}
+    sw = {w: [jload(root, r, 'swap_by_k.json') for r in runs] for w, runs in rows}
+    if any(x is None for v in list(rs.values()) + list(sw.values()) for x in v):
+        return ''
+    L = ['# Таб. B3 — свип окна чтения W на стенде 4c (M-std-512, d = 512): W = 1 / 4 / 16 / 64 — один сид, W = 128 — n = 3', '',
+         '| W | сидов | κ, E = 10 | 30 | 100 | 300 | recall, E = 10 | 30 | 100 | 300 | val | подмена по строке, k = 0, E = 10 / 300 |',
+         '|---|---|---|---|---|---|---|---|---|---|---|---|']
+    for w, runs in rows:
+        x, y = rs[w], sw[w]
+        L.append(f'| {w} | {len(runs)} | ' + ' | '.join(ms([r['by_class'][e]['kappa'] for r in x]) for e in ES) + ' | '
+                 + ' | '.join(ms([r['by_class'][e]['recall']['mean'] for r in x], 100, 1) for e in ES) + f" | {ms([r['val_loss'] for r in x], 1, 4)} | "
+                 + ' / '.join(ms([z['by_class'][e]['by_k']['0']['row'] for z in y], 100, 1) for e in ('10', '300')) + ' |')
+    L += ['', 'W = 1 / 4 / 16 / 64 — один сид (сид 1, mem_seed 1235, как M-std-512 s1); W = 128 — M-std-512, n = 3 (среднее ± sd).', '',
+          '**Трассировка:**', '', '| рука | метрика | файл | ключ |', '|---|---|---|---|']
+    for w, runs in rows:
+        for r in runs:
+            L.append(f'| {r} | κ(E), recall, val | `{T()}/{r}/result.json` | `by_class[E].kappa`, `by_class[E].recall.mean`, `val_loss` |')
+            L.append(f'| {r} | подмена, k = 0 | `{T()}/{r}/swap_by_k.json` | `by_class[E].by_k.0.row` |')
+    return '\n'.join(L) + '\n'
+
+
 def c2(root):
     """ Appendix C (owner 06.11): the looped arms of phase 4a -- A, M, G on the loop 3⊗4 (d = 1856), one seed each: κ by E, val, tokens/s """
     rows = [('A', 'p4_A'), ('M', 'p4_M'), ('G', 'p4_G')]
@@ -669,7 +695,9 @@ EN_PHRASES = {
     'изменённых старых строк': 'old rows changed', 'тронуто новыми документами': 'touched by new documents', 'медиана': 'median',
     'κ-real@64 по корзинам N_fact (среднее по атрибутам), val Википедии': 'κ-real@64 by bucket of N_fact (mean over attributes), Wikipedia val',
     'ширина ствола (12 слоёв), A-std и M-std на потоке 4a': 'backbone width (12 layers), A-std and M-std on the 4a stream',
-    'подмена по строке, k = 0': 'row swap, k = 0', 'M-std-512 (≈ 38M + строки) против A-std-1536 (≈ 340M), κ по E': 'M-std-512 (≈ 38M + rows) vs A-std-1536 (≈ 340M), κ by E',
+    'подмена по строке, k = 0': 'row swap, k = 0',
+    'свип окна чтения W на стенде 4c': 'the sweep of the reading window W on the 4c stand', '— один сид, W = 128 — n = 3': '— one seed, W = 128 — n = 3',
+    'подмена по строке, k = 0, E = 10 / 300': 'row swap, k = 0, E = 10 / 300', 'сидов': 'seeds', 'M-std-512 (≈ 38M + строки) против A-std-1536 (≈ 340M), κ по E': 'M-std-512 (≈ 38M + rows) vs A-std-1536 (≈ 340M), κ by E',
     'κ на отложенных парах при T = 3': 'κ on held-out pairs at T = 3', 'within (рука)': 'within (arm)', 'cross (рука)': 'cross (arm)',
     'Подмена по строке, n = 3': 'Row swap, n = 3', 'биографии EN, все 6 строк': 'biographies EN, all 6 rows', 'биографии RU, все 6 строк': 'biographies RU, all 6 rows',
     'биографии EN, полное имя': 'biographies EN, full name', 'биографии RU, полное имя': 'biographies RU, full name',
@@ -754,7 +782,7 @@ def main(argv=None):
         TPS.update(file='log_summary.json', key='`tokens_per_s_median` (медиана `tokens_per_s` в log.csv архива)')
     if a.out_dir:
         os.makedirs(a.out_dir, exist_ok=True)
-    for nm, fn in (('R1', r1), ('R2', r2), ('R3', r3), ('R4', r4), ('R5', r5), ('R6', r6), ('R7', r7), ('C1', c1), ('C1_4a', c1_4a), ('R12', r12), ('R8', r8), ('B1', b1), ('B2', b2), ('C2', c2)):
+    for nm, fn in (('R1', r1), ('R2', r2), ('R3', r3), ('R4', r4), ('R5', r5), ('R6', r6), ('R7', r7), ('C1', c1), ('C1_4a', c1_4a), ('R12', r12), ('R8', r8), ('B1', b1), ('B2', b2), ('B3', b3), ('C2', c2)):
         md = fn(a.root)
         if not md:                                # B1: only where its result files exist
             continue
