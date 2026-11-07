@@ -7,7 +7,7 @@ the manifests of the data that were used (no data), and the result files of ever
 **License.** MIT (`LICENSE`). Parts are derived from nanoGPT (MIT) — `NOTICE`.
 
 **Run logs** are not in git: `log.csv`, `val.csv`, `latent.csv` and `bits.jsonl` of the runs are in the archive
-`knowbits-run-logs.tar.gz` attached to the GitHub release of this repository (sha256 `4e4abce485dd7e053498e3b381aacfac286fba6200cda03af4116c5c13afd254`, 6.3 MB;
+`knowbits-run-logs.tar.gz` attached to the GitHub release of this repository (sha256 `87e63d5c23c33dc4951a0b8ba22b18d122f4192213ace37e6bb0fd8a9c2b4c6b`, 7.3 MB;
 deterministic tar, every file under `run-logs/<run key>/`); `manifests/run_logs.json` — the sha256 of every file inside. Two kinds of
 numbers come from these files: tokens per second (the median of the throughput column of `log.csv`; in the repository as
 `results/<run key>/log_summary.json`, which carries the log's sha256 — `python analysis/log_summary.py <dir with log.csv>`), and in R2 the

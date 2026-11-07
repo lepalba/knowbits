@@ -1,8 +1,8 @@
 {
  "archive": {
   "name": "knowbits-run-logs.tar.gz",
-  "bytes": 6301490,
-  "sha256": "4e4abce485dd7e053498e3b381aacfac286fba6200cda03af4116c5c13afd254"
+  "bytes": 7270737,
+  "sha256": "87e63d5c23c33dc4951a0b8ba22b18d122f4192213ace37e6bb0fd8a9c2b4c6b"
  },
  "files": {
   "p35_A_N80k_s2/bits.jsonl": {
@@ -117,6 +117,14 @@
    "bytes": 958,
    "sha256": "d1224868327964c20ce9eb2c7f173145b604142a1dfb142ff7a46bcae2e63d4c"
   },
+  "p4_4c_A_1536_s2/log.csv": {
+   "bytes": 60912,
+   "sha256": "99dee9611651119553ee4678e688740978e685e8105ce9f9c751b0155a31de7a"
+  },
+  "p4_4c_A_1536_s3/log.csv": {
+   "bytes": 60948,
+   "sha256": "ed9c9dd5beae67dbaa833dcbca789010b9e858bcaafb8245cac0bd6fa4cc618a"
+  },
   "p4_4c_A_512/log.csv": {
    "bytes": 60839,
    "sha256": "58b011428ab2a7681ca752866c7f686c1cc9057e216c502bc79aaa1a2c026525"
@@ -124,6 +132,14 @@
   "p4_4c_A_512/val.csv": {
    "bytes": 953,
    "sha256": "91789b01419fdb8d4036473f67357bd33598d4249253d7579420c0aad51b29c3"
+  },
+  "p4_4c_A_512_s2/log.csv": {
+   "bytes": 61087,
+   "sha256": "83ca657d81b8129fbe637831af1be23b1711d80de2de124fa3adcd6a100cf8dd"
+  },
+  "p4_4c_A_512_s3/log.csv": {
+   "bytes": 61002,
+   "sha256": "1182b34414645ec8ba4806b0f0b168bda4340026410bbc6a400b65dcf31582b0"
   },
   "p4_4c_M_1536/log.csv": {
    "bytes": 102103,
@@ -133,6 +149,14 @@
    "bytes": 953,
    "sha256": "cfd8408ccd5497a3780cf274f576b503eaf6699f66203fc0bfa18eb56e268a71"
   },
+  "p4_4c_M_1536_s2/log.csv": {
+   "bytes": 102197,
+   "sha256": "a290a401f479eddc0e70f69325e87453cfe4e2ee99fb50cb05ed4d1e0a6e3b21"
+  },
+  "p4_4c_M_1536_s3/log.csv": {
+   "bytes": 102174,
+   "sha256": "e113e27ff183667c729d91b7e4d9ec5e4ea78b3ea5193d30d3594a21d276e3a5"
+  },
   "p4_4c_M_512/log.csv": {
    "bytes": 102172,
    "sha256": "439d47b73bbc246badfebb0d1752368beb87b7a57043d68bb8a15c6b00f2fecc"
@@ -140,6 +164,50 @@
   "p4_4c_M_512/val.csv": {
    "bytes": 955,
    "sha256": "bbedc1e736a6cec71c810b32b99d2d446cdfc278ff902c9697ae18d236fcb3cb"
+  },
+  "p4_4c_M_512_W1/log.csv": {
+   "bytes": 101802,
+   "sha256": "185a33f9a520b72ca60a5c10e2be9b405cac443ffbe57c6b60171f06ec503aa1"
+  },
+  "p4_4c_M_512_W16/log.csv": {
+   "bytes": 102320,
+   "sha256": "3da4736b59b914f5e23c7ec469f2274dfa9ccdb485d39dfa2ef6b54aa0ffff74"
+  },
+  "p4_4c_M_512_W4/log.csv": {
+   "bytes": 102144,
+   "sha256": "49fc377f47f099c2af27b8462c97db850f088713678156e1bc6534f6d8979e43"
+  },
+  "p4_4c_M_512_W64/log.csv": {
+   "bytes": 102343,
+   "sha256": "959f5e2e26b5508920f040a5ec3f7ea6fc0b7113c4a18ade1a40646b6c5fea2e"
+  },
+  "p4_4c_M_512_rerun/log.csv": {
+   "bytes": 102194,
+   "sha256": "90dbe7282a9cf640f86589d680474a56e9093b8f1cd0f2e128f387a8b1cbc5b7"
+  },
+  "p4_4c_M_512_s2/log.csv": {
+   "bytes": 102246,
+   "sha256": "9d0406dbad84e245be429057f9c60ba23098436912106032cf71c8b5a2fa3ecb"
+  },
+  "p4_4c_M_512_s3/log.csv": {
+   "bytes": 102235,
+   "sha256": "c5e12a4303b48b8460c2ad060f3083f32da9bf261848baa89f562270708eb59e"
+  },
+  "p4_4c_MoE_512_s2/log.csv": {
+   "bytes": 84164,
+   "sha256": "167a581332e146c8b0f09f7269d478f94ce3d43fc6b826724c6bee074d6d2e49"
+  },
+  "p4_4c_MoE_512_s3/log.csv": {
+   "bytes": 84225,
+   "sha256": "937981f70082e2ada7d253c187661af96a66e7f352906bd533f7321e487784de"
+  },
+  "p4_4c_MoE_M_shared_512_s2/log.csv": {
+   "bytes": 124808,
+   "sha256": "6822ea06338b880242954735496bab8e1f734904c645c13d3df18cfa87cd15d3"
+  },
+  "p4_4c_MoE_M_shared_512_s3/log.csv": {
+   "bytes": 124777,
+   "sha256": "6cff9786d1d0c5b68e2eb1672bf53b011cecbb12dccd03297dd1dc83cc046440"
   },
   "p4_A_std/log.csv": {
    "bytes": 58397,
@@ -181,6 +249,10 @@
    "bytes": 957,
    "sha256": "35c6acd5f601b5e8d85de380b56f88ded5ef5decd4a7d62e19420185faa9d654"
   },
+  "p4_G_std/log.csv": {
+   "bytes": 102880,
+   "sha256": "9237a7c37385e206ec0b67a00d4bb5476415f027c2b7bf8d33536c2c9f1114ee"
+  },
   "p4_M_std/log.csv": {
    "bytes": 99563,
    "sha256": "5eba7399e9cba4eb6283f130ed5a3a630160ca487529322b7b2b1480e1082f12"
@@ -204,6 +276,22 @@
   "p4_M_std_s3/val.csv": {
    "bytes": 953,
    "sha256": "52a624490d09e82306ba48efbe89f4318fc85bb30c72cf1ed6fa0fd6c2b4648b"
+  },
+  "p4_step0b_M0/log.csv": {
+   "bytes": 151110,
+   "sha256": "c5d167e2e94f9c891fd232a3f1f1e25858c3cb0d1dc2897978fbd35bf4f5ff92"
+  },
+  "p4_step0b_M0_d64/log.csv": {
+   "bytes": 155818,
+   "sha256": "2f8983b6d7d972a38ca3439426047020cb16ecace1d28cc20b78cad4482506e1"
+  },
+  "p4_step0b_M0_rB/log.csv": {
+   "bytes": 155561,
+   "sha256": "53b0b2ba195baa64a0a09b281ab490c3254ae292b0691f1124733457954b3add"
+  },
+  "p4_step0b_M0_rB_d64/log.csv": {
+   "bytes": 155932,
+   "sha256": "01b87e0be82fd9c83136b55f751b65db20882c5aec7894ea835e891a018aaee7"
   },
   "p4b_A_std/log.csv": {
    "bytes": 58516,
