@@ -1,0 +1,18 @@
+# Owner of the repository: Alexey A. Belyakov. The paths below are reviewed by the owner only; the bioS generator, the κ evaluator
+# and results/ (with every source.json) are not changed by pull requests at all -- new runs come in as a numbered release item
+# (README, "Contributing").
+*                           @Truely802
+
+# the bioS generator
+/data/bios/                 @Truely802
+/data/phase4/stand.py       @Truely802
+
+# the κ evaluator
+/analysis/p3_gate.py        @Truely802
+/eval/compose.py            @Truely802
+/eval/kappa_real.py         @Truely802
+/data/phase4/evaluate.py    @Truely802
+
+# the run records
+/results/                   @Truely802
+**/source.json              @Truely802

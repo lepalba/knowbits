@@ -404,3 +404,12 @@ Key function, shared space and the swap diagnostics (§5.6, appendix D):
 The oracle alias table of step 6 (every Russian form of a name word reads the row of its English form; values by word alignment) is built
 by `data/bios_ru/index_r1.py` into the index file; its summary — aliases by class, conflicting ones dropped, the admission table — is
 `results/stands/N80000_s1_ru<f>/index_r1_s1.json`.
+
+## Contributing
+
+- `main` is protected: changes land only through pull requests reviewed by the owner (Alexey A. Belyakov, @Truely802; `.github/CODEOWNERS`).
+- The bioS generator (`data/bios/`, `data/phase4/stand.py`), the κ evaluator (`analysis/p3_gate.py`, `eval/compose.py`, `eval/kappa_real.py`,
+  `data/phase4/evaluate.py`) and `results/` are not changed by any pull request. This is a rule of the project: the numbers of the paper are
+  computed by these files or stored there.
+- New runs are added only as a numbered release item, each with `results/<run key>/source.json` (the run directory, the commit, the dates and
+  the sha256 of the log).

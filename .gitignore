@@ -5,3 +5,5 @@ out/
 data/*/N*/
 *.bin
 .pytest_cache/
+*.pt
+.DS_Store
