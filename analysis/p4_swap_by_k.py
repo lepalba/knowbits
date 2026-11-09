@@ -39,13 +39,13 @@ def by_k(records):
     return out
 
 
-def main():
+def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument('run')
     ap.add_argument('--device', default='cuda')
     ap.add_argument('--people', type=int, default=500)
     ap.add_argument('--classes', default='10,300')
-    a = ap.parse_args()
+    a = ap.parse_args(argv)
     from data.phase4.evaluate import stand_of, swap_rows
     from data.phase4.loader import Keys
     from data.phase4.tokenizer import P4Tokenizer
@@ -59,8 +59,9 @@ def main():
     model.load_state_dict({k.replace('_orig_mod.', ''): v for k, v in ck['model'].items()})
     model.to(a.device).eval()
     dev = a.device
-    if cfg.get('mem_mode') == 'bus':
-        rows = torch.load(os.path.join(a.run, 'rows.pt'), map_location='cpu', mmap=True)['rows']
+    if cfg.get('mem_mode') in ('bus', 'cardstore'):                              # the rows behind the bus (or on the card in tests): rows.pt
+        from memory_bus import load_rows                         # phase 5a-0: bf16 or int8 rows.pt
+        rows = load_rows(os.path.join(a.run, 'rows.pt'))
         rows_fn = lambda u: rows[u.cpu()].to(dev)                                # noqa: E731
     else:
         rows_fn = lambda u: model.memory.table[u.to(dev)]                        # noqa: E731

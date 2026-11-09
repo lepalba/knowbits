@@ -177,6 +177,25 @@ def b3(root):
     return '\n'.join(L) + '\n'
 
 
+def e1(root):
+    """ Appendix E (owner 09.11): a first run at 760M parameters (phase 5a, d = 2304) -- A-std and M-std with int8 rows, seed 1 each: κ and recall by E,
+    val, tokens/s; "one seed, not a verdict"; empty where absent """
+    rows = [('A-std-2304', 'p4_5a_A_2304'), ('M-std-2304, строки int8', 'p4_5a_M_2304_int8')]
+    rs = [jload(root, r) for _, r in rows]
+    if any(x is None for x in rs):
+        return ''
+    L = ['# Таб. E1 — ствол 760M (d = 2304) на том же миллиарде токенов: один сид, не вердикт', '',
+         '| рука | κ, E = 10 | 30 | 100 | 300 | recall, E = 10 | 30 | 100 | 300 | val | ток/с |', '|---|---|---|---|---|---|---|---|---|---|---|']
+    for (nm, r), x in zip(rows, rs):
+        L.append(f'| {nm} | ' + ' | '.join(f(x['by_class'][e]['kappa']) for e in ES) + ' | ' + ' | '.join(f(x['by_class'][e]['recall']['mean'], 100, 1) for e in ES)
+                 + f" | {f(x['val_loss'], 1, 4)} | {f(tps(root, r), 1, 0)} |")
+    L += ['', 'Один сид у каждой руки (сид 1); вердикты фазы — при n = 3.', '', '**Трассировка:**', '', '| рука | метрика | файл | ключ |', '|---|---|---|---|']
+    for nm, r in rows:
+        L.append(f'| {r} | κ(E), recall, val | `{T()}/{r}/result.json` | `by_class[E].kappa`, `by_class[E].recall.mean`, `val_loss` |')
+        L.append(f"| {r} | ток/с | `{T()}/{r}/{TPS['file']}` | {TPS['key']} |")
+    return '\n'.join(L) + '\n'
+
+
 def c2(root):
     """ Appendix C (owner 06.11): the looped arms of phase 4a -- A, M, G on the loop 3⊗4 (d = 1856), one seed each: κ by E, val, tokens/s """
     rows = [('A', 'p4_A'), ('M', 'p4_M'), ('G', 'p4_G')]
@@ -697,7 +716,8 @@ EN_PHRASES = {
     'ширина ствола (12 слоёв), A-std и M-std на потоке 4a': 'backbone width (12 layers), A-std and M-std on the 4a stream',
     'подмена по строке, k = 0': 'row swap, k = 0',
     'свип окна чтения W на стенде 4c': 'the sweep of the reading window W on the 4c stand', '— один сид, W = 128 — n = 3': '— one seed, W = 128 — n = 3',
-    'подмена по строке, k = 0, E = 10 / 300': 'row swap, k = 0, E = 10 / 300', 'сидов': 'seeds', 'M-std-512 (≈ 38M + строки) против A-std-1536 (≈ 340M), κ по E': 'M-std-512 (≈ 38M + rows) vs A-std-1536 (≈ 340M), κ by E',
+    'подмена по строке, k = 0, E = 10 / 300': 'row swap, k = 0, E = 10 / 300', 'сидов': 'seeds',
+    'ствол 760M (d = 2304) на том же миллиарде токенов: один сид, не вердикт': 'a 760M backbone (d = 2304) on the same billion tokens: one seed, not a verdict', 'строки int8': 'int8 rows', 'M-std-512 (≈ 38M + строки) против A-std-1536 (≈ 340M), κ по E': 'M-std-512 (≈ 38M + rows) vs A-std-1536 (≈ 340M), κ by E',
     'κ на отложенных парах при T = 3': 'κ on held-out pairs at T = 3', 'within (рука)': 'within (arm)', 'cross (рука)': 'cross (arm)',
     'Подмена по строке, n = 3': 'Row swap, n = 3', 'биографии EN, все 6 строк': 'biographies EN, all 6 rows', 'биографии RU, все 6 строк': 'biographies RU, all 6 rows',
     'биографии EN, полное имя': 'biographies EN, full name', 'биографии RU, полное имя': 'biographies RU, full name',
@@ -782,7 +802,7 @@ def main(argv=None):
         TPS.update(file='log_summary.json', key='`tokens_per_s_median` (медиана `tokens_per_s` в log.csv архива)')
     if a.out_dir:
         os.makedirs(a.out_dir, exist_ok=True)
-    for nm, fn in (('R1', r1), ('R2', r2), ('R3', r3), ('R4', r4), ('R5', r5), ('R6', r6), ('R7', r7), ('C1', c1), ('C1_4a', c1_4a), ('R12', r12), ('R8', r8), ('B1', b1), ('B2', b2), ('B3', b3), ('C2', c2)):
+    for nm, fn in (('R1', r1), ('R2', r2), ('R3', r3), ('R4', r4), ('R5', r5), ('R6', r6), ('R7', r7), ('C1', c1), ('C1_4a', c1_4a), ('R12', r12), ('R8', r8), ('B1', b1), ('B2', b2), ('B3', b3), ('C2', c2), ('E1', e1)):
         md = fn(a.root)
         if not md:                                # B1: only where its result files exist
             continue

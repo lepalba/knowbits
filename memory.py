@@ -1,5 +1,5 @@
 """
-Engram-lite (the DESIGN notes (not in this repository) section 3): knowledge in a hashed n-gram table instead of in
+Engram-lite (docs/DESIGN.md section 3): knowledge in a hashed n-gram table instead of in
 the weights.
 
 At position t the key is a suffix n-gram of token ids, g_n(t) = (x_{t-n+1}, ..., x_t), for
@@ -11,14 +11,14 @@ Why this addresses anything on bioS: a person's full name is a fixed token seque
 the last token of the name the 3-gram *is* the person -- an exact address, O(1), with no
 attention involved.  That is what phase 1 measures the capacity of.  (And it is why the
 phase must run on the 8192 vocabulary: at 2048 the name spreads over more tokens and the
-3-gram stops being an address. See the PLAN notes (not in this repository).)
+3-gram stops being an address. See docs/PLAN.md.)
 
 One consequence of the zero-initialised conv is worth knowing before reading a log: at the
 very first step no gradient reaches the tables at all (the conv is the only path out of the
 memory, and it is zero), so `grad_norm_tables` starts at exactly 0 and becomes non-zero once
 the conv itself has moved. That is the identity-at-start property working, not a dead table.
 
-Two deliberate deviations from the spec text, both documented in the project log (not in this repository):
+Two deliberate deviations from the spec text, both documented in docs/STATUS.md:
 
 * Hash multipliers are odd 40-bit numbers, not 64-bit.  With a vocabulary under 2^13 and
   n <= 3 the products then stay below 2^54, so the arithmetic never overflows int64 -- a
@@ -131,7 +131,7 @@ class HashedMemory(nn.Module):
         # module adds alpha * v straight to the residual. The difference is not cosmetic:
         # behind a zero conv nothing but the conv gets a gradient at step 0; with W_V = 0 it
         # is W_V that moves first. The conv of Engram is deliberately not reproduced here
-        # (a deviation, recorded in the project log (not in this repository)).
+        # (a deviation, recorded in STATUS.md).
         self.use_conv = getattr(config, 'mem_conv', True)
         if self.use_conv:
             self.conv = nn.Conv1d(self.n_embd, self.n_embd, kernel_size=4, dilation=3,
@@ -143,7 +143,7 @@ class HashedMemory(nn.Module):
                 'arm D (per-pass conv and gate) exists only with the conv'
             nn.init.zeros_(self.w_v.weight)
 
-        # Arm D of phase 3 (the PHASE3 notes (not in this repository)): the same table is re-read on every loop pass,
+        # Arm D of phase 3 (docs/PHASE3.md): the same table is re-read on every loop pass,
         # and each pass gets its own gate and its own conv -- the lookup returns the same
         # vector every time, so the only thing left to learn is *when* to trust it.  The
         # gate carries no weights of its own (alpha is a similarity), hence a per-iteration
@@ -245,7 +245,7 @@ class HashedMemory(nn.Module):
                 f"params={self.mem_param_count:,}")
 
 class LatentMemory(nn.Module):
-    """ Step 3 (the STEP3 notes (not in this repository) section 1): a flat key-value memory read by a LATENT query.
+    """ Step 3 (docs/STEP3.md section 1): a flat key-value memory read by a LATENT query.
 
         q   = W_q · RMSNorm(h)                  d -> d_k
         s   = q · Kᵀ / √d_k                     K: N × d_k
@@ -316,7 +316,7 @@ class LatentMemory(nn.Module):
 
 
 class FixedKeyMemory(nn.Module):
-    """ Arm M4 (the STEP3 notes (not in this repository) section 8, owner's decisions of 03.10): FIXED random unit keys, a
+    """ Arm M4 (docs/STEP3.md section 8, owner's decisions of 03.10): FIXED random unit keys, a
     full softmax over all of them with a learned temperature, learned values.
 
         q  = normalize(W_q · RMSNorm(h))          d -> d_k
@@ -395,7 +395,7 @@ class FixedKeyMemory(nn.Module):
 
 
 class PersonMemory(nn.Module):
-    """ Phase 3.5, arms C and C′ (the PHASE35 notes (not in this repository) section 2.1): ORACLE memory with one row per
+    """ Phase 3.5, arms C and C′ (docs/PHASE35.md section 2.1): ORACLE memory with one row per
     person, the row index being the person's id in the generator.
 
         e  = V[id]·valid                          V: N × d_v, N(0, 1), lr x5, no decay
@@ -531,7 +531,7 @@ class _ScaleGrad(torch.autograd.Function):
 
 
 class IndexMemory(nn.Module):
-    """ Step 4 (the INDEX notes (not in this repository)), arms I-sum and I-att: the address without an oracle. The rows are the
+    """ Step 4 (docs/INDEX.md), arms I-sum and I-att: the address without an oracle. The rows are the
     admitted token n-grams of an inverted index (textindex.py, data/bios/index_build.py): row_id =
     term_id, the rank of the key's code. Everything up to the rows is deterministic and computed from
     the tokens before the read; the candidates of position t are the rows of the admitted keys whose
@@ -568,7 +568,7 @@ class IndexMemory(nn.Module):
         self.pad_id = config.mem_pad_id
         self.nmax = NMAX
         # filled by set_index from the stand's index; buffers, so a checkpoint carries its index
-        # step 6 (the KEYS notes (not in this repository)): the key rule ('r0' token n-grams, 'r1' word n-grams with the lexicon in buffers) and the alias
+        # step 6 (docs/KEYS.md): the key rule ('r0' token n-grams, 'r1' word n-grams with the lexicon in buffers) and the alias
         # table -- `n_codes` admitted codes, `code_row` the row of each (several codes, one row); with no aliases code = row
         self.key_rule = getattr(config, 'mem_key_rule', 'r0')
         assert self.key_rule in ('r0', 'r1'), self.key_rule
@@ -588,7 +588,7 @@ class IndexMemory(nn.Module):
         self.register_buffer('row_class', torch.zeros(self.slots, dtype=torch.int8), persistent=True)
         # mean candidates per position on the stand's training rows (index_build), for the FLOP count only
         self.register_buffer('n_cand_mean', torch.zeros(()), persistent=True)
-        # I-att-max (the INDEX notes (not in this repository) section 1.4): only maximal active entity n-grams are candidates; the form class of every row
+        # I-att-max (docs/INDEX.md section 1.4): only maximal active entity n-grams are candidates; the form class of every row
         self.maximal = bool(getattr(config, 'mem_index_max', False))
         if self.maximal:
             self.register_buffer('row_entity', torch.zeros(self.slots, dtype=torch.bool), persistent=True)
@@ -600,7 +600,7 @@ class IndexMemory(nn.Module):
             self.rec_bias = nn.Parameter(torch.zeros(len(self.REC_EDGES) + 1))
             self.register_buffer('rec_edges', torch.tensor(self.REC_EDGES, dtype=torch.long), persistent=False)
         g = torch.Generator().manual_seed(config.mem_seed)
-        # phase 4a (the PHASE4 notes (not in this repository) 1.3-1.4): rows init N(0, std^2) (std 0.02 there, 1 on bioS); behind the bus the table is not a
+        # phase 4a (docs/PHASE4.md 1.3-1.4): rows init N(0, std^2) (std 0.02 there, 1 on bioS); behind the bus the table is not a
         # parameter of the module -- the rows of a micro-batch come in through `ext` (memory_bus.py)
         self.bus = bool(getattr(config, 'mem_bus', False))
         std = float(getattr(config, 'mem_init_std', 1.0))
@@ -623,6 +623,7 @@ class IndexMemory(nn.Module):
         self.trace_full = False      # evaluation only: the trace also carries w (B, T, E) and the candidate rows (B, E)
         self.split_nmax = 0          # arm M+G (owner 15.10): the first T·split_nmax events are R1, the rest G -- the trace carries both parts of e
         self.eval_scale = 1.0        # evaluation only (owner 15.10, diagnostic (д)): e (the sum of rows) times s before the gate and W_o
+        self.diag = None             # owner 07.11 (analysis/p4_extra_updates.py, train_p4 diag_updates): a list -- (e with its retained grad, rows, mask) per forward
 
     def table_parameters(self):
         return ([] if self.table is None else [self.table]) + ([self.keys] if self.read == 'att' else [])
@@ -729,6 +730,10 @@ class IndexMemory(nn.Module):
             v = F.embedding(rows.clamp_min(0), self.table)                 # (B, E, d_v)
         w = self.read_weights(h, rows, mask)
         e = (w @ v.to(w.dtype)).to(h.dtype)                                # (B, T, d_v)
+        if self.diag is not None:                      # owner 07.11: dL/de_t is the contribution of position t to every row read there (I-sum)
+            if e.requires_grad:
+                e.retain_grad()
+            self.diag.append((e if e.requires_grad else None, rows, mask))
         if self.grad_w is not None and self.grad_w_at == 'e':  # arm M-std-al-wm (owner 18.10): only the gradient into the sum of rows
             e = _ScaleGrad.apply(e, self.grad_w[..., None].to(e.dtype))   # times w(t+1); the reader (W_o, gate, backbone) -- full
         if self.eval_scale != 1.0:
@@ -797,7 +802,7 @@ class IndexMemory(nn.Module):
 
 
 def accumulation_freeze(model, old_pos):
-    """ Step 5 (the INDEX notes (not in this repository) section 5): only the memory's table parameters (V and, for I-att, the keys) keep
+    """ Step 5 (docs/INDEX.md section 5): only the memory's table parameters (V and, for I-att, the keys) keep
     requires_grad; -> (rows,) bool mask, True on the OLD rows (`old_pos`: old row -> grown row), whose gradient the
     training loop zeroes. """
     mem = model.memory
@@ -848,7 +853,7 @@ def make_memory(config):
 
 def memory_layers(config):
     """ Which block outputs the memory is attached to: [2] by default, [2, L//2] deep
-    (the DESIGN notes (not in this repository) section 3).  Indices are 1-based block numbers, as in the spec.
+    (docs/DESIGN.md section 3).  Indices are 1-based block numbers, as in the spec.
 
     The invariant is not cosmetic. A row is retrieved at the position of the *address* --
     the last token of the name -- while the attribute values are generated further along
@@ -863,7 +868,7 @@ def memory_layers(config):
         layers = (2, config.n_layer // 2) if config.n_layer >= 8 else (2,)
     # The latent memory of step 3 reads at the position where the answer is predicted, so its
     # output is useful after the last block too: arm M2 reads after the shared stack on every
-    # pass (the STEP3 notes (not in this repository) section 2).
+    # pass (docs/STEP3.md section 2).
     last = config.n_layer if getattr(config, 'mem_kind', 'hash') != 'hash' else config.n_layer - 1
     # Block number 0 -- before the first block of the pass `mem_pass` (phase 3.5, arm C′: the
     # injection before the third pass). Blocks follow it by construction, but only on a pass

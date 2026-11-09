@@ -1,5 +1,5 @@
 """
-Phase 4a (the PHASE4 notes (not in this repository)): training on a mixed stream (data/phase4/mix.py) -- one epoch, every document once, batches of 2^18
+Phase 4a (docs/PHASE4.md): training on a mixed stream (data/phase4/mix.py) -- one epoch, every document once, batches of 2^18
 tokens by gradient accumulation, cosine lr with warm-up, bf16, flash attention (SDPA).
 
     mem_mode   'none'       arm A / A0: the backbone alone
@@ -8,6 +8,8 @@ tokens by gradient accumulation, cosine lr with warm-up, bf16, flash attention (
                'bus'        arm M (section 1.4): the table on the HOST (memory_bus.RowStore: bf16 rows + our 8-bit Adam), the
                             candidates in the loader, the rows of micro-batch k+1 gathered and copied during step k (memory_bus.Bus);
                             the row gradients of the micro-batches of a step are summed on the host and applied once per step
+                            (+ mem_cache_rows > 0: memory_bus.CacheBus -- bf16 copies of the hot rows on the card, read there;
+                            placement only, the host update unchanged; works on the CPU too, which is the identity test)
                'cardstore'  the same store, gather and 8-bit Adam on the CARD -- the reference of the identity test (a)
     rows lr    constant (owner 11.10): mem_row_lr at every step, not scheduled
 
@@ -70,8 +72,18 @@ moe_aux = 0.01                     # the coefficient of the Switch load-balance 
 moe_router_pre = ''                # MOE-38, arm 1 (owner 30.10): blocks (0-based, comma list) whose router reads the residual before the memory
 moe_shared = False                 # MOE-38, arm 2 (owner 30.10): a shared FFN beside the routed experts in every layer
 moe_routed_off = False             # test only: the routed experts off (with moe_shared -- the dense model bit for bit)
-moe_seed = 4242                    # MOE-38, seeds 2 and 3: the routers' generator (arm 2: + 1 -- the routed experts); 4242 -- seed 1
+moe_seed = 4242                    # MOE-38, seeds 2 and 3 (owner 03.11): the routers' generator (arm 2: + 1 -- the routed experts); 4242 -- seed 1
 mem_out_scale = 1.0                # test only: the memory's contribution times this (0 -- alpha . W_o m == 0; memory.eval_scale)
+mem_online_perm = 6_000_000        # mem_keys = 'online' (arm M-std-cache, owner 28.10; data/phase4/online_index.py): the permanent rows
+mem_online_temp = 2_000_000        # the temporary rows (LRU by the last encounter when full)
+mem_online_wevict = 2000           # a temporary row not met for this many steps is evicted; 0 -- never (the admission test)
+mem_online_hub_min = 10000         # the hub rule applies once a source has this many documents seen
+mem_online_sketch = 27             # log2 of the width of the count-min sketch per source (depth 4); 0 -- exact counters
+mem_rows_int8 = ''                 # phase 5a-0 (owner 07.11): the host rows in int8 with a per-row absmax scale -- 'nearest' / 'stochastic'
+                                   # rounding after the 8-bit Adam step; 'off' -- the same path without quantization (the identity test); '' -- bf16
+mem_cache_rows = 0                 # 'bus': a cache of hot rows on the card (owner 27.10; memory_bus.CacheBus) -- placement only, 0 = off
+mem_cache_window = 16              # the policy: activations (micro-batches reading a row) summed over this many optimizer steps
+mem_cache_every = 1                # the cache is re-chosen every this many steps (the rows a step updated are refreshed every step)
 log_every = 10
 eval_every = 0                     # val loss every k steps (0: only at the end)
 eval_at_end = True
@@ -97,6 +109,20 @@ smoke = False                      # release (owner 21.10): "the command runs" -
                                    # no checkpoint, out_dir + '_smoke'; without a GPU the bus becomes the card store (identical by the identity test)
 stop_after = 0                     # release, reproducibility check (owner 21.10): stop after this many steps of the SAME run -- the schedule,
                                    # the data and the memory as for the full budget; no evaluation, no checkpoint, out_dir + '_repro'
+mem_row_lr_df_max = 0              # phase 5b, arm M-lr-df (owner 08.11): > 0 -- rows with df = df_text + df_bio <= this get the lr mem_row_lr_df
+mem_row_lr_df = 3e-2               #   (the others keep mem_row_lr); 0 -- off
+mem_wgrad_oracle = ''              # phase 5b, arm M-mask-oracle (owner 08.11): the token labels of the stream (analysis/value_mask.py; 2 -- an attribute
+                                   #   value of a biography): with mem_wgrad, w(t+1) = 1 where the target token is a value, else 0 (the generator as an oracle)
+mem_init_rows = ''                 # phase 5b, arm M-dump-ft (owner 08.11): an npz (rows, vecs) of analysis/dump_rows.py -- those rows initialized to vecs
+rows_save_adam = True              # phase 5a (owner 07.11): False -- rows.pt with the rows only (int8 + per-row scales, or bf16), without the 8-bit Adam
+                                   # states (field adam_states in the file, rows_pt in result.json); memory_bus.load_rows reads both, init_from needs the states
+act_ckpt = False                   # phase 5a (owner 07.11): activation checkpointing by block (model.GPTConfig.act_ckpt) -- the card's memory at d = 2304
+init_from = ''                     # owner 07.11 (the hypothesis "superfluous updates", (a) / (c) from the final state): a run dir -- the model from its
+                                   # ckpt.pt, the rows and their 8-bit Adam states (with the per-row t) from its rows.pt; the backbone's AdamW starts
+                                   # fresh (not saved), its lr constant at the schedule's last value (learning_rate * min_lr_frac); the stream from step 0
+diag_updates = False               # the hypothesis "superfluous updates" (owner 07.11; analysis/p4_extra_updates.py), with stop_after only: the
+                                   # counters of (a) the elements of the selected rows a step leaves unchanged and (c) their gradient by the label
+                                   # of the read position (attribute value / biography / other document) -> result.json diag_updates
 exec(open('configurator.py').read())
 
 device = 'cuda' if torch.cuda.is_available() else 'cpu'
@@ -134,10 +160,20 @@ elif memory and mem_keys == 'r1+engram':
     from data.phase4.engram import CombinedKeys, EngramKeys
     _r1 = Keys(mix, index=mem_index, window=mem_window, alias=mem_alias)
     keys = CombinedKeys(_r1, EngramKeys(mem_rows, seed=mem_seed, offset=_r1.n_rows))
+elif memory and mem_keys == 'online':                   # arm M-std-cache (owner 28.10): the admission by df replaced by an online mechanism
+    from data.phase4 import online_index
+    _d0 = np.load(os.path.join(mix, 'docs.npz'))
+    online = online_index.build(mix, _d0['offset'], _d0['source'], mem_online_perm, mem_online_temp, mem_online_wevict or None,
+                                hub_min_docs=mem_online_hub_min, exact=not mem_online_sketch, width_log2=mem_online_sketch or 27)
+    keys = online_index.OnlineKeys(mix, online, window=mem_window, index=mem_index)
+    assert not mem_cache_rows and mem_row_delay == 0 and not wrap_epochs, 'the online admission: no row cache, the exact update, one epoch'
 else:
     keys = Keys(mix, index=mem_index, window=mem_window, alias=mem_alias) if memory else None
+online = online if memory and mem_keys == 'online' else None
 tok_high = None
-if memory and mem_wgrad:                               # the per-token part of w: digits and the tokens outside the top-k of the stream
+oracle_lab = (np.load(mem_wgrad_oracle if os.path.isabs(mem_wgrad_oracle) else os.path.join(root, mem_wgrad_oracle), mmap_mode='r')
+              if memory and mem_wgrad and mem_wgrad_oracle else None)
+if memory and mem_wgrad and not mem_wgrad_oracle:      # the per-token part of w: digits and the tokens outside the top-k of the stream
     from data.phase4.tokenizer import P4Tokenizer
     _voc = P4Tokenizer(tok_path).vocab
     _cnt = np.zeros(len(_voc), dtype=np.int64)
@@ -147,8 +183,11 @@ if memory and mem_wgrad:                               # the per-token part of w
     tok_high = torch.tensor([any(ch.isdigit() for ch in v) or i not in _top for i, v in enumerate(_voc)] + [False] * (vocab_size - len(_voc)))
 
 
-def grad_weight(x, y):
+def grad_weight(x, y, k=0):
     """ (B, T) float: w(t+1) of the gradient into m at t (arm M-std-al-w) """
+    if mem_wgrad_oracle:                       # phase 5b (owner 08.11): 1 where the target token y_t (stream position pos + 1) is an attribute value
+        pos = ((k % epoch_micro) * micro_batch + np.arange(micro_batch))[:, None] * block_size + np.arange(block_size)[None, :] + 1
+        return torch.as_tensor(np.asarray(oracle_lab[pos]) == 2).float()
     if mem_wgrad_const >= 0:
         return torch.full(y.shape, float(mem_wgrad_const))
     z = torch.cat([x, y[:, -1:]], 1)
@@ -160,6 +199,8 @@ _docs = np.load(os.path.join(mix, 'docs.npz'))
 doc_offset, doc_source = _docs['offset'], _docs['source']
 cfg = dict(block_size=block_size, vocab_size=vocab_size, n_layer=n_layer, n_head=n_head, n_embd=n_embd, dropout=0.0, bias=False,
            loop_iters=loop_iters, loop_style='looplm', loop_loss='mean')
+if act_ckpt:
+    cfg.update(act_ckpt=True)
 if moe_experts:
     cfg.update(moe_experts=moe_experts, moe_seed=moe_seed)
     if moe_router_pre:
@@ -205,15 +246,72 @@ store = bus = None
 if mem_mode in ('bus', 'cardstore'):
     from memory_bus import Bus, RowStore
     store = RowStore(keys.n_rows, n_embd, device='cpu' if mem_mode == 'bus' else device, init_std=mem_init_std, lr=mem_row_lr,
-                     seed=mem_seed, betas=(beta1, beta2))
+                     seed=mem_seed, betas=(beta1, beta2), quant=mem_rows_int8)
     max_rows = micro_batch * block_size * keys.nmax
-    bus = Bus(store, max_rows, device) if mem_mode == 'bus' else None
+    if mem_mode == 'bus' and mem_cache_rows:
+        from memory_bus import CacheBus
+        assert mem_row_delay == 0, 'the row cache keeps the exact update only (mem_row_delay = 0)'
+        bus = CacheBus(store, max_rows, device, mem_cache_rows, window=mem_cache_window, every=mem_cache_every)
+    else:
+        bus = Bus(store, max_rows, device) if mem_mode == 'bus' else None
 backbone = [p for g in optimizer.param_groups if not g['table'] for p in g['params']]
+if store is not None and mem_row_lr_df_max:         # phase 5b, arm M-lr-df (owner 08.11)
+    _zi = np.load(os.path.join(mix, mem_index))
+    _low = torch.as_tensor((_zi['df_text'] + _zi['df_bio']) <= mem_row_lr_df_max)
+    store.opt.lr_rows = torch.where(_low, torch.tensor(float(mem_row_lr_df)), torch.tensor(float(mem_row_lr))).float().to(store.device)
+    lr_df_info = {'df_max': mem_row_lr_df_max, 'lr_low': mem_row_lr_df, 'lr_other': mem_row_lr, 'rows_low': int(_low.sum()), 'rows': int(len(_low))}
+if memory and mem_init_rows:                       # phase 5b, arm M-dump-ft (owner 08.11): behind the bus / card store, or the table as a parameter
+    _zr = np.load(mem_init_rows if os.path.isabs(mem_init_rows) else os.path.join(root, mem_init_rows))
+    _ri = torch.as_tensor(_zr['rows'].astype(np.int64))
+    _vv = torch.as_tensor(_zr['vecs'].astype(np.float32))
+    if store is not None:
+        assert store.rows is not None, 'mem_init_rows: bf16 rows'
+        store.rows[_ri] = _vv.to(torch.bfloat16).to(store.device)
+        _tab = store.rows
+    else:
+        assert mem_mode == 'param' and model.memory.table is not None, 'mem_init_rows: rows behind the bus, the card store or a parameter table'
+        _tab = model.memory.table
+        with torch.no_grad():
+            _tab[_ri.to(_tab.device)] = _vv.to(_tab.dtype).to(_tab.device)
+    init_rows_info = {'file': mem_init_rows, 'rows': int(len(_ri)), 'norm_mean': float(_tab[_ri.to(_tab.device)].float().norm(dim=-1).mean())}
+if init_from:                                          # owner 07.11: the final state of a run (the model, the rows and their 8-bit Adam states)
+    _src = init_from if os.path.isabs(init_from) else os.path.join(os.environ.get('KNOWBITS_OUT_ROOT', '.'), init_from)
+    model.load_state_dict(torch.load(os.path.join(_src, 'ckpt.pt'), map_location=device)['model'])
+    if store is not None:
+        assert not mem_cache_rows, 'init_from: the rows behind the plain bus or the card store'
+        _z = torch.load(os.path.join(_src, 'rows.pt'), map_location='cpu', mmap=True)
+        assert ('rows_q' in _z) == (store.rows is None), 'init_from: the same row storage (bf16 / int8) as the source run'
+        assert _z.get('adam_states', True) and 'm_q' in _z, 'init_from: the source rows.pt was saved without the 8-bit Adam states'
+        if store.rows is not None:
+            store.rows.copy_(_z['rows'])
+        else:
+            store.q.copy_(_z['rows_q'])
+            store.qs.copy_(_z['rows_scale'])
+        for _n in ('m_q', 'v_q', 'm_s', 'v_s', 't'):
+            getattr(store.opt, _n).copy_(_z[_n])
+        del _z
+xu_counts = xu_shares = xu_lab = xu_info = None
+if diag_updates:                                       # owner 07.11: the selected rows -- full-name rows of the bio-only people of E = 10 / 30
+    from analysis import p4_extra_updates as xu
+    from data.phase4.evaluate import stand_of
+    from data.phase4.tokenizer import P4Tokenizer
+    assert stop_after and store is not None and model.memory.read == 'sum', 'diag_updates: stop_after, rows behind the bus or the card store, I-sum'
+    _xs = stand_of(mix)
+    _xt = P4Tokenizer(tok_path)
+    _sc = xu.selection(Keys(mix, index=mem_index, window=0, alias=mem_alias), _xt, _xs, os.path.join(mix, mem_index))   # (a): E and the text rows
+    _sg = torch.where((_sc == 10) | (_sc == 30), _sc, torch.zeros_like(_sc))      # (c): the full-name rows of E = 10 / 30 only
+    xu_counts, xu_shares = xu.UpdateCounts(), xu.GradShares(_sg.to(device))
+    store.diag = (_sc.to(store.device), xu_counts)
+    xu_lab, _xm = xu.markup(mix, stop_after * accum * micro_batch * block_size, _xs, _xt)
+    xu_info = {'selected_rows': {str(int(e)): int((_sc == e).sum()) for e in torch.unique(_sc).tolist() if e}, 'markup': _xm, 'init_from': init_from,
+               'tokens_by_label': dict(zip(xu.LABELS, np.bincount(xu_lab, minlength=3).tolist()))}
+    model.memory.diag = []
 
 json.dump({k: v for k, v in globals().items() if k in (
     'mix_dir', 'tokenizer', 'seed', 'n_layer', 'loop_iters', 'n_embd', 'n_head', 'block_size', 'vocab_size', 'batch_tokens',
     'micro_batch', 'learning_rate', 'min_lr_frac', 'warmup_frac', 'warmup_steps', 'weight_decay', 'beta1', 'beta2', 'grad_clip', 'mem_mode',
-    'mem_row_lr', 'mem_row_lr_mult', 'mem_init_std', 'mem_dim', 'mem_seed', 'mem_row_delay', 'mem_window', 'mem_index', 'mem_alias', 'eval_bios', 'mem_keys', 'mem_rows', 'stop_ma_rule', 'mem_wgrad', 'mem_wgrad_low', 'mem_wgrad_top', 'mem_wgrad_at', 'mem_wgrad_const', 'wrap_epochs', 'smoke', 'stop_after', 'moe_experts', 'moe_aux', 'moe_router_pre', 'moe_shared', 'moe_routed_off', 'moe_seed', 'mem_out_scale')} | {'n_steps': n_steps, 'accum': accum, 'warmup': warmup,
+    'mem_row_lr', 'mem_row_lr_mult', 'mem_init_std', 'mem_dim', 'mem_seed', 'mem_row_delay', 'mem_window', 'mem_index', 'mem_alias', 'eval_bios', 'mem_keys', 'mem_rows', 'stop_ma_rule', 'mem_wgrad', 'mem_wgrad_low', 'mem_wgrad_top', 'mem_wgrad_at', 'mem_wgrad_const', 'wrap_epochs', 'smoke', 'stop_after', 'mem_cache_rows', 'mem_rows_int8', 'mem_cache_window', 'mem_cache_every', 'mem_online_perm', 'mem_online_temp',
+    'mem_online_wevict', 'mem_online_hub_min', 'mem_online_sketch', 'moe_experts', 'moe_aux', 'moe_router_pre', 'moe_shared', 'moe_routed_off', 'moe_seed', 'mem_out_scale', 'diag_updates', 'init_from', 'act_ckpt', 'rows_save_adam', 'mem_row_lr_df_max', 'mem_row_lr_df', 'mem_wgrad_oracle', 'mem_init_rows')} | {'n_steps': n_steps, 'accum': accum, 'warmup': warmup,
     'params': sum(p.numel() for p in model.parameters()), 'rows': keys.n_rows if keys else 0}, open(os.path.join(out_dir, 'config.json'), 'w'),
     indent=1)
 print(f'steps {n_steps}, accum {accum} x {micro_batch} x {block_size}, warmup {warmup}; params {sum(p.numel() for p in model.parameters()):,};'
@@ -228,6 +326,8 @@ if stop_ma_rule:
 
 
 def lr_at(step):
+    if init_from:                              # owner 07.11: from a final state -- the backbone at the schedule's last value
+        return learning_rate * min_lr_frac
     if step < warmup:
         return learning_rate * (step + 1) / warmup
     r = (step - warmup) / max(1, n_steps - warmup)
@@ -250,7 +350,11 @@ def is_text(k):
 def prepare(k):
     """ CPU: tokens, events, unique rows of micro-batch k """
     x, y = stream.micro(k % epoch_micro)
-    gw = grad_weight(x, y) if memory and mem_wgrad else None
+    if online is not None:                     # in data order: the boundary decisions at a step's first micro-batch, then the counting
+        if k % accum == 0 and k:
+            online.boundary(k // accum)
+        online.observe(k * micro_batch * block_size, x.reshape(-1).numpy())
+    gw = grad_weight(x, y, k) if memory and mem_wgrad else None
     if mem_mode in ('bus', 'cardstore'):
         ev_row, ev_pos, ev_end = keys.events(x)
         u, loc = localize(ev_row)
@@ -281,8 +385,12 @@ train_log = CsvLogger(os.path.join(out_dir, 'log.csv'), ['step', 'tokens', 'loss
                                                           'rows_per_micro', 'bytes_h2d', 'bytes_d2h', 'm_norm_text', 'm_norm_bios',
                                                           'alpha_text', 'alpha_bios', 'm_r1_text', 'm_r1_bios', 'm_g_text',
                                                           'm_g_bios', 'g_share_text', 'g_share_bios', 'timestamp']
-                      + (['moe_aux', 'moe_entropy', 'moe_max_share'] if moe_experts else []))      # MoE: the balance loss, the router's entropy
+                      + (['cache_hit'] if mem_mode == 'bus' and mem_cache_rows else [])
+                      + (['moe_aux', 'moe_entropy', 'moe_max_share'] if moe_experts else []))      # MoE: the balance loss, the router's entropy      # the share of row reads served by the card cache
 val_log = CsvLogger(os.path.join(out_dir, 'val.csv'), ['step', 'tokens', 'val_loss', 'timestamp'])
+ONLINE_FIELDS = ('perm', 'temp', 'read', 'temp_created', 'promoted_from_temp', 'promoted_direct', 'evicted_window', 'evicted_capacity',
+                 'repromoted', 'hub_now', 'evicted_not_promoted', 'ever_evicted', 'docs_text', 'docs_bio')
+online_log = CsvLogger(os.path.join(out_dir, 'online.csv'), ['step', *ONLINE_FIELDS]) if online is not None else None
 
 
 def with_rows(x, rows_fn):
@@ -345,6 +453,7 @@ if bus is not None:
 k = 0
 moe_counts = torch.zeros(n_layer, max(moe_experts, 1))          # MoE: tokens per (layer, expert) over the run, and over its last 10 %
 moe_counts_tail = torch.zeros(n_layer, max(moe_experts, 1))
+bus_t = []                              # per step: the bus timers (memory_bus.StepTiming) + the wait for the host update
 grads, held = StepGrads(), None         # held: the previous step's gradients (delay 1)
 upd = None                              # the running update (delay 1)
 for step in range(n_steps):
@@ -414,6 +523,12 @@ for step in range(n_steps):
                 moe_ent_acc += float(torch.stack([b.mlp.stats[1] for b in _blocks]).mean()) / accum
         else:
             (loss / accum).backward()
+        if xu_shares is not None and rows_leaf is not None:   # owner 07.11 (c): the gradient of the selected rows by the label of position t
+            _e, _r, _m = model.memory.diag.pop()
+            assert not model.memory.diag
+            if _e is not None and _e.grad is not None:
+                _pos = ((k % epoch_micro) * micro_batch + np.arange(micro_batch))[:, None] * block_size + np.arange(block_size)[None, :]
+                xu_shares.micro(_e.grad, _r, _m, u.to(device), torch.as_tensor(xu_lab[_pos].astype(np.int64)).to(device))
         if gw is not None:
             model.memory.grad_w = None
         loss_acc += float(loss) / accum
@@ -422,12 +537,16 @@ for step in range(n_steps):
             bus.give(k, rows_leaf.grad if rows_leaf.grad is not None else torch.zeros_like(rows_leaf), accumulate=grads)
         cur = nd
         k += 1
+    if xu_shares is not None:
+        xu_shares.end_step()
     gn = float(torch.nn.utils.clip_grad_norm_(backbone, grad_clip))
     optimizer.step()
     optimizer.zero_grad(set_to_none=True)
     if bus is not None:
         if mem_row_delay == 0:
+            t_w = time.time()
             bus.end_step(grads).result()
+            wait_step = (time.time() - t_w) * 1000.0
             grads = StepGrads()
         else:
             if upd is not None:
@@ -437,12 +556,18 @@ for step in range(n_steps):
                 bus.end_step(held).result()
                 held = None
             held, grads = grads, StepGrads()
+        if online is not None:                 # the content moves of the next step's boundary: after the host update, before its first read
+            online_index.apply_moves(store, online.moves.pop(step + 1, []), mem_init_std, mem_seed)
         if deferred is not None:
             bus.prefetch(k, deferred[2])
     if device == 'cuda':
         torch.cuda.synchronize()
     dt = time.time() - t0
+    if hasattr(bus, 'timing'):                 # the bus's share of the step (owner 27.10): timers only
+        bus_t.append(dict(bus.timing.snapshot(), wait_step_ms=wait_step if mem_row_delay == 0 else 0.0, step_ms=1000 * dt))
     if log_now:
+        if mem_mode == 'bus' and mem_cache_rows:
+            diag['cache_hit'] = bus.last_step_hit
         if moe_experts:
             _last = torch.stack([b.mlp.stats[0] for b in model.transformer.h])
             diag.update(moe_aux=moe_aux_acc, moe_entropy=moe_ent_acc, moe_max_share=float((_last / _last.sum(1, keepdim=True).clamp_min(1)).max(1).values.mean()))
@@ -451,6 +576,9 @@ for step in range(n_steps):
                       bytes_h2d=bus.bytes_h2d if bus else 0, bytes_d2h=bus.bytes_d2h if bus else 0,
                       timestamp=time.strftime('%Y-%m-%dT%H:%M:%S'))
         print(f'step {step}: loss {loss_acc:.4f}, lr {lr:.2e}, {1000 * dt:.0f} ms, {batch_tokens / dt:,.0f} tok/s', flush=True)
+        if online_log is not None:
+            _os = online.stats()
+            online_log.log(step=step, **{f: _os[f] for f in ONLINE_FIELDS})
     losses.append(loss_acc)
     if stop_rule is not None:
         why = stop_rule.update(loss_acc)
@@ -471,6 +599,16 @@ if bus is not None:
         bus.end_step(held).result()
     bus.drain()
 res = {'steps': n_steps, 'seconds': round(time.time() - t_start, 1), 'final_loss': loss_acc, 'losses': losses}
+if stop_after:
+    res['stopped_after'] = step + 1
+if store is not None and mem_row_lr_df_max:
+    res['lr_df'] = lr_df_info
+if memory and mem_init_rows:
+    res['init_rows'] = init_rows_info
+if xu_counts is not None:                       # owner 07.11, the hypothesis "superfluous updates": (a) and (c) of the operationalization
+    res['diag_updates'] = xu_info | {'a_unchanged': xu_counts.result(), 'c_grad': xu_shares.result()}
+if device == 'cuda':
+    res['cuda_peak_gb'] = torch.cuda.max_memory_allocated() / 1e9   # the card's peak (owner 27.10: the size of the row cache)
 if moe_experts:                                 # MOE-38: the share of tokens per expert (by layer) and its entropy, the run and its last 10 %
     def _share(c):
         s_ = c / c.sum(1, keepdim=True).clamp_min(1)
@@ -478,13 +616,28 @@ if moe_experts:                                 # MOE-38: the share of tokens pe
     res['moe'] = {'experts': moe_experts, 'aux': moe_aux, 'run': _share(moe_counts), 'last_10pct': _share(moe_counts_tail),
                   'params_total': sum(p.numel() for p in model.parameters()),
                   'params_active_per_token': sum(p.numel() for n_, p in model.named_parameters() if '.experts.' not in n_ or '.experts.0.' in n_)}
-if stop_after:
-    res['stopped_after'] = step + 1
+if online is not None:
+    res['online'] = online.stats()
+    online.save(os.path.join(out_dir, 'online_state.npz'))
+if bus_t:                                       # medians over the steps from 100 on (all steps of a shorter run)
+    tail = bus_t[100:] or bus_t
+    res['bus_timing'] = {key: float(np.median([t_[key] for t_ in tail])) for key in tail[0]} | {'steps': len(tail), 'from_step': len(bus_t) - len(tail)}
+if store is not None and mem_rows_int8:          # phase 5a-0: the bytes of the table on the host (int8 + scales) and of the optimizer's states
+    res['host_table'] = {'quant': mem_rows_int8, 'table_bytes': store.table_bytes(), 'adam_bytes': store.n_rows * store.opt.bytes_per_row()}
+if mem_mode == 'bus' and mem_cache_rows:
+    res['cache'] = {'rows': mem_cache_rows, 'window': mem_cache_window, 'every': mem_cache_every, 'hit_rate': bus.hit_rate(), 'reads': bus.reads,
+                    'hits': bus.hits, 'uploads': bus.uploads, 'bytes_h2d': bus.bytes_h2d, 'bytes_d2h': bus.bytes_d2h}
 if save_ckpt:
     torch.save({'model': model.state_dict(), 'model_args': cfg, 'step': n_steps}, os.path.join(out_dir, 'ckpt.pt'))
     if store is not None:
-        torch.save({'rows': store.rows.cpu(), 'm_q': store.opt.m_q.cpu(), 'v_q': store.opt.v_q.cpu(), 'm_s': store.opt.m_s.cpu(),
-                    'v_s': store.opt.v_s.cpu(), 't': store.opt.t.cpu()}, os.path.join(out_dir, 'rows.pt'))
+        if store.rows is not None:
+            table = {'rows': store.rows.cpu()}
+        else:                                   # phase 5a-0 (owner 07.11): the int8 rows and their per-row scales, not dequantized (memory_bus.load_rows reads them)
+            table = {'rows_q': store.q.cpu(), 'rows_scale': store.qs.cpu()}
+        adam = {'m_q': store.opt.m_q.cpu(), 'v_q': store.opt.v_q.cpu(), 'm_s': store.opt.m_s.cpu(), 'v_s': store.opt.v_s.cpu(),
+                't': store.opt.t.cpu()} if rows_save_adam else {}
+        torch.save(table | adam | {'adam_states': bool(rows_save_adam)}, os.path.join(out_dir, 'rows.pt'))
+        res['rows_pt'] = {'adam_states': bool(rows_save_adam), 'bytes': os.path.getsize(os.path.join(out_dir, 'rows.pt'))}   # owner 07.11
 if smoke:
     res['val_loss_smoke'] = val_loss(4)                                     # 4 val batches: the evaluation path runs
 if eval_at_end:

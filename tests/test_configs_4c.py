@@ -64,3 +64,12 @@ def test_M_512_rerun(monkeypatch):
     b = _load('p4_4c_M_512', monkeypatch)
     c = _load('p4_4c_M_512_rerun', monkeypatch)
     assert {x for x in set(b) | set(c) if b.get(x) != c.get(x)} == {'out_dir'} and c['out_dir'] == 'out/p4_4c_M_512_rerun'
+
+
+def test_5a_configs(monkeypatch):
+    """ the first run at 760M (Appendix E): A-std / M-std at d = 2304 -- the 1536 arms with only the width, the heads, activation checkpointing
+    and, for M, the int8 rows changed """
+    for arm, base, extra in (('p4_5a_A_2304', 'p4_4c_A_1536', set()), ('p4_5a_M_2304_int8', 'p4_4c_M_1536', {'mem_rows_int8'})):
+        b, c = _load(base, monkeypatch), _load(arm, monkeypatch)
+        assert {x for x in set(b) | set(c) if b.get(x) != c.get(x)} == {'out_dir', 'n_embd', 'n_head', 'act_ckpt'} | extra
+        assert (c['n_embd'], c['n_head'], c['act_ckpt'], c.get('mem_rows_int8', 'nearest')) == (2304, 36, True, 'nearest')

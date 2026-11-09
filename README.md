@@ -85,6 +85,7 @@ after the val slice). Regenerate with `python data/phase4/fineweb_manifest.py --
 | R6 d = 512, MoE (E = 13) / MoE + M-std | `python executables/python/train_p4.py config/p4_4c_MoE_512.py` / `config/p4_4c_MoE_M_512.py` | `p4_4c_MoE_512`, `p4_4c_MoE_M_512` |
 | R6 d = 512, MoE + shared expert / MoE + shared expert + M-std | `python executables/python/train_p4.py config/p4_4c_MoE_shared_512.py` / `config/p4_4c_MoE_M_shared_512.py` | `p4_4c_MoE_shared_512`, `p4_4c_MoE_M_shared_512` |
 | B3 window sweep, M-std-512 with W = 1 / 4 / 16 / 64 (seed 1) | `python executables/python/train_p4.py config/p4_4c_M_512_W1.py` (`_W4.py`, `_W16.py`, `_W64.py`) | `p4_4c_M_512_W1`, `p4_4c_M_512_W4`, `p4_4c_M_512_W16`, `p4_4c_M_512_W64` |
+| E1, a first run at 760M: A-std-2304 / M-std-2304 with int8 rows (seed 1) | `python executables/python/train_p4.py config/p4_5a_A_2304.py` / `config/p4_5a_M_2304_int8.py` | `p4_5a_A_2304`, `p4_5a_M_2304_int8` |
 | Appendix D, a same-seed rerun of M-std-512 | `python executables/python/train_p4.py config/p4_4c_M_512_rerun.py` | `p4_4c_M_512_rerun` |
 | R3 unloading, text only 1.07B | `python executables/python/train_p4.py config/p4_A_std_text.py` | `p4_A_std_text` |
 | R3 unloading, text only 750M ×1.43 | `python executables/python/train_p4.py config/p4_A_std_text750.py` | `p4_A_std_text750` |

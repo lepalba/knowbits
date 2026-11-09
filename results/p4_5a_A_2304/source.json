@@ -1,0 +1,20 @@
+{
+ "table": "Tab. E1 (Appendix E): a first run at 760M, seed 1",
+ "arm": "A-std-2304: A-std with d = 2304 (12 layers, 36 heads), the rest as A-std-1536; activation checkpointing by block; seed 1",
+ "journal": "project log 2026-11-07 (expectations before any computation; not in this repository)",
+ "code": "119692a (the run)",
+ "log_csv": {
+  "bytes": 61399,
+  "sha256": "c9b8ad6160511c3a28025f56b8f22df2f0605fa4ce72e2bfc0f6fe758d0ad583",
+  "first": "2026-11-08T16:29:07",
+  "last": "2026-11-09T08:07:51"
+ },
+ "source_dir": "$KNOWBITS_OUT_ROOT/out/p4_5a_A_2304",
+ "files": [
+  "config.json",
+  "log_summary.json",
+  "result.json",
+  "source.json"
+ ],
+ "converted": "2026-11-09: the run's own json files; not re-run"
+}

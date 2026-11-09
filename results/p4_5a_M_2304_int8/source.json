@@ -1,0 +1,21 @@
+{
+ "table": "Tab. E1 (Appendix E): a first run at 760M, seed 1",
+ "arm": "M-std-2304-int8: M-std with d = 2304 (d_v = d), the index and the row recipe as M-std-1536, the host rows in int8 (nearest; rows.pt in int8 with the 8-bit Adam states); activation checkpointing; seed 1, mem_seed 1235",
+ "journal": "project log 2026-11-07 (expectations before any computation; not in this repository)",
+ "code": "119692a (the run and swap_by_k.json)",
+ "log_csv": {
+  "bytes": 102691,
+  "sha256": "0fcca79ce620628844e22e3f42fb54bcb9e3c9ea1fb9c308787000f15a69c1d6",
+  "first": "2026-11-07T19:12:34",
+  "last": "2026-11-08T14:44:16"
+ },
+ "source_dir": "$KNOWBITS_OUT_ROOT/out/p4_5a_M_2304_int8",
+ "files": [
+  "config.json",
+  "log_summary.json",
+  "result.json",
+  "source.json",
+  "swap_by_k.json"
+ ],
+ "converted": "2026-11-09: the run's own json files; not re-run"
+}

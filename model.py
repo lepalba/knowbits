@@ -13,6 +13,7 @@ from dataclasses import dataclass
 
 import torch
 import torch.nn as nn
+import torch.utils.checkpoint
 from torch.nn import functional as F
 
 import activations
@@ -183,7 +184,7 @@ class MoE(nn.Module):
 
 
 class Block(nn.Module):
-    """ nanoGPT's block, plus one addition for the looped arms of phase 2 (the PHASE3 notes (not in this repository)).
+    """ nanoGPT's block, plus one addition for the looped arms of phase 2 (docs/PHASE3.md).
 
     A looped model runs the *same* blocks several times, so attention and MLP weights are
     shared across iterations by construction.  Only the LayerNorms are not: each iteration
@@ -245,7 +246,7 @@ class GPTConfig:
     n_embd: int = 768
     dropout: float = 0.0
     bias: bool = True # True: bias in Linears and LayerNorms, like GPT-2. False: a bit better and faster
-    # Engram-lite (memory.py, the DESIGN notes (not in this repository) section 3). memory=False is the dense baseline
+    # Engram-lite (memory.py, docs/DESIGN.md section 3). memory=False is the dense baseline
     # and must stay bit-identical to upstream nanoGPT: nothing below is even constructed.
     memory: bool = False
     mem_params: int = 0            # parameter budget for the tables; sizes derived from it
@@ -261,11 +262,11 @@ class GPTConfig:
     mem_key: str = 'ngram'         # 'name': oracle key of R6' -- the last name in the document
     mem_name_count: int = 0        # size of the name buffer for mem_key='name'
     mem_kind: str = 'hash'         # 'latent': step 3, key-value memory with a latent query
-    mem_index_rows: int = 0        # step 4 (the INDEX notes (not in this repository)): rows of the index memory = admitted keys
+    mem_index_rows: int = 0        # step 4 (docs/INDEX.md): rows of the index memory = admitted keys
     mem_index_read: str = 'att'    # step 4: 'att' -- I-att, softmax over the candidates; 'sum' -- I-sum
     mem_index_max: bool = False    # step 4, I-att-max (section 1.4): only maximal active entity n-grams are candidates
     mem_index_recency: bool = False  # step 4, I-att-max-rec (section 1.5): learned bias by the age of the candidate's key
-    mem_key_rule: str = 'r0'       # step 6 (the KEYS notes (not in this repository)): 'r0' -- token n-gram keys (step 4); 'r1' -- word n-gram keys (wordkeys.py)
+    mem_key_rule: str = 'r0'       # step 6 (docs/KEYS.md): 'r0' -- token n-gram keys (step 4); 'r1' -- word n-gram keys (wordkeys.py)
     mem_index_codes: int = 0       # step 6: admitted codes when several codes share a row (the alias table); 0 -- one code per row
     mem_wk_tuples: int = 0         # step 6, r1: token tuples in the lexicon (buffer sizes)
     mem_wk_words: int = 0          # step 6, r1: words in the lexicon (W of the code packing)
@@ -273,13 +274,13 @@ class GPTConfig:
     mem_bus: bool = False          # phase 4a: the table behind the bus (memory_bus.py) -- rows come in per micro-batch
     mem_init_std: float = 1.0      # phase 4a: rows ~ N(0, std^2) (0.02 there; 1 -- bioS, steps 4-6)
     mem_window: int = 0            # phase 4a (owner 11.10): candidates within a causal window of W tokens after activation (0: none)
-    lmem_slots: int = 2048         # latent memory (the STEP3 notes (not in this repository) section 1): N slots
+    lmem_slots: int = 2048         # latent memory (docs/STEP3.md section 1): N slots
     lmem_dk: int = 64              # key width
     lmem_dv: int = 128             # value width
     lmem_topk: int = 4             # slots read per position
     lmem_tau: float = 0.05         # M4 (mem_kind='fixedkey'): initial softmax temperature
     lmem_frozen_addr: bool = False # M5: W_q (the pre-check matrix) and τ without gradient
-    # trainable pointwise activation (activations/, the DESIGN notes (not in this repository) section 4).
+    # trainable pointwise activation (activations/, docs/DESIGN.md section 4).
     # 'gelu' is the baseline and keeps model.py bit-identical to upstream nanoGPT.
     act: str = 'gelu'
     # MoE (owner 28.10, MOE-38): E experts with a top-1 router in place of every MLP; 0 -- the dense MLP (upstream)
@@ -290,23 +291,25 @@ class GPTConfig:
     # expert beside the routed ones; the routed experts off (test only)
     moe_router_pre: tuple = ()
     moe_shared: bool = False
+    # phase 5a (owner 07.11): activation checkpointing by block -- each block's activations recomputed in the backward (training only)
+    act_ckpt: bool = False
     moe_routed_off: bool = False
-    # looped depth (the PHASE3 notes (not in this repository)): the same blocks run `loop_iters` times with
+    # looped depth (docs/PHASE3.md): the same blocks run `loop_iters` times with
     # the input injected before every pass. 1 is the ordinary model, bit-identical
     # to upstream nanoGPT.
     loop_iters: int = 1
-    # Which loop iterations read the memory (the PHASE3 notes (not in this repository), arms C and D). False is arm C:
+    # Which loop iterations read the memory (docs/PHASE3.md, arms C and D). False is arm C:
     # the table is read once, on the first pass, because its address is the token n-gram and
     # re-reading it returns the very same vector. True is arm D: the same lookup on every
     # pass, with its own gate and conv per iteration, so the model can decide *when* to trust
     # the memory. At loop_iters=1 the two are the same model, bit for bit.
     mem_reread: bool = False
-    # Phase 3.5 (the PHASE35 notes (not in this repository) section 2.1): the pass (0-based) on which a once-read memory is
+    # Phase 3.5 (docs/PHASE35.md section 2.1): the pass (0-based) on which a once-read memory is
     # read. 0 is every arm before it. Arm C′ reads at mem_pass=2 with mem_layers=(0,), where
     # block number 0 means "before the first block of that pass" -- the injection BEFORE the
     # third pass, after the per-pass loss of the second one has been taken.
     mem_pass: int = 0
-    # Where a looped model is supervised (the REVISION_2909 notes (not in this repository), section 2). 'last' is the
+    # Where a looped model is supervised (docs/REVISION_2909.md, section 2). 'last' is the
     # phase-3 arm: one lm_head after the final pass. 'mean' is LoopLM (Ouro, Stage I at
     # p(t) = 1/T): the shared ln_f + lm_head read the state after EVERY pass, the loss is
     # the mean of the per-pass losses, and the gradient runs through all passes. At one
@@ -434,6 +437,9 @@ class GPT(nn.Module):
             for i, block in enumerate(self.transformer.h):
                 if shadow is not None and i in pre:
                     x, shadow = block(x, k, router_h=shadow)
+                elif getattr(self.config, 'act_ckpt', False) and self.training and torch.is_grad_enabled():
+                    x = torch.utils.checkpoint.checkpoint(block, x, k, use_reentrant=False)      # phase 5a: recomputed in the backward
+                    shadow = None
                 else:
                     x = block(x, k)
                     shadow = None
@@ -554,7 +560,7 @@ class GPT(nn.Module):
         # the *shape* of a nonlinearity, not a weight matrix, and pulling them toward zero
         # pulls every variant back toward a degenerate activation -- which would make the
         # phase-2 comparison a comparison of how fast each form is flattened
-        # (the DESIGN notes (not in this repository) section 4 leaves this open; decided 14.09).
+        # (docs/DESIGN.md section 4 leaves this open; decided 14.09).
         table_ids = set()
         if self.memory is not None:
             table_ids = {id(p) for p in self.memory.table_parameters()}
