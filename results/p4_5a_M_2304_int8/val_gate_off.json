@@ -1,0 +1,7 @@
+{
+ "run": "$KNOWBITS_OUT_ROOT/out/p4_5a_M_2304_int8",
+ "val_usual": 3.007815529398754,
+ "val_gate_off": 3.063191740290428,
+ "diff_off_minus_usual": 0.05537621089167377,
+ "val_result_json": 3.007815529398754
+}

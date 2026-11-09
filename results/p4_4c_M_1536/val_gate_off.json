@@ -1,0 +1,7 @@
+{
+ "run": "$KNOWBITS_OUT_ROOT/out/p4_4c_M_1536",
+ "val_usual": 3.027346445963933,
+ "val_gate_off": 3.0550666680702796,
+ "diff_off_minus_usual": 0.027720222106346615,
+ "val_result_json": 3.027346445963933
+}

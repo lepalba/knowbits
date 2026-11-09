@@ -1,0 +1,10 @@
+{
+ "table": "Tab. E1 (Appendix E): val_gate_off.json only (the other files of this directory -- earlier items, manifests/run_logs.json)",
+ "what": "val_gate_off.json -- analysis/val_gate_off.py at e6b6519 (2026-11-09, after the run: the val with the memory's contribution off at evaluation; Tab. E1)",
+ "source_dir": "$KNOWBITS_OUT_ROOT/out/p4_4c_M_1536",
+ "files": [
+  "source.json",
+  "val_gate_off.json"
+ ],
+ "converted": "2026-11-09"
+}

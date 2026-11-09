@@ -178,20 +178,24 @@ def b3(root):
 
 
 def e1(root):
-    """ Appendix E (owner 09.11): a first run at 760M parameters (phase 5a, d = 2304) -- A-std and M-std with int8 rows, seed 1 each: κ and recall by E,
-    val, tokens/s; "one seed, not a verdict"; empty where absent """
-    rows = [('A-std-2304', 'p4_5a_A_2304'), ('M-std-2304, строки int8', 'p4_5a_M_2304_int8')]
+    """ Appendix E (owner 09.11): a first run at 760M parameters (phase 5a, d = 2304) next to the 340M pair (d = 1536) -- A-std and M-std, seed 1 each:
+    κ and recall by E, val, val with the memory's contribution off at evaluation (val_gate_off.json, the M arms), tokens/s; "one seed, not a verdict" """
+    rows = [('A-std-1536', 'p4_4c_A_1536'), ('M-std-1536', 'p4_4c_M_1536'), ('A-std-2304', 'p4_5a_A_2304'), ('M-std-2304, строки int8', 'p4_5a_M_2304_int8')]
     rs = [jload(root, r) for _, r in rows]
-    if any(x is None for x in rs):
+    go = {r: jload(root, r, 'val_gate_off.json') for _, r in rows if r.startswith(('p4_4c_M', 'p4_5a_M'))}
+    if any(x is None for x in rs) or any(x is None for x in go.values()):
         return ''
-    L = ['# Таб. E1 — ствол 760M (d = 2304) на том же миллиарде токенов: один сид, не вердикт', '',
-         '| рука | κ, E = 10 | 30 | 100 | 300 | recall, E = 10 | 30 | 100 | 300 | val | ток/с |', '|---|---|---|---|---|---|---|---|---|---|---|']
+    L = ['# Таб. E1 — ствол 760M (d = 2304) и 340M (d = 1536) на том же миллиарде токенов: один сид, не вердикт', '',
+         '| рука | κ, E = 10 | 30 | 100 | 300 | recall, E = 10 | 30 | 100 | 300 | val | val, α ≡ 0 | ток/с |', '|---|---|---|---|---|---|---|---|---|---|---|---|']
     for (nm, r), x in zip(rows, rs):
         L.append(f'| {nm} | ' + ' | '.join(f(x['by_class'][e]['kappa']) for e in ES) + ' | ' + ' | '.join(f(x['by_class'][e]['recall']['mean'], 100, 1) for e in ES)
-                 + f" | {f(x['val_loss'], 1, 4)} | {f(tps(root, r), 1, 0)} |")
-    L += ['', 'Один сид у каждой руки (сид 1); вердикты фазы — при n = 3.', '', '**Трассировка:**', '', '| рука | метрика | файл | ключ |', '|---|---|---|---|']
+                 + f" | {f(x['val_loss'], 1, 4)} | {f(go[r]['val_gate_off'], 1, 4) if r in go else '—'} | {f(tps(root, r), 1, 0)} |")
+    L += ['', 'Один сид у каждой руки (сид 1); вердикты фазы — при n = 3. val, α ≡ 0 — вклад памяти выключен на оценке (сумма строк × 0; веса как есть).', '',
+          '**Трассировка:**', '', '| рука | метрика | файл | ключ |', '|---|---|---|---|']
     for nm, r in rows:
         L.append(f'| {r} | κ(E), recall, val | `{T()}/{r}/result.json` | `by_class[E].kappa`, `by_class[E].recall.mean`, `val_loss` |')
+        if r in go:
+            L.append(f'| {r} | val, α ≡ 0 | `{T()}/{r}/val_gate_off.json` | `val_gate_off` |')
         L.append(f"| {r} | ток/с | `{T()}/{r}/{TPS['file']}` | {TPS['key']} |")
     return '\n'.join(L) + '\n'
 
@@ -643,7 +647,7 @@ def b1(root):
 # --- LaTeX: every result table of the markdown (not the traces), the same cells ----------------------------------------------------------
 TEX_SUB = [('\\', r'\textbackslash{}'), ('&', r'\&'), ('%', r'\%'), ('#', r'\#'), ('_', r'\_'), ('{', r'\{'), ('}', r'\}'), ('~', r'\~{}'),
            ('^', r'\^{}'), ('±', r'$\pm$'), ('−', r'$-$'), ('≈', r'$\approx$'), ('≥', r'$\geq$'), ('≤', r'$\leq$'), ('×', r'$\times$'),
-           ('→', r'$\to$'), ('κ', r'$\kappa$'), ('α', r'$\alpha$'), ('√', r'$\surd$'), ('·', r'$\cdot$'), ('′', r"$'$"), ('‖', r'$\|$'),
+           ('→', r'$\to$'), ('κ', r'$\kappa$'), ('α', r'$\alpha$'), ('≡', r'$\equiv$'), ('√', r'$\surd$'), ('·', r'$\cdot$'), ('′', r"$'$"), ('‖', r'$\|$'),
            ('⊗', r'$\otimes$'), ('Δ', r'$\Delta$'), ('₀', r'$_0$'), ('₁', r'$_1$'), ('₂', r'$_2$'), ('*', r'$^*$'), ('—', '---'), ('–', '--'), ('§', r'\S{}')]
 
 
@@ -717,7 +721,7 @@ EN_PHRASES = {
     'подмена по строке, k = 0': 'row swap, k = 0',
     'свип окна чтения W на стенде 4c': 'the sweep of the reading window W on the 4c stand', '— один сид, W = 128 — n = 3': '— one seed, W = 128 — n = 3',
     'подмена по строке, k = 0, E = 10 / 300': 'row swap, k = 0, E = 10 / 300', 'сидов': 'seeds',
-    'ствол 760M (d = 2304) на том же миллиарде токенов: один сид, не вердикт': 'a 760M backbone (d = 2304) on the same billion tokens: one seed, not a verdict', 'строки int8': 'int8 rows', 'M-std-512 (≈ 38M + строки) против A-std-1536 (≈ 340M), κ по E': 'M-std-512 (≈ 38M + rows) vs A-std-1536 (≈ 340M), κ by E',
+    'ствол 760M (d = 2304) и 340M (d = 1536) на том же миллиарде токенов: один сид, не вердикт': 'a 760M (d = 2304) and a 340M (d = 1536) backbone on the same billion tokens: one seed, not a verdict', 'строки int8': 'int8 rows', 'M-std-512 (≈ 38M + строки) против A-std-1536 (≈ 340M), κ по E': 'M-std-512 (≈ 38M + rows) vs A-std-1536 (≈ 340M), κ by E',
     'κ на отложенных парах при T = 3': 'κ on held-out pairs at T = 3', 'within (рука)': 'within (arm)', 'cross (рука)': 'cross (arm)',
     'Подмена по строке, n = 3': 'Row swap, n = 3', 'биографии EN, все 6 строк': 'biographies EN, all 6 rows', 'биографии RU, все 6 строк': 'biographies RU, all 6 rows',
     'биографии EN, полное имя': 'biographies EN, full name', 'биографии RU, полное имя': 'biographies RU, full name',
