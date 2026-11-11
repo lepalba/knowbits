@@ -648,12 +648,26 @@ def b1(root):
 TEX_SUB = [('\\', r'\textbackslash{}'), ('&', r'\&'), ('%', r'\%'), ('#', r'\#'), ('_', r'\_'), ('{', r'\{'), ('}', r'\}'), ('~', r'\~{}'),
            ('^', r'\^{}'), ('±', r'$\pm$'), ('−', r'$-$'), ('≈', r'$\approx$'), ('≥', r'$\geq$'), ('≤', r'$\leq$'), ('×', r'$\times$'),
            ('→', r'$\to$'), ('κ', r'$\kappa$'), ('α', r'$\alpha$'), ('≡', r'$\equiv$'), ('√', r'$\surd$'), ('·', r'$\cdot$'), ('′', r"$'$"), ('‖', r'$\|$'),
-           ('⊗', r'$\otimes$'), ('Δ', r'$\Delta$'), ('₀', r'$_0$'), ('₁', r'$_1$'), ('₂', r'$_2$'), ('*', r'$^*$'), ('—', '---'), ('–', '--'), ('§', r'\S{}')]
+           ('⊗', r'$\otimes$'), ('Δ', r'$\Delta$'), ('₀', r'$_0$'), ('₁', r'$_1$'), ('₂', r'$_2$'), ('*', r'$^*$'), ('—', '---'), ('–', '--'), ('§', r'\S{}'), ('…', r'\ldots{}'), ('²', r'$^2$'), ('η', r'$\eta$')]
 
 
 # English for the paper's LaTeX tables (--tex-lang en): phrases first (longest first), then single words; a Cyrillic letter left over stops
 # the generation, so a new Russian header cannot slip into the paper untranslated. docs/paper/tables/*.md stay in Russian.
 EN_PHRASES = {
+    # Tab. R7 and Tab. B4 (owner 11.11): the row step
+    'шаг строки в её собственном времени: lr(t) = max(1e-2, a/√t), a = 0.08, t — счётчик обновлений строки; стенд текста d = 960, n = 3 (среднее ± sd)':
+        'the row step in the row\'s own time: lr(t) = max(1e-2, a/√t), a = 0.08, t — the row\'s update count; the text stand, d = 960, n = 3 (mean ± sd)',
+    'шаг строки: контроли; стенд текста d = 960, один сид (база M-std-960 — n = 3)': 'the row step: controls; the text stand, d = 960, one seed (the base M-std-960 — n = 3)',
+    '**Стенд пола (bioS, ствол 5M), один сид:**': 'The floor stand (bioS, 5M backbone), one seed', 'Стенд пола (bioS, ствол 5M), один сид:': 'The floor stand (bioS, 5M backbone), one seed', 'Стенд пола (bioS, ствол 5M), один сид': 'The floor stand (bioS, 5M backbone), one seed',
+    'подмена k = 0, E = 10': 'swap k = 0, E = 10', 'изменение рецепта': 'change of the recipe', '(сид 1)': '(seed 1)', 'M₀ lowE (база)': 'M₀ lowE (base)', 'база': 'the base',
+    'lr строк 3e-2 при df = df_text + df_bio ≤ 30 (классы E = 10 и 30), 1e-2 у остальных': 'row lr 3e-2 where df = df_text + df_bio ≤ 30 (classes E = 10, 30), 1e-2 elsewhere',
+    'lr строк 3e-2 только у строк сущностей (df_bio > 0 и df ≤ 30), 1e-2 у всех остальных, включая текстовые': 'row lr 3e-2 only on entity rows (df_bio > 0, df ≤ 30), 1e-2 on all others, text rows included',
+    'градиент в сумму строк только на позициях значений атрибутов (разметка генератора; оракул)': 'the gradient into the row sum only at attribute-value positions (generator labels; an oracle)',
+    'рецепт 4a: строки — параметр на карте, N(0, 0.02²), lr 1e-2': 'recipe 4a: rows a parameter on the card, N(0, 0.02²), lr 1e-2',
+    'строки полного имени инициализированы дампом замороженного A₀ того же стенда (норма 3 × 0.02 × √384), затем обычный рецепт':
+        'full-name rows initialized by a dump of the frozen A₀ of the same stand (norm 3 × 0.02 × √384), then the usual recipe',
+    'lr строки max(1e-2, a/√t), t — её счётчик шагов с ненулевым градиентом': 'row lr max(1e-2, a/√t), t — the row\'s count of steps with a nonzero gradient',
+    'таблица строк — в своём AdaGrad (без затухания, накопитель с 0, eps 1e-10); ствол, W_o, гейт — AdamW': 'the row table on its own AdaGrad (no decay, accumulator from 0, eps 1e-10); backbone, W_o, gate — AdamW',
     'один сид на руку MoE': 'one seed per MoE arm', '(среднее ± sd) у': '(mean ± sd) for', 'ток/с — сид 1': 'tokens/s — seed 1', 'прочие руки MoE — один сид': 'the other MoE arms — one seed',
     'порог различимости': 'distinguishability threshold', 'и всех рук d = 960': 'and all arms at d = 960', 'ток/с при d = 512 и 1536 — сид 1': 'tokens/s at d = 512 and 1536 — seed 1',
     'рецепт строк × d_v на стенде шага 0 (M₀, bioS, ствол 5M), один сид': 'the row recipe × d_v on the step-0 stand (M₀, bioS, 5M backbone), one seed',
@@ -776,6 +790,104 @@ def md_tables(md):
     return out
 
 
+ELOW = ('1', '2', '3', '5', '10', '30', '100', '300')
+SEEDS3 = lambda b: [b, b + '_s2', b + '_s3']
+ROWSTEP_960 = [   # Tab. B4 (owner 11.11): (label, run, the line of its config)
+    ('M-lr-df', 'p4_5b_M_lr_df', 'lr строк 3e-2 при df = df_text + df_bio ≤ 30 (классы E = 10 и 30), 1e-2 у остальных'),
+    ('M-lr-bio', 'p4_5b_M_lr_bio', 'lr строк 3e-2 только у строк сущностей (df_bio > 0 и df ≤ 30), 1e-2 у всех остальных, включая текстовые'),
+    ('M-mask-oracle', 'p4_5b_M_mask_oracle', 'градиент в сумму строк только на позициях значений атрибутов (разметка генератора; оракул)')]
+ROWSTEP_FLOOR = [('M₀ lowE (база)', 'p4_step0c_M0_lowE', 'рецепт 4a: строки — параметр на карте, N(0, 0.02²), lr 1e-2'),
+                 ('M₀-dump-lowE', 'p4_5b_M0_dump_lowE', 'строки полного имени инициализированы дампом замороженного A₀ того же стенда (норма 3 × 0.02 × √384), затем обычный рецепт')] + [
+    (f'√t, a = {a}', f'p4_5b_M0_sqrt_a{c}', 'lr строки max(1e-2, a/√t), t — её счётчик шагов с ненулевым градиентом') for a, c in
+    (('0.03', '003'), ('0.05', '005'), ('0.08', '008'), ('0.12', '012'), ('0.20', '020'))] + [
+    ('AdaGrad, η = 0.08', 'p4_5b_M0_adagrad_008', 'таблица строк — в своём AdaGrad (без затухания, накопитель с 0, eps 1e-10); ствол, W_o, гейт — AdamW')]
+
+
+def swap0(root, r, e='10'):
+    s = jload(root, r, 'swap_by_k.json')
+    return None if s is None else s['by_class'][e]['by_k']['0']
+
+
+def r7_rowstep(root):
+    """ Tab. R7 (owner 11.11): the row step in the row's own time -- M-lr-sqrt-960, M-std-960, A-std-960 at n = 3 (κ by E, recall(10), the row swap at
+    k = 0, E = 10, val, tokens/s) and the floor stand (one seed): M₀ lowE and √t with a = 0.08, κ at E = 1 … 300 """
+    arms = [('M-lr-sqrt-960', SEEDS3('p4_5b_M_lr_sqrt_a008')), ('M-std-960', SEEDS3('p4_M_std')), ('A-std-960', SEEDS3('p4_A_std'))]
+    floor = [('M₀ lowE', 'p4_step0c_M0_lowE'), ('√t, a = 0.08', 'p4_5b_M0_sqrt_a008')]
+    rs = {r: jload(root, r) for _, ns in arms for r in ns} | {r: jload(root, r) for _, r in floor}
+    if any(x is None for x in rs.values()):
+        return ''
+    L = ['# Таб. R7 — шаг строки в её собственном времени: lr(t) = max(1e-2, a/√t), a = 0.08, t — счётчик обновлений строки; стенд текста d = 960, n = 3 (среднее ± sd)', '',
+         '| рука | κ, E = 10 | 30 | 100 | 300 | recall, E = 10 | подмена k = 0, E = 10 | val | ток/с |', '|---|---|---|---|---|---|---|---|---|']
+    for nm, ns in arms:
+        sw = [x for x in (swap0(root, r) for r in ns) if x is not None]
+        swc = '—' if not sw else ms([x['row'] for x in sw], 100, 1) + (' (сид 1)' if len(sw) == 1 else '')
+        L.append(f'| {nm} | ' + ' | '.join(ms([rs[r]['by_class'][e]['kappa'] for r in ns]) for e in ES) + f" | {ms([rs[r]['by_class']['10']['recall']['mean'] for r in ns], 100, 1)}"
+                 + f" | {swc} | {ms([rs[r]['val_loss'] for r in ns], 1, 4)} | {ms([tps(root, r) for r in ns], 1, 0)} |")
+    L += ['', '**Стенд пола (bioS, ствол 5M), один сид:**', '', '| рука | κ, E = 1 | 2 | 3 | 5 | 10 | 30 | 100 | 300 |', '|---|---|---|---|---|---|---|---|---|']
+    for nm, r in floor:
+        L.append(f'| {nm} | ' + ' | '.join(f(rs[r]['by_class'][e]['kappa']) for e in ELOW) + ' |')
+    L += ['', 'Подмена — строка, k = 0, 500 человек на сид (`swap_by_k.json`); у M-std-960 — только сид 1. Ток/с — медиана по логу.', '',
+          '**Трассировка:**', '', '| рука | метрика | файл | ключ |', '|---|---|---|---|']
+    for _, ns in arms:
+        for r in ns:
+            L.append(f'| {r} | κ(E), recall, val | `{T()}/{r}/result.json` | `by_class[E].kappa`, `by_class[10].recall.mean`, `val_loss` |')
+            if jload(root, r, 'swap_by_k.json') is not None:
+                L.append(f"| {r} | подмена | `{T()}/{r}/swap_by_k.json` | `by_class[10].by_k[0].row` |")
+            L.append(f"| {r} | ток/с | `{T()}/{r}/{TPS['file']}` | {TPS['key']} |")
+    for _, r in floor:
+        L.append(f'| {r} | κ(E) | `{T()}/{r}/result.json` | `by_class[E].kappa` |')
+    return '\n'.join(L) + '\n'
+
+
+def b4(root):
+    """ Appendix B, «The row step: controls» (owner 11.11): one seed each -- M-lr-df, M-lr-bio, M-mask-oracle at d = 960 next to M-std-960 (n = 3); the
+    floor stand: M₀ lowE, M₀-dump-lowE, √t a = 0.03 … 0.20, AdaGrad η = 0.08; a line of the config for every arm """
+    base = SEEDS3('p4_M_std')
+    runs = base + [r for _, r, _ in ROWSTEP_960 + ROWSTEP_FLOOR]
+    rs = {r: jload(root, r) for r in runs}
+    if any(x is None for x in rs.values()):
+        return ''
+    L = ['# Таб. B4 — шаг строки: контроли; стенд текста d = 960, один сид (база M-std-960 — n = 3)', '',
+         '| рука | изменение рецепта | κ, E = 10 | 30 | 100 | 300 | recall, E = 10 | подмена k = 0, E = 10 | val |', '|---|---|---|---|---|---|---|---|---|',
+         '| M-std-960, n = 3 | база | ' + ' | '.join(ms([rs[r]['by_class'][e]['kappa'] for r in base]) for e in ES)
+         + f" | {ms([rs[r]['by_class']['10']['recall']['mean'] for r in base], 100, 1)} | {f(swap0(root, base[0])['row'], 100, 1)} (сид 1) | {ms([rs[r]['val_loss'] for r in base], 1, 4)} |"]
+    for nm, r, what in ROWSTEP_960:
+        L.append(f'| {nm} | {what} | ' + ' | '.join(f(rs[r]['by_class'][e]['kappa']) for e in ES) + f" | {f(rs[r]['by_class']['10']['recall']['mean'], 100, 1)}"
+                 + f" | {f(swap0(root, r)['row'], 100, 1)} | {f(rs[r]['val_loss'], 1, 4)} |")
+    L += ['', '**Стенд пола (bioS, ствол 5M), один сид:**', '', '| рука | изменение рецепта | κ, E = 1 | 2 | 3 | 5 | 10 | 30 | 100 | 300 |', '|---|---|---|---|---|---|---|---|---|---|']
+    for nm, r, what in ROWSTEP_FLOOR:
+        L.append(f'| {nm} | {what} | ' + ' | '.join(f(rs[r]['by_class'][e]['kappa']) for e in ELOW) + ' |')
+    L += ['', 'Каждая рука — один сид (база M-std-960 — n = 3); описание — строка конфига. Подмена — строка, k = 0, 500 человек (`swap_by_k.json`).', '',
+          '**Трассировка:**', '', '| рука | метрика | файл | ключ |', '|---|---|---|---|']
+    for r in runs:
+        L.append(f'| {r} | κ(E), recall, val | `{T()}/{r}/result.json` | `by_class[E].kappa`, `by_class[10].recall.mean`, `val_loss` |')
+        if r in (base[0],) or r in [x for _, x, _ in ROWSTEP_960]:
+            L.append(f"| {r} | подмена | `{T()}/{r}/swap_by_k.json` | `by_class[10].by_k[0].row` |")
+    return '\n'.join(L) + '\n'
+
+
+def to_tex_panels(name, md, label, lang='en', wrap=None):
+    """ the tables of md as panels of ONE LaTeX table (the caption -- of the first; the heading of a later one -- a row over its panel), label exactly
+    tab:<label> (owner 11.11: tab:R7, tab:rowstep); wrap -- (column, width) of a column of long text """
+    tabs = md_tables(md)
+    if lang == 'en':
+        tabs = [(en(c), [[en(x) for x in r] for r in rows]) for c, rows in tabs]
+    n = max(len(rows[0]) for _, rows in tabs)
+    pad = lambda r: r + [''] * (n - len(r))
+    body = []
+    for i, (cap, rows) in enumerate(tabs):
+        if i:
+            body += [r'\midrule', r'\multicolumn{' + str(n) + '}{l}{' + tex_cell(cap) + r'} \\ \midrule']
+        body += [' & '.join(tex_cell(c) for c in pad(rows[0])) + r' \\ \midrule'] + [' & '.join(tex_cell(c) for c in pad(r)) + r' \\' for r in rows[1:]]
+    return (f'% generated by analysis/paper_tables.py from results/ -- do not edit ({name})\n' + '\n'.join(
+        [r'\begin{table}[tbp]', r'\centering\small', r'\caption{' + tex_cell(tabs[0][0]) + '}', r'\label{tab:' + label + '}', r'\begin{adjustbox}{max width=\linewidth}',
+         r'\begin{tabular}{' + ''.join(f'p{{{wrap[1]}}}' if wrap and i == wrap[0] else 'l' for i in range(n)) + '}', r'\toprule'] + body + [r'\bottomrule', r'\end{tabular}', r'\end{adjustbox}', r'\end{table}']) + '\n')
+
+
+# the tables of one LaTeX environment with an exact label (owner 11.11): name -> (the .tex file, the label)
+TEX_PANELS = {'R7_rowstep': ('R7_rowstep', 'R7', None), 'B4': ('B4', 'rowstep', (1, '5.5cm'))}
+
+
 def to_tex(name, md, label, lang='en'):
     parts = []
     for i, (cap, rows) in enumerate(md_tables(md)):
@@ -806,7 +918,7 @@ def main(argv=None):
         TPS.update(file='log_summary.json', key='`tokens_per_s_median` (медиана `tokens_per_s` в log.csv архива)')
     if a.out_dir:
         os.makedirs(a.out_dir, exist_ok=True)
-    for nm, fn in (('R1', r1), ('R2', r2), ('R3', r3), ('R4', r4), ('R5', r5), ('R6', r6), ('R7', r7), ('C1', c1), ('C1_4a', c1_4a), ('R12', r12), ('R8', r8), ('B1', b1), ('B2', b2), ('B3', b3), ('C2', c2), ('E1', e1)):
+    for nm, fn in (('R1', r1), ('R2', r2), ('R3', r3), ('R4', r4), ('R5', r5), ('R6', r6), ('R7', r7), ('C1', c1), ('C1_4a', c1_4a), ('R12', r12), ('R8', r8), ('B1', b1), ('B2', b2), ('B3', b3), ('C2', c2), ('E1', e1), ('R7_rowstep', r7_rowstep), ('B4', b4)):
         md = fn(a.root)
         if not md:                                # B1: only where its result files exist
             continue
@@ -818,6 +930,9 @@ def main(argv=None):
                 i = md.index('## Разгрузка')
                 open(os.path.join(a.tex_dir, 'R3.tex'), 'w').write(to_tex('R3', md[:i], 'R3', a.tex_lang))
                 open(os.path.join(a.tex_dir, 'R3_unloading.tex'), 'w').write(to_tex('R3, unloading', md[i:], 'R3u', a.tex_lang))
+            elif nm in TEX_PANELS:
+                fn_, lab_, wrap_ = TEX_PANELS[nm]
+                open(os.path.join(a.tex_dir, f'{fn_}.tex'), 'w').write(to_tex_panels(nm, md, lab_, a.tex_lang, wrap_))
             else:
                 d = os.path.join(a.tex_dir, '..', 'unused', 'tables') if nm in TEX_UNUSED else a.tex_dir
                 os.makedirs(d, exist_ok=True)

@@ -111,11 +111,22 @@ stop_after = 0                     # release, reproducibility check (owner 21.10
                                    # the data and the memory as for the full budget; no evaluation, no checkpoint, out_dir + '_repro'
 mem_row_lr_df_max = 0              # phase 5b, arm M-lr-df (owner 08.11): > 0 -- rows with df = df_text + df_bio <= this get the lr mem_row_lr_df
 mem_row_lr_df = 3e-2               #   (the others keep mem_row_lr); 0 -- off
+mem_row_lr_count_max = 0           # phase 5b, arm M-lr-count-960 (owner 09.11): > 0 -- the updates 1 .. this of every row (its own 8-bit Adam
+mem_row_lr_count = 3e-2            #   counter t, through the promotion of the online admission) at this lr, the later ones at mem_row_lr; 0 -- off
+mem_row_lr_sqrt_a = 0.0            # phase 5b, the √t schedule (owner 10.11): > 0 -- the lr of a row's t-th update is max(mem_row_lr, a / √t), t its own
+                                   #   counter (8-bit Adam's t behind the bus / card store; for 'param' -- memory_bus.RowLrSqrt); 0 -- off
+mem_row_opt = ''                   # phase 5b (owner 10.11): 'adagrad' -- the rows of a 'param' table on a sparse AdaGrad (memory_bus.split_table_adagrad)
+mem_row_adagrad_lr = 0.08          #   its η; eps -- torch's default
+mem_row_adagrad_eps = 1e-10
+mem_row_adagrad_acc = '8bit'       # phase 5b, M-adagrad-960 (owner 10.11): the rows behind the bus / card store on AdaGrad -- the host accumulator
+                                   #   '8bit' (√acc blockwise, as v of Adam8bit) / 'fp16' / 'fp32' (memory_bus.AdaGradRows)
+mem_row_lr_df_bio = False          # phase 5b, arm M-lr-bio-960 (owner 09.11): True -- only the rows with df_bio > 0 among them (no text-only rows)
 mem_wgrad_oracle = ''              # phase 5b, arm M-mask-oracle (owner 08.11): the token labels of the stream (analysis/value_mask.py; 2 -- an attribute
                                    #   value of a biography): with mem_wgrad, w(t+1) = 1 where the target token is a value, else 0 (the generator as an oracle)
 mem_init_rows = ''                 # phase 5b, arm M-dump-ft (owner 08.11): an npz (rows, vecs) of analysis/dump_rows.py -- those rows initialized to vecs
 rows_save_adam = True              # phase 5a (owner 07.11): False -- rows.pt with the rows only (int8 + per-row scales, or bf16), without the 8-bit Adam
                                    # states (field adam_states in the file, rows_pt in result.json); memory_bus.load_rows reads both, init_from needs the states
+rows_save_t = False                # phase 5b (owner 11.11, M-rec-wiki-oracle): also row_t.npy -- the update counter of every row at the end (8-bit Adam)
 act_ckpt = False                   # phase 5a (owner 07.11): activation checkpointing by block (model.GPTConfig.act_ckpt) -- the card's memory at d = 2304
 init_from = ''                     # owner 07.11 (the hypothesis "superfluous updates", (a) / (c) from the final state): a run dir -- the model from its
                                    # ckpt.pt, the rows and their 8-bit Adam states (with the per-row t) from its rows.pt; the backbone's AdamW starts
@@ -246,7 +257,8 @@ store = bus = None
 if mem_mode in ('bus', 'cardstore'):
     from memory_bus import Bus, RowStore
     store = RowStore(keys.n_rows, n_embd, device='cpu' if mem_mode == 'bus' else device, init_std=mem_init_std, lr=mem_row_lr,
-                     seed=mem_seed, betas=(beta1, beta2), quant=mem_rows_int8)
+                     seed=mem_seed, betas=(beta1, beta2), quant=mem_rows_int8,
+                     row_opt=({'lr': float(mem_row_adagrad_lr), 'eps': float(mem_row_adagrad_eps), 'acc': mem_row_adagrad_acc} if mem_row_opt == 'adagrad' else None))
     max_rows = micro_batch * block_size * keys.nmax
     if mem_mode == 'bus' and mem_cache_rows:
         from memory_bus import CacheBus
@@ -254,12 +266,33 @@ if mem_mode in ('bus', 'cardstore'):
         bus = CacheBus(store, max_rows, device, mem_cache_rows, window=mem_cache_window, every=mem_cache_every)
     else:
         bus = Bus(store, max_rows, device) if mem_mode == 'bus' else None
+table_opt = None
+if mem_row_opt:                                      # phase 5b, the rows on a sparse AdaGrad (owner 10.11): the floor stand (a param table) or behind the bus
+    assert mem_row_opt == 'adagrad' and not mem_row_lr_sqrt_a and not mem_row_lr_mult and not mem_row_lr_df_max and not mem_row_lr_count_max, 'the rows on AdaGrad: no other row rule'
+if mem_row_opt and store is not None:               # phase 5b, M-adagrad-960 (owner 10.11): AdaGradRows inside the RowStore
+    assert not (mem_cache_rows or rows_save_adam or init_from or mem_keys == 'online'), 'the rows on AdaGrad behind the bus: the plain bus / card store, rows.pt without the states, no init_from, no online admission'
+elif mem_row_opt:
+    assert mem_mode == 'param', 'the rows on AdaGrad: a param table or rows behind the bus / card store'
+    from memory_bus import split_table_adagrad
+    table_opt = split_table_adagrad(optimizer, mem_row_adagrad_lr, mem_row_adagrad_eps)
 backbone = [p for g in optimizer.param_groups if not g['table'] for p in g['params']]
 if store is not None and mem_row_lr_df_max:         # phase 5b, arm M-lr-df (owner 08.11)
     _zi = np.load(os.path.join(mix, mem_index))
-    _low = torch.as_tensor((_zi['df_text'] + _zi['df_bio']) <= mem_row_lr_df_max)
+    _low = torch.as_tensor(((_zi['df_text'] + _zi['df_bio']) <= mem_row_lr_df_max) & ((_zi['df_bio'] > 0) | (not mem_row_lr_df_bio)))
     store.opt.lr_rows = torch.where(_low, torch.tensor(float(mem_row_lr_df)), torch.tensor(float(mem_row_lr))).float().to(store.device)
-    lr_df_info = {'df_max': mem_row_lr_df_max, 'lr_low': mem_row_lr_df, 'lr_other': mem_row_lr, 'rows_low': int(_low.sum()), 'rows': int(len(_low))}
+    lr_df_info = {'df_max': mem_row_lr_df_max, 'lr_low': mem_row_lr_df, 'lr_other': mem_row_lr, 'rows_low': int(_low.sum()), 'rows': int(len(_low)),
+                  **({'df_bio_only': True} if mem_row_lr_df_bio else {})}
+if store is not None and mem_row_lr_count_max:       # phase 5b, arm M-lr-count-960 (owner 09.11)
+    store.opt.lr_count_max, store.opt.lr_count = int(mem_row_lr_count_max), float(mem_row_lr_count)
+lr_sqrt = None
+if memory and mem_row_lr_sqrt_a:                     # phase 5b, the √t schedule (owner 10.11)
+    assert not (mem_row_lr_df_max or mem_row_lr_count_max), 'one per-row lr rule at a time'
+    if store is not None:
+        store.opt.lr_sqrt_a = float(mem_row_lr_sqrt_a)
+    else:
+        assert mem_mode == 'param' and not mem_row_lr_mult, 'the √t schedule: behind the bus, the card store, or a table with a constant lr'
+        from memory_bus import RowLrSqrt
+        lr_sqrt = RowLrSqrt(model.memory.table.shape[0], mem_row_lr_sqrt_a, mem_row_lr, device)
 if memory and mem_init_rows:                       # phase 5b, arm M-dump-ft (owner 08.11): behind the bus / card store, or the table as a parameter
     _zr = np.load(mem_init_rows if os.path.isabs(mem_init_rows) else os.path.join(root, mem_init_rows))
     _ri = torch.as_tensor(_zr['rows'].astype(np.int64))
@@ -311,7 +344,7 @@ json.dump({k: v for k, v in globals().items() if k in (
     'mix_dir', 'tokenizer', 'seed', 'n_layer', 'loop_iters', 'n_embd', 'n_head', 'block_size', 'vocab_size', 'batch_tokens',
     'micro_batch', 'learning_rate', 'min_lr_frac', 'warmup_frac', 'warmup_steps', 'weight_decay', 'beta1', 'beta2', 'grad_clip', 'mem_mode',
     'mem_row_lr', 'mem_row_lr_mult', 'mem_init_std', 'mem_dim', 'mem_seed', 'mem_row_delay', 'mem_window', 'mem_index', 'mem_alias', 'eval_bios', 'mem_keys', 'mem_rows', 'stop_ma_rule', 'mem_wgrad', 'mem_wgrad_low', 'mem_wgrad_top', 'mem_wgrad_at', 'mem_wgrad_const', 'wrap_epochs', 'smoke', 'stop_after', 'mem_cache_rows', 'mem_rows_int8', 'mem_cache_window', 'mem_cache_every', 'mem_online_perm', 'mem_online_temp',
-    'mem_online_wevict', 'mem_online_hub_min', 'mem_online_sketch', 'moe_experts', 'moe_aux', 'moe_router_pre', 'moe_shared', 'moe_routed_off', 'moe_seed', 'mem_out_scale', 'diag_updates', 'init_from', 'act_ckpt', 'rows_save_adam', 'mem_row_lr_df_max', 'mem_row_lr_df', 'mem_wgrad_oracle', 'mem_init_rows')} | {'n_steps': n_steps, 'accum': accum, 'warmup': warmup,
+    'mem_online_wevict', 'mem_online_hub_min', 'mem_online_sketch', 'moe_experts', 'moe_aux', 'moe_router_pre', 'moe_shared', 'moe_routed_off', 'moe_seed', 'mem_out_scale', 'diag_updates', 'init_from', 'act_ckpt', 'rows_save_adam', 'rows_save_t', 'mem_row_lr_df_max', 'mem_row_lr_df', 'mem_row_lr_df_bio', 'mem_row_lr_count_max', 'mem_row_lr_count', 'mem_row_lr_sqrt_a', 'mem_row_opt', 'mem_row_adagrad_lr', 'mem_row_adagrad_eps', 'mem_row_adagrad_acc', 'mem_wgrad_oracle', 'mem_init_rows')} | {'n_steps': n_steps, 'accum': accum, 'warmup': warmup,
     'params': sum(p.numel() for p in model.parameters()), 'rows': keys.n_rows if keys else 0}, open(os.path.join(out_dir, 'config.json'), 'w'),
     indent=1)
 print(f'steps {n_steps}, accum {accum} x {micro_batch} x {block_size}, warmup {warmup}; params {sum(p.numel() for p in model.parameters()):,};'
@@ -540,7 +573,14 @@ for step in range(n_steps):
     if xu_shares is not None:
         xu_shares.end_step()
     gn = float(torch.nn.utils.clip_grad_norm_(backbone, grad_clip))
+    if lr_sqrt is not None:
+        lr_sqrt.before(model.memory.table)
     optimizer.step()
+    if lr_sqrt is not None:
+        lr_sqrt.after(model.memory.table)
+    if table_opt is not None:
+        table_opt.step()
+        table_opt.zero_grad(set_to_none=True)
     optimizer.zero_grad(set_to_none=True)
     if bus is not None:
         if mem_row_delay == 0:
@@ -603,6 +643,39 @@ if stop_after:
     res['stopped_after'] = step + 1
 if store is not None and mem_row_lr_df_max:
     res['lr_df'] = lr_df_info
+if table_opt is not None:                          # the rows on AdaGrad: the state per row, the rows ever updated
+    _acc = table_opt.state[model.memory.table]['sum']
+    res['row_opt'] = {'name': 'adagrad', 'lr': float(mem_row_adagrad_lr), 'eps': float(mem_row_adagrad_eps), 'lr_decay': 0.0,
+                      'state_bytes_per_row': int(_acc.shape[1] * _acc.element_size()), 'rows': int(_acc.shape[0]),
+                      'rows_updated': int((_acc > 0).any(1).sum()), 'elements_updated_share': float((_acc > 0).float().mean())}
+if mem_row_opt and store is not None:            # M-adagrad-960 (owner 10.11): the state per row and the step of the rows at the end
+    _t = store.opt.t.cpu()
+    _rep = [store.opt.step_report(torch.arange(a_, min(a_ + (1 << 16), store.n_rows), device=store.device)) for a_ in range(0, store.n_rows, 1 << 16)]
+    _lt, _lm = torch.cat([x[0].cpu() for x in _rep]), torch.cat([x[1].cpu() for x in _rep])
+    np.save(os.path.join(out_dir, 'row_t.npy'), _t.numpy().astype(np.int32))                 # per row: the report by class
+    np.save(os.path.join(out_dir, 'row_last_move.npy'), _lm.numpy().astype(np.float32))      # NaN -- never updated
+
+    def _dist(x):
+        x = x[~torch.isnan(x)].double()
+        if not len(x):
+            return {}
+        xs = x[::max(1, len(x) // 1000000)]
+        return {'quantiles': {str(q_): float(torch.quantile(xs, q_ / 100)) for q_ in (1, 10, 50, 90, 99)}, 'below_1e-2_share': float((x < 1e-2).double().mean())}
+    res['row_opt'] = {'name': 'adagrad', 'lr': float(mem_row_adagrad_lr), 'eps': float(mem_row_adagrad_eps), 'lr_decay': 0.0, 'acc': mem_row_adagrad_acc,
+                      'state_bytes_per_row': int(store.opt.bytes_per_row()), 'rows': int(len(_t)), 'rows_updated': int((_t > 0).sum()),
+                      'lr_over_sqrt_t': _dist(_lt), 'last_move': _dist(_lm)}
+if rows_save_t and store is not None and not mem_row_opt:   # owner 11.11: the 8-bit Adam counter of every row (AdaGrad rows write row_t.npy anyway)
+    np.save(os.path.join(out_dir, 'row_t.npy'), store.opt.t.cpu().numpy().astype(np.int32))
+if memory and mem_row_lr_sqrt_a:                  # the √t schedule: rows by their counter at the end
+    _t = (store.opt.t if store is not None else lr_sqrt.t).cpu()
+    _ts = (float(mem_row_lr_sqrt_a) / float(mem_row_lr)) ** 2
+    res['lr_sqrt'] = {'a': float(mem_row_lr_sqrt_a), 'lr_inf': float(mem_row_lr), 't_switch': _ts, 'rows': int(len(_t)), 'rows_t0': int((_t == 0).sum()),
+                      'rows_t_le_switch': int(((_t > 0) & (_t <= _ts)).sum()), 'rows_t_gt_switch': int((_t > _ts).sum())}
+if store is not None and mem_row_lr_count_max:      # rows by their counter at the end: never updated / within the first updates / past them
+    _t = store.opt.t.cpu()
+    res['lr_count'] = {'t_max': int(mem_row_lr_count_max), 'lr_low': float(mem_row_lr_count), 'lr_other': float(mem_row_lr), 'rows': int(len(_t)),
+                       'rows_t0': int((_t == 0).sum()), 'rows_t_le_max': int(((_t > 0) & (_t <= mem_row_lr_count_max)).sum()),
+                       'rows_t_gt_max': int((_t > mem_row_lr_count_max).sum())}
 if memory and mem_init_rows:
     res['init_rows'] = init_rows_info
 if xu_counts is not None:                       # owner 07.11, the hypothesis "superfluous updates": (a) and (c) of the operationalization

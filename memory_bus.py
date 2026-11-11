@@ -33,6 +33,9 @@ class Adam8bit:
     def __init__(self, n_rows, d, device='cpu', lr=1e-2, betas=(0.9, 0.999), eps=1e-8, block=BLOCK):
         self.d, self.block, self.lr, self.b1, self.b2, self.eps = d, block, lr, betas[0], betas[1], eps
         self.lr_rows = None            # phase 5b, arm M-lr-df (owner 08.11): a per-row lr (n_rows,) fp32; None -- the scalar lr (as before)
+        self.lr_count_max = 0          # phase 5b, arm M-lr-count-960 (owner 09.11): > 0 -- an update whose number t (the row's own counter, this
+        self.lr_count = 3e-2           #   update included) is <= lr_count_max goes with lr_count, the later ones with the lr above; 0 -- off
+        self.lr_sqrt_a = 0.0           # phase 5b, the √t schedule (owner 10.11): > 0 -- the lr of a row's update t is max(lr, a / √t); 0 -- off
         self.nb = (d + block - 1) // block
         self.pad = self.nb * block - d
         self.m_q = torch.zeros(n_rows, d, dtype=torch.int8, device=device)          # unpadded: d bytes per state
@@ -74,6 +77,15 @@ class Adam8bit:
         mh = m / (1 - self.b1 ** tf)
         vh = v / (1 - self.b2 ** tf)
         lr = self.lr if self.lr_rows is None else self.lr_rows[rows].to(p.dtype)[:, None]   # phase 5b (owner 08.11): lr per row
+        if self.lr_count_max:          # phase 5b, arm M-lr-count-960 (owner 09.11): updates 1 .. lr_count_max of a row at lr_count
+            base = lr if torch.is_tensor(lr) else torch.full((len(rows), 1), float(lr), dtype=p.dtype, device=p.device)
+            lr = torch.where((t <= self.lr_count_max)[:, None], torch.tensor(float(self.lr_count), dtype=p.dtype, device=p.device), base)
+        if self.lr_sqrt_a:             # phase 5b, the √t schedule (owner 10.11): only the rows whose a / √t is above the lr change (in float64)
+            lt = self.lr_sqrt_a / t.double().sqrt()
+            base = lr.double().squeeze(1) if torch.is_tensor(lr) else torch.full_like(lt, float(lr))
+            hi = lt > base
+            if bool(hi.any()):
+                lr = torch.where(hi, lt, base).to(p.dtype)[:, None]
         p = p - lr * mh / (vh.sqrt() + self.eps)
         mb = self._blocks(m)
         ms = mb.abs().amax(-1).clamp_min(1e-30)
@@ -84,6 +96,119 @@ class Adam8bit:
         self.v_q[rows] = torch.round(sb / ss[..., None] * 255.0).clamp(0, 255).to(torch.uint8).view(len(rows), -1)[:, :self.d]
         self.v_s[rows] = ss
         return p
+
+
+ACC = ('8bit', 'fp16', 'fp32')
+
+
+class AdaGradRows:
+    """ phase 5b, arm M-adagrad-960 (owner 10.11): the rows behind the bus on a sparse AdaGrad -- per element acc += g², p ← p − lr · g /
+    (√acc + eps), the accumulator from 0, no decay; the same interface as Adam8bit (step / update / bytes_per_row / t). A row with an all-zero
+    gradient keeps its values and its state byte for byte; an element with g = 0 does not move (and, in fp16 / fp32, does not accumulate).
+    The accumulator on the host (`acc`): '8bit' -- √acc per block of 256 values, unsigned, linear, uint8 times absmax/255 with an fp32 scale
+    per block (as v of Adam8bit); 'fp16' / 'fp32' -- acc itself. t -- the row's updates with a nonzero gradient (int32, for the report);
+    last -- the mean |move| over the elements at the row's last update (fp16, a diagnostic for the report, not a state of the update) """
+
+    def __init__(self, n_rows, d, device='cpu', lr=0.08, eps=1e-10, acc='8bit', block=BLOCK):
+        assert acc in ACC, acc
+        self.d, self.block, self.lr, self.eps, self.acc = d, block, lr, eps, acc
+        self.nb = (d + block - 1) // block
+        self.pad = self.nb * block - d
+        if acc == '8bit':
+            self.s_q = torch.zeros(n_rows, d, dtype=torch.uint8, device=device)
+            self.s_s = torch.zeros(n_rows, self.nb, dtype=torch.float32, device=device)
+        else:
+            self.a = torch.zeros(n_rows, d, dtype=torch.float16 if acc == 'fp16' else torch.float32, device=device)
+        self.t = torch.zeros(n_rows, dtype=torch.int32, device=device)
+        self.last = torch.zeros(n_rows, dtype=torch.float16, device=device)
+
+    def bytes_per_row(self):
+        """ the state of the update per row (the accumulator and t); the diagnostic `last` (2 B) is not counted """
+        return {'8bit': self.d + self.nb * 4, 'fp16': self.d * 2, 'fp32': self.d * 4}[self.acc] + 4
+
+    def _blocks(self, x):
+        if self.pad:
+            x = torch.nn.functional.pad(x, (0, self.pad))
+        return x.view(x.shape[0], self.nb, self.block)
+
+    def state(self, rows):
+        """ the accumulator of the rows, (U, d) fp32 """
+        if self.acc != '8bit':
+            return self.a[rows].float()
+        s = self._blocks(self.s_q[rows].float()) * (self.s_s[rows] / 255.0)[..., None]
+        return (s * s).reshape(len(rows), -1)[:, :self.d]
+
+    def step(self, param, rows, grad):
+        """ param (N, d) bf16 (updated in place at `rows`); rows (U,) long, unique; grad (U, d) """
+        if len(rows) == 0:
+            return
+        param[rows] = self.update(param[rows].float(), rows, grad).to(param.dtype)
+
+    def update(self, p, rows, grad):
+        """ the step on the rows' values given in fp32, p (U, d) -> the new values (U, d) fp32; only the rows with a nonzero gradient change
+        (values and state) """
+        g = grad.float()
+        live = (g != 0).any(1)
+        if not bool(live.any()):
+            return p
+        r, gl = rows[live], g[live]
+        acc = self.state(r) + gl * gl
+        self.t[r] += 1
+        p = p.clone()
+        mv = self.lr * gl / (acc.sqrt() + self.eps)
+        p[live] = p[live] - mv
+        self.last[r] = mv.abs().mean(1).to(self.last.dtype)
+        if self.acc != '8bit':
+            self.a[r] = acc.to(self.a.dtype)
+        else:
+            sb = self._blocks(acc.sqrt())
+            ss = sb.amax(-1).clamp_min(1e-30)
+            self.s_q[r] = torch.round(sb / ss[..., None] * 255.0).clamp(0, 255).to(torch.uint8).view(len(r), -1)[:, :self.d]
+            self.s_s[r] = ss
+        return p
+
+    def step_report(self, rows):
+        """ per row: the schedule-equivalent step lr / √t (the move of the t-th update at a constant |g|) and the mean |move| at the row's last
+        update, (U,) fp32 each (NaN for a row never updated) """
+        t = self.t[rows].double()
+        nan = torch.full_like(t, float('nan'))
+        return (torch.where(t > 0, self.lr / t.clamp_min(1).sqrt(), nan).float(),
+                torch.where(t > 0, self.last[rows].double(), nan).float())
+
+
+class RowLrSqrt:
+    """ phase 5b, the √t schedule (owner 10.11) for a table kept as a parameter of a dense optimizer (train_p4 'param', the floor stand M₀):
+    the row's own counter t (+1 at an optimizer step with a nonzero gradient of the row); the move of the row in this step is scaled by
+    max(lr_inf, a / √t) / lr_inf -- only the rows with a / √t > lr_inf, the others untouched (byte for byte); a row with t = 0 has no moment
+    and does not move. lr_inf is the table's constant lr; before() -- after the backward, before optimizer.step(); after() -- after it """
+
+    def __init__(self, n_rows, a, lr_inf, device='cpu'):
+        self.a, self.lr_inf = float(a), float(lr_inf)
+        self.t = torch.zeros(n_rows, dtype=torch.int32, device=device)
+        self.idx = self.f = self.old = None
+
+    def before(self, table):
+        if table.grad is not None:
+            self.t += (table.grad != 0).any(1).to(torch.int32)
+        lt = self.a / self.t.double().clamp_min(1).sqrt()
+        self.idx = torch.nonzero((self.t > 0) & (lt > self.lr_inf)).squeeze(1)
+        self.f = (lt[self.idx] / self.lr_inf).to(table.dtype)[:, None]
+        self.old = table.data[self.idx].clone()
+
+    def after(self, table):
+        if len(self.idx):
+            table.data[self.idx] = self.old + (table.data[self.idx] - self.old) * self.f
+        self.idx = self.f = self.old = None
+
+
+def split_table_adagrad(optimizer, lr, eps=1e-10):
+    """ phase 5b, the rows on a sparse AdaGrad (owner 10.11, the floor stand): the table group (g['table']) taken out of the backbone's optimizer
+    into its own torch.optim.Adagrad -- the sum of squared gradients per element, no decay, initial accumulator 0, wd 0; an element with a zero
+    gradient neither moves nor grows its accumulator. Before the first step. -> the AdaGrad of the table """
+    i = next(k for k, g in enumerate(optimizer.param_groups) if g.get('table'))
+    g = optimizer.param_groups.pop(i)
+    assert not any(optimizer.state.get(p) for p in g['params']), 'split_table_adagrad: before the first step'
+    return torch.optim.Adagrad(g['params'], lr=float(lr), lr_decay=0.0, weight_decay=0.0, initial_accumulator_value=0.0, eps=float(eps))
 
 
 QUANT = ('', 'off', 'nearest', 'stochastic')
@@ -145,7 +270,8 @@ class RowStore:
     identity test against ''); 'nearest' / 'stochastic' -- the rows kept in int8 with a per-row absmax scale, dequantized to bf16 when
     gathered for the card, quantized back after the 8-bit Adam step with rounding to the nearest / stochastic rounding """
 
-    def __init__(self, n_rows, d, device='cpu', init_std=0.02, lr=1e-2, seed=1234, betas=(0.9, 0.999), quant=''):
+    def __init__(self, n_rows, d, device='cpu', init_std=0.02, lr=1e-2, seed=1234, betas=(0.9, 0.999), quant='', row_opt=None):
+        """ row_opt (phase 5b, owner 10.11): None -- the 8-bit Adam (as before); a dict {'lr', 'eps', 'acc'} -- AdaGradRows """
         assert quant in QUANT, quant
         g = torch.Generator().manual_seed(seed)
         rows = torch.empty(n_rows, d, dtype=torch.bfloat16)
@@ -166,7 +292,7 @@ class RowStore:
             del rows
         else:
             self.rows = rows.to(device)
-        self.opt = Adam8bit(n_rows, d, device=device, lr=lr, betas=betas)
+        self.opt = Adam8bit(n_rows, d, device=device, lr=lr, betas=betas) if row_opt is None else AdaGradRows(n_rows, d, device=device, **row_opt)
         self.device = torch.device(device)
         self.lock = threading.Lock()
         self.diag = None                               # owner 07.11 (train_p4 diag_updates): (class of every row, 0 -- not selected; p4_extra_updates.UpdateCounts)

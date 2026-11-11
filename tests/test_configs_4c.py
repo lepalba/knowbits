@@ -73,3 +73,61 @@ def test_5a_configs(monkeypatch):
         b, c = _load(base, monkeypatch), _load(arm, monkeypatch)
         assert {x for x in set(b) | set(c) if b.get(x) != c.get(x)} == {'out_dir', 'n_embd', 'n_head', 'act_ckpt'} | extra
         assert (c['n_embd'], c['n_head'], c['act_ckpt'], c.get('mem_rows_int8', 'nearest')) == (2304, 36, True, 'nearest')
+
+
+def test_floor_lowE_A0(monkeypatch):
+    """ Fig. R5 (owner 21.10): A₀ on the lowE stand is p4_step0b_A0 with only the mix (and the run directory) changed -- as M₀ lowE is to M₀ """
+    for base, arm in (('p4_step0b_A0', 'p4_step0c_A0_lowE'), ('p4_step0b_M0', 'p4_step0c_M0_lowE')):
+        b, c = _load(base, monkeypatch), _load(arm, monkeypatch)
+        assert c['mix_dir'] == 'phase4/mix_lowE' and c['out_dir'] == f'out/{arm}'
+        assert {k for k in set(b) | set(c) if b.get(k) != c.get(k)} == {'mix_dir', 'out_dir'}
+
+
+def test_5b_configs(monkeypatch):
+    """ phase 5b (owner 08.11): the arms of M-std-960 in this release, each with only its change of the row recipe; the floor stand: M₀ lowE + the dump """
+    b = _load('p4_M_std', monkeypatch)
+    for arm, want in (('p4_5b_M_lr_df', {'mem_row_lr_df_max', 'mem_row_lr_df'}), ('p4_5b_M_lr_bio', {'mem_row_lr_df_max', 'mem_row_lr_df', 'mem_row_lr_df_bio'}),
+                      ('p4_5b_M_mask_oracle', {'mem_wgrad', 'mem_wgrad_at', 'mem_wgrad_oracle'})):
+        c = _load(arm, monkeypatch)
+        assert {x for x in set(b) | set(c) if b.get(x) != c.get(x)} == want | {'out_dir', 'rows_save_adam'} and c['out_dir'] == f'out/{arm}'
+        assert c.get('seed', 1) == 1 and c.get('mem_seed') is None and c['rows_save_adam'] is False      # rows.pt without the 8-bit Adam states
+    b0, c0 = _load('p4_step0c_M0_lowE', monkeypatch), _load('p4_5b_M0_dump_lowE', monkeypatch)       # the floor stand: M₀ lowE + the dump
+    assert {x for x in set(b0) | set(c0) if b0.get(x) != c0.get(x)} == {'out_dir', 'mem_init_rows'}
+
+
+def test_5b_sqrt_configs(monkeypatch):
+    """ phase 5b, the √t schedule (owner 10.11): the floor stand arms = M₀ lowE + a; M-lr-sqrt-960 = M-std-960 + a = 0.08 (rows.pt without Adam) """
+    b0, b = _load('p4_step0c_M0_lowE', monkeypatch), _load('p4_M_std', monkeypatch)
+    for s, a in (('003', 0.03), ('005', 0.05), ('008', 0.08)):
+        c0 = _load(f'p4_5b_M0_sqrt_a{s}', monkeypatch)
+        assert {x for x in set(b0) | set(c0) if b0.get(x) != c0.get(x)} == {'out_dir', 'mem_row_lr_sqrt_a'} and c0['mem_row_lr_sqrt_a'] == a
+        assert c0['out_dir'] == f'out/p4_5b_M0_sqrt_a{s}'
+    c = _load('p4_5b_M_lr_sqrt_a008', monkeypatch)
+    assert {x for x in set(b) | set(c) if b.get(x) != c.get(x)} == {'out_dir', 'mem_row_lr_sqrt_a', 'rows_save_adam'} and c['mem_row_lr_sqrt_a'] == 0.08
+    assert c['out_dir'] == 'out/p4_5b_M_lr_sqrt_a008' and c['rows_save_adam'] is False
+
+
+def test_5b_sqrt_configs_series(monkeypatch):
+    """ phase 5b, the √t schedule, the series continued (owner 10.11): a = 0.12 / 0.20 on the floor stand = M₀ lowE + a """
+    b0 = _load('p4_step0c_M0_lowE', monkeypatch)
+    for s, a in (('012', 0.12), ('020', 0.2)):
+        c0 = _load(f'p4_5b_M0_sqrt_a{s}', monkeypatch)
+        assert {x for x in set(b0) | set(c0) if b0.get(x) != c0.get(x)} == {'out_dir', 'mem_row_lr_sqrt_a'}
+        assert c0['mem_row_lr_sqrt_a'] == a and c0['out_dir'] == f'out/p4_5b_M0_sqrt_a{s}'
+
+
+def test_5b_lr_sqrt_seed_configs(monkeypatch):
+    """ phase 5b, M-lr-sqrt-960 seeds 2-3 (owner 10.11): the seed-1 config unchanged, seed and mem_seed as M-std-960 s2 / s3 """
+    c1 = _load('p4_5b_M_lr_sqrt_a008', monkeypatch)
+    for s in (2, 3):
+        c, b = _load(f'p4_5b_M_lr_sqrt_a008_s{s}', monkeypatch), _load(f'p4_M_std_s{s}', monkeypatch)
+        assert {x for x in set(c1) | set(c) if c1.get(x) != c.get(x)} == {'out_dir', 'seed', 'mem_seed'}
+        assert (c['seed'], c['mem_seed']) == (b['seed'], b['mem_seed']) == (s, 1234 + s)
+        assert c['out_dir'] == f'out/p4_5b_M_lr_sqrt_a008_s{s}' and c['mem_row_lr_sqrt_a'] == 0.08 and c['rows_save_adam'] is False
+
+
+def test_5b_adagrad_config(monkeypatch):
+    """ phase 5b, the rows on a sparse AdaGrad (owner 10.11): the floor stand arm = M₀ lowE + AdaGrad η = 0.08 for the rows """
+    b0, c0 = _load('p4_step0c_M0_lowE', monkeypatch), _load('p4_5b_M0_adagrad_008', monkeypatch)
+    assert {x for x in set(b0) | set(c0) if b0.get(x) != c0.get(x)} == {'out_dir', 'mem_row_opt', 'mem_row_adagrad_lr'}
+    assert (c0['mem_row_opt'], c0['mem_row_adagrad_lr'], c0['out_dir']) == ('adagrad', 0.08, 'out/p4_5b_M0_adagrad_008') and not c0.get('mem_row_lr_sqrt_a')

@@ -1,0 +1,21 @@
+{
+ "table": "Tab. R7 (the row step in the row's own time; tab:R7)",
+ "arm": "M-lr-sqrt-960, seed 2: the row lr max(1e-2, a/√t), t the row's own count of updates (the 8-bit Adam counter of the rows behind the bus), a = 0.08, all rows; the rest as M-std-960; seed 2, mem_seed 1236 (as M-std-960 seed 2)",
+ "journal": "project log 2026-11-10 (expectations before any computation; not in this repository)",
+ "code": "d564fd7 (the run); swap_by_k.json -- analysis/p4_swap_by_k.py --classes 10,300 at d564fd7",
+ "log_csv": {
+  "bytes": 101918,
+  "sha256": "ac6823250246659bee46d2f7704c7f57b03599034896420364f646610f4d86bd",
+  "first": "2026-11-10T19:17:53",
+  "last": "2026-11-11T00:04:26"
+ },
+ "source_dir": "$KNOWBITS_OUT_ROOT/out/p4_5b_M_lr_sqrt_a008_s2",
+ "files": [
+  "config.json",
+  "log_summary.json",
+  "result.json",
+  "source.json",
+  "swap_by_k.json"
+ ],
+ "converted": "2026-11-11: the run's own json files; not re-run"
+}

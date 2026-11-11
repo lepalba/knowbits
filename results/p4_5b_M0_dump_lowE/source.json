@@ -1,0 +1,21 @@
+{
+ "table": "Tab. B4 (Appendix B, \"The row step: controls\"; tab:rowstep)",
+ "arm": "M0-dump-lowE: M0 on the floor stand (bioS lowE: E = 1 / 2 / 3 / 5 / 10 / 30 / 100 / 300, backbone 3⊗4, d = 384, the rows a parameter on the card, recipe 4a) with the full-name rows initialized by a dump of the frozen A0 of the same stand (analysis/dump_rows.py: the mean output of the last block over all positions of the person's biographies, scaled to the norm 3 x 0.02 x sqrt(384) = 1.176), then the usual recipe; seed 1, mem_seed 1235",
+ "journal": "project log 2026-11-08 (expectations before any computation; not in this repository)",
+ "code": "bc94256 (the run); swap_by_k.json -- analysis/p4_swap_by_k.py --classes 10,300 at bc94256",
+ "log_csv": {
+  "bytes": 162215,
+  "sha256": "f71e3188184f44c86f1f96c9b948571c92620d32910aad3bb3e1f159967a8c20",
+  "first": "2026-11-09T12:01:48",
+  "last": "2026-11-09T12:27:49"
+ },
+ "source_dir": "$KNOWBITS_OUT_ROOT/out/p4_5b_M0_dump_lowE",
+ "files": [
+  "config.json",
+  "log_summary.json",
+  "result.json",
+  "source.json",
+  "swap_by_k.json"
+ ],
+ "converted": "2026-11-11: the run's own json files; not re-run"
+}

@@ -1,0 +1,21 @@
+{
+ "table": "Tab. B4 (Appendix B, \"The row step: controls\"; tab:rowstep)",
+ "arm": "M-mask-oracle (an oracle, an upper bound): M-std-960 with the gradient into the row sum only at the positions whose target token is an attribute value of a biography (the generator's labels, analysis/value_mask.py); the reader gets the full gradient; seed 1, mem_seed 1235",
+ "journal": "project log 2026-11-08 (expectations before any computation; not in this repository)",
+ "code": "fd2f388 (the run); swap_by_k.json -- analysis/p4_swap_by_k.py --classes 10,300 at fd2f388",
+ "log_csv": {
+  "bytes": 101896,
+  "sha256": "1ce6fbc1ed5fe82eebbde6de0e20d735fe789d1c98e348b6e405e7b0699e8b00",
+  "first": "2026-11-09T17:30:21",
+  "last": "2026-11-09T22:10:58"
+ },
+ "source_dir": "$KNOWBITS_OUT_ROOT/out/p4_5b_M_mask_oracle",
+ "files": [
+  "config.json",
+  "log_summary.json",
+  "result.json",
+  "source.json",
+  "swap_by_k.json"
+ ],
+ "converted": "2026-11-11: the run's own json files; not re-run"
+}

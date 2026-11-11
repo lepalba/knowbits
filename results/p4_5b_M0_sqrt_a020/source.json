@@ -1,0 +1,21 @@
+{
+ "table": "Tab. B4 (Appendix B, \"The row step: controls\"; tab:rowstep)",
+ "arm": "M0, √t, a = 0.2: M0 on the floor stand (bioS lowE: E = 1 / 2 / 3 / 5 / 10 / 30 / 100 / 300, backbone 3⊗4, d = 384, the rows a parameter on the card, recipe 4a) with the row lr max(1e-2, a/√t), t the row's own count of steps with a nonzero gradient (memory_bus.RowLrSqrt); seed 1, mem_seed 1235",
+ "journal": "project log 2026-11-10 (expectations before any computation; not in this repository)",
+ "code": "861319b (the run); swap_by_k.json -- analysis/p4_swap_by_k.py --classes 10,300 at 861319b",
+ "log_csv": {
+  "bytes": 162984,
+  "sha256": "43f8134600762f0f6ef4b06c381d440f75bbd6f8ff858460cfd83111df2749d4",
+  "first": "2026-11-10T17:51:31",
+  "last": "2026-11-10T18:23:26"
+ },
+ "source_dir": "$KNOWBITS_OUT_ROOT/out/p4_5b_M0_sqrt_a020",
+ "files": [
+  "config.json",
+  "log_summary.json",
+  "result.json",
+  "source.json",
+  "swap_by_k.json"
+ ],
+ "converted": "2026-11-11: the run's own json files; not re-run"
+}

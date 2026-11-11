@@ -1,0 +1,21 @@
+{
+ "table": "Tab. B4 (Appendix B, \"The row step: controls\"; tab:rowstep)",
+ "arm": "M-lr-bio: M-std-960 with the row lr 3e-2 only on the entity rows (df_bio > 0 and df <= 30), 1e-2 on all others, text rows included; seed 1, mem_seed 1235",
+ "journal": "project log 2026-11-09 (expectations before any computation; not in this repository)",
+ "code": "a42d5bc (the run); swap_by_k.json -- analysis/p4_swap_by_k.py --classes 10,300 at a42d5bc",
+ "log_csv": {
+  "bytes": 101893,
+  "sha256": "806ced3f9da5ee8cfb07adc155476fb7e1ab21f61334d66ba992ed2ddc5e4cc4",
+  "first": "2026-11-09T22:43:08",
+  "last": "2026-11-10T03:31:01"
+ },
+ "source_dir": "$KNOWBITS_OUT_ROOT/out/p4_5b_M_lr_bio",
+ "files": [
+  "config.json",
+  "log_summary.json",
+  "result.json",
+  "source.json",
+  "swap_by_k.json"
+ ],
+ "converted": "2026-11-11: the run's own json files; not re-run"
+}

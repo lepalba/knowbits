@@ -166,6 +166,40 @@ the run's log. One seed each.
 | Tab. B2 | M₀, the recipe of 4a, d_v = 64 | step 0 | `p4_step0b_M0_d64` |
 | Tab. B2 | M₀, the recipe of bioS, d_v = 64 | step 0 | `p4_step0b_M0_rB_d64` |
 
+The configurations of M₀ and A₀ on the lowE stand (`config/p4_step0c_M0_lowE.py`, `config/p4_step0c_A0_lowE.py`, with the step-0 configs they
+extend) and the recipe of the lowE stand are in the next section (the row step).
+
+### The row step (Tab. R7, Appendix B Tab. B4; phase 5b)
+
+The rows' learning rate in the row's own time and its controls. Every arm is one seed, except M-lr-sqrt-960 (seeds 1–3); the bases are
+M-std-960 / A-std-960 (above) and M₀ on the lowE stand (`p4_step0c_M0_lowE`, Fig. R5).
+
+**Data.** The lowE stand — step 0 of bioS (E = 10 / 30 / 100 / 300: 100K / 20K / 5K / 2K people) plus E = 1 / 2 / 3 / 5 with 10K people each,
+biographies only, the index with k_bio = 1:
+
+    python data/phase4/stand.py people $D/stand_lowE --classes lowE
+    python data/phase4/mix.py --stand $D/stand_lowE --tokenizer $D/tokenizer_16k.json --out $D/mix_lowE
+    python data/phase4/index.py $D/mix_lowE --stand $D/stand_lowE --tokenizer $D/tokenizer_16k.json --k-bio 1
+
+The dump (M₀-dump-lowE) needs A₀ on the lowE stand (`config/p4_step0c_A0_lowE.py`, run key `p4_step0c_A0_lowE`, Fig. R5) and then
+`python analysis/dump_rows.py $KNOWBITS_OUT_ROOT/out/p4_step0c_A0_lowE --out $D/mix_lowE/dump_rows_A0_lowE.npz`; the value mask (M-mask-oracle)
+is `python analysis/value_mask.py $D/mix_4a --out $D/mix_4a/value_mask.npy --workers 8`.
+
+| table cell | arm | command | run key |
+|---|---|---|---|
+| R7, M-lr-sqrt-960, seed 1 / 2 / 3 | M-std-960, the row lr max(1e-2, a/√t), a = 0.08, t — the row's own update count | `python executables/python/train_p4.py config/p4_5b_M_lr_sqrt_a008.py` (`_s2.py`, `_s3.py`) | `p4_5b_M_lr_sqrt_a008`, `_s2`, `_s3` |
+| R7 / B4, the floor stand, √t a = 0.08 | M₀ lowE, the row lr max(1e-2, a/√t) | `python executables/python/train_p4.py config/p4_5b_M0_sqrt_a008.py` | `p4_5b_M0_sqrt_a008` |
+| B4, the floor stand, √t a = 0.03 / 0.05 / 0.12 / 0.20 | as above | `… config/p4_5b_M0_sqrt_a003.py` (`_a005`, `_a012`, `_a020`) | `p4_5b_M0_sqrt_a003`, `_a005`, `_a012`, `_a020` |
+| B4, the floor stand, AdaGrad | M₀ lowE, the row table on AdaGrad (η = 0.08) | `… config/p4_5b_M0_adagrad_008.py` | `p4_5b_M0_adagrad_008` |
+| B4, the floor stand, the dump | M₀ lowE, the full-name rows initialized by the dump of A₀ | `… config/p4_5b_M0_dump_lowE.py` | `p4_5b_M0_dump_lowE` |
+| B4, d = 960, M-lr-df | the row lr 3e-2 where df ≤ 30 | `… config/p4_5b_M_lr_df.py` | `p4_5b_M_lr_df` |
+| B4, d = 960, M-lr-bio | the row lr 3e-2 on the entity rows (df_bio > 0, df ≤ 30) | `… config/p4_5b_M_lr_bio.py` | `p4_5b_M_lr_bio` |
+| B4, d = 960, M-mask-oracle | the gradient into the row sum only at the value positions (an oracle) | `… config/p4_5b_M_mask_oracle.py` | `p4_5b_M_mask_oracle` |
+
+After each run: `python analysis/p4_swap_by_k.py $KNOWBITS_OUT_ROOT/out/<run key> --classes 10,300` (`swap_by_k.json`, the row swap at
+k = 0 … 5). The choice of a among 0.03 / 0.05 / 0.08 by the pre-registered criterion: `python analysis/sqrt_select.py --base <M₀ lowE>
+--arms <the three arms> --out sqrt_select.json`. The rows of the d = 960 arms are kept without the 8-bit Adam states (`rows_save_adam = False`).
+
 ### Notes
 
 - Tokens per second in the tables are the median of `tokens_per_s` in a run's `log.csv` (`log_summary.json`; the log — in the archive).
