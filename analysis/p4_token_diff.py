@@ -47,7 +47,8 @@ def load(run, device):
     model.to(device).eval()
     rows_fn = None
     if cfg.get('mem_mode') == 'bus':
-        rows = torch.load(os.path.join(run, 'rows.pt'), map_location='cpu', mmap=True)['rows']
+        from memory_bus import load_rows                         # phase 5a-0: bf16 or int8 rows.pt
+        rows = load_rows(os.path.join(run, 'rows.pt'))
         rows_fn = lambda u: rows[u.cpu()].to(device)                             # noqa: E731
     elif cfg.get('mem_mode') == 'param':
         rows_fn = lambda u: model.memory.table[u.to(device)]                     # noqa: E731

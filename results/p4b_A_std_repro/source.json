@@ -1,0 +1,20 @@
+{
+ "table": "the identity of the code with 2026-10-17 (A-std 4b; a record, not in the paper)",
+ "arm": "A-std 4b, the config and seed of seed 1, the code of 96a6b00, 200 steps of the full run (train_p4 --stop_after=200 --log_every=1)",
+ "journal": "project log 2026-11-12 (expectations before any computation; not in this repository)",
+ "code": "96a6b00",
+ "log_csv": {
+  "bytes": 28107,
+  "sha256": "e30ecdfb6849eeb79912c3fe6f12e058f5425f3bb966350a07703a8e5e6f1ab5",
+  "first": "2026-11-12T16:03:46",
+  "last": "2026-11-12T16:11:56"
+ },
+ "source_dir": "$KNOWBITS_OUT_ROOT/out/p4b_A_std_repro",
+ "files": [
+  "config.json",
+  "log_summary.json",
+  "result.json",
+  "source.json"
+ ],
+ "converted": "2026-11-13: the run's own json files; not re-run"
+}

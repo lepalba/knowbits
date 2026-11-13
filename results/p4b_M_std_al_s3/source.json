@@ -1,0 +1,22 @@
+{
+ "table": "Tab. R5 at n = 3 (stand 4b; a draft, not in the paper yet)",
+ "arm": "M-std-al 4b, seed 3 (the config of seed 1, seed 3, mem_seed 1237; rows.pt without the 8-bit Adam states, row_t.npy)",
+ "journal": "project log 2026-11-11 (expectations before any computation; not in this repository)",
+ "code": "96a6b00 (the run and p4b_eval.json, p4b_eval_per_query.json -- analysis/p4b_eval.py --records --per-query)",
+ "log_csv": {
+  "bytes": 97694,
+  "sha256": "c8aeaccdda13abeace13bd908c3c553f78583daafac37f2f59496b9cf47bfdb9",
+  "first": "2026-11-13T01:26:14",
+  "last": "2026-11-13T05:48:18"
+ },
+ "source_dir": "$KNOWBITS_OUT_ROOT/out/p4b_M_std_al_s3",
+ "files": [
+  "config.json",
+  "log_summary.json",
+  "p4b_eval.json",
+  "p4b_eval_per_query.json",
+  "result.json",
+  "source.json"
+ ],
+ "converted": "2026-11-13: the run's own json files; not re-run"
+}

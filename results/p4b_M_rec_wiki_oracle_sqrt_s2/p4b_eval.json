@@ -1,0 +1,5204 @@
+{
+ "run": "$KNOWBITS_OUT_ROOT/out/p4b_M_rec_wiki_oracle_sqrt_s2",
+ "build": "$KNOWBITS_DATA_ROOT/phase4b",
+ "bins": [
+  [
+   "1"
+  ],
+  [
+   "2-3"
+  ],
+  [
+   "4-10",
+   "11-30",
+   "31-100",
+   ">100"
+  ]
+ ],
+ "measures": {
+  "k": 64,
+  "queries": 1000,
+  "pairs": 5000,
+  "pool_sizes": {
+   "p569": 975,
+   "p19": 39684,
+   "p27": 881,
+   "p106": 2946
+  }
+ },
+ "test": {
+  "n_fact": {
+   "p569": {
+    "1": {
+     "n": 5000,
+     "acc": 0.6595,
+     "kappa": 0.31899999999999995,
+     "ties": 35,
+     "acc_mean": 0.6651,
+     "kappa_mean": 0.33020000000000005,
+     "disagree": 336,
+     "k64": {
+      "n": 1000,
+      "skipped": 0,
+      "acc": 0.024333333333333332,
+      "kappa": 0.008846560846560846,
+      "chance": 0.015625,
+      "ties": 5,
+      "acc_mean": 0.029333333333333333,
+      "kappa_mean": 0.013925925925925925,
+      "disagree": 16,
+      "rank_median": 18.0,
+      "cands_min": 64
+     },
+     "greedy": {
+      "n": 1000,
+      "acc": 0.008,
+      "empty": 0.0,
+      "examples": [
+       {
+        "answer": " 1945.",
+        "gold": [
+         "1903"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " painter.",
+        "gold": [
+         "2000"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " 1984.",
+        "gold": [
+         "1996"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " 1987.",
+        "gold": [
+         "1941"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " 1987.",
+        "gold": [
+         "1889"
+        ],
+        "hit": false
+       }
+      ]
+     }
+    },
+    "2-3": {
+     "n": 5000,
+     "acc": 0.6952,
+     "kappa": 0.3904000000000001,
+     "ties": 32,
+     "acc_mean": 0.684,
+     "kappa_mean": 0.3680000000000001,
+     "disagree": 532,
+     "k64": {
+      "n": 1000,
+      "skipped": 0,
+      "acc": 0.0395,
+      "kappa": 0.024253968253968253,
+      "chance": 0.015625,
+      "ties": 5,
+      "acc_mean": 0.044,
+      "kappa_mean": 0.028825396825396823,
+      "disagree": 22,
+      "rank_median": 16.0,
+      "cands_min": 64
+     },
+     "greedy": {
+      "n": 1000,
+      "acc": 0.012,
+      "empty": 0.0,
+      "examples": [
+       {
+        "answer": " 1950.",
+        "gold": [
+         "1971"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " 1824.",
+        "gold": [
+         "1829"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " 1945.",
+        "gold": [
+         "1965"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " In which year was John H. Benson born?",
+        "gold": [
+         "1957"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " 1960.",
+        "gold": [
+         "1977"
+        ],
+        "hit": false
+       }
+      ]
+     }
+    },
+    "4-10+11-30+31-100+>100": {
+     "n": 5000,
+     "acc": 0.6939,
+     "kappa": 0.3877999999999999,
+     "ties": 27,
+     "acc_mean": 0.6793,
+     "kappa_mean": 0.35860000000000003,
+     "disagree": 639,
+     "k64": {
+      "n": 1000,
+      "skipped": 0,
+      "acc": 0.047,
+      "kappa": 0.03187301587301587,
+      "chance": 0.015625,
+      "ties": 4,
+      "acc_mean": 0.051,
+      "kappa_mean": 0.03593650793650793,
+      "disagree": 28,
+      "rank_median": 17.0,
+      "cands_min": 64
+     },
+     "greedy": {
+      "n": 1000,
+      "acc": 0.01,
+      "empty": 0.0,
+      "examples": [
+       {
+        "answer": " 1984.",
+        "gold": [
+         "1989"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " 1912.",
+        "gold": [
+         "1612"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " 1962.",
+        "gold": [
+         "1939"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " painter.",
+        "gold": [
+         "1914"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " What is the birthplace of Jens Steenberg?",
+        "gold": [
+         "1989"
+        ],
+        "hit": false
+       }
+      ]
+     }
+    }
+   },
+   "p19": {
+    "1": {
+     "n": 5000,
+     "acc": 0.657,
+     "kappa": 0.31400000000000006,
+     "ties": 0,
+     "acc_mean": 0.6484,
+     "kappa_mean": 0.29679999999999995,
+     "disagree": 1991,
+     "k64": {
+      "n": 1000,
+      "skipped": 0,
+      "acc": 0.1045,
+      "kappa": 0.09028571428571427,
+      "chance": 0.015625,
+      "ties": 1,
+      "acc_mean": 0.071,
+      "kappa_mean": 0.05625396825396825,
+      "disagree": 122,
+      "rank_median": 17.0,
+      "cands_min": 64
+     },
+     "greedy": {
+      "n": 1000,
+      "acc": 0.036,
+      "empty": 0.0,
+      "examples": [
+       {
+        "answer": " Vienna.",
+        "gold": [
+         "Plettenberg"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " What is the birthplace of Gheorghe Mihajlov?",
+        "gold": [
+         "Glostrup"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " Havana.",
+        "gold": [
+         "Dorado",
+         "Dorado Municipio",
+         "Dorado PR"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " writer.",
+        "gold": [
+         "Lindau",
+         "Lindau am Bodensee",
+         "Lindau (Bodensee)"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " New York City.",
+        "gold": [
+         "Killimordaly"
+        ],
+        "hit": false
+       }
+      ]
+     }
+    },
+    "2-3": {
+     "n": 5000,
+     "acc": 0.6801,
+     "kappa": 0.3602000000000001,
+     "ties": 1,
+     "acc_mean": 0.6711,
+     "kappa_mean": 0.34220000000000006,
+     "disagree": 1919,
+     "k64": {
+      "n": 1000,
+      "skipped": 0,
+      "acc": 0.18,
+      "kappa": 0.16698412698412698,
+      "chance": 0.015625,
+      "ties": 2,
+      "acc_mean": 0.0795,
+      "kappa_mean": 0.06488888888888888,
+      "disagree": 161,
+      "rank_median": 9.0,
+      "cands_min": 64
+     },
+     "greedy": {
+      "n": 1000,
+      "acc": 0.051,
+      "empty": 0.0,
+      "examples": [
+       {
+        "answer": " Budapest.",
+        "gold": [
+         "Aosta",
+         "Aoste"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " What is the birthplace of John H. Hickman?",
+        "gold": [
+         "Champasak",
+         "Champasack"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " Rome.",
+        "gold": [
+         "Lauria"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " writer.",
+        "gold": [
+         "Alexandra",
+         "Alexandra, Victoria",
+         "Alexandra, Victoria, Australia"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " London.",
+        "gold": [
+         "Adelaide",
+         "Adelaide, Australia",
+         "Adelaide, SA"
+        ],
+        "hit": false
+       }
+      ]
+     }
+    },
+    "4-10+11-30+31-100+>100": {
+     "n": 5000,
+     "acc": 0.7655,
+     "kappa": 0.5309999999999999,
+     "ties": 1,
+     "acc_mean": 0.7177,
+     "kappa_mean": 0.4354,
+     "disagree": 1443,
+     "k64": {
+      "n": 1000,
+      "skipped": 0,
+      "acc": 0.3025,
+      "kappa": 0.2914285714285714,
+      "chance": 0.015625,
+      "ties": 3,
+      "acc_mean": 0.1345,
+      "kappa_mean": 0.12076190476190476,
+      "disagree": 255,
+      "rank_median": 3.0,
+      "cands_min": 64
+     },
+     "greedy": {
+      "n": 1000,
+      "acc": 0.103,
+      "empty": 0.0,
+      "examples": [
+       {
+        "answer": " New York City.",
+        "gold": [
+         "Belfast",
+         "Beal Feirste",
+         "B\u00e9al Feirste"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " In which place was John H. Benson born?",
+        "gold": [
+         "Kenya",
+         "ke",
+         "Republic of Kenya"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " Beijing.",
+        "gold": [
+         "Kaifeng",
+         "Bian",
+         "Bianjing"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " association football player.",
+        "gold": [
+         "Camanducaia"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " New York City.",
+        "gold": [
+         "New York City",
+         "Capital of the World",
+         "Center of the Universe"
+        ],
+        "hit": true
+       }
+      ]
+     }
+    }
+   },
+   "p27": {
+    "1": {
+     "n": 5000,
+     "acc": 0.8186,
+     "kappa": 0.6372,
+     "ties": 2,
+     "acc_mean": 0.7968,
+     "kappa_mean": 0.5935999999999999,
+     "disagree": 675,
+     "k64": {
+      "n": 1000,
+      "skipped": 0,
+      "acc": 0.3695,
+      "kappa": 0.3594920634920635,
+      "chance": 0.015625,
+      "ties": 3,
+      "acc_mean": 0.3315,
+      "kappa_mean": 0.3208888888888889,
+      "disagree": 109,
+      "rank_median": 3.0,
+      "cands_min": 64
+     },
+     "greedy": {
+      "n": 1000,
+      "acc": 0.319,
+      "empty": 0.0,
+      "examples": [
+       {
+        "answer": " India.",
+        "gold": [
+         "India",
+         "Al Hind",
+         "Bharata"
+        ],
+        "hit": true
+       },
+       {
+        "answer": "?",
+        "gold": [
+         "Portugal",
+         "POR",
+         "Portuguese Republic"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " United States.",
+        "gold": [
+         "New Zealand",
+         "Aotearoa New Zealand",
+         "Dominion of New Zealand"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " Bangladesh.",
+        "gold": [
+         "India",
+         "Al Hind",
+         "Bharata"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " Luxembourg.",
+        "gold": [
+         "Germany",
+         "BRD",
+         "DE"
+        ],
+        "hit": false
+       }
+      ]
+     }
+    },
+    "2-3": {
+     "n": 5000,
+     "acc": 0.8083,
+     "kappa": 0.6166,
+     "ties": 5,
+     "acc_mean": 0.7875,
+     "kappa_mean": 0.575,
+     "disagree": 650,
+     "k64": {
+      "n": 1000,
+      "skipped": 0,
+      "acc": 0.4165,
+      "kappa": 0.40723809523809523,
+      "chance": 0.015625,
+      "ties": 1,
+      "acc_mean": 0.3735,
+      "kappa_mean": 0.3635555555555556,
+      "disagree": 121,
+      "rank_median": 2.0,
+      "cands_min": 64
+     },
+     "greedy": {
+      "n": 1000,
+      "acc": 0.339,
+      "empty": 0.0,
+      "examples": [
+       {
+        "answer": " France.",
+        "gold": [
+         "France",
+         "French Republic"
+        ],
+        "hit": true
+       },
+       {
+        "answer": " United States.",
+        "gold": [
+         "Australia",
+         "Aussieland",
+         "Commonwealth of Australia"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " Nigeria.",
+        "gold": [
+         "Ghana"
+        ],
+        "hit": false
+       },
+       {
+        "answer": "?",
+        "gold": [
+         "Israel",
+         "il",
+         "ISR"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " El Salvador.",
+        "gold": [
+         "Spain",
+         "Kingdom of Spain"
+        ],
+        "hit": false
+       }
+      ]
+     }
+    },
+    "4-10+11-30+31-100+>100": {
+     "n": 5000,
+     "acc": 0.7906,
+     "kappa": 0.5811999999999999,
+     "ties": 6,
+     "acc_mean": 0.7762,
+     "kappa_mean": 0.5524,
+     "disagree": 654,
+     "k64": {
+      "n": 1000,
+      "skipped": 0,
+      "acc": 0.434,
+      "kappa": 0.425015873015873,
+      "chance": 0.015625,
+      "ties": 2,
+      "acc_mean": 0.405,
+      "kappa_mean": 0.3955555555555556,
+      "disagree": 120,
+      "rank_median": 2.0,
+      "cands_min": 64
+     },
+     "greedy": {
+      "n": 1000,
+      "acc": 0.368,
+      "empty": 0.0,
+      "examples": [
+       {
+        "answer": " France.",
+        "gold": [
+         "France",
+         "French Republic"
+        ],
+        "hit": true
+       },
+       {
+        "answer": " United States.",
+        "gold": [
+         "United States",
+         "Merica",
+         "Murica"
+        ],
+        "hit": true
+       },
+       {
+        "answer": " Venezuela.",
+        "gold": [
+         "Brazil",
+         "Federative Republic of Brazil"
+        ],
+        "hit": false
+       },
+       {
+        "answer": "?",
+        "gold": [
+         "British Raj",
+         "British Indian Empire",
+         "Crown rule in India"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " Sweden.",
+        "gold": [
+         "Sweden",
+         "Kingdom of Sweden",
+         "se"
+        ],
+        "hit": true
+       }
+      ]
+     }
+    }
+   },
+   "p106": {
+    "1": {
+     "n": 5000,
+     "acc": 0.594,
+     "kappa": 0.18799999999999994,
+     "ties": 6,
+     "acc_mean": 0.5718,
+     "kappa_mean": 0.14359999999999995,
+     "disagree": 1603,
+     "k64": {
+      "n": 1000,
+      "skipped": 0,
+      "acc": 0.094,
+      "kappa": 0.07961904761904762,
+      "chance": 0.015625,
+      "ties": 2,
+      "acc_mean": 0.1165,
+      "kappa_mean": 0.10247619047619048,
+      "disagree": 126,
+      "rank_median": 12.0,
+      "cands_min": 64
+     },
+     "greedy": {
+      "n": 1000,
+      "acc": 0.053,
+      "empty": 0.0,
+      "examples": [
+       {
+        "answer": " singer.",
+        "gold": [
+         "actor",
+         "actors",
+         "actress"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " What is the occupation of John H. H. Broughton?",
+        "gold": [
+         "politician",
+         "pol",
+         "polit."
+        ],
+        "hit": false
+       },
+       {
+        "answer": " What is the citizenship of S\u00e1ndor Cs\u00e9nyi?",
+        "gold": [
+         "weightlifter",
+         "weight lifter"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " What is the name of a living?",
+        "gold": [
+         "basketball player",
+         "basketballer",
+         "basketeer"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " What is the occupation of John H. Hickman?",
+        "gold": [
+         "cricketer",
+         "cricket player"
+        ],
+        "hit": false
+       }
+      ]
+     }
+    },
+    "2-3": {
+     "n": 5000,
+     "acc": 0.6387,
+     "kappa": 0.2774000000000001,
+     "ties": 7,
+     "acc_mean": 0.6107,
+     "kappa_mean": 0.22140000000000004,
+     "disagree": 1550,
+     "k64": {
+      "n": 1000,
+      "skipped": 0,
+      "acc": 0.1375,
+      "kappa": 0.12380952380952383,
+      "chance": 0.015625,
+      "ties": 3,
+      "acc_mean": 0.1125,
+      "kappa_mean": 0.09841269841269841,
+      "disagree": 112,
+      "rank_median": 9.0,
+      "cands_min": 64
+     },
+     "greedy": {
+      "n": 1000,
+      "acc": 0.077,
+      "empty": 0.0,
+      "examples": [
+       {
+        "answer": " writer.",
+        "gold": [
+         "film actor",
+         "film actress",
+         "movie actor"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " What is the song that was written by the band's previous band, the band",
+        "gold": [
+         "basketball player",
+         "basketballer",
+         "basketeer"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " In the House of Commons.",
+        "gold": [
+         "scientific illustrator",
+         "botanical illustrator",
+         "botanical artist"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " What did Ji\u0159\u00ed Vl\u00e1\u010dek do for a living?",
+        "gold": [
+         "choir director",
+         "choir conductor",
+         "Choir Leader"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " businessperson.",
+        "gold": [
+         "mathematician"
+        ],
+        "hit": false
+       }
+      ]
+     }
+    },
+    "4-10+11-30+31-100+>100": {
+     "n": 5000,
+     "acc": 0.6773,
+     "kappa": 0.3546,
+     "ties": 3,
+     "acc_mean": 0.6435,
+     "kappa_mean": 0.2869999999999999,
+     "disagree": 1387,
+     "k64": {
+      "n": 1000,
+      "skipped": 0,
+      "acc": 0.1665,
+      "kappa": 0.15326984126984128,
+      "chance": 0.015625,
+      "ties": 3,
+      "acc_mean": 0.081,
+      "kappa_mean": 0.06641269841269841,
+      "disagree": 151,
+      "rank_median": 7.0,
+      "cands_min": 64
+     },
+     "greedy": {
+      "n": 1000,
+      "acc": 0.119,
+      "empty": 0.0,
+      "examples": [
+       {
+        "answer": " painter.",
+        "gold": [
+         "nurse",
+         "nosileytis",
+         "nurses"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " singer.",
+        "gold": [
+         "association football coach",
+         "coach",
+         "football coach"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " What is the birthplace of John H. Hoyt?",
+        "gold": [
+         "legislative assistant",
+         "legislative aide",
+         "jurist"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " What is the birthplace of John C. Hines?",
+        "gold": [
+         "jazz musician",
+         "pianist"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " military personnel.",
+        "gold": [
+         "mining engineer",
+         "mine engineer",
+         "magistrate"
+        ],
+        "hit": false
+       }
+      ]
+     }
+    }
+   }
+  },
+  "n_ent": {
+   "p569": {
+    "1": {
+     "n": 5000,
+     "acc": 0.6685,
+     "kappa": 0.33699999999999997,
+     "ties": 33,
+     "acc_mean": 0.6633,
+     "kappa_mean": 0.3266,
+     "disagree": 314,
+     "k64": {
+      "n": 1000,
+      "skipped": 0,
+      "acc": 0.04983333333333333,
+      "kappa": 0.03475132275132274,
+      "chance": 0.015625,
+      "ties": 6,
+      "acc_mean": 0.048333333333333325,
+      "kappa_mean": 0.03322751322751322,
+      "disagree": 22,
+      "rank_median": 17.0,
+      "cands_min": 64
+     },
+     "greedy": {
+      "n": 1000,
+      "acc": 0.007,
+      "empty": 0.0,
+      "examples": [
+       {
+        "answer": " 1982.",
+        "gold": [
+         "2003"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " What is the birthplace of M. M. M. M. M.",
+        "gold": [
+         "1985"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " 1960.",
+        "gold": [
+         "1958"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " Australia.",
+        "gold": [
+         "1998"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " 1950.",
+        "gold": [
+         "1984"
+        ],
+        "hit": false
+       }
+      ]
+     }
+    },
+    "2-3": {
+     "n": 5000,
+     "acc": 0.6717,
+     "kappa": 0.3433999999999999,
+     "ties": 33,
+     "acc_mean": 0.6683,
+     "kappa_mean": 0.3366,
+     "disagree": 399,
+     "k64": {
+      "n": 1000,
+      "skipped": 0,
+      "acc": 0.043,
+      "kappa": 0.027809523809523805,
+      "chance": 0.015625,
+      "ties": 8,
+      "acc_mean": 0.0435,
+      "kappa_mean": 0.028317460317460314,
+      "disagree": 31,
+      "rank_median": 15.5,
+      "cands_min": 64
+     },
+     "greedy": {
+      "n": 1000,
+      "acc": 0.013,
+      "empty": 0.0,
+      "examples": [
+       {
+        "answer": " 1965.",
+        "gold": [
+         "1954"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " What is the birthplace of Bum Kr\u00fcger?",
+        "gold": [
+         "1906"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " Montreal.",
+        "gold": [
+         "1885"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " 1876.",
+        "gold": [
+         "1809"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " 1984.",
+        "gold": [
+         "1938"
+        ],
+        "hit": false
+       }
+      ]
+     }
+    },
+    "4-10+11-30+31-100+>100": {
+     "n": 5000,
+     "acc": 0.6734,
+     "kappa": 0.3468,
+     "ties": 32,
+     "acc_mean": 0.6834,
+     "kappa_mean": 0.3668,
+     "disagree": 406,
+     "k64": {
+      "n": 1000,
+      "skipped": 0,
+      "acc": 0.031,
+      "kappa": 0.01561904761904762,
+      "chance": 0.015625,
+      "ties": 6,
+      "acc_mean": 0.0315,
+      "kappa_mean": 0.01612698412698413,
+      "disagree": 24,
+      "rank_median": 17.0,
+      "cands_min": 64
+     },
+     "greedy": {
+      "n": 1000,
+      "acc": 0.002,
+      "empty": 0.0,
+      "examples": [
+       {
+        "answer": " 1730.",
+        "gold": [
+         "1972"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " film director.",
+        "gold": [
+         "1956"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " What is the birthplace of Ji\u0159\u00ed V\u00e1zquez?",
+        "gold": [
+         "1989"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " painter.",
+        "gold": [
+         "1966"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " 1987.",
+        "gold": [
+         "1986"
+        ],
+        "hit": false
+       }
+      ]
+     }
+    }
+   },
+   "p19": {
+    "1": {
+     "n": 5000,
+     "acc": 0.6858,
+     "kappa": 0.37159999999999993,
+     "ties": 0,
+     "acc_mean": 0.6508,
+     "kappa_mean": 0.3016000000000001,
+     "disagree": 1981,
+     "k64": {
+      "n": 1000,
+      "skipped": 0,
+      "acc": 0.1055,
+      "kappa": 0.0913015873015873,
+      "chance": 0.015625,
+      "ties": 1,
+      "acc_mean": 0.084,
+      "kappa_mean": 0.06946031746031747,
+      "disagree": 114,
+      "rank_median": 17.0,
+      "cands_min": 64
+     },
+     "greedy": {
+      "n": 1000,
+      "acc": 0.023,
+      "empty": 0.0,
+      "examples": [
+       {
+        "answer": " Tokyo.",
+        "gold": [
+         "Osaka Prefecture",
+         "Oosaka-fu",
+         "Osaka"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " What is the birthplace of John Gasson?",
+        "gold": [
+         "Christchurch",
+         "Christchurch, New Zealand",
+         "Garden City"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " Philadelphia.",
+        "gold": [
+         "High Wycombe",
+         "Chepping",
+         "Chepping Wycombe"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " What is the birthplace of John Higgins?",
+        "gold": [
+         "Napier",
+         "Ahuriri",
+         "Napier, Hawke's Bay"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " London.",
+        "gold": [
+         "London",
+         "Augusta",
+         "Big Smoke"
+        ],
+        "hit": true
+       }
+      ]
+     }
+    },
+    "2-3": {
+     "n": 5000,
+     "acc": 0.6625,
+     "kappa": 0.32499999999999996,
+     "ties": 1,
+     "acc_mean": 0.6525,
+     "kappa_mean": 0.30499999999999994,
+     "disagree": 1962,
+     "k64": {
+      "n": 1000,
+      "skipped": 0,
+      "acc": 0.119,
+      "kappa": 0.105015873015873,
+      "chance": 0.015625,
+      "ties": 2,
+      "acc_mean": 0.077,
+      "kappa_mean": 0.06234920634920635,
+      "disagree": 109,
+      "rank_median": 16.0,
+      "cands_min": 64
+     },
+     "greedy": {
+      "n": 1000,
+      "acc": 0.035,
+      "empty": 0.0,
+      "examples": [
+       {
+        "answer": " Whittington.",
+        "gold": [
+         "East St. Louis",
+         "East Saint Louis",
+         "East St. Louis, IL"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " painter.",
+        "gold": [
+         "Plettenberg"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " San Antonio.",
+        "gold": [
+         "Chicago",
+         "Chicago, IL",
+         "Chicago, Illinois"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " What is the birthplace of Gianni Giannelli?",
+        "gold": [
+         "Cape Town",
+         "Cape",
+         "Cape Town, South Africa"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " Antwerp.",
+        "gold": [
+         "Saint Michael",
+         "St Michael",
+         "St. Michael"
+        ],
+        "hit": false
+       }
+      ]
+     }
+    },
+    "4-10+11-30+31-100+>100": {
+     "n": 5000,
+     "acc": 0.6415,
+     "kappa": 0.2829999999999999,
+     "ties": 1,
+     "acc_mean": 0.6367,
+     "kappa_mean": 0.2734000000000001,
+     "disagree": 2030,
+     "k64": {
+      "n": 1000,
+      "skipped": 0,
+      "acc": 0.1065,
+      "kappa": 0.09231746031746031,
+      "chance": 0.015625,
+      "ties": 3,
+      "acc_mean": 0.064,
+      "kappa_mean": 0.04914285714285714,
+      "disagree": 126,
+      "rank_median": 15.0,
+      "cands_min": 64
+     },
+     "greedy": {
+      "n": 1000,
+      "acc": 0.026,
+      "empty": 0.0,
+      "examples": [
+       {
+        "answer": " Lafayette.",
+        "gold": [
+         "Providence",
+         "City of Providence, Rhode Island",
+         "Providence, R.I."
+        ],
+        "hit": false
+       },
+       {
+        "answer": " writer.",
+        "gold": [
+         "Layou"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " New York City.",
+        "gold": [
+         "Belfast",
+         "Beal Feirste",
+         "B\u00e9al Feirste"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " What is the birthplace of John H. Hickman?",
+        "gold": [
+         "Shubuta",
+         "Shubuta (Mississippi)",
+         "Shubuta, Mississippi"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " London.",
+        "gold": [
+         "Berlin",
+         "Berlin, Germany",
+         "DE-BE"
+        ],
+        "hit": false
+       }
+      ]
+     }
+    }
+   },
+   "p27": {
+    "1": {
+     "n": 5000,
+     "acc": 0.8162,
+     "kappa": 0.6324000000000001,
+     "ties": 4,
+     "acc_mean": 0.7954,
+     "kappa_mean": 0.5908,
+     "disagree": 654,
+     "k64": {
+      "n": 1000,
+      "skipped": 0,
+      "acc": 0.362,
+      "kappa": 0.35187301587301584,
+      "chance": 0.015625,
+      "ties": 6,
+      "acc_mean": 0.313,
+      "kappa_mean": 0.3020952380952381,
+      "disagree": 115,
+      "rank_median": 3.0,
+      "cands_min": 64
+     },
+     "greedy": {
+      "n": 1000,
+      "acc": 0.3,
+      "empty": 0.0,
+      "examples": [
+       {
+        "answer": " Colombia.",
+        "gold": [
+         "New Zealand",
+         "Aotearoa New Zealand",
+         "Dominion of New Zealand"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " France.",
+        "gold": [
+         "Gabon",
+         "ga",
+         "GAB"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " Israel.",
+        "gold": [
+         "United States",
+         "Merica",
+         "Murica"
+        ],
+        "hit": true
+       },
+       {
+        "answer": " United States.",
+        "gold": [
+         "New Zealand",
+         "Aotearoa New Zealand",
+         "Dominion of New Zealand"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " New Zealand.",
+        "gold": [
+         "Australia",
+         "Aussieland",
+         "Commonwealth of Australia"
+        ],
+        "hit": false
+       }
+      ]
+     }
+    },
+    "2-3": {
+     "n": 5000,
+     "acc": 0.8097,
+     "kappa": 0.6194,
+     "ties": 7,
+     "acc_mean": 0.7879,
+     "kappa_mean": 0.5758000000000001,
+     "disagree": 701,
+     "k64": {
+      "n": 1000,
+      "skipped": 0,
+      "acc": 0.396,
+      "kappa": 0.38641269841269843,
+      "chance": 0.015625,
+      "ties": 4,
+      "acc_mean": 0.3545,
+      "kappa_mean": 0.34425396825396826,
+      "disagree": 120,
+      "rank_median": 2.5,
+      "cands_min": 64
+     },
+     "greedy": {
+      "n": 1000,
+      "acc": 0.334,
+      "empty": 0.0,
+      "examples": [
+       {
+        "answer": " Ethiopia.",
+        "gold": [
+         "Nigeria",
+         "Federal Republic of Nigeria",
+         "Naija"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " United States.",
+        "gold": [
+         "United States",
+         "Merica",
+         "Murica"
+        ],
+        "hit": true
+       },
+       {
+        "answer": " Australia.",
+        "gold": [
+         "Australia",
+         "Aussieland",
+         "Commonwealth of Australia"
+        ],
+        "hit": true
+       },
+       {
+        "answer": " Sweden.",
+        "gold": [
+         "Sweden",
+         "Kingdom of Sweden",
+         "se"
+        ],
+        "hit": true
+       },
+       {
+        "answer": " New York.",
+        "gold": [
+         "United States",
+         "Merica",
+         "Murica"
+        ],
+        "hit": false
+       }
+      ]
+     }
+    },
+    "4-10+11-30+31-100+>100": {
+     "n": 5000,
+     "acc": 0.7831,
+     "kappa": 0.5662,
+     "ties": 5,
+     "acc_mean": 0.7631,
+     "kappa_mean": 0.5262,
+     "disagree": 704,
+     "k64": {
+      "n": 1000,
+      "skipped": 0,
+      "acc": 0.3925,
+      "kappa": 0.3828571428571429,
+      "chance": 0.015625,
+      "ties": 5,
+      "acc_mean": 0.372,
+      "kappa_mean": 0.36203174603174604,
+      "disagree": 110,
+      "rank_median": 2.0,
+      "cands_min": 64
+     },
+     "greedy": {
+      "n": 1000,
+      "acc": 0.339,
+      "empty": 0.0,
+      "examples": [
+       {
+        "answer": " Bangladesh.",
+        "gold": [
+         "Bangladesh",
+         "Bangla Desh",
+         "bd"
+        ],
+        "hit": true
+       },
+       {
+        "answer": " United States.",
+        "gold": [
+         "United States",
+         "Merica",
+         "Murica"
+        ],
+        "hit": true
+       },
+       {
+        "answer": " Nigeria.",
+        "gold": [
+         "Sui dynasty",
+         "China under the Sui",
+         "China under the Sui Dynasty"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " Brazil.",
+        "gold": [
+         "Portugal",
+         "POR",
+         "Portuguese Republic"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " United States.",
+        "gold": [
+         "United States",
+         "Merica",
+         "Murica"
+        ],
+        "hit": true
+       }
+      ]
+     }
+    }
+   },
+   "p106": {
+    "1": {
+     "n": 5000,
+     "acc": 0.5958,
+     "kappa": 0.1916,
+     "ties": 4,
+     "acc_mean": 0.579,
+     "kappa_mean": 0.15799999999999992,
+     "disagree": 1556,
+     "k64": {
+      "n": 1000,
+      "skipped": 0,
+      "acc": 0.1375,
+      "kappa": 0.12380952380952383,
+      "chance": 0.015625,
+      "ties": 1,
+      "acc_mean": 0.1585,
+      "kappa_mean": 0.14514285714285716,
+      "disagree": 135,
+      "rank_median": 11.0,
+      "cands_min": 64
+     },
+     "greedy": {
+      "n": 1000,
+      "acc": 0.072,
+      "empty": 0.0,
+      "examples": [
+       {
+        "answer": " businessperson.",
+        "gold": [
+         "singer",
+         "songster",
+         "songstress"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " opera singer.",
+        "gold": [
+         "art collector",
+         "collecting art and old things"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " politician.",
+        "gold": [
+         "cricketer",
+         "cricket player"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " What is the birthplace of L.C. Gordon?",
+        "gold": [
+         "basketball player",
+         "basketballer",
+         "basketeer"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " politician.",
+        "gold": [
+         "politician",
+         "pol",
+         "polit."
+        ],
+        "hit": true
+       }
+      ]
+     }
+    },
+    "2-3": {
+     "n": 5000,
+     "acc": 0.6142,
+     "kappa": 0.22839999999999994,
+     "ties": 0,
+     "acc_mean": 0.6008,
+     "kappa_mean": 0.2016,
+     "disagree": 1579,
+     "k64": {
+      "n": 1000,
+      "skipped": 0,
+      "acc": 0.113,
+      "kappa": 0.09892063492063492,
+      "chance": 0.015625,
+      "ties": 2,
+      "acc_mean": 0.1075,
+      "kappa_mean": 0.09333333333333334,
+      "disagree": 110,
+      "rank_median": 10.0,
+      "cands_min": 64
+     },
+     "greedy": {
+      "n": 1000,
+      "acc": 0.067,
+      "empty": 0.0,
+      "examples": [
+       {
+        "answer": " painter.",
+        "gold": [
+         "university teacher",
+         "college lecturer",
+         "college professor"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " film director.",
+        "gold": [
+         "film actor",
+         "film actress",
+         "movie actor"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " What is now a suburb of Sydney.",
+        "gold": [
+         "politician",
+         "pol",
+         "polit."
+        ],
+        "hit": false
+       },
+       {
+        "answer": " In which place was John C. K. Weiss born?",
+        "gold": [
+         "writer",
+         "author",
+         "authors"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " singer.",
+        "gold": [
+         "printmaker",
+         "designer",
+         "design expert"
+        ],
+        "hit": false
+       }
+      ]
+     }
+    },
+    "4-10+11-30+31-100+>100": {
+     "n": 5000,
+     "acc": 0.6552,
+     "kappa": 0.3104,
+     "ties": 8,
+     "acc_mean": 0.615,
+     "kappa_mean": 0.22999999999999998,
+     "disagree": 1529,
+     "k64": {
+      "n": 1000,
+      "skipped": 0,
+      "acc": 0.137,
+      "kappa": 0.12330158730158731,
+      "chance": 0.015625,
+      "ties": 2,
+      "acc_mean": 0.0845,
+      "kappa_mean": 0.06996825396825397,
+      "disagree": 111,
+      "rank_median": 11.0,
+      "cands_min": 64
+     },
+     "greedy": {
+      "n": 1000,
+      "acc": 0.093,
+      "empty": 0.0,
+      "examples": [
+       {
+        "answer": " What is the citizenship of Saida?",
+        "gold": [
+         "politician",
+         "pol",
+         "polit."
+        ],
+        "hit": false
+       },
+       {
+        "answer": " What is the name of the year.",
+        "gold": [
+         "tennis player"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " 1984.",
+        "gold": [
+         "cricketer",
+         "cricket player"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " United States.",
+        "gold": [
+         "university teacher",
+         "college lecturer",
+         "college professor"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " What is now the site of the former St. Louis Hospital, now the St",
+        "gold": [
+         "association football coach",
+         "coach",
+         "football coach"
+        ],
+        "hit": false
+       }
+      ]
+     }
+    }
+   }
+  },
+  "form_alias": {
+   "p569": {
+    "1": {
+     "n": 5000,
+     "acc": 0.5845,
+     "kappa": 0.16900000000000004,
+     "ties": 51,
+     "acc_mean": 0.5895,
+     "kappa_mean": 0.17900000000000005,
+     "disagree": 585,
+     "k64": {
+      "n": 1000,
+      "skipped": 0,
+      "acc": 0.028,
+      "kappa": 0.012571428571428572,
+      "chance": 0.015625,
+      "ties": 2,
+      "acc_mean": 0.02333333333333333,
+      "kappa_mean": 0.007830687830687829,
+      "disagree": 26,
+      "rank_median": 23.0,
+      "cands_min": 64
+     },
+     "greedy": {
+      "n": 1000,
+      "acc": 0.003,
+      "empty": 0.0,
+      "examples": [
+       {
+        "answer": " 1954.",
+        "gold": [
+         "1867",
+         "1869"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " politician.",
+        "gold": [
+         "1950"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " What is the birthplace of John H. Hines?",
+        "gold": [
+         "1997"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " In which year was M. M. G. Nair born?",
+        "gold": [
+         "1994"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " What is the citizenship of John H. Brough?",
+        "gold": [
+         "1847"
+        ],
+        "hit": false
+       }
+      ]
+     }
+    },
+    "2-3": {
+     "n": 5000,
+     "acc": 0.5943,
+     "kappa": 0.1886000000000001,
+     "ties": 35,
+     "acc_mean": 0.5947,
+     "kappa_mean": 0.1894,
+     "disagree": 884,
+     "k64": {
+      "n": 1000,
+      "skipped": 0,
+      "acc": 0.022166666666666664,
+      "kappa": 0.006645502645502643,
+      "chance": 0.015625,
+      "ties": 5,
+      "acc_mean": 0.0275,
+      "kappa_mean": 0.012063492063492064,
+      "disagree": 33,
+      "rank_median": 24.0,
+      "cands_min": 64
+     },
+     "greedy": {
+      "n": 1000,
+      "acc": 0.001,
+      "empty": 0.0,
+      "examples": [
+       {
+        "answer": " What is the birthplace of John H. Hickman?",
+        "gold": [
+         "1966"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " What is the birthplace of John H. Hickman?",
+        "gold": [
+         "1650"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " What is the citizenship of Sergio G\u00f3mez?",
+        "gold": [
+         "1928"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " In:",
+        "gold": [
+         "1884"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " In which year was John H. Benson born?",
+        "gold": [
+         "1939"
+        ],
+        "hit": false
+       }
+      ]
+     }
+    },
+    "4-10+11-30+31-100+>100": {
+     "n": 5000,
+     "acc": 0.5723,
+     "kappa": 0.14460000000000006,
+     "ties": 29,
+     "acc_mean": 0.5761,
+     "kappa_mean": 0.1521999999999999,
+     "disagree": 1067,
+     "k64": {
+      "n": 1000,
+      "skipped": 0,
+      "acc": 0.02575,
+      "kappa": 0.010285714285714283,
+      "chance": 0.015625,
+      "ties": 2,
+      "acc_mean": 0.03625,
+      "kappa_mean": 0.02095238095238095,
+      "disagree": 35,
+      "rank_median": 27.0,
+      "cands_min": 64
+     },
+     "greedy": {
+      "n": 1000,
+      "acc": 0.001,
+      "empty": 0.0,
+      "examples": [
+       {
+        "answer": " What is the citizenship of Sergio G\u00f3mez?",
+        "gold": [
+         "1989"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " What is the birthplace of John H. Hickman?",
+        "gold": [
+         "1612"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " 1500.",
+        "gold": [
+         "1939"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " What is the birthplace of John H. Hines?",
+        "gold": [
+         "1914"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " What is the birthplace of Lily Allen?",
+        "gold": [
+         "1989"
+        ],
+        "hit": false
+       }
+      ]
+     }
+    }
+   },
+   "p19": {
+    "1": {
+     "n": 5000,
+     "acc": 0.5941,
+     "kappa": 0.18819999999999992,
+     "ties": 1,
+     "acc_mean": 0.5715,
+     "kappa_mean": 0.14300000000000002,
+     "disagree": 2297,
+     "k64": {
+      "n": 1000,
+      "skipped": 0,
+      "acc": 0.065,
+      "kappa": 0.05015873015873016,
+      "chance": 0.015625,
+      "ties": 0,
+      "acc_mean": 0.033,
+      "kappa_mean": 0.017650793650793653,
+      "disagree": 76,
+      "rank_median": 25.0,
+      "cands_min": 64
+     },
+     "greedy": {
+      "n": 1000,
+      "acc": 0.01,
+      "empty": 0.0,
+      "examples": [
+       {
+        "answer": " Ljubljana.",
+        "gold": [
+         "Nov\u00e9 Z\u00e1mky",
+         "\u00c9rsek\u00fajv\u00e1r"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " What is the birthplace of John H. Benson?",
+        "gold": [
+         "High Wycombe",
+         "Chepping",
+         "Chepping Wycombe"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " Mexico.",
+        "gold": [
+         "Bydgoszcz",
+         "Bromberg",
+         "Bydgostia"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " What is the birthplace of John H. Hickman?",
+        "gold": [
+         "Hamburg",
+         "Free and Hanseatic City of Hamburg",
+         "Hamburg, Freie und Hansestadt"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " Mexico.",
+        "gold": [
+         "B\u00edlovec"
+        ],
+        "hit": false
+       }
+      ]
+     }
+    },
+    "2-3": {
+     "n": 5000,
+     "acc": 0.6234,
+     "kappa": 0.2467999999999999,
+     "ties": 2,
+     "acc_mean": 0.599,
+     "kappa_mean": 0.19799999999999995,
+     "disagree": 2068,
+     "k64": {
+      "n": 1000,
+      "skipped": 0,
+      "acc": 0.108,
+      "kappa": 0.09384126984126984,
+      "chance": 0.015625,
+      "ties": 0,
+      "acc_mean": 0.042,
+      "kappa_mean": 0.026793650793650797,
+      "disagree": 108,
+      "rank_median": 15.0,
+      "cands_min": 64
+     },
+     "greedy": {
+      "n": 1000,
+      "acc": 0.024,
+      "empty": 0.0,
+      "examples": [
+       {
+        "answer": " Naples.",
+        "gold": [
+         "Lauria"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " What is the birthplace of John Hicks?",
+        "gold": [
+         "Indianapolis",
+         "Amateur Sports Capital of the World",
+         "Circle City"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " Paris.",
+        "gold": [
+         "Marshall",
+         "Marshall, Texas",
+         "Marshall, TX"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " What is the birthplace of John H. Hickman?",
+        "gold": [
+         "Akure"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " Moscow.",
+        "gold": [
+         "Omsk"
+        ],
+        "hit": false
+       }
+      ]
+     }
+    },
+    "4-10+11-30+31-100+>100": {
+     "n": 5000,
+     "acc": 0.669,
+     "kappa": 0.3380000000000001,
+     "ties": 4,
+     "acc_mean": 0.6176,
+     "kappa_mean": 0.23520000000000008,
+     "disagree": 1741,
+     "k64": {
+      "n": 1000,
+      "skipped": 0,
+      "acc": 0.1815,
+      "kappa": 0.1685079365079365,
+      "chance": 0.015625,
+      "ties": 3,
+      "acc_mean": 0.065,
+      "kappa_mean": 0.05015873015873016,
+      "disagree": 176,
+      "rank_median": 6.0,
+      "cands_min": 64
+     },
+     "greedy": {
+      "n": 1000,
+      "acc": 0.039,
+      "empty": 0.0,
+      "examples": [
+       {
+        "answer": " United States.",
+        "gold": [
+         "Toronto",
+         "City of Toronto",
+         "Hogtown"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " What is the birthplace of Nguyen?",
+        "gold": [
+         "Kenya",
+         "ke",
+         "Republic of Kenya"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " Incheon.",
+        "gold": [
+         "Kaifeng",
+         "Bian",
+         "Bianjing"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " What is the birthplace of Gianni Gaudio?",
+        "gold": [
+         "Camanducaia"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " United States.",
+        "gold": [
+         "Houston",
+         "City of Houston",
+         "Houston TX"
+        ],
+        "hit": false
+       }
+      ]
+     }
+    }
+   },
+   "p27": {
+    "1": {
+     "n": 5000,
+     "acc": 0.6946,
+     "kappa": 0.3892,
+     "ties": 4,
+     "acc_mean": 0.674,
+     "kappa_mean": 0.3480000000000001,
+     "disagree": 1051,
+     "k64": {
+      "n": 1000,
+      "skipped": 0,
+      "acc": 0.21683333333333335,
+      "kappa": 0.20440211640211642,
+      "chance": 0.015625,
+      "ties": 6,
+      "acc_mean": 0.223,
+      "kappa_mean": 0.21066666666666667,
+      "disagree": 130,
+      "rank_median": 8.0,
+      "cands_min": 64
+     },
+     "greedy": {
+      "n": 1000,
+      "acc": 0.182,
+      "empty": 0.0,
+      "examples": [
+       {
+        "answer": " Nigeria.",
+        "gold": [
+         "Guinea",
+         "gn",
+         "GUI"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " United States.",
+        "gold": [
+         "United States",
+         "Merica",
+         "Murica"
+        ],
+        "hit": true
+       },
+       {
+        "answer": " Egypt.",
+        "gold": [
+         "Kingdom of Egypt",
+         "Egyptian Kingdom",
+         "Khedivate of Egypt"
+        ],
+        "hit": true
+       },
+       {
+        "answer": " Mexico.",
+        "gold": [
+         "Bolivia",
+         "Bolivia (Plurinational State of)",
+         "Plurinational State of Bolivia"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " Turkey.",
+        "gold": [
+         "Canada",
+         "CA",
+         "CAN"
+        ],
+        "hit": false
+       }
+      ]
+     }
+    },
+    "2-3": {
+     "n": 5000,
+     "acc": 0.6949,
+     "kappa": 0.3897999999999999,
+     "ties": 7,
+     "acc_mean": 0.6717,
+     "kappa_mean": 0.3433999999999999,
+     "disagree": 1040,
+     "k64": {
+      "n": 1000,
+      "skipped": 0,
+      "acc": 0.234,
+      "kappa": 0.22184126984126987,
+      "chance": 0.015625,
+      "ties": 0,
+      "acc_mean": 0.257,
+      "kappa_mean": 0.2452063492063492,
+      "disagree": 143,
+      "rank_median": 7.0,
+      "cands_min": 64
+     },
+     "greedy": {
+      "n": 1000,
+      "acc": 0.197,
+      "empty": 0.0,
+      "examples": [
+       {
+        "answer": " Israel.",
+        "gold": [
+         "Slovakia",
+         "SK",
+         "Slovak Republic"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " Brazil.",
+        "gold": [
+         "Antigua and Barbuda",
+         "Antigua & Barbuda",
+         "Antigua-Barbuda"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " United States.",
+        "gold": [
+         "New Zealand",
+         "Aotearoa New Zealand",
+         "Dominion of New Zealand"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " United States.",
+        "gold": [
+         "United States",
+         "Merica",
+         "Murica"
+        ],
+        "hit": true
+       },
+       {
+        "answer": " Peru.",
+        "gold": [
+         "United States",
+         "Merica",
+         "Murica"
+        ],
+        "hit": false
+       }
+      ]
+     }
+    },
+    "4-10+11-30+31-100+>100": {
+     "n": 5000,
+     "acc": 0.6771,
+     "kappa": 0.35420000000000007,
+     "ties": 5,
+     "acc_mean": 0.6493,
+     "kappa_mean": 0.2986,
+     "disagree": 1049,
+     "k64": {
+      "n": 1000,
+      "skipped": 0,
+      "acc": 0.219,
+      "kappa": 0.2066031746031746,
+      "chance": 0.015625,
+      "ties": 2,
+      "acc_mean": 0.239,
+      "kappa_mean": 0.2269206349206349,
+      "disagree": 135,
+      "rank_median": 7.0,
+      "cands_min": 64
+     },
+     "greedy": {
+      "n": 1000,
+      "acc": 0.179,
+      "empty": 0.0,
+      "examples": [
+       {
+        "answer": " United States.",
+        "gold": [
+         "United States",
+         "Merica",
+         "Murica"
+        ],
+        "hit": true
+       },
+       {
+        "answer": " Ukraine.",
+        "gold": [
+         "Russia",
+         "Russian Federation"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " Belgium.",
+        "gold": [
+         "Kingdom of the Netherlands",
+         "Kingdom of Netherlands",
+         "Nederlanden"
+        ],
+        "hit": false
+       },
+       {
+        "answer": "?",
+        "gold": [
+         "Australia",
+         "Aussieland",
+         "Commonwealth of Australia"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " India.",
+        "gold": [
+         "United States",
+         "Merica",
+         "Murica"
+        ],
+        "hit": false
+       }
+      ]
+     }
+    }
+   },
+   "p106": {
+    "1": {
+     "n": 5000,
+     "acc": 0.5473,
+     "kappa": 0.09460000000000002,
+     "ties": 1,
+     "acc_mean": 0.5257,
+     "kappa_mean": 0.05139999999999989,
+     "disagree": 1826,
+     "k64": {
+      "n": 1000,
+      "skipped": 0,
+      "acc": 0.066,
+      "kappa": 0.05117460317460318,
+      "chance": 0.015625,
+      "ties": 0,
+      "acc_mean": 0.099,
+      "kappa_mean": 0.0846984126984127,
+      "disagree": 137,
+      "rank_median": 16.0,
+      "cands_min": 64
+     },
+     "greedy": {
+      "n": 1000,
+      "acc": 0.024,
+      "empty": 0.0,
+      "examples": [
+       {
+        "answer": " What is now the site of the former St. Louis Hotel, now the St",
+        "gold": [
+         "mathematician",
+         "educational theorist",
+         "educationalist"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " What is the occupation of John C. Hines?",
+        "gold": [
+         "cricketer",
+         "cricket player"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " What is the occupation of John H. Hess?",
+        "gold": [
+         "politician",
+         "pol",
+         "polit."
+        ],
+        "hit": false
+       },
+       {
+        "answer": " What is the birthplace of Gianni Schiavone?",
+        "gold": [
+         "cricketer",
+         "cricket player"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " What is the name of the occupation of John H. Hickman?",
+        "gold": [
+         "politician",
+         "pol",
+         "polit."
+        ],
+        "hit": false
+       }
+      ]
+     }
+    },
+    "2-3": {
+     "n": 5000,
+     "acc": 0.5503,
+     "kappa": 0.10060000000000002,
+     "ties": 3,
+     "acc_mean": 0.5339,
+     "kappa_mean": 0.06780000000000008,
+     "disagree": 1944,
+     "k64": {
+      "n": 1000,
+      "skipped": 0,
+      "acc": 0.071,
+      "kappa": 0.05625396825396825,
+      "chance": 0.015625,
+      "ties": 2,
+      "acc_mean": 0.064,
+      "kappa_mean": 0.04914285714285714,
+      "disagree": 106,
+      "rank_median": 15.0,
+      "cands_min": 64
+     },
+     "greedy": {
+      "n": 1000,
+      "acc": 0.026,
+      "empty": 0.0,
+      "examples": [
+       {
+        "answer": " 1816.",
+        "gold": [
+         "singer",
+         "songster",
+         "songstress"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " What is the difference between the two is the difference between the two is the difference",
+        "gold": [
+         "political scientist",
+         "political scientists",
+         "politologist"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " What is the occupation of John H. Hickman?",
+        "gold": [
+         "film actor",
+         "film actress",
+         "movie actor"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " What is the occupation of L.A. L.?",
+        "gold": [
+         "model",
+         "poser",
+         "sitter"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " What is the occupation of John H. Benson?",
+        "gold": [
+         "lexicographer",
+         "dictionarist",
+         "dictionary compiler"
+        ],
+        "hit": false
+       }
+      ]
+     }
+    },
+    "4-10+11-30+31-100+>100": {
+     "n": 5000,
+     "acc": 0.5466,
+     "kappa": 0.09319999999999995,
+     "ties": 4,
+     "acc_mean": 0.547,
+     "kappa_mean": 0.09400000000000008,
+     "disagree": 1888,
+     "k64": {
+      "n": 1000,
+      "skipped": 0,
+      "acc": 0.0945,
+      "kappa": 0.08012698412698413,
+      "chance": 0.015625,
+      "ties": 1,
+      "acc_mean": 0.036,
+      "kappa_mean": 0.020698412698412695,
+      "disagree": 115,
+      "rank_median": 14.0,
+      "cands_min": 64
+     },
+     "greedy": {
+      "n": 1000,
+      "acc": 0.035,
+      "empty": 0.0,
+      "examples": [
+       {
+        "answer": " In which place was John H. Hickman born?",
+        "gold": [
+         "poet",
+         "bard",
+         "poetess"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " What is the occupation of John C. Hines?",
+        "gold": [
+         "television actor",
+         "actor",
+         "actress"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " What is the occupation of John H. Hess?",
+        "gold": [
+         "painter",
+         "singer",
+         "songster"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " What is the occupation of John C. Hines?",
+        "gold": [
+         "association football player",
+         "association footballer",
+         "association soccer player"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " In which place was John H. Hickman born?",
+        "gold": [
+         "television director",
+         "TV director",
+         "film director"
+        ],
+        "hit": false
+       }
+      ]
+     }
+    }
+   }
+  },
+  "form_surname": {
+   "p569": {
+    "1": {
+     "n": 5000,
+     "acc": 0.5462,
+     "kappa": 0.09240000000000004,
+     "ties": 50,
+     "acc_mean": 0.5594,
+     "kappa_mean": 0.11880000000000002,
+     "disagree": 542,
+     "k64": {
+      "n": 1000,
+      "skipped": 0,
+      "acc": 0.0207,
+      "kappa": 0.005155555555555556,
+      "chance": 0.015625,
+      "ties": 4,
+      "acc_mean": 0.0215,
+      "kappa_mean": 0.005968253968253966,
+      "disagree": 17,
+      "rank_median": 28.0,
+      "cands_min": 64
+     },
+     "greedy": {
+      "n": 1000,
+      "acc": 0.002,
+      "empty": 0.0,
+      "examples": [
+       {
+        "answer": " What is the citizenship of Svetlana Kuznetsova?",
+        "gold": [
+         "1903"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " What is the birthplace of John H. Benson?",
+        "gold": [
+         "2000"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " 1982.",
+        "gold": [
+         "1996"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " What is the birthplace of John H. Benson?",
+        "gold": [
+         "1941"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " 1789.",
+        "gold": [
+         "1889"
+        ],
+        "hit": false
+       }
+      ]
+     }
+    },
+    "2-3": {
+     "n": 5000,
+     "acc": 0.548,
+     "kappa": 0.09600000000000009,
+     "ties": 42,
+     "acc_mean": 0.5572,
+     "kappa_mean": 0.11440000000000006,
+     "disagree": 858,
+     "k64": {
+      "n": 1000,
+      "skipped": 0,
+      "acc": 0.0205,
+      "kappa": 0.004952380952380953,
+      "chance": 0.015625,
+      "ties": 7,
+      "acc_mean": 0.025,
+      "kappa_mean": 0.009523809523809525,
+      "disagree": 24,
+      "rank_median": 28.0,
+      "cands_min": 64
+     },
+     "greedy": {
+      "n": 1000,
+      "acc": 0.001,
+      "empty": 0.0,
+      "examples": [
+       {
+        "answer": " 1945.",
+        "gold": [
+         "1971"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " What is the birthplace of John H. Weinberg?",
+        "gold": [
+         "1829"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " What is the citizenship of S. W. B. Johnson?",
+        "gold": [
+         "1965"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " What is the birthplace of John H. Hickman?",
+        "gold": [
+         "1957"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " What is the birthplace of John H. Hines?",
+        "gold": [
+         "1977"
+        ],
+        "hit": false
+       }
+      ]
+     }
+    },
+    "4-10+11-30+31-100+>100": {
+     "n": 5000,
+     "acc": 0.5549,
+     "kappa": 0.1097999999999999,
+     "ties": 31,
+     "acc_mean": 0.5733,
+     "kappa_mean": 0.14660000000000006,
+     "disagree": 1074,
+     "k64": {
+      "n": 1000,
+      "skipped": 0,
+      "acc": 0.024,
+      "kappa": 0.008507936507936508,
+      "chance": 0.015625,
+      "ties": 2,
+      "acc_mean": 0.03,
+      "kappa_mean": 0.014603174603174602,
+      "disagree": 21,
+      "rank_median": 28.0,
+      "cands_min": 64
+     },
+     "greedy": {
+      "n": 1000,
+      "acc": 0.006,
+      "empty": 0.0,
+      "examples": [
+       {
+        "answer": " 1996.",
+        "gold": [
+         "1989"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " In which year was John H. Benson born?",
+        "gold": [
+         "1612"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " 1982.",
+        "gold": [
+         "1939"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " painter.",
+        "gold": [
+         "1914"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " What is the birthplace of John H. Hines?",
+        "gold": [
+         "1989"
+        ],
+        "hit": false
+       }
+      ]
+     }
+    }
+   },
+   "p19": {
+    "1": {
+     "n": 5000,
+     "acc": 0.5946,
+     "kappa": 0.18920000000000003,
+     "ties": 0,
+     "acc_mean": 0.5848,
+     "kappa_mean": 0.16959999999999997,
+     "disagree": 2289,
+     "k64": {
+      "n": 1000,
+      "skipped": 0,
+      "acc": 0.039,
+      "kappa": 0.023746031746031748,
+      "chance": 0.015625,
+      "ties": 0,
+      "acc_mean": 0.04,
+      "kappa_mean": 0.024761904761904763,
+      "disagree": 61,
+      "rank_median": 24.0,
+      "cands_min": 64
+     },
+     "greedy": {
+      "n": 1000,
+      "acc": 0.009,
+      "empty": 0.0,
+      "examples": [
+       {
+        "answer": " Vienna.",
+        "gold": [
+         "Plettenberg"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " What is the birthplace of Gheorghe B\u0103n\u0103n\u0103",
+        "gold": [
+         "Glostrup"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " Mexico City.",
+        "gold": [
+         "Dorado",
+         "Dorado Municipio",
+         "Dorado PR"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " What is the birthplace of John H. Hickman?",
+        "gold": [
+         "Lindau",
+         "Lindau am Bodensee",
+         "Lindau (Bodensee)"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " New York City.",
+        "gold": [
+         "Killimordaly"
+        ],
+        "hit": false
+       }
+      ]
+     }
+    },
+    "2-3": {
+     "n": 5000,
+     "acc": 0.6061,
+     "kappa": 0.21219999999999994,
+     "ties": 1,
+     "acc_mean": 0.5977,
+     "kappa_mean": 0.19540000000000002,
+     "disagree": 2186,
+     "k64": {
+      "n": 1000,
+      "skipped": 0,
+      "acc": 0.111,
+      "kappa": 0.09688888888888889,
+      "chance": 0.015625,
+      "ties": 2,
+      "acc_mean": 0.041,
+      "kappa_mean": 0.025777777777777778,
+      "disagree": 109,
+      "rank_median": 14.0,
+      "cands_min": 64
+     },
+     "greedy": {
+      "n": 1000,
+      "acc": 0.032,
+      "empty": 0.0,
+      "examples": [
+       {
+        "answer": " Barcelona.",
+        "gold": [
+         "Aosta",
+         "Aoste"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " What is the birthplace of John H. Hickman?",
+        "gold": [
+         "Champasak",
+         "Champasack"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " Chicago.",
+        "gold": [
+         "Lauria"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " What is the birthplace of John Hicks?",
+        "gold": [
+         "Alexandra",
+         "Alexandra, Victoria",
+         "Alexandra, Victoria, Australia"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " London.",
+        "gold": [
+         "Adelaide",
+         "Adelaide, Australia",
+         "Adelaide, SA"
+        ],
+        "hit": false
+       }
+      ]
+     }
+    },
+    "4-10+11-30+31-100+>100": {
+     "n": 5000,
+     "acc": 0.6622,
+     "kappa": 0.3244,
+     "ties": 4,
+     "acc_mean": 0.6304,
+     "kappa_mean": 0.2607999999999999,
+     "disagree": 1837,
+     "k64": {
+      "n": 1000,
+      "skipped": 0,
+      "acc": 0.18733333333333335,
+      "kappa": 0.17443386243386244,
+      "chance": 0.015625,
+      "ties": 3,
+      "acc_mean": 0.0535,
+      "kappa_mean": 0.038476190476190476,
+      "disagree": 185,
+      "rank_median": 6.0,
+      "cands_min": 64
+     },
+     "greedy": {
+      "n": 1000,
+      "acc": 0.049,
+      "empty": 0.0,
+      "examples": [
+       {
+        "answer": " San Jose.",
+        "gold": [
+         "Belfast",
+         "Beal Feirste",
+         "B\u00e9al Feirste"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " What is the occupation of Nguyen?",
+        "gold": [
+         "Kenya",
+         "ke",
+         "Republic of Kenya"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " Taipei.",
+        "gold": [
+         "Kaifeng",
+         "Bian",
+         "Bianjing"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " What is the birthplace of Gianni Giani?",
+        "gold": [
+         "Camanducaia"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " London.",
+        "gold": [
+         "New York City",
+         "Capital of the World",
+         "Center of the Universe"
+        ],
+        "hit": false
+       }
+      ]
+     }
+    }
+   },
+   "p27": {
+    "1": {
+     "n": 5000,
+     "acc": 0.6976,
+     "kappa": 0.3952,
+     "ties": 6,
+     "acc_mean": 0.6802,
+     "kappa_mean": 0.36040000000000005,
+     "disagree": 1007,
+     "k64": {
+      "n": 1000,
+      "skipped": 0,
+      "acc": 0.232,
+      "kappa": 0.21980952380952382,
+      "chance": 0.015625,
+      "ties": 4,
+      "acc_mean": 0.192,
+      "kappa_mean": 0.17917460317460318,
+      "disagree": 111,
+      "rank_median": 7.0,
+      "cands_min": 64
+     },
+     "greedy": {
+      "n": 1000,
+      "acc": 0.191,
+      "empty": 0.0,
+      "examples": [
+       {
+        "answer": " India.",
+        "gold": [
+         "India",
+         "Al Hind",
+         "Bharata"
+        ],
+        "hit": true
+       },
+       {
+        "answer": "?",
+        "gold": [
+         "Portugal",
+         "POR",
+         "Portuguese Republic"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " Nigeria.",
+        "gold": [
+         "New Zealand",
+         "Aotearoa New Zealand",
+         "Dominion of New Zealand"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " Iran.",
+        "gold": [
+         "India",
+         "Al Hind",
+         "Bharata"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " Turkey.",
+        "gold": [
+         "Germany",
+         "BRD",
+         "DE"
+        ],
+        "hit": false
+       }
+      ]
+     }
+    },
+    "2-3": {
+     "n": 5000,
+     "acc": 0.6965,
+     "kappa": 0.393,
+     "ties": 9,
+     "acc_mean": 0.6711,
+     "kappa_mean": 0.34220000000000006,
+     "disagree": 957,
+     "k64": {
+      "n": 1000,
+      "skipped": 0,
+      "acc": 0.2615,
+      "kappa": 0.2497777777777778,
+      "chance": 0.015625,
+      "ties": 3,
+      "acc_mean": 0.241,
+      "kappa_mean": 0.22895238095238094,
+      "disagree": 117,
+      "rank_median": 6.0,
+      "cands_min": 64
+     },
+     "greedy": {
+      "n": 1000,
+      "acc": 0.211,
+      "empty": 0.0,
+      "examples": [
+       {
+        "answer": " France.",
+        "gold": [
+         "France",
+         "French Republic"
+        ],
+        "hit": true
+       },
+       {
+        "answer": " United States.",
+        "gold": [
+         "Australia",
+         "Aussieland",
+         "Commonwealth of Australia"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " Nigeria.",
+        "gold": [
+         "Ghana"
+        ],
+        "hit": false
+       },
+       {
+        "answer": "?",
+        "gold": [
+         "Israel",
+         "il",
+         "ISR"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " Mexico.",
+        "gold": [
+         "Spain",
+         "Kingdom of Spain"
+        ],
+        "hit": false
+       }
+      ]
+     }
+    },
+    "4-10+11-30+31-100+>100": {
+     "n": 5000,
+     "acc": 0.681,
+     "kappa": 0.3620000000000001,
+     "ties": 4,
+     "acc_mean": 0.668,
+     "kappa_mean": 0.3360000000000001,
+     "disagree": 925,
+     "k64": {
+      "n": 1000,
+      "skipped": 0,
+      "acc": 0.2788333333333334,
+      "kappa": 0.26738624338624345,
+      "chance": 0.015625,
+      "ties": 6,
+      "acc_mean": 0.2583333333333333,
+      "kappa_mean": 0.24656084656084654,
+      "disagree": 113,
+      "rank_median": 6.0,
+      "cands_min": 64
+     },
+     "greedy": {
+      "n": 1000,
+      "acc": 0.245,
+      "empty": 0.0,
+      "examples": [
+       {
+        "answer": " France.",
+        "gold": [
+         "France",
+         "French Republic"
+        ],
+        "hit": true
+       },
+       {
+        "answer": " United States.",
+        "gold": [
+         "United States",
+         "Merica",
+         "Murica"
+        ],
+        "hit": true
+       },
+       {
+        "answer": " Brazil.",
+        "gold": [
+         "Brazil",
+         "Federative Republic of Brazil"
+        ],
+        "hit": true
+       },
+       {
+        "answer": " United States.",
+        "gold": [
+         "British Raj",
+         "British Indian Empire",
+         "Crown rule in India"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " Sweden.",
+        "gold": [
+         "Sweden",
+         "Kingdom of Sweden",
+         "se"
+        ],
+        "hit": true
+       }
+      ]
+     }
+    }
+   },
+   "p106": {
+    "1": {
+     "n": 5000,
+     "acc": 0.5212,
+     "kappa": 0.04239999999999999,
+     "ties": 2,
+     "acc_mean": 0.5184,
+     "kappa_mean": 0.036799999999999944,
+     "disagree": 1722,
+     "k64": {
+      "n": 1000,
+      "skipped": 0,
+      "acc": 0.0485,
+      "kappa": 0.0333968253968254,
+      "chance": 0.015625,
+      "ties": 1,
+      "acc_mean": 0.089,
+      "kappa_mean": 0.07453968253968253,
+      "disagree": 112,
+      "rank_median": 17.0,
+      "cands_min": 64
+     },
+     "greedy": {
+      "n": 1000,
+      "acc": 0.004,
+      "empty": 0.0,
+      "examples": [
+       {
+        "answer": " What is the citizenship of Sergio G\u00f3mez?",
+        "gold": [
+         "actor",
+         "actors",
+         "actress"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " What is the occupation of John C. Hines?",
+        "gold": [
+         "politician",
+         "pol",
+         "polit."
+        ],
+        "hit": false
+       },
+       {
+        "answer": " What is the citizenship of Sergio G\u00f3mez?",
+        "gold": [
+         "weightlifter",
+         "weight lifter"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " What is the occupation of John C. Hines?",
+        "gold": [
+         "basketball player",
+         "basketballer",
+         "basketeer"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " What is the occupation of John H. Hess?",
+        "gold": [
+         "cricketer",
+         "cricket player"
+        ],
+        "hit": false
+       }
+      ]
+     }
+    },
+    "2-3": {
+     "n": 5000,
+     "acc": 0.5504,
+     "kappa": 0.1008,
+     "ties": 2,
+     "acc_mean": 0.5272,
+     "kappa_mean": 0.054400000000000004,
+     "disagree": 1770,
+     "k64": {
+      "n": 1000,
+      "skipped": 0,
+      "acc": 0.061,
+      "kappa": 0.04609523809523809,
+      "chance": 0.015625,
+      "ties": 0,
+      "acc_mean": 0.068,
+      "kappa_mean": 0.05320634920634921,
+      "disagree": 99,
+      "rank_median": 15.0,
+      "cands_min": 64
+     },
+     "greedy": {
+      "n": 1000,
+      "acc": 0.007,
+      "empty": 0.0,
+      "examples": [
+       {
+        "answer": " What is the occupation of John H. Benson?",
+        "gold": [
+         "film actor",
+         "film actress",
+         "movie actor"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " What is the song that was written by the band's previous band, the band",
+        "gold": [
+         "basketball player",
+         "basketballer",
+         "basketeer"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " What is the birthplace of John H. Hines?",
+        "gold": [
+         "scientific illustrator",
+         "botanical illustrator",
+         "botanical artist"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " What did J. J. B. Tolkien do for a living?",
+        "gold": [
+         "choir director",
+         "choir conductor",
+         "Choir Leader"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " What is the citizenship of Sardar Hussain Khan?",
+        "gold": [
+         "mathematician"
+        ],
+        "hit": false
+       }
+      ]
+     }
+    },
+    "4-10+11-30+31-100+>100": {
+     "n": 5000,
+     "acc": 0.5613,
+     "kappa": 0.12260000000000004,
+     "ties": 5,
+     "acc_mean": 0.5501,
+     "kappa_mean": 0.10020000000000007,
+     "disagree": 1656,
+     "k64": {
+      "n": 1000,
+      "skipped": 0,
+      "acc": 0.071,
+      "kappa": 0.05625396825396825,
+      "chance": 0.015625,
+      "ties": 0,
+      "acc_mean": 0.026,
+      "kappa_mean": 0.010539682539682538,
+      "disagree": 93,
+      "rank_median": 12.0,
+      "cands_min": 64
+     },
+     "greedy": {
+      "n": 1000,
+      "acc": 0.015,
+      "empty": 0.0,
+      "examples": [
+       {
+        "answer": " What is the occupation of John H. Hess?",
+        "gold": [
+         "nurse",
+         "nosileytis",
+         "nurses"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " What did John C. Higgins do for a living?",
+        "gold": [
+         "association football coach",
+         "coach",
+         "football coach"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " What is the citizenship of Sergio G\u00f3mez?",
+        "gold": [
+         "legislative assistant",
+         "legislative aide",
+         "jurist"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " What is the occupation of John C. Hines?",
+        "gold": [
+         "jazz musician",
+         "pianist"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " What is the citizenship of John C. Fowler?",
+        "gold": [
+         "mining engineer",
+         "mine engineer",
+         "magistrate"
+        ],
+        "hit": false
+       }
+      ]
+     }
+    }
+   }
+  },
+  "cloze": {
+   "p569": {
+    "1": {
+     "n": 5000,
+     "acc": 0.6465,
+     "kappa": 0.2929999999999999,
+     "ties": 55,
+     "acc_mean": 0.6155,
+     "kappa_mean": 0.2310000000000001,
+     "disagree": 303,
+     "k64": {
+      "n": 1000,
+      "skipped": 0,
+      "acc": 0.0275,
+      "kappa": 0.012063492063492064,
+      "chance": 0.015625,
+      "ties": 3,
+      "acc_mean": 0.019,
+      "kappa_mean": 0.003428571428571428,
+      "disagree": 22,
+      "rank_median": 19.5,
+      "cands_min": 64
+     },
+     "greedy": {
+      "n": 1000,
+      "acc": 0.002,
+      "empty": 0.0,
+      "examples": [
+       {
+        "answer": " 1640 in the village of K\u00f6nigsberg, in the German Empire.",
+        "gold": [
+         "1903"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " 1740 in the village of Caleb Mills in the parish of St. Mary",
+        "gold": [
+         "2000"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " 1960 in KwaZulu-Natal, South Africa. He was a",
+        "gold": [
+         "1996"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " 1960 in the city of Kampala, Uganda. She is the first female",
+        "gold": [
+         "1941"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " 1740 in London, England, the son of John Hinds, a merchant",
+        "gold": [
+         "1889"
+        ],
+        "hit": false
+       }
+      ]
+     }
+    },
+    "2-3": {
+     "n": 5000,
+     "acc": 0.6835,
+     "kappa": 0.367,
+     "ties": 43,
+     "acc_mean": 0.6267,
+     "kappa_mean": 0.25340000000000007,
+     "disagree": 464,
+     "k64": {
+      "n": 1000,
+      "skipped": 0,
+      "acc": 0.038,
+      "kappa": 0.02273015873015873,
+      "chance": 0.015625,
+      "ties": 2,
+      "acc_mean": 0.035,
+      "kappa_mean": 0.019682539682539687,
+      "disagree": 30,
+      "rank_median": 17.0,
+      "cands_min": 64
+     },
+     "greedy": {
+      "n": 1000,
+      "acc": 0.003,
+      "empty": 0.0,
+      "examples": [
+       {
+        "answer": " 1940 in New York City. She graduated from the University of New York with a",
+        "gold": [
+         "1971"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " 1780 in the village of Weinland in the district of Hesse-",
+        "gold": [
+         "1829"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " 1780 in New York City. He was a member of the New York State",
+        "gold": [
+         "1965"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " 1640 in the village of Vladimir, in the Vardar District",
+        "gold": [
+         "1957"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " 1740 in London, England. He was the son of John Winans,",
+        "gold": [
+         "1977"
+        ],
+        "hit": false
+       }
+      ]
+     }
+    },
+    "4-10+11-30+31-100+>100": {
+     "n": 5000,
+     "acc": 0.6826,
+     "kappa": 0.36519999999999997,
+     "ties": 36,
+     "acc_mean": 0.6102,
+     "kappa_mean": 0.22039999999999993,
+     "disagree": 568,
+     "k64": {
+      "n": 1000,
+      "skipped": 0,
+      "acc": 0.041,
+      "kappa": 0.025777777777777778,
+      "chance": 0.015625,
+      "ties": 4,
+      "acc_mean": 0.033,
+      "kappa_mean": 0.017650793650793653,
+      "disagree": 24,
+      "rank_median": 16.5,
+      "cands_min": 64
+     },
+     "greedy": {
+      "n": 1000,
+      "acc": 0.001,
+      "empty": 0.0,
+      "examples": [
+       {
+        "answer": " 2000. She is a former member of the National Assembly of the Republic of the",
+        "gold": [
+         "1989"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " 680 BC. He was the son of the king of the Zhou dynasty",
+        "gold": [
+         "1612"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " 1600 in Iceland. He was the son of the merchant and merchant \u00de",
+        "gold": [
+         "1939"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " 1960 in Stockholm, Sweden. He was a professor of mathematics at the University of",
+        "gold": [
+         "1914"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " 2000 in S\u00e3o Paulo, Brazil. She was a member of the Brazilian national team",
+        "gold": [
+         "1989"
+        ],
+        "hit": false
+       }
+      ]
+     }
+    }
+   },
+   "p19": {
+    "1": {
+     "n": 5000,
+     "acc": 0.7011,
+     "kappa": 0.4021999999999999,
+     "ties": 1,
+     "acc_mean": 0.7069,
+     "kappa_mean": 0.41379999999999995,
+     "disagree": 1631,
+     "k64": {
+      "n": 1000,
+      "skipped": 0,
+      "acc": 0.125,
+      "kappa": 0.1111111111111111,
+      "chance": 0.015625,
+      "ties": 0,
+      "acc_mean": 0.101,
+      "kappa_mean": 0.08673015873015874,
+      "disagree": 144,
+      "rank_median": 13.0,
+      "cands_min": 64
+     },
+     "greedy": {
+      "n": 1000,
+      "acc": 0.053,
+      "empty": 0.0,
+      "examples": [
+       {
+        "answer": " Berlin, Germany, in 1945. He studied at the University of Music and Per",
+        "gold": [
+         "Plettenberg"
+        ],
+        "hit": false
+       },
+       {
+        "answer": "?",
+        "gold": [
+         "Glostrup"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " Madrid, Spain on 18 October 1940. He was a Spanish-Spanish painter and",
+        "gold": [
+         "Dorado",
+         "Dorado Municipio",
+         "Dorado PR"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " New York City in 1823. He was a member of the New York State",
+        "gold": [
+         "Lindau",
+         "Lindau am Bodensee",
+         "Lindau (Bodensee)"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " New York City in 1945. He was a member of the New York City Police",
+        "gold": [
+         "Killimordaly"
+        ],
+        "hit": false
+       }
+      ]
+     }
+    },
+    "2-3": {
+     "n": 5000,
+     "acc": 0.7235,
+     "kappa": 0.44700000000000006,
+     "ties": 1,
+     "acc_mean": 0.7297,
+     "kappa_mean": 0.45940000000000003,
+     "disagree": 1521,
+     "k64": {
+      "n": 1000,
+      "skipped": 0,
+      "acc": 0.227,
+      "kappa": 0.21473015873015874,
+      "chance": 0.015625,
+      "ties": 4,
+      "acc_mean": 0.123,
+      "kappa_mean": 0.10907936507936508,
+      "disagree": 200,
+      "rank_median": 6.0,
+      "cands_min": 64
+     },
+     "greedy": {
+      "n": 1000,
+      "acc": 0.116,
+      "empty": 0.0,
+      "examples": [
+       {
+        "answer": " Budapest, Hungary, in 1945. He studied at the University of Budapest",
+        "gold": [
+         "Aosta",
+         "Aoste"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " the village of Ratsadanay, in the state of Kerala, India",
+        "gold": [
+         "Champasak",
+         "Champasack"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " San Antonio, Texas, United States. He attended the University of Texas at Austin",
+        "gold": [
+         "Lauria"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " London on 1 October 1950. She was the daughter of the late Sir John Con",
+        "gold": [
+         "Alexandra",
+         "Alexandra, Victoria",
+         "Alexandra, Victoria, Australia"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " London on 1 January 1810. He was educated at the London School of Economics",
+        "gold": [
+         "Adelaide",
+         "Adelaide, Australia",
+         "Adelaide, SA"
+        ],
+        "hit": false
+       }
+      ]
+     }
+    },
+    "4-10+11-30+31-100+>100": {
+     "n": 5000,
+     "acc": 0.8085,
+     "kappa": 0.617,
+     "ties": 3,
+     "acc_mean": 0.7837,
+     "kappa_mean": 0.5673999999999999,
+     "disagree": 1096,
+     "k64": {
+      "n": 1000,
+      "skipped": 0,
+      "acc": 0.382,
+      "kappa": 0.3721904761904762,
+      "chance": 0.015625,
+      "ties": 6,
+      "acc_mean": 0.1895,
+      "kappa_mean": 0.17663492063492064,
+      "disagree": 303,
+      "rank_median": 2.0,
+      "cands_min": 64
+     },
+     "greedy": {
+      "n": 1000,
+      "acc": 0.215,
+      "empty": 0.0,
+      "examples": [
+       {
+        "answer": " New York City. She attended the University of California, Berkeley, where she earned",
+        "gold": [
+         "Belfast",
+         "Beal Feirste",
+         "B\u00e9al Feirste"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " Kampala, Uganda. He is the son of Peter Nzioki",
+        "gold": [
+         "Kenya",
+         "ke",
+         "Republic of Kenya"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " Beijing, China, in the late 1980s. He was a member of the",
+        "gold": [
+         "Kaifeng",
+         "Bian",
+         "Bianjing"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " Guimar\u00e3es, Brazil on 1 January 1970. He was a Brazilian footballer",
+        "gold": [
+         "Camanducaia"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " New York City. Sheen was raised in New York City and attended the University",
+        "gold": [
+         "New York City",
+         "Capital of the World",
+         "Center of the Universe"
+        ],
+        "hit": true
+       }
+      ]
+     }
+    }
+   },
+   "p27": {
+    "1": {
+     "n": 5000,
+     "acc": 0.7987,
+     "kappa": 0.5973999999999999,
+     "ties": 7,
+     "acc_mean": 0.8245,
+     "kappa_mean": 0.649,
+     "disagree": 1315,
+     "k64": {
+      "n": 1000,
+      "skipped": 0,
+      "acc": 0.2848333333333333,
+      "kappa": 0.2734814814814815,
+      "chance": 0.015625,
+      "ties": 10,
+      "acc_mean": 0.1235,
+      "kappa_mean": 0.10958730158730158,
+      "disagree": 218,
+      "rank_median": 5.0,
+      "cands_min": 64
+     },
+     "greedy": {
+      "n": 1000,
+      "acc": 0.056,
+      "empty": 0.0,
+      "examples": [
+       {
+        "answer": " India. He was born in Kolkata. He was a member of the",
+        "gold": [
+         "India",
+         "Al Hind",
+         "Bharata"
+        ],
+        "hit": true
+       },
+       {
+        "answer": "?",
+        "gold": [
+         "Portugal",
+         "POR",
+         "Portuguese Republic"
+        ],
+        "hit": false
+       },
+       {
+        "answer": "?",
+        "gold": [
+         "New Zealand",
+         "Aotearoa New Zealand",
+         "Dominion of New Zealand"
+        ],
+        "hit": false
+       },
+       {
+        "answer": "?",
+        "gold": [
+         "India",
+         "Al Hind",
+         "Bharata"
+        ],
+        "hit": false
+       },
+       {
+        "answer": "?",
+        "gold": [
+         "Germany",
+         "BRD",
+         "DE"
+        ],
+        "hit": false
+       }
+      ]
+     }
+    },
+    "2-3": {
+     "n": 5000,
+     "acc": 0.8129,
+     "kappa": 0.6257999999999999,
+     "ties": 1,
+     "acc_mean": 0.8187,
+     "kappa_mean": 0.6374,
+     "disagree": 1201,
+     "k64": {
+      "n": 1000,
+      "skipped": 0,
+      "acc": 0.276,
+      "kappa": 0.2645079365079365,
+      "chance": 0.015625,
+      "ties": 6,
+      "acc_mean": 0.117,
+      "kappa_mean": 0.102984126984127,
+      "disagree": 226,
+      "rank_median": 4.0,
+      "cands_min": 64
+     },
+     "greedy": {
+      "n": 1000,
+      "acc": 0.047,
+      "empty": 0.0,
+      "examples": [
+       {
+        "answer": "?",
+        "gold": [
+         "France",
+         "French Republic"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " England who was the daughter of Sir John Little, 1st Baronet, of St",
+        "gold": [
+         "Australia",
+         "Aussieland",
+         "Commonwealth of Australia"
+        ],
+        "hit": false
+       },
+       {
+        "answer": "?",
+        "gold": [
+         "Ghana"
+        ],
+        "hit": false
+       },
+       {
+        "answer": "?",
+        "gold": [
+         "Israel",
+         "il",
+         "ISR"
+        ],
+        "hit": false
+       },
+       {
+        "answer": "?",
+        "gold": [
+         "Spain",
+         "Kingdom of Spain"
+        ],
+        "hit": false
+       }
+      ]
+     }
+    },
+    "4-10+11-30+31-100+>100": {
+     "n": 5000,
+     "acc": 0.8049,
+     "kappa": 0.6097999999999999,
+     "ties": 5,
+     "acc_mean": 0.8339,
+     "kappa_mean": 0.6678,
+     "disagree": 1223,
+     "k64": {
+      "n": 1000,
+      "skipped": 0,
+      "acc": 0.2735,
+      "kappa": 0.261968253968254,
+      "chance": 0.015625,
+      "ties": 5,
+      "acc_mean": 0.135,
+      "kappa_mean": 0.12126984126984128,
+      "disagree": 195,
+      "rank_median": 4.0,
+      "cands_min": 64
+     },
+     "greedy": {
+      "n": 1000,
+      "acc": 0.067,
+      "empty": 0.0,
+      "examples": [
+       {
+        "answer": "?",
+        "gold": [
+         "France",
+         "French Republic"
+        ],
+        "hit": false
+       },
+       {
+        "answer": "?",
+        "gold": [
+         "United States",
+         "Merica",
+         "Murica"
+        ],
+        "hit": false
+       },
+       {
+        "answer": "?",
+        "gold": [
+         "Brazil",
+         "Federative Republic of Brazil"
+        ],
+        "hit": false
+       },
+       {
+        "answer": "?",
+        "gold": [
+         "British Raj",
+         "British Indian Empire",
+         "Crown rule in India"
+        ],
+        "hit": false
+       },
+       {
+        "answer": "?",
+        "gold": [
+         "Sweden",
+         "Kingdom of Sweden",
+         "se"
+        ],
+        "hit": false
+       }
+      ]
+     }
+    }
+   },
+   "p106": {
+    "1": {
+     "n": 5000,
+     "acc": 0.5488,
+     "kappa": 0.09759999999999991,
+     "ties": 2,
+     "acc_mean": 0.5872,
+     "kappa_mean": 0.1744000000000001,
+     "disagree": 2038,
+     "k64": {
+      "n": 1000,
+      "skipped": 0,
+      "acc": 0.0335,
+      "kappa": 0.018158730158730162,
+      "chance": 0.015625,
+      "ties": 1,
+      "acc_mean": 0.017,
+      "kappa_mean": 0.001396825396825398,
+      "disagree": 43,
+      "rank_median": 22.0,
+      "cands_min": 64
+     },
+     "greedy": {
+      "n": 1000,
+      "acc": 0.065,
+      "empty": 0.0,
+      "examples": [
+       {
+        "answer": " model for the French magazine Le Monde. She was a model for the French",
+        "gold": [
+         "actor",
+         "actors",
+         "actress"
+        ],
+        "hit": true
+       },
+       {
+        "answer": " private in the United States Army during the Korean War. He was a veteran of",
+        "gold": [
+         "politician",
+         "pol",
+         "polit."
+        ],
+        "hit": false
+       },
+       {
+        "answer": " teacher in the city of T\u00f6l\u00f6s from the early 1960s until",
+        "gold": [
+         "weightlifter",
+         "weight lifter"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " writer for the television series The Office, and as a writer for the television series",
+        "gold": [
+         "basketball player",
+         "basketballer",
+         "basketeer"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " civil engineer in the United States Navy during World War II. He was a member",
+        "gold": [
+         "cricketer",
+         "cricket player"
+        ],
+        "hit": false
+       }
+      ]
+     }
+    },
+    "2-3": {
+     "n": 5000,
+     "acc": 0.5766,
+     "kappa": 0.1532,
+     "ties": 6,
+     "acc_mean": 0.6036,
+     "kappa_mean": 0.20720000000000005,
+     "disagree": 1833,
+     "k64": {
+      "n": 1000,
+      "skipped": 0,
+      "acc": 0.053,
+      "kappa": 0.037968253968253964,
+      "chance": 0.015625,
+      "ties": 6,
+      "acc_mean": 0.023,
+      "kappa_mean": 0.007492063492063492,
+      "disagree": 65,
+      "rank_median": 19.0,
+      "cands_min": 64
+     },
+     "greedy": {
+      "n": 1000,
+      "acc": 0.08,
+      "empty": 0.0,
+      "examples": [
+       {
+        "answer": " journalist for the newspaper Der Spiegel from 1945 to 1946. He was a",
+        "gold": [
+         "film actor",
+         "film actress",
+         "movie actor"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " journalist for the New York Times, and was a reporter for the New York Times",
+        "gold": [
+         "basketball player",
+         "basketballer",
+         "basketeer"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " teacher in the school of the school of the school of the school of the school",
+        "gold": [
+         "scientific illustrator",
+         "botanical illustrator",
+         "botanical artist"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " composer in the late 19th century. He was a pupil of the composer",
+        "gold": [
+         "choir director",
+         "choir conductor",
+         "Choir Leader"
+        ],
+        "hit": true
+       },
+       {
+        "answer": " teacher in the department of the department of the department of the department of the department",
+        "gold": [
+         "mathematician"
+        ],
+        "hit": false
+       }
+      ]
+     }
+    },
+    "4-10+11-30+31-100+>100": {
+     "n": 5000,
+     "acc": 0.6183,
+     "kappa": 0.23659999999999992,
+     "ties": 7,
+     "acc_mean": 0.6265,
+     "kappa_mean": 0.2529999999999999,
+     "disagree": 1695,
+     "k64": {
+      "n": 1000,
+      "skipped": 0,
+      "acc": 0.07,
+      "kappa": 0.055238095238095246,
+      "chance": 0.015625,
+      "ties": 2,
+      "acc_mean": 0.034,
+      "kappa_mean": 0.018666666666666668,
+      "disagree": 97,
+      "rank_median": 15.0,
+      "cands_min": 64
+     },
+     "greedy": {
+      "n": 1000,
+      "acc": 0.12,
+      "empty": 0.0,
+      "examples": [
+       {
+        "answer": " teacher in the United States and Canada.",
+        "gold": [
+         "nurse",
+         "nosileytis",
+         "nurses"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " teacher in the United States and Canada.",
+        "gold": [
+         "association football coach",
+         "coach",
+         "football coach"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " journalist and editor for the magazine Le Monde.",
+        "gold": [
+         "legislative assistant",
+         "legislative aide",
+         "jurist"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " radio announcer for the Washington Redskins from 1968 to 1972. He was",
+        "gold": [
+         "jazz musician",
+         "pianist"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " journalist in Paris from the early 1930s to the early 1940s. He was",
+        "gold": [
+         "mining engineer",
+         "mine engineer",
+         "magistrate"
+        ],
+        "hit": false
+       }
+      ]
+     }
+    }
+   }
+  },
+  "swap": {
+   "p569": {
+    "1": {
+     "row_share": 0.578,
+     "n": 1000,
+     "skipped": 497
+    },
+    "2-3": {
+     "row_share": 0.607,
+     "n": 1000,
+     "skipped": 711
+    },
+    "4-10+11-30+31-100+>100": {
+     "row_share": 0.6145,
+     "n": 1000,
+     "skipped": 1035
+    }
+   },
+   "p19": {
+    "1": {
+     "row_share": 0.501,
+     "n": 1000,
+     "skipped": 464
+    },
+    "2-3": {
+     "row_share": 0.523,
+     "n": 1000,
+     "skipped": 674
+    },
+    "4-10+11-30+31-100+>100": {
+     "row_share": 0.633,
+     "n": 1000,
+     "skipped": 885
+    }
+   },
+   "p27": {
+    "1": {
+     "row_share": 0.482,
+     "n": 1000,
+     "skipped": 526
+    },
+    "2-3": {
+     "row_share": 0.498,
+     "n": 1000,
+     "skipped": 532
+    },
+    "4-10+11-30+31-100+>100": {
+     "row_share": 0.576,
+     "n": 1000,
+     "skipped": 689
+    }
+   },
+   "p106": {
+    "1": {
+     "row_share": 0.575,
+     "n": 1000,
+     "skipped": 497
+    },
+    "2-3": {
+     "row_share": 0.596,
+     "n": 1000,
+     "skipped": 643
+    },
+    "4-10+11-30+31-100+>100": {
+     "row_share": 0.65,
+     "n": 1000,
+     "skipped": 735
+    }
+   }
+  }
+ },
+ "qa": {
+  "n_fact": {
+   "p569": {
+    "1": {
+     "n": 5000,
+     "acc": 0.8452,
+     "kappa": 0.6903999999999999,
+     "ties": 26,
+     "acc_mean": 0.8344,
+     "kappa_mean": 0.6688000000000001,
+     "disagree": 156,
+     "k64": {
+      "n": 1000,
+      "skipped": 0,
+      "acc": 0.12216666666666666,
+      "kappa": 0.10823280423280422,
+      "chance": 0.015625,
+      "ties": 19,
+      "acc_mean": 0.10466666666666666,
+      "kappa_mean": 0.09045502645502644,
+      "disagree": 48,
+      "rank_median": 7.0,
+      "cands_min": 64
+     },
+     "greedy": {
+      "n": 1000,
+      "acc": 0.022,
+      "empty": 0.0,
+      "examples": [
+       {
+        "answer": " 1790.",
+        "gold": [
+         "1933"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " What is the birthplace of John H. Smith?",
+        "gold": [
+         "1972"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " 1938.",
+        "gold": [
+         "1922"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " university teacher.",
+        "gold": [
+         "1966"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " military personnel.",
+        "gold": [
+         "1914"
+        ],
+        "hit": false
+       }
+      ]
+     }
+    },
+    "2-3": {
+     "n": 5000,
+     "acc": 0.8602,
+     "kappa": 0.7203999999999999,
+     "ties": 32,
+     "acc_mean": 0.8394,
+     "kappa_mean": 0.6788000000000001,
+     "disagree": 228,
+     "k64": {
+      "n": 1000,
+      "skipped": 0,
+      "acc": 0.131,
+      "kappa": 0.11720634920634922,
+      "chance": 0.015625,
+      "ties": 16,
+      "acc_mean": 0.1145,
+      "kappa_mean": 0.10044444444444445,
+      "disagree": 47,
+      "rank_median": 6.0,
+      "cands_min": 64
+     },
+     "greedy": {
+      "n": 1000,
+      "acc": 0.02,
+      "empty": 0.0,
+      "examples": [
+       {
+        "answer": " 1877.",
+        "gold": [
+         "1908"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " 1822.",
+        "gold": [
+         "1854"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " What is the birthplace of John H. Hines?",
+        "gold": [
+         "1993"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " 1912.",
+        "gold": [
+         "1888"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " 1767.",
+        "gold": [
+         "1771"
+        ],
+        "hit": false
+       }
+      ]
+     }
+    },
+    "4-10+11-30+31-100+>100": {
+     "n": 5000,
+     "acc": 0.8318,
+     "kappa": 0.6636,
+     "ties": 20,
+     "acc_mean": 0.8054,
+     "kappa_mean": 0.6108,
+     "disagree": 326,
+     "k64": {
+      "n": 1000,
+      "skipped": 0,
+      "acc": 0.102,
+      "kappa": 0.08774603174603174,
+      "chance": 0.015625,
+      "ties": 8,
+      "acc_mean": 0.091,
+      "kappa_mean": 0.07657142857142857,
+      "disagree": 49,
+      "rank_median": 8.0,
+      "cands_min": 64
+     },
+     "greedy": {
+      "n": 1000,
+      "acc": 0.012,
+      "empty": 0.0,
+      "examples": [
+       {
+        "answer": " 1596.",
+        "gold": [
+         "1696"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " politician.",
+        "gold": [
+         "1989"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " Paris.",
+        "gold": [
+         "1924"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " Florence.",
+        "gold": [
+         "1608"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " basketball player.",
+        "gold": [
+         "1943"
+        ],
+        "hit": false
+       }
+      ]
+     }
+    }
+   },
+   "p19": {
+    "1": {
+     "n": 5000,
+     "acc": 0.7392,
+     "kappa": 0.47839999999999994,
+     "ties": 0,
+     "acc_mean": 0.7266,
+     "kappa_mean": 0.45320000000000005,
+     "disagree": 1641,
+     "k64": {
+      "n": 1000,
+      "skipped": 0,
+      "acc": 0.173,
+      "kappa": 0.15987301587301586,
+      "chance": 0.015625,
+      "ties": 4,
+      "acc_mean": 0.144,
+      "kappa_mean": 0.1304126984126984,
+      "disagree": 147,
+      "rank_median": 10.0,
+      "cands_min": 64
+     },
+     "greedy": {
+      "n": 1000,
+      "acc": 0.045,
+      "empty": 0.0,
+      "examples": [
+       {
+        "answer": " Inkerman.",
+        "gold": [
+         "Sirajganj District"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " association football player.",
+        "gold": [
+         "Uyo"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " Switzerland.",
+        "gold": [
+         "Switzerland",
+         "Confoederatio Helvetica",
+         "Swiss"
+        ],
+        "hit": true
+       },
+       {
+        "answer": " association football player.",
+        "gold": [
+         "Spain",
+         "Kingdom of Spain"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " Vienna.",
+        "gold": [
+         "Hanau"
+        ],
+        "hit": false
+       }
+      ]
+     }
+    },
+    "2-3": {
+     "n": 5000,
+     "acc": 0.7786,
+     "kappa": 0.5571999999999999,
+     "ties": 0,
+     "acc_mean": 0.7474,
+     "kappa_mean": 0.4947999999999999,
+     "disagree": 1516,
+     "k64": {
+      "n": 1000,
+      "skipped": 0,
+      "acc": 0.2965,
+      "kappa": 0.2853333333333333,
+      "chance": 0.015625,
+      "ties": 1,
+      "acc_mean": 0.177,
+      "kappa_mean": 0.16393650793650794,
+      "disagree": 192,
+      "rank_median": 4.0,
+      "cands_min": 64
+     },
+     "greedy": {
+      "n": 1000,
+      "acc": 0.109,
+      "empty": 0.0,
+      "examples": [
+       {
+        "answer": " San Antonio.",
+        "gold": [
+         "Corona",
+         "Corona, CA",
+         "Corona, California"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " What is the birthplace of John C. Hines?",
+        "gold": [
+         "Baltimore",
+         "BAL",
+         "Balt."
+        ],
+        "hit": false
+       },
+       {
+        "answer": " Dresden.",
+        "gold": [
+         "Guben",
+         "Gubin",
+         "Wilhelm-Pieck-Stadt Guben"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " In which place was John Lee Juo-Wang born?",
+        "gold": [
+         "Tainan",
+         "Fucheng",
+         "H\u00fa-si\u00e2nn"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " Rome.",
+        "gold": [
+         "Ravenna"
+        ],
+        "hit": false
+       }
+      ]
+     }
+    },
+    "4-10+11-30+31-100+>100": {
+     "n": 5000,
+     "acc": 0.8329,
+     "kappa": 0.6658,
+     "ties": 1,
+     "acc_mean": 0.7909,
+     "kappa_mean": 0.5818000000000001,
+     "disagree": 1182,
+     "k64": {
+      "n": 1000,
+      "skipped": 0,
+      "acc": 0.432,
+      "kappa": 0.42298412698412696,
+      "chance": 0.015625,
+      "ties": 6,
+      "acc_mean": 0.2025,
+      "kappa_mean": 0.18984126984126987,
+      "disagree": 322,
+      "rank_median": 2.0,
+      "cands_min": 64
+     },
+     "greedy": {
+      "n": 1000,
+      "acc": 0.144,
+      "empty": 0.0,
+      "examples": [
+       {
+        "answer": " Nigeria.",
+        "gold": [
+         "Nigeria",
+         "Federal Republic of Nigeria",
+         "Naija"
+        ],
+        "hit": true
+       },
+       {
+        "answer": " architect.",
+        "gold": [
+         "Manhattan",
+         "Borough of Manhattan",
+         "Manhattan borough, New York City"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " San Marino.",
+        "gold": [
+         "Venice",
+         "Serenissima",
+         "Venetia"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " What is the birthplace of John C. Hines?",
+        "gold": [
+         "Chicago",
+         "Chicago, IL",
+         "Chicago, Illinois"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " Vienna.",
+        "gold": [
+         "Hamburg",
+         "Free and Hanseatic City of Hamburg",
+         "Hamburg, Freie und Hansestadt"
+        ],
+        "hit": false
+       }
+      ]
+     }
+    }
+   },
+   "p27": {
+    "1": {
+     "n": 5000,
+     "acc": 0.9079,
+     "kappa": 0.8158000000000001,
+     "ties": 1,
+     "acc_mean": 0.8993,
+     "kappa_mean": 0.7986,
+     "disagree": 391,
+     "k64": {
+      "n": 1000,
+      "skipped": 0,
+      "acc": 0.601,
+      "kappa": 0.5946666666666667,
+      "chance": 0.015625,
+      "ties": 4,
+      "acc_mean": 0.5695,
+      "kappa_mean": 0.5626666666666666,
+      "disagree": 139,
+      "rank_median": 1.0,
+      "cands_min": 64
+     },
+     "greedy": {
+      "n": 1000,
+      "acc": 0.514,
+      "empty": 0.0,
+      "examples": [
+       {
+        "answer": " New Zealand.",
+        "gold": [
+         "New Zealand",
+         "Aotearoa New Zealand",
+         "Dominion of New Zealand"
+        ],
+        "hit": true
+       },
+       {
+        "answer": "?",
+        "gold": [
+         "Bosnia and Herzegovina",
+         "ba",
+         "B&H"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " United States.",
+        "gold": [
+         "United States",
+         "Merica",
+         "Murica"
+        ],
+        "hit": true
+       },
+       {
+        "answer": " Belgium.",
+        "gold": [
+         "Kingdom of the Netherlands",
+         "Kingdom of Netherlands",
+         "Nederlanden"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " Germany.",
+        "gold": [
+         "Germany",
+         "BRD",
+         "DE"
+        ],
+        "hit": true
+       }
+      ]
+     }
+    },
+    "2-3": {
+     "n": 5000,
+     "acc": 0.9085,
+     "kappa": 0.817,
+     "ties": 3,
+     "acc_mean": 0.8959,
+     "kappa_mean": 0.7918000000000001,
+     "disagree": 417,
+     "k64": {
+      "n": 1000,
+      "skipped": 0,
+      "acc": 0.6405,
+      "kappa": 0.6347936507936508,
+      "chance": 0.015625,
+      "ties": 5,
+      "acc_mean": 0.5755,
+      "kappa_mean": 0.5687619047619048,
+      "disagree": 139,
+      "rank_median": 1.0,
+      "cands_min": 64
+     },
+     "greedy": {
+      "n": 1000,
+      "acc": 0.542,
+      "empty": 0.0,
+      "examples": [
+       {
+        "answer": " France.",
+        "gold": [
+         "Switzerland",
+         "Confoederatio Helvetica",
+         "Swiss"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " Ireland.",
+        "gold": [
+         "New Zealand",
+         "Aotearoa New Zealand",
+         "Dominion of New Zealand"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " France.",
+        "gold": [
+         "France",
+         "French Republic"
+        ],
+        "hit": true
+       },
+       {
+        "answer": "?",
+        "gold": [
+         "Qatar",
+         "qa",
+         "qat"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " Brazil.",
+        "gold": [
+         "Brazil",
+         "Federative Republic of Brazil"
+        ],
+        "hit": true
+       }
+      ]
+     }
+    },
+    "4-10+11-30+31-100+>100": {
+     "n": 5000,
+     "acc": 0.8895,
+     "kappa": 0.7789999999999999,
+     "ties": 3,
+     "acc_mean": 0.8837,
+     "kappa_mean": 0.7674000000000001,
+     "disagree": 431,
+     "k64": {
+      "n": 1000,
+      "skipped": 0,
+      "acc": 0.604,
+      "kappa": 0.5977142857142856,
+      "chance": 0.015625,
+      "ties": 6,
+      "acc_mean": 0.579,
+      "kappa_mean": 0.5723174603174602,
+      "disagree": 139,
+      "rank_median": 1.0,
+      "cands_min": 64
+     },
+     "greedy": {
+      "n": 1000,
+      "acc": 0.525,
+      "empty": 0.0,
+      "examples": [
+       {
+        "answer": " United States.",
+        "gold": [
+         "United States",
+         "Merica",
+         "Murica"
+        ],
+        "hit": true
+       },
+       {
+        "answer": " United States.",
+        "gold": [
+         "United States",
+         "Merica",
+         "Murica"
+        ],
+        "hit": true
+       },
+       {
+        "answer": " France.",
+        "gold": [
+         "France",
+         "French Republic"
+        ],
+        "hit": true
+       },
+       {
+        "answer": "?",
+        "gold": [
+         "Yuan dynasty",
+         "Empire of the Great Khan",
+         "Great Yuan"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " Japan.",
+        "gold": [
+         "Japan",
+         "Iapan",
+         "Iapon"
+        ],
+        "hit": true
+       }
+      ]
+     }
+    }
+   },
+   "p106": {
+    "1": {
+     "n": 5000,
+     "acc": 0.79,
+     "kappa": 0.5800000000000001,
+     "ties": 4,
+     "acc_mean": 0.747,
+     "kappa_mean": 0.494,
+     "disagree": 1153,
+     "k64": {
+      "n": 1000,
+      "skipped": 0,
+      "acc": 0.376,
+      "kappa": 0.3660952380952381,
+      "chance": 0.015625,
+      "ties": 0,
+      "acc_mean": 0.279,
+      "kappa_mean": 0.2675555555555556,
+      "disagree": 157,
+      "rank_median": 3.0,
+      "cands_min": 64
+     },
+     "greedy": {
+      "n": 1000,
+      "acc": 0.212,
+      "empty": 0.0,
+      "examples": [
+       {
+        "answer": " politician.",
+        "gold": [
+         "politician",
+         "pol",
+         "polit."
+        ],
+        "hit": true
+       },
+       {
+        "answer": " Brazil.",
+        "gold": [
+         "actor",
+         "actors",
+         "actress"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " 1960.",
+        "gold": [
+         "entrepreneur",
+         "undertaking"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " association football player.",
+        "gold": [
+         "basketball player",
+         "basketballer",
+         "basketeer"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " cricketer.",
+        "gold": [
+         "cricketer",
+         "cricket player"
+        ],
+        "hit": true
+       }
+      ]
+     }
+    },
+    "2-3": {
+     "n": 5000,
+     "acc": 0.8023,
+     "kappa": 0.6046,
+     "ties": 5,
+     "acc_mean": 0.7705,
+     "kappa_mean": 0.5409999999999999,
+     "disagree": 1093,
+     "k64": {
+      "n": 1000,
+      "skipped": 0,
+      "acc": 0.381,
+      "kappa": 0.37117460317460316,
+      "chance": 0.015625,
+      "ties": 4,
+      "acc_mean": 0.262,
+      "kappa_mean": 0.2502857142857143,
+      "disagree": 201,
+      "rank_median": 2.0,
+      "cands_min": 64
+     },
+     "greedy": {
+      "n": 1000,
+      "acc": 0.242,
+      "empty": 0.0,
+      "examples": [
+       {
+        "answer": " What is the story of a man who is a man who is a man who",
+        "gold": [
+         "photographer",
+         "photog"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " What is the occupation of John C. Schuette?",
+        "gold": [
+         "singer",
+         "songster",
+         "songstress"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " writer.",
+        "gold": [
+         "writer",
+         "author",
+         "authors"
+        ],
+        "hit": true
+       },
+       {
+        "answer": " painter.",
+        "gold": [
+         "photographer",
+         "photog"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " American football player.",
+        "gold": [
+         "ice hockey player",
+         "hockey player",
+         "men's ice hockey player"
+        ],
+        "hit": false
+       }
+      ]
+     }
+    },
+    "4-10+11-30+31-100+>100": {
+     "n": 5000,
+     "acc": 0.8148,
+     "kappa": 0.6295999999999999,
+     "ties": 4,
+     "acc_mean": 0.7674,
+     "kappa_mean": 0.5347999999999999,
+     "disagree": 1025,
+     "k64": {
+      "n": 1000,
+      "skipped": 0,
+      "acc": 0.3745,
+      "kappa": 0.36457142857142855,
+      "chance": 0.015625,
+      "ties": 1,
+      "acc_mean": 0.245,
+      "kappa_mean": 0.233015873015873,
+      "disagree": 220,
+      "rank_median": 2.0,
+      "cands_min": 64
+     },
+     "greedy": {
+      "n": 1000,
+      "acc": 0.222,
+      "empty": 0.0,
+      "examples": [
+       {
+        "answer": " What is the occupation of John H. Hickman?",
+        "gold": [
+         "mangaka",
+         "Japanese comics artist",
+         "manga artist"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " journalist.",
+        "gold": [
+         "journalist",
+         "journo",
+         "writer"
+        ],
+        "hit": true
+       },
+       {
+        "answer": " What is now the site of the former St. John's Church, St.",
+        "gold": [
+         "university teacher",
+         "college lecturer",
+         "college professor"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " Italy.",
+        "gold": [
+         "television actor",
+         "actor",
+         "actress"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " painter.",
+        "gold": [
+         "television actor",
+         "actor",
+         "actress"
+        ],
+        "hit": false
+       }
+      ]
+     }
+    }
+   }
+  }
+ }
+}

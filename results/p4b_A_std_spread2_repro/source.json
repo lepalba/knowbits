@@ -1,0 +1,20 @@
+{
+ "table": "the spread of A-std 4b on one code (a record, not in the paper)",
+ "arm": "A-std 4b, the config and seed of seed 1, the code of 96a6b00, 200 steps, repeat 2 of 3 (train_p4 --stop_after=200 --log_every=1 --out_dir=out/p4b_A_std_spread2)",
+ "journal": "project log 2026-11-12 (expectations before any computation; not in this repository)",
+ "code": "96a6b00",
+ "log_csv": {
+  "bytes": 28129,
+  "sha256": "b3d251bf8ad3fa0e17399bc46c200f358ddeb0a320785a3952ea3d04efaf9450",
+  "first": "2026-11-12T21:31:05",
+  "last": "2026-11-12T21:39:15"
+ },
+ "source_dir": "$KNOWBITS_OUT_ROOT/out/p4b_A_std_spread2_repro",
+ "files": [
+  "config.json",
+  "log_summary.json",
+  "result.json",
+  "source.json"
+ ],
+ "converted": "2026-11-13: the run's own json files; not re-run"
+}

@@ -131,3 +131,57 @@ def test_5b_adagrad_config(monkeypatch):
     b0, c0 = _load('p4_step0c_M0_lowE', monkeypatch), _load('p4_5b_M0_adagrad_008', monkeypatch)
     assert {x for x in set(b0) | set(c0) if b0.get(x) != c0.get(x)} == {'out_dir', 'mem_row_opt', 'mem_row_adagrad_lr'}
     assert (c0['mem_row_opt'], c0['mem_row_adagrad_lr'], c0['out_dir']) == ('adagrad', 0.08, 'out/p4_5b_M0_adagrad_008') and not c0.get('mem_row_lr_sqrt_a')
+
+
+def test_5b_lr_sqrt_512_config(monkeypatch):
+    """ phase 5b, M-lr-sqrt-512 (owner 10.11): M-std-512 of stand 4c + the √t schedule a = 0.08 (rows.pt without Adam) """
+    b, c = _load('p4_4c_M_512', monkeypatch), _load('p4_5b_M_lr_sqrt_512', monkeypatch)
+    assert {x for x in set(b) | set(c) if b.get(x) != c.get(x)} == {'out_dir', 'mem_row_lr_sqrt_a', 'rows_save_adam', 'rows_save_t'}
+    assert (c['mem_row_lr_sqrt_a'], c['rows_save_adam'], c['out_dir'], c['n_embd'], c['rows_save_t']) == (0.08, False, 'out/p4_5b_M_lr_sqrt_512', 512, True)
+    assert c.get('seed', 1) == 1 and c.get('mem_seed', 1235) == 1235   # train_p4 defaults: seed 1, mem_seed 1235 (as M-std-512 s1)
+
+
+def test_5b_lr_sqrt_512_seed_configs(monkeypatch):
+    """ phase 5b, M-lr-sqrt-512 seeds 2-3 (owner 11.11): the config of seed 1 with only seed / mem_seed (as M-std-512 s2 / s3) and out_dir changed """
+    c1 = _load('p4_5b_M_lr_sqrt_512', monkeypatch)
+    for s in (2, 3):
+        c, b = _load(f'p4_5b_M_lr_sqrt_512_s{s}', monkeypatch), _load(f'p4_4c_M_512_s{s}', monkeypatch)
+        assert {x for x in set(c1) | set(c) if c1.get(x) != c.get(x)} == {'out_dir', 'seed', 'mem_seed'}
+        assert (c['seed'], c['mem_seed'], c['out_dir']) == (b['seed'], b['mem_seed'], f'out/p4_5b_M_lr_sqrt_512_s{s}') == (s, 1234 + s, f'out/p4_5b_M_lr_sqrt_512_s{s}')
+
+
+def test_4b_seed_configs(monkeypatch):
+    """ stand 4b to three seeds (owner 11.11): A-std, M-std-al, M-rec-wiki-oracle -- the config of seed 1 with only seed (and for memory mem_seed =
+    1234 + seed) and out_dir changed; M-std-al also the storage rule (rows.pt without Adam, row_t.npy) """
+    for base, extra in (('p4b_A_std', set()), ('p4b_M_std_al', {'mem_seed', 'rows_save_adam', 'rows_save_t'}), ('p4b_M_rec_wiki_oracle_sqrt', {'mem_seed'})):
+        c1 = _load(base, monkeypatch)
+        for s in (2, 3):
+            c = _load(f'{base}_s{s}', monkeypatch)
+            assert {x for x in set(c1) | set(c) if c1.get(x) != c.get(x)} == {'out_dir', 'seed'} | extra, (base, s)
+            assert c['seed'] == s and c['out_dir'] == f'out/{base}_s{s}' and (not extra or c['mem_seed'] == 1234 + s)
+            if base == 'p4b_M_std_al':
+                assert c['rows_save_adam'] is False and c['rows_save_t'] is True and c.get('mem_row_lr_sqrt_a', 0) == c1.get('mem_row_lr_sqrt_a', 0)
+            if base == 'p4b_M_rec_wiki_oracle_sqrt':
+                assert (c['mem_index'], c['mem_alias'], c['mem_row_lr_sqrt_a']) == ('index_r1_oracle.npz', 'index_alias_oracle.npz', 0.08)
+
+
+def test_5b_adagrad_bus_configs(monkeypatch):
+    """ phase 5b, M-adagrad-960 (owner 10.11): M-std-960 + the rows on AdaGrad behind the bus (η 0.08, ε 1e-10, 8bit accumulator, rows.pt
+    without states); the fp16 variant (the run) differs only in the accumulator """
+    ada = {'out_dir', 'mem_row_opt', 'mem_row_adagrad_lr', 'mem_row_adagrad_eps', 'mem_row_adagrad_acc', 'rows_save_adam'}
+    diff = lambda a, b: {x for x in set(a) | set(b) if a.get(x) != b.get(x)}
+    c1 = _load('p4_5b_M_adagrad_960', monkeypatch)
+    assert diff(_load('p4_M_std', monkeypatch), c1) == ada
+    assert (c1['mem_row_opt'], c1['mem_row_adagrad_lr'], c1['mem_row_adagrad_eps'], c1['mem_row_adagrad_acc'], c1['rows_save_adam']) == ('adagrad', 0.08, 1e-10, '8bit', False)
+    f = _load('p4_5b_M_adagrad_960_f16', monkeypatch)
+    assert diff(c1, f) == {'out_dir', 'mem_row_adagrad_acc'} and f['mem_row_adagrad_acc'] == 'fp16' and f['out_dir'] == 'out/p4_5b_M_adagrad_960_f16'
+
+
+def test_p4b_rec_wiki_oracle_configs(monkeypatch):
+    """ phase 5b, M-rec-wiki-oracle (owner 11.11): 4b M-std-al + the oracle index and its alias table; the rows on the √t schedule
+    (a = 0.08, row_t.npy); seed 1, rows.pt without states """
+    diff = lambda a, b: {x for x in set(a) | set(b) if a.get(x) != b.get(x)}
+    b, sq = _load('p4b_M_std_al', monkeypatch), _load('p4b_M_rec_wiki_oracle_sqrt', monkeypatch)
+    assert diff(b, sq) == {'out_dir', 'mem_index', 'mem_alias', 'rows_save_adam', 'mem_row_lr_sqrt_a', 'rows_save_t'}
+    assert (sq['mem_index'], sq['mem_alias'], sq['rows_save_adam'], sq['mem_row_lr_sqrt_a'], sq['rows_save_t']) == ('index_r1_oracle.npz', 'index_alias_oracle.npz', False, 0.08, True)
+    assert sq.get('seed', 1) == 1 and sq['mix_dir'] == b['mix_dir']

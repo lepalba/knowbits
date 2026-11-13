@@ -1,0 +1,28 @@
+{
+ "table": "a record: the inputs of the subgroups and of the gate-off comparison of M-rec-wiki-oracle seed 1 (A1 734-735); not a paper table",
+ "what": "M-std-al 4b seed 1 evaluated with the gate off (memory.eval_scale = 0): analysis/p4b_eval_gate_off.py --eval-scale 0 --records --per-query --suffix _gateoff at 2ab5600 (2026-11-12; expectations A1 734-735 of 2026-11-12); subgroups_gateoff.json -- analysis/p4b_oracle_subgroups.py at 2ab5600 (the arm: this evaluation; the bases: A-std seed 1 _pq and M-std-al seed 1 _pq)",
+ "source_run": {
+  "run_dir": "$KNOWBITS_OUT_ROOT/out/p4b_M_std_al",
+  "results": "results/p4b_M_std_al",
+  "code": "162c930 (the run, 2026-10-17)",
+  "ckpt_pt": {
+   "bytes": 856583833,
+   "sha256": "38dd72f3588b3c2d7a4419dba7d4846e0c221aac4d7de7a026103f1d5a230092"
+  },
+  "rows_pt": {
+   "bytes": 16094365262,
+   "sha256": "7f212373c2ac0ff3f6ee07d9c902e0436621a347896d457f7e91a352ea1e323f",
+   "note": "the rows without the 8-bit Adam states (stripped 2026-11-09, analysis/strip_rows_adam.py; the old sha256 -- result.json -> rows_adam_stripped)"
+  }
+ },
+ "evaluation_code": "2ab5600",
+ "journal": "project log 2026-11-11 / 2026-11-12 (not in this repository)",
+ "source_dir": "$KNOWBITS_OUT_ROOT/out/p4b_M_std_al",
+ "files": [
+  "p4b_eval_gateoff.json",
+  "p4b_eval_gateoff_per_query.json",
+  "source.json",
+  "subgroups_gateoff.json"
+ ],
+ "converted": "2026-11-13: the evaluations' own json files; not re-run"
+}

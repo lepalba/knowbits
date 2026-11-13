@@ -1,0 +1,21 @@
+{
+ "table": "Tab. R7 (M-lr-sqrt-512, n = 3; tab:R7)",
+ "arm": "M-lr-sqrt-512, seed 2 (the config of seed 1, seed 2, mem_seed 1236)",
+ "journal": "project log 2026-11-11 (expectations before any computation; not in this repository)",
+ "code": "c4dfd91 (the run); swap_by_k.json -- analysis/p4_swap_by_k.py --classes 10,300 at c4dfd91",
+ "log_csv": {
+  "bytes": 102188,
+  "sha256": "ccc5d19bb0cb2cfb6229434f2f7f1566a5200614aaf1af942028319bf2a30d5a",
+  "first": "2026-11-11T19:39:22",
+  "last": "2026-11-11T21:32:23"
+ },
+ "source_dir": "$KNOWBITS_OUT_ROOT/out/p4_5b_M_lr_sqrt_512_s2",
+ "files": [
+  "config.json",
+  "log_summary.json",
+  "result.json",
+  "source.json",
+  "swap_by_k.json"
+ ],
+ "converted": "2026-11-13: the run's own json files; not re-run"
+}

@@ -1,0 +1,21 @@
+{
+ "table": "Appendix B, Tab. B4 (M-adagrad-960 seed 1; a draft until the owner's word)",
+ "arm": "M-adagrad-960, seed 1: M-std-960 with the rows behind the bus on a sparse AdaGrad (η = 0.08, ε = 1e-10, no decay; the fp16 accumulator -- the 8-bit one failed the identity test against fp32 on 200 steps); rows.pt without states; seed 1, mem_seed 1235",
+ "journal": "project log 2026-11-10 (expectations before any computation, A1 694-699; not in this repository)",
+ "code": "96a6b00 (the run); swap_by_k.json -- analysis/p4_swap_by_k.py --classes 10,300 at 96a6b00",
+ "log_csv": {
+  "bytes": 102194,
+  "sha256": "4ee7cb72fce58241b7f04d25b7ad188e690a988bb0137fe76f23ba1c982f1703",
+  "first": "2026-11-13T06:49:55",
+  "last": "2026-11-13T10:37:03"
+ },
+ "source_dir": "$KNOWBITS_OUT_ROOT/out/p4_5b_M_adagrad_960_f16",
+ "files": [
+  "config.json",
+  "log_summary.json",
+  "result.json",
+  "source.json",
+  "swap_by_k.json"
+ ],
+ "converted": "2026-11-13: the run's own json files; not re-run"
+}

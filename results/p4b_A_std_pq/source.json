@@ -1,0 +1,23 @@
+{
+ "table": "a record: the inputs of the subgroups and of the gate-off comparison of M-rec-wiki-oracle seed 1 (A1 734-735); not a paper table",
+ "what": "the re-evaluation of A-std 4b seed 1 with the outcome of every κ-real@64 query: analysis/p4b_eval.py --records --per-query --suffix _pq at b0bc733 (2026-11-11); p4b_eval_pq.json is byte for byte p4b_eval.json of the run (results/p4b_A_std/p4b_eval.json); p4b_eval_pq_check.json -- the comparison of k64 (n, acc, kappa) of every cell",
+ "source_run": {
+  "run_dir": "$KNOWBITS_OUT_ROOT/out/p4b_A_std",
+  "results": "results/p4b_A_std",
+  "code": "162c930 (the run, 2026-10-16)",
+  "ckpt_pt": {
+   "bytes": 597812303,
+   "sha256": "2974600fa2e42b230b9cab54a75dd9b48a6181449158924758799f85434cb69e"
+  }
+ },
+ "evaluation_code": "b0bc733",
+ "journal": "project log 2026-11-11 / 2026-11-12 (not in this repository)",
+ "source_dir": "$KNOWBITS_OUT_ROOT/out/p4b_A_std",
+ "files": [
+  "p4b_eval_pq.json",
+  "p4b_eval_pq_check.json",
+  "p4b_eval_pq_per_query.json",
+  "source.json"
+ ],
+ "converted": "2026-11-13: the evaluations' own json files; not re-run"
+}

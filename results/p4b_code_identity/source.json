@@ -1,0 +1,13 @@
+{
+ "table": "a record (not in the paper): the identity of the code with 2026-10-17 and the spread of A-std 4b on one code",
+ "arm": "p5b_repro_1710.json -- step 0 and the mean loss of steps 190-199 of p4b_A_std_repro / p4b_M_std_al_repro against result.json -> losses of the runs of 2026-10-16 / 17 (seed 1, results/p4b_A_std, results/p4b_M_std_al); p5b_spread_a_std.json -- the four values of the new code (p4b_A_std_repro and spread1-3), their range R, the interval [min - R/2, max + R/2] and the value of 2026-10-16",
+ "journal": "project log 2026-11-12 (expectations before any computation; not in this repository)",
+ "code": "the comparison -- python inline in the chain (the formulas in the json: rule)",
+ "source_dir": "$KNOWBITS_OUT_ROOT/out",
+ "files": [
+  "p5b_repro_1710.json",
+  "p5b_spread_a_std.json",
+  "source.json"
+ ],
+ "converted": "2026-11-13: the chain's own json files; not re-run"
+}

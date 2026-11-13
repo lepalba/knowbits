@@ -195,6 +195,8 @@ is `python analysis/value_mask.py $D/mix_4a --out $D/mix_4a/value_mask.npy --wor
 | B4, d = 960, M-lr-df | the row lr 3e-2 where df ≤ 30 | `… config/p4_5b_M_lr_df.py` | `p4_5b_M_lr_df` |
 | B4, d = 960, M-lr-bio | the row lr 3e-2 on the entity rows (df_bio > 0, df ≤ 30) | `… config/p4_5b_M_lr_bio.py` | `p4_5b_M_lr_bio` |
 | B4, d = 960, M-mask-oracle | the gradient into the row sum only at the value positions (an oracle) | `… config/p4_5b_M_mask_oracle.py` | `p4_5b_M_mask_oracle` |
+| R7, M-lr-sqrt-512, seed 1 / 2 / 3 | M-std-512 (stand of section 1, d = 512), the row lr max(1e-2, a/√t), a = 0.08 | `… config/p4_5b_M_lr_sqrt_512.py` (`_s2.py`, `_s3.py`) | `p4_5b_M_lr_sqrt_512`, `_s2`, `_s3` |
+| B4, d = 960, M-adagrad-960 | M-std-960, the rows behind the bus on a sparse AdaGrad (η = 0.08, ε = 1e-10, no decay, fp16 accumulator) | `… config/p4_5b_M_adagrad_960_f16.py` | `p4_5b_M_adagrad_960_f16` |
 
 After each run: `python analysis/p4_swap_by_k.py $KNOWBITS_OUT_ROOT/out/<run key> --classes 10,300` (`swap_by_k.json`, the row swap at
 k = 0 … 5). The choice of a among 0.03 / 0.05 / 0.08 by the pre-registered criterion: `python analysis/sqrt_select.py --base <M₀ lowE>
@@ -381,6 +383,52 @@ corrected arm.
 val (Wikipedia) and PopQA are in `result.json` (`val_loss`, `popqa.accuracy`), tokens per second — the median of `tokens_per_s` in
 `log.csv` (`log_summary.json`; the log — in the archive). `analysis/p4b_tables.py` writes the stand's tables before any run; `analysis/p4b_launch_check.py` checked the launch
 conditions of A-std by machine (`results/p4b_build/p4b_A_std_conditions.json`).
+
+### Three seeds, the oracle admission and the gate off (phase 5b)
+
+Seeds 2–3 of A-std and M-std-al and seeds 1–3 of M-rec-wiki-oracle; every evaluation also writes the outcome of every κ-real@64 query
+(`--per-query` → `p4b_eval_per_query.json`; the aggregates are byte for byte those without it).
+
+**M-rec-wiki-oracle** is M-std-al on an ORACLE index — the built index plus a row for the full label of every test / QA entity that has
+none (the stand's list of entities is used for the admission: an upper bound) — with its alias table rebuilt on the new codes, and the
+row lr max(1e-2, 0.08/√t) of the row step. The index (summaries — `results/p4b_index_oracle/`):
+
+    python analysis/p4b_entity_admission.py $B --out $KNOWBITS_OUT_ROOT/out/p4b_entity_admission.json \
+        --per-entity $KNOWBITS_OUT_ROOT/out/p4b_entity_admission_per_entity.json
+    python data/phase4b/oracle_index.py $B --per-entity $KNOWBITS_OUT_ROOT/out/p4b_entity_admission_per_entity.json
+    # -> $B/mix/index_r1_oracle.npz, index_alias_oracle.npz (+ .json)
+
+| arm | command | run key |
+|---|---|---|
+| A-std, seed 2 / 3 | `python executables/python/train_p4.py config/p4b_A_std_s2.py` (`_s3.py`) | `p4b_A_std_s2`, `_s3` |
+| M-std-al, seed 2 / 3 | `… config/p4b_M_std_al_s2.py` (`_s3.py`) | `p4b_M_std_al_s2`, `_s3` |
+| M-rec-wiki-oracle, seed 1 / 2 / 3 | `… config/p4b_M_rec_wiki_oracle_sqrt.py` (`_s2.py`, `_s3.py`) | `p4b_M_rec_wiki_oracle_sqrt`, `_s2`, `_s3` |
+
+Seed k sets `seed = k` and, for the memory arms, `mem_seed = 1234 + k`; nothing else changes (`tests/test_configs_4c.py`). After each run:
+
+    python analysis/p4b_eval.py $R --build $B --records --per-query
+    # the subgroups of the queries by the full label of the entity (i) in the built index, (ii) added by the oracle (df ≥ 1 in the articles;
+    # df = 1 apart), (iii) no key, (iv) QA entities with the key in their QA documents only -- the arm and the bases of the same seed:
+    python analysis/p4b_oracle_subgroups.py --build $B --per-entity $KNOWBITS_OUT_ROOT/out/p4b_entity_admission_per_entity.json \
+        --arm $KNOWBITS_OUT_ROOT/out/p4b_M_rec_wiki_oracle_sqrt_s<k>/p4b_eval_per_query.json \
+        --base A=$KNOWBITS_OUT_ROOT/out/p4b_A_std_s<k>/p4b_eval_per_query.json --base Mal=$KNOWBITS_OUT_ROOT/out/p4b_M_std_al_s<k>/p4b_eval_per_query.json \
+        --row-t $KNOWBITS_OUT_ROOT/out/p4b_M_rec_wiki_oracle_sqrt_s<k>/row_t.npy --out subgroups.json
+
+**The gate off at evaluation** (M-rec-wiki-oracle seed 1): the memory's contribution scaled by s before the gate and W_o (`memory.eval_scale`;
+s = 0 — the rows do not reach the residual; s = 1 reproduces `p4b_eval.json` byte for byte, `tests/test_p4b_build.py`):
+
+    python analysis/p4b_eval_gate_off.py $R --eval-scale 0 --build $B --records --per-query --suffix _gateoff
+
+The bases of seed 1 (the runs of `results/p4b_A_std`, `results/p4b_M_std_al`, kept as they were) were evaluated again with the outcome of every
+query (`p4b_eval.py --records --per-query --suffix _pq`) — `results/p4b_A_std_pq/`, `results/p4b_M_std_al_pq/`: their aggregates
+(`p4b_eval_pq.json`) are byte for byte the `p4b_eval.json` of the runs. M-std-al seed 1 with the gate off — `results/p4b_M_std_al_gate_off/`.
+These are the inputs of the subgroups of M-rec-wiki-oracle seed 1 and of its gate-off comparison; each `source.json` names the run, its
+commit and the sha256 of its checkpoint.
+
+**The identity of the code and its spread** (a record): 200 steps of the full run (`--stop_after=200 --log_every=1`; `train_p4` appends
+`_repro` to the run directory) of A-std and M-std-al with the config and seed of seed 1 on the code of this release, and three more of A-std
+(`--out_dir=out/p4b_A_std_spread<k>`); `results/p4b_code_identity/` compares step 0 and the mean loss of steps 190–199 with the runs of
+seed 1 (step 0 equal; the value of seed 1 lies inside the spread of the four repeats).
 
 ## 4. bioS-RU: facts across languages, RU-0 / RU-5 / RU-25 (step 6, table R7)
 

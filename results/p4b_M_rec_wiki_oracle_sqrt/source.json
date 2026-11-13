@@ -1,0 +1,26 @@
+{
+ "table": "Tab. R5 at n = 3 and its subgroups (stand 4b; drafts, not in the paper yet)",
+ "arm": "M-rec-wiki-oracle, seed 1: M-std-al 4b on the ORACLE index (the built index plus a row for the full label of every test / QA entity without one; data/phase4b/oracle_index.py -- an upper bound) and its alias table, the row lr max(1e-2, 0.08/√t); seed 1, mem_seed 1235",
+ "journal": "project log 2026-11-11 (expectations before any computation; not in this repository)",
+ "code": "b0bc733 (the run, p4b_eval.json, p4b_eval_per_query.json -- analysis/p4b_eval.py --records --per-query, subgroups.json -- analysis/p4b_oracle_subgroups.py with the bases A-std / M-std-al seed 1 re-evaluated with --per-query --suffix _pq: results/p4b_A_std_pq, results/p4b_M_std_al_pq); p4b_eval_gateoff.json, p4b_eval_gateoff_per_query.json -- analysis/p4b_eval_gate_off.py --eval-scale 0 --records --per-query --suffix _gateoff at 2ab5600 (2026-11-12; expectations of 2026-11-12); subgroups_gateoff.json -- p4b_oracle_subgroups.py at 2ab5600 (bases: A-std seed 1 _pq (results/p4b_A_std_pq), M-std-al seed 1 with the gate off (results/p4b_M_std_al_gate_off) and as usual (results/p4b_M_std_al_pq), this arm as usual)",
+ "log_csv": {
+  "bytes": 97820,
+  "sha256": "4be7c41a38cd9df90f4010c1332b9914e8e4182ac0d6c92fde48a789d14049d4",
+  "first": "2026-11-11T14:30:39",
+  "last": "2026-11-11T18:37:02"
+ },
+ "source_dir": "$KNOWBITS_OUT_ROOT/out/p4b_M_rec_wiki_oracle_sqrt",
+ "files": [
+  "config.json",
+  "log_summary.json",
+  "p4b_eval.json",
+  "p4b_eval_gateoff.json",
+  "p4b_eval_gateoff_per_query.json",
+  "p4b_eval_per_query.json",
+  "result.json",
+  "source.json",
+  "subgroups.json",
+  "subgroups_gateoff.json"
+ ],
+ "converted": "2026-11-13: the run's own json files; not re-run"
+}

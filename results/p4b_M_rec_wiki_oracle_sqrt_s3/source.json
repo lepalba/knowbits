@@ -1,0 +1,23 @@
+{
+ "table": "Tab. R5 at n = 3 and its subgroups (stand 4b; drafts, not in the paper yet)",
+ "arm": "M-rec-wiki-oracle, seed 3 (the config of seed 1, seed 3, mem_seed 1237)",
+ "journal": "project log 2026-11-11 (expectations before any computation; not in this repository)",
+ "code": "96a6b00 (the run, p4b_eval.json, p4b_eval_per_query.json -- analysis/p4b_eval.py --records --per-query); subgroups.json -- analysis/p4b_oracle_subgroups.py (the arm of this seed; the bases A-std and M-std-al of the same seed: their p4b_eval_per_query.json; --row-t row_t.npy of the arm, not in this repository: 33 MB) at 96a6b00",
+ "log_csv": {
+  "bytes": 97785,
+  "sha256": "bd9783b12471c65513666a92a8cd88fe8cc24000e178e862f094ae90ab1de213",
+  "first": "2026-11-12T16:12:44",
+  "last": "2026-11-12T20:19:32"
+ },
+ "source_dir": "$KNOWBITS_OUT_ROOT/out/p4b_M_rec_wiki_oracle_sqrt_s3",
+ "files": [
+  "config.json",
+  "log_summary.json",
+  "p4b_eval.json",
+  "p4b_eval_per_query.json",
+  "result.json",
+  "source.json",
+  "subgroups.json"
+ ],
+ "converted": "2026-11-13: the run's own json files; not re-run"
+}

@@ -22,6 +22,7 @@ come from train_p4 (eval_bios False); FineWeb-Edu val -- `--fineweb` (record).
                prompts -- a hit if the label or an alias of ANY value of X is in the normalized answer. Query k uses template k % 2.
 
     python analysis/p4b_eval.py out/p4b_M_std_al --build $D/phase4b --device cuda
+    per query (owner 11.11): --per-query [--suffix _pq] -> also p4b_eval<suffix>_per_query.json (the aggregates unchanged)
 """
 
 from __future__ import annotations
@@ -82,10 +83,11 @@ def pairs_by_bucket(entities, scored, n_of, attr, n_pairs, seed=1):
 
 
 def evaluate_sets(f, tok, ents, scored, n_of, value_label, name_of, n_pairs, device, batch_size, cloze=False, n_queries=0, k=64,
-                  all_values=None, answers=None, pools=None):
+                  all_values=None, answers=None, pools=None, per_query=None, tag=''):
     """ per (attribute, bucket): the pairwise κ-real (record) and, with n_queries, κ-real@k ('k64') and the greedy extraction ('greedy');
     all_values(a, e) -> every value of e (excluded from the distractors); answers(a, e) -> labels and aliases of every value of e;
-    pools {a: (pool, freq)} """
+    pools {a: (pool, freq)}; per_query -- a list (owner 11.11): the outcome of every κ-real@k query is appended to it
+    ({set, entity, attribute, bucket, win, cands}); the aggregates are the same as without it """
     out = {}
     for a in ATTRS_4B:
         groups = groups_by_bucket(ents, scored, n_of, a)
@@ -107,8 +109,13 @@ def evaluate_sets(f, tok, ents, scored, n_of, value_label, name_of, n_pairs, dev
                 if pairs else {}
             if qs:
                 pool, freq = pools[a]
-                r = r | {'k64': kappa_real_k(f, qs, prompt_with(tmpl_q), lambda v: tok.encode(' ' + value_label(a, v)), lambda e: scored[e][a],
-                                             lambda e: all_values(a, e), pool, freq, k=k, seed=1, device=device, batch_size=batch_size),
+                kr = kappa_real_k(f, qs, prompt_with(tmpl_q), lambda v: tok.encode(' ' + value_label(a, v)), lambda e: scored[e][a],
+                                  lambda e: all_values(a, e), pool, freq, k=k, seed=1, device=device, batch_size=batch_size,
+                                  per_query=per_query is not None)
+                if per_query is not None:
+                    qq, ww, cc = kr.pop('queries'), kr.pop('wins'), kr.pop('cands')
+                    per_query.extend({'set': tag, 'entity': x, 'attribute': a, 'bucket': b, 'win': w, 'cands': n} for x, w, n in zip(qq, ww, cc))
+                r = r | {'k64': kr,
                          'greedy': greedy.extract(f, tok, qs, prompt_with(tmpl_q), lambda e: answers(a, e), batch_size=batch_size)}
             out.setdefault(a, {})[b] = r
     return out
@@ -176,6 +183,9 @@ def main():
                                                        '-> p4b_eval_p27same.json, nothing else')
     ap.add_argument('--swap-part', default=None, choices=('test', 'qa'),
                     help='only the row swap on this part (owner 17.10: QA entities) -> p4b_swap_<part>.json')
+    ap.add_argument('--per-query', action='store_true', help='owner 11.11: also the outcome of every κ-real@k query -> '
+                                                              'p4b_eval<suffix>_per_query.json; the aggregates unchanged')
+    ap.add_argument('--suffix', default='', help='the output name: p4b_eval<suffix>.json (the re-evaluation of the 4b bases: _pq)')
     a = ap.parse_args()
     from data.phase4.loader import Keys
     from data.phase4.tokenizer import P4Tokenizer
@@ -221,6 +231,7 @@ def main():
     pools = {x: value_pool({e: s[x] for e, s in fm['scored'].items()}) for x in ATTRS_4B}
     out['measures'] = {'k': a.k, 'queries': a.queries, 'pairs': a.pairs, 'pool_sizes': {x: len(pools[x][0]) for x in ATTRS_4B}}
     kw = dict(n_queries=a.queries, k=a.k, all_values=all_values, answers=answers, pools=pools)
+    pq = [] if a.per_query else None
     if a.p27_same:
         same = p27_same(sp['test'], fm['scored'], nf, pickle.load(open(os.path.join(a.p27_same, 'forms.pkl'), 'rb'))['scored'],
                         pickle.load(open(os.path.join(a.p27_same, 'counts.pkl'), 'rb')).n_fact)
@@ -235,9 +246,11 @@ def main():
         return
     for part in ('test', 'qa'):
         ents = sp[part]
-        out[part] = {'n_fact': evaluate_sets(f, tok, ents, fm['scored'], nf, vlab, label.get, a.pairs, a.device, a.batch_size, **kw)}
+        out[part] = {'n_fact': evaluate_sets(f, tok, ents, fm['scored'], nf, vlab, label.get, a.pairs, a.device, a.batch_size, **kw,
+                                             per_query=pq, tag=f'{part}/n_fact')}
         if part == 'test':
-            out[part]['n_ent'] = evaluate_sets(f, tok, ents, fm['scored'], ne, vlab, label.get, a.pairs, a.device, a.batch_size, **kw)
+            out[part]['n_ent'] = evaluate_sets(f, tok, ents, fm['scored'], ne, vlab, label.get, a.pairs, a.device, a.batch_size, **kw,
+                                               per_query=pq, tag=f'{part}/n_ent')
             if a.records:
                 hubs = fm['hubs']
                 alias = {e: next((' '.join(w) for w in fm['stand'][e] if w not in hubs and ' '.join(w) != label[e].lower()), None)
@@ -266,7 +279,9 @@ def main():
                 if v:
                     msg.append(f"{nm} {100 * float(np.mean(list(v.values()))):.2f} (" + ', '.join(f'{x} {100 * y:.1f}' for x, y in v.items()) + ');')
             print(' '.join(msg), flush=True)
-    json.dump(out, open(os.path.join(a.run, 'p4b_eval.json'), 'w'), indent=1)
+    json.dump(out, open(os.path.join(a.run, f'p4b_eval{a.suffix}.json'), 'w'), indent=1)
+    if pq is not None:
+        json.dump({'run': a.run, 'queries': pq}, open(os.path.join(a.run, f'p4b_eval{a.suffix}_per_query.json'), 'w'))
 
 
 if __name__ == '__main__':

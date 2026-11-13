@@ -1,0 +1,5204 @@
+{
+ "run": "$KNOWBITS_OUT_ROOT/out/p4b_M_rec_wiki_oracle_sqrt",
+ "build": "$KNOWBITS_DATA_ROOT/phase4b",
+ "bins": [
+  [
+   "1"
+  ],
+  [
+   "2-3"
+  ],
+  [
+   "4-10",
+   "11-30",
+   "31-100",
+   ">100"
+  ]
+ ],
+ "measures": {
+  "k": 64,
+  "queries": 1000,
+  "pairs": 5000,
+  "pool_sizes": {
+   "p569": 975,
+   "p19": 39684,
+   "p27": 881,
+   "p106": 2946
+  }
+ },
+ "test": {
+  "n_fact": {
+   "p569": {
+    "1": {
+     "n": 5000,
+     "acc": 0.5554,
+     "kappa": 0.11080000000000001,
+     "ties": 46,
+     "acc_mean": 0.5574,
+     "kappa_mean": 0.11480000000000001,
+     "disagree": 574,
+     "k64": {
+      "n": 1000,
+      "skipped": 0,
+      "acc": 0.022166666666666668,
+      "kappa": 0.006645502645502646,
+      "chance": 0.015625,
+      "ties": 5,
+      "acc_mean": 0.021333333333333333,
+      "kappa_mean": 0.005798941798941798,
+      "disagree": 35,
+      "rank_median": 24.0,
+      "cands_min": 64
+     },
+     "greedy": {
+      "n": 1000,
+      "acc": 0.004,
+      "empty": 0.0,
+      "examples": [
+       {
+        "answer": " 1972.",
+        "gold": [
+         "1903"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " 1750.",
+        "gold": [
+         "2000"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " 1972.",
+        "gold": [
+         "1996"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " 1700.",
+        "gold": [
+         "1941"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " 17th century.",
+        "gold": [
+         "1889"
+        ],
+        "hit": false
+       }
+      ]
+     }
+    },
+    "2-3": {
+     "n": 5000,
+     "acc": 0.5764,
+     "kappa": 0.15280000000000005,
+     "ties": 44,
+     "acc_mean": 0.5582,
+     "kappa_mean": 0.11640000000000006,
+     "disagree": 925,
+     "k64": {
+      "n": 1000,
+      "skipped": 0,
+      "acc": 0.021833333333333333,
+      "kappa": 0.006306878306878307,
+      "chance": 0.015625,
+      "ties": 6,
+      "acc_mean": 0.027,
+      "kappa_mean": 0.011555555555555555,
+      "disagree": 40,
+      "rank_median": 25.0,
+      "cands_min": 64
+     },
+     "greedy": {
+      "n": 1000,
+      "acc": 0.005,
+      "empty": 0.0,
+      "examples": [
+       {
+        "answer": " 1947.",
+        "gold": [
+         "1971"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " 1750.",
+        "gold": [
+         "1829"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " 1816.",
+        "gold": [
+         "1965"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " 1750.",
+        "gold": [
+         "1957"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " Jamin Winans, a former American football player and coach",
+        "gold": [
+         "1977"
+        ],
+        "hit": false
+       }
+      ]
+     }
+    },
+    "4-10+11-30+31-100+>100": {
+     "n": 5000,
+     "acc": 0.5763,
+     "kappa": 0.15260000000000007,
+     "ties": 33,
+     "acc_mean": 0.5641,
+     "kappa_mean": 0.1282000000000001,
+     "disagree": 1127,
+     "k64": {
+      "n": 1000,
+      "skipped": 0,
+      "acc": 0.02,
+      "kappa": 0.0044444444444444444,
+      "chance": 0.015625,
+      "ties": 2,
+      "acc_mean": 0.027,
+      "kappa_mean": 0.011555555555555555,
+      "disagree": 48,
+      "rank_median": 25.0,
+      "cands_min": 64
+     },
+     "greedy": {
+      "n": 1000,
+      "acc": 0.002,
+      "empty": 0.0,
+      "examples": [
+       {
+        "answer": " 17th century.",
+        "gold": [
+         "1989"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " 1700.",
+        "gold": [
+         "1612"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " 17th century.",
+        "gold": [
+         "1939"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " 1700.",
+        "gold": [
+         "1914"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " 1780.",
+        "gold": [
+         "1989"
+        ],
+        "hit": false
+       }
+      ]
+     }
+    }
+   },
+   "p19": {
+    "1": {
+     "n": 5000,
+     "acc": 0.6212,
+     "kappa": 0.24239999999999995,
+     "ties": 0,
+     "acc_mean": 0.592,
+     "kappa_mean": 0.18399999999999994,
+     "disagree": 2418,
+     "k64": {
+      "n": 1000,
+      "skipped": 0,
+      "acc": 0.088,
+      "kappa": 0.07352380952380952,
+      "chance": 0.015625,
+      "ties": 0,
+      "acc_mean": 0.047,
+      "kappa_mean": 0.03187301587301587,
+      "disagree": 117,
+      "rank_median": 21.0,
+      "cands_min": 64
+     },
+     "greedy": {
+      "n": 1000,
+      "acc": 0.004,
+      "empty": 0.0,
+      "examples": [
+       {
+        "answer": " Rolf Steininger (born in?)",
+        "gold": [
+         "Plettenberg"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " Lirim Qamili?",
+        "gold": [
+         "Glostrup"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " 17th century.",
+        "gold": [
+         "Dorado",
+         "Dorado Municipio",
+         "Dorado PR"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " The Battle of the Borders, a series of events in the history of the",
+        "gold": [
+         "Lindau",
+         "Lindau am Bodensee",
+         "Lindau (Bodensee)"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " 17th century.",
+        "gold": [
+         "Killimordaly"
+        ],
+        "hit": false
+       }
+      ]
+     }
+    },
+    "2-3": {
+     "n": 5000,
+     "acc": 0.6347,
+     "kappa": 0.2694000000000001,
+     "ties": 1,
+     "acc_mean": 0.5891,
+     "kappa_mean": 0.17819999999999991,
+     "disagree": 2396,
+     "k64": {
+      "n": 1000,
+      "skipped": 0,
+      "acc": 0.1755,
+      "kappa": 0.1624126984126984,
+      "chance": 0.015625,
+      "ties": 3,
+      "acc_mean": 0.048,
+      "kappa_mean": 0.03288888888888889,
+      "disagree": 185,
+      "rank_median": 11.0,
+      "cands_min": 64
+     },
+     "greedy": {
+      "n": 1000,
+      "acc": 0.018,
+      "empty": 0.0,
+      "examples": [
+       {
+        "answer": " 1972.",
+        "gold": [
+         "Aosta",
+         "Aoste"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " The Battle of the Dnieper.",
+        "gold": [
+         "Champasak",
+         "Champasack"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " 17th century.",
+        "gold": [
+         "Lauria"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " The Vivienne Conabere family",
+        "gold": [
+         "Alexandra",
+         "Alexandra, Victoria",
+         "Alexandra, Victoria, Australia"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " 1780.",
+        "gold": [
+         "Adelaide",
+         "Adelaide, Australia",
+         "Adelaide, SA"
+        ],
+        "hit": false
+       }
+      ]
+     }
+    },
+    "4-10+11-30+31-100+>100": {
+     "n": 5000,
+     "acc": 0.7052,
+     "kappa": 0.4104000000000001,
+     "ties": 0,
+     "acc_mean": 0.6272,
+     "kappa_mean": 0.25439999999999996,
+     "disagree": 1950,
+     "k64": {
+      "n": 1000,
+      "skipped": 0,
+      "acc": 0.274,
+      "kappa": 0.2624761904761905,
+      "chance": 0.015625,
+      "ties": 2,
+      "acc_mean": 0.055,
+      "kappa_mean": 0.04,
+      "disagree": 272,
+      "rank_median": 5.0,
+      "cands_min": 64
+     },
+     "greedy": {
+      "n": 1000,
+      "acc": 0.039,
+      "empty": 0.0,
+      "examples": [
+       {
+        "answer": " 17th century.",
+        "gold": [
+         "Belfast",
+         "Beal Feirste",
+         "B\u00e9al Feirste"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " The Battle of the Nzioki?",
+        "gold": [
+         "Kenya",
+         "ke",
+         "Republic of Kenya"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " Zhou Lianggong (\u5433\u5433\u5433",
+        "gold": [
+         "Kaifeng",
+         "Bian",
+         "Bianjing"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " The Story of the Domingues",
+        "gold": [
+         "Camanducaia"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " 1963.",
+        "gold": [
+         "New York City",
+         "Capital of the World",
+         "Center of the Universe"
+        ],
+        "hit": false
+       }
+      ]
+     }
+    }
+   },
+   "p27": {
+    "1": {
+     "n": 5000,
+     "acc": 0.7135,
+     "kappa": 0.42700000000000005,
+     "ties": 1,
+     "acc_mean": 0.6663,
+     "kappa_mean": 0.3326,
+     "disagree": 1026,
+     "k64": {
+      "n": 1000,
+      "skipped": 0,
+      "acc": 0.3125,
+      "kappa": 0.30158730158730157,
+      "chance": 0.015625,
+      "ties": 3,
+      "acc_mean": 0.072,
+      "kappa_mean": 0.05726984126984126,
+      "disagree": 264,
+      "rank_median": 3.0,
+      "cands_min": 64
+     },
+     "greedy": {
+      "n": 1000,
+      "acc": 0.156,
+      "empty": 0.0,
+      "examples": [
+       {
+        "answer": " United States.",
+        "gold": [
+         "India",
+         "Al Hind",
+         "Bharata"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " Ina Breda a citizen?",
+        "gold": [
+         "Portugal",
+         "POR",
+         "Portuguese Republic"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " United States.",
+        "gold": [
+         "New Zealand",
+         "Aotearoa New Zealand",
+         "Dominion of New Zealand"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " Ina Khan, a native of the Chauhan people.",
+        "gold": [
+         "India",
+         "Al Hind",
+         "Bharata"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " politician.",
+        "gold": [
+         "Germany",
+         "BRD",
+         "DE"
+        ],
+        "hit": false
+       }
+      ]
+     }
+    },
+    "2-3": {
+     "n": 5000,
+     "acc": 0.7049,
+     "kappa": 0.40979999999999994,
+     "ties": 1,
+     "acc_mean": 0.6399,
+     "kappa_mean": 0.27980000000000005,
+     "disagree": 1073,
+     "k64": {
+      "n": 1000,
+      "skipped": 0,
+      "acc": 0.341,
+      "kappa": 0.3305396825396826,
+      "chance": 0.015625,
+      "ties": 4,
+      "acc_mean": 0.1075,
+      "kappa_mean": 0.09333333333333334,
+      "disagree": 263,
+      "rank_median": 3.0,
+      "cands_min": 64
+     },
+     "greedy": {
+      "n": 1000,
+      "acc": 0.191,
+      "empty": 0.0,
+      "examples": [
+       {
+        "answer": " politician.",
+        "gold": [
+         "France",
+         "French Republic"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " In the City of New York City.",
+        "gold": [
+         "Australia",
+         "Aussieland",
+         "Commonwealth of Australia"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " United States.",
+        "gold": [
+         "Ghana"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " Inaanu, a town in the state of Hainan, China",
+        "gold": [
+         "Israel",
+         "il",
+         "ISR"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " United States.",
+        "gold": [
+         "Spain",
+         "Kingdom of Spain"
+        ],
+        "hit": false
+       }
+      ]
+     }
+    },
+    "4-10+11-30+31-100+>100": {
+     "n": 5000,
+     "acc": 0.6926,
+     "kappa": 0.3852,
+     "ties": 4,
+     "acc_mean": 0.6462,
+     "kappa_mean": 0.2924,
+     "disagree": 1016,
+     "k64": {
+      "n": 1000,
+      "skipped": 0,
+      "acc": 0.356,
+      "kappa": 0.34577777777777774,
+      "chance": 0.015625,
+      "ties": 0,
+      "acc_mean": 0.104,
+      "kappa_mean": 0.08977777777777778,
+      "disagree": 292,
+      "rank_median": 3.0,
+      "cands_min": 64
+     },
+     "greedy": {
+      "n": 1000,
+      "acc": 0.203,
+      "empty": 0.0,
+      "examples": [
+       {
+        "answer": " politician.",
+        "gold": [
+         "France",
+         "French Republic"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " Ina Borgnine (born 1963), American politician",
+        "gold": [
+         "United States",
+         "Merica",
+         "Murica"
+        ],
+        "hit": true
+       },
+       {
+        "answer": " United States.",
+        "gold": [
+         "Brazil",
+         "Federative Republic of Brazil"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " In the field of education, the Ravi Shankar a citizen is a",
+        "gold": [
+         "British Raj",
+         "British Indian Empire",
+         "Crown rule in India"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " Sweden.",
+        "gold": [
+         "Sweden",
+         "Kingdom of Sweden",
+         "se"
+        ],
+        "hit": true
+       }
+      ]
+     }
+    }
+   },
+   "p106": {
+    "1": {
+     "n": 5000,
+     "acc": 0.5257,
+     "kappa": 0.05139999999999989,
+     "ties": 1,
+     "acc_mean": 0.5197,
+     "kappa_mean": 0.0394000000000001,
+     "disagree": 2646,
+     "k64": {
+      "n": 1000,
+      "skipped": 0,
+      "acc": 0.043,
+      "kappa": 0.027809523809523805,
+      "chance": 0.015625,
+      "ties": 0,
+      "acc_mean": 0.052,
+      "kappa_mean": 0.03695238095238095,
+      "disagree": 95,
+      "rank_median": 20.0,
+      "cands_min": 64
+     },
+     "greedy": {
+      "n": 1000,
+      "acc": 0.012,
+      "empty": 0.0,
+      "examples": [
+       {
+        "answer": " Joelle Kayembe, aka Joelle Kayembe, is a",
+        "gold": [
+         "actor",
+         "actors",
+         "actress"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " The Ransom B. Moore, The Ransom B. Moore,",
+        "gold": [
+         "politician",
+         "pol",
+         "polit."
+        ],
+        "hit": false
+       },
+       {
+        "answer": " Csilla F\u00f6ldi, a.k.a. Cs",
+        "gold": [
+         "weightlifter",
+         "weight lifter"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " The first book of the series, written by the author, is a collection of",
+        "gold": [
+         "basketball player",
+         "basketballer",
+         "basketeer"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " \"The Fastest Man\" (born June 5, 1964) is a",
+        "gold": [
+         "cricketer",
+         "cricket player"
+        ],
+        "hit": false
+       }
+      ]
+     }
+    },
+    "2-3": {
+     "n": 5000,
+     "acc": 0.5332,
+     "kappa": 0.06640000000000001,
+     "ties": 2,
+     "acc_mean": 0.522,
+     "kappa_mean": 0.04400000000000004,
+     "disagree": 2636,
+     "k64": {
+      "n": 1000,
+      "skipped": 0,
+      "acc": 0.058,
+      "kappa": 0.04304761904761905,
+      "chance": 0.015625,
+      "ties": 0,
+      "acc_mean": 0.024,
+      "kappa_mean": 0.008507936507936508,
+      "disagree": 82,
+      "rank_median": 18.0,
+      "cands_min": 64
+     },
+     "greedy": {
+      "n": 1000,
+      "acc": 0.027,
+      "empty": 0.0,
+      "examples": [
+       {
+        "answer": " Bum Kr\u00fcger (born 1962) is a German politician of the Christian",
+        "gold": [
+         "film actor",
+         "film actress",
+         "movie actor"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " The Story of a Life (novel)",
+        "gold": [
+         "basketball player",
+         "basketballer",
+         "basketeer"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " Elizabeth Vivienne Conabere, born in?",
+        "gold": [
+         "scientific illustrator",
+         "botanical illustrator",
+         "botanical artist"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " B\u0159etislav Bakala do?",
+        "gold": [
+         "choir director",
+         "choir conductor",
+         "Choir Leader"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " The World of the World (2009)",
+        "gold": [
+         "mathematician"
+        ],
+        "hit": false
+       }
+      ]
+     }
+    },
+    "4-10+11-30+31-100+>100": {
+     "n": 5000,
+     "acc": 0.5453,
+     "kappa": 0.09060000000000001,
+     "ties": 1,
+     "acc_mean": 0.5321,
+     "kappa_mean": 0.06420000000000003,
+     "disagree": 2538,
+     "k64": {
+      "n": 1000,
+      "skipped": 0,
+      "acc": 0.0795,
+      "kappa": 0.06488888888888888,
+      "chance": 0.015625,
+      "ties": 1,
+      "acc_mean": 0.021,
+      "kappa_mean": 0.005460317460317461,
+      "disagree": 99,
+      "rank_median": 16.0,
+      "cands_min": 64
+     },
+     "greedy": {
+      "n": 1000,
+      "acc": 0.03,
+      "empty": 0.0,
+      "examples": [
+       {
+        "answer": " The Bess Hudson Story, a short story by the author of the novel The",
+        "gold": [
+         "nurse",
+         "nosileytis",
+         "nurses"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " The story of the story of the story of the story of the story of the",
+        "gold": [
+         "association football coach",
+         "coach",
+         "football coach"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " \"The Fury\" (1886\u20131887)",
+        "gold": [
+         "legislative assistant",
+         "legislative aide",
+         "jurist"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " The first of the \"Call Cobbs\" series of books, the first",
+        "gold": [
+         "jazz musician",
+         "pianist"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " The Life of a Woman (1885)",
+        "gold": [
+         "mining engineer",
+         "mine engineer",
+         "magistrate"
+        ],
+        "hit": false
+       }
+      ]
+     }
+    }
+   }
+  },
+  "n_ent": {
+   "p569": {
+    "1": {
+     "n": 5000,
+     "acc": 0.5643,
+     "kappa": 0.12860000000000005,
+     "ties": 61,
+     "acc_mean": 0.5527,
+     "kappa_mean": 0.10539999999999994,
+     "disagree": 536,
+     "k64": {
+      "n": 1000,
+      "skipped": 0,
+      "acc": 0.027,
+      "kappa": 0.011555555555555555,
+      "chance": 0.015625,
+      "ties": 4,
+      "acc_mean": 0.0115,
+      "kappa_mean": -0.004190476190476191,
+      "disagree": 33,
+      "rank_median": 23.5,
+      "cands_min": 64
+     },
+     "greedy": {
+      "n": 1000,
+      "acc": 0.002,
+      "empty": 0.0,
+      "examples": [
+       {
+        "answer": " 16th century.",
+        "gold": [
+         "2003"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " 1700.",
+        "gold": [
+         "1985"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " 1970.",
+        "gold": [
+         "1958"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " 1700.",
+        "gold": [
+         "1998"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " 1963.",
+        "gold": [
+         "1984"
+        ],
+        "hit": false
+       }
+      ]
+     }
+    },
+    "2-3": {
+     "n": 5000,
+     "acc": 0.5644,
+     "kappa": 0.12880000000000003,
+     "ties": 54,
+     "acc_mean": 0.5602,
+     "kappa_mean": 0.12040000000000006,
+     "disagree": 695,
+     "k64": {
+      "n": 1000,
+      "skipped": 0,
+      "acc": 0.024833333333333332,
+      "kappa": 0.009354497354497353,
+      "chance": 0.015625,
+      "ties": 2,
+      "acc_mean": 0.013,
+      "kappa_mean": -0.0026666666666666674,
+      "disagree": 35,
+      "rank_median": 25.0,
+      "cands_min": 64
+     },
+     "greedy": {
+      "n": 1000,
+      "acc": 0.001,
+      "empty": 0.0,
+      "examples": [
+       {
+        "answer": " 17th century.",
+        "gold": [
+         "1954"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " 1750.",
+        "gold": [
+         "1906"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " 17th century.",
+        "gold": [
+         "1885"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " 1821.",
+        "gold": [
+         "1809"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " 1972.",
+        "gold": [
+         "1938"
+        ],
+        "hit": false
+       }
+      ]
+     }
+    },
+    "4-10+11-30+31-100+>100": {
+     "n": 5000,
+     "acc": 0.571,
+     "kappa": 0.1419999999999999,
+     "ties": 46,
+     "acc_mean": 0.572,
+     "kappa_mean": 0.1439999999999999,
+     "disagree": 731,
+     "k64": {
+      "n": 1000,
+      "skipped": 0,
+      "acc": 0.0225,
+      "kappa": 0.006984126984126983,
+      "chance": 0.015625,
+      "ties": 1,
+      "acc_mean": 0.0195,
+      "kappa_mean": 0.003936507936507937,
+      "disagree": 39,
+      "rank_median": 25.0,
+      "cands_min": 64
+     },
+     "greedy": {
+      "n": 1000,
+      "acc": 0.001,
+      "empty": 0.0,
+      "examples": [
+       {
+        "answer": " 17th century.",
+        "gold": [
+         "1972"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " 1972.",
+        "gold": [
+         "1956"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " 1780.",
+        "gold": [
+         "1989"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " 1700.",
+        "gold": [
+         "1966"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " 17th century.",
+        "gold": [
+         "1986"
+        ],
+        "hit": false
+       }
+      ]
+     }
+    }
+   },
+   "p19": {
+    "1": {
+     "n": 5000,
+     "acc": 0.643,
+     "kappa": 0.28600000000000003,
+     "ties": 0,
+     "acc_mean": 0.5902,
+     "kappa_mean": 0.1803999999999999,
+     "disagree": 2432,
+     "k64": {
+      "n": 1000,
+      "skipped": 0,
+      "acc": 0.1015,
+      "kappa": 0.08723809523809524,
+      "chance": 0.015625,
+      "ties": 1,
+      "acc_mean": 0.055,
+      "kappa_mean": 0.04,
+      "disagree": 133,
+      "rank_median": 21.0,
+      "cands_min": 64
+     },
+     "greedy": {
+      "n": 1000,
+      "acc": 0.007,
+      "empty": 0.0,
+      "examples": [
+       {
+        "answer": " Shiho Ogawa, a Japanese painter, was born.",
+        "gold": [
+         "Osaka Prefecture",
+         "Oosaka-fu",
+         "Osaka"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " The Battle of the Bulge",
+        "gold": [
+         "Christchurch",
+         "Christchurch, New Zealand",
+         "Garden City"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " 17th century.",
+        "gold": [
+         "High Wycombe",
+         "Chepping",
+         "Chepping Wycombe"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " The Story of the World, a book by the author of the book, written",
+        "gold": [
+         "Napier",
+         "Ahuriri",
+         "Napier, Hawke's Bay"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " 17th century.",
+        "gold": [
+         "London",
+         "Augusta",
+         "Big Smoke"
+        ],
+        "hit": false
+       }
+      ]
+     }
+    },
+    "2-3": {
+     "n": 5000,
+     "acc": 0.626,
+     "kappa": 0.252,
+     "ties": 0,
+     "acc_mean": 0.5954,
+     "kappa_mean": 0.19080000000000008,
+     "disagree": 2459,
+     "k64": {
+      "n": 1000,
+      "skipped": 0,
+      "acc": 0.089,
+      "kappa": 0.07453968253968253,
+      "chance": 0.015625,
+      "ties": 2,
+      "acc_mean": 0.044,
+      "kappa_mean": 0.028825396825396823,
+      "disagree": 120,
+      "rank_median": 20.0,
+      "cands_min": 64
+     },
+     "greedy": {
+      "n": 1000,
+      "acc": 0.005,
+      "empty": 0.0,
+      "examples": [
+       {
+        "answer": " 17th century.",
+        "gold": [
+         "East St. Louis",
+         "East Saint Louis",
+         "East St. Louis, IL"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " The Hague.",
+        "gold": [
+         "Plettenberg"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " 17th century.",
+        "gold": [
+         "Chicago",
+         "Chicago, IL",
+         "Chicago, Illinois"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " The Battle of the Borders, a series of events in the history of the",
+        "gold": [
+         "Cape Town",
+         "Cape",
+         "Cape Town, South Africa"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " Darnley Da Costa, aka Darnley Da Costa, aka",
+        "gold": [
+         "Saint Michael",
+         "St Michael",
+         "St. Michael"
+        ],
+        "hit": false
+       }
+      ]
+     }
+    },
+    "4-10+11-30+31-100+>100": {
+     "n": 5000,
+     "acc": 0.614,
+     "kappa": 0.22799999999999998,
+     "ties": 2,
+     "acc_mean": 0.5842,
+     "kappa_mean": 0.1684000000000001,
+     "disagree": 2499,
+     "k64": {
+      "n": 1000,
+      "skipped": 0,
+      "acc": 0.0975,
+      "kappa": 0.08317460317460318,
+      "chance": 0.015625,
+      "ties": 1,
+      "acc_mean": 0.043,
+      "kappa_mean": 0.027809523809523805,
+      "disagree": 117,
+      "rank_median": 18.0,
+      "cands_min": 64
+     },
+     "greedy": {
+      "n": 1000,
+      "acc": 0.005,
+      "empty": 0.0,
+      "examples": [
+       {
+        "answer": " 1948.",
+        "gold": [
+         "Providence",
+         "City of Providence, Rhode Island",
+         "Providence, R.I."
+        ],
+        "hit": false
+       },
+       {
+        "answer": " The town of Ezra Hendrickson?",
+        "gold": [
+         "Layou"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " 17th century.",
+        "gold": [
+         "Belfast",
+         "Beal Feirste",
+         "B\u00e9al Feirste"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " The Story of the Dawn of the Dawn of the Dawn of the",
+        "gold": [
+         "Shubuta",
+         "Shubuta (Mississippi)",
+         "Shubuta, Mississippi"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " 17th century.",
+        "gold": [
+         "Berlin",
+         "Berlin, Germany",
+         "DE-BE"
+        ],
+        "hit": false
+       }
+      ]
+     }
+    }
+   },
+   "p27": {
+    "1": {
+     "n": 5000,
+     "acc": 0.7273,
+     "kappa": 0.4545999999999999,
+     "ties": 3,
+     "acc_mean": 0.6611,
+     "kappa_mean": 0.32220000000000004,
+     "disagree": 1065,
+     "k64": {
+      "n": 1000,
+      "skipped": 0,
+      "acc": 0.265,
+      "kappa": 0.25333333333333335,
+      "chance": 0.015625,
+      "ties": 6,
+      "acc_mean": 0.066,
+      "kappa_mean": 0.05117460317460318,
+      "disagree": 225,
+      "rank_median": 4.0,
+      "cands_min": 64
+     },
+     "greedy": {
+      "n": 1000,
+      "acc": 0.146,
+      "empty": 0.0,
+      "examples": [
+       {
+        "answer": " United States.",
+        "gold": [
+         "New Zealand",
+         "Aotearoa New Zealand",
+         "Dominion of New Zealand"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " Ina Oulabou a citizen?",
+        "gold": [
+         "Gabon",
+         "ga",
+         "GAB"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " Ben Eisenhardt (born 1962), German politician",
+        "gold": [
+         "United States",
+         "Merica",
+         "Murica"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " United States.",
+        "gold": [
+         "New Zealand",
+         "Aotearoa New Zealand",
+         "Dominion of New Zealand"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " Isabella Chaulk Baudinet, born in?",
+        "gold": [
+         "Australia",
+         "Aussieland",
+         "Commonwealth of Australia"
+        ],
+        "hit": false
+       }
+      ]
+     }
+    },
+    "2-3": {
+     "n": 5000,
+     "acc": 0.7111,
+     "kappa": 0.4221999999999999,
+     "ties": 5,
+     "acc_mean": 0.6501,
+     "kappa_mean": 0.3002,
+     "disagree": 1093,
+     "k64": {
+      "n": 1000,
+      "skipped": 0,
+      "acc": 0.312,
+      "kappa": 0.30107936507936506,
+      "chance": 0.015625,
+      "ties": 6,
+      "acc_mean": 0.1005,
+      "kappa_mean": 0.08622222222222223,
+      "disagree": 246,
+      "rank_median": 3.5,
+      "cands_min": 64
+     },
+     "greedy": {
+      "n": 1000,
+      "acc": 0.181,
+      "empty": 0.0,
+      "examples": [
+       {
+        "answer": " United States.",
+        "gold": [
+         "Nigeria",
+         "Federal Republic of Nigeria",
+         "Naija"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " politician.",
+        "gold": [
+         "United States",
+         "Merica",
+         "Murica"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " United States.",
+        "gold": [
+         "Australia",
+         "Aussieland",
+         "Commonwealth of Australia"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " Inger.",
+        "gold": [
+         "Sweden",
+         "Kingdom of Sweden",
+         "se"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " United States.",
+        "gold": [
+         "United States",
+         "Merica",
+         "Murica"
+        ],
+        "hit": true
+       }
+      ]
+     }
+    },
+    "4-10+11-30+31-100+>100": {
+     "n": 5000,
+     "acc": 0.6915,
+     "kappa": 0.383,
+     "ties": 5,
+     "acc_mean": 0.6407,
+     "kappa_mean": 0.2814000000000001,
+     "disagree": 1054,
+     "k64": {
+      "n": 1000,
+      "skipped": 0,
+      "acc": 0.3615,
+      "kappa": 0.3513650793650794,
+      "chance": 0.015625,
+      "ties": 5,
+      "acc_mean": 0.1115,
+      "kappa_mean": 0.0973968253968254,
+      "disagree": 280,
+      "rank_median": 3.0,
+      "cands_min": 64
+     },
+     "greedy": {
+      "n": 1000,
+      "acc": 0.214,
+      "empty": 0.0,
+      "examples": [
+       {
+        "answer": " Khatun is a village in the Khatun District of the Khat",
+        "gold": [
+         "Bangladesh",
+         "Bangla Desh",
+         "bd"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " politician.",
+        "gold": [
+         "United States",
+         "Merica",
+         "Murica"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " Shandao is a town in the state of S\u00e3o Paulo, Brazil.",
+        "gold": [
+         "Sui dynasty",
+         "China under the Sui",
+         "China under the Sui Dynasty"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " Ina Bajo, President of the Republic of the Congo (1992\u2013",
+        "gold": [
+         "Portugal",
+         "POR",
+         "Portuguese Republic"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " United States.",
+        "gold": [
+         "United States",
+         "Merica",
+         "Murica"
+        ],
+        "hit": true
+       }
+      ]
+     }
+    }
+   },
+   "p106": {
+    "1": {
+     "n": 5000,
+     "acc": 0.5244,
+     "kappa": 0.048799999999999955,
+     "ties": 0,
+     "acc_mean": 0.5268,
+     "kappa_mean": 0.05360000000000009,
+     "disagree": 2612,
+     "k64": {
+      "n": 1000,
+      "skipped": 0,
+      "acc": 0.0505,
+      "kappa": 0.035428571428571434,
+      "chance": 0.015625,
+      "ties": 3,
+      "acc_mean": 0.057,
+      "kappa_mean": 0.04203174603174603,
+      "disagree": 109,
+      "rank_median": 19.0,
+      "cands_min": 64
+     },
+     "greedy": {
+      "n": 1000,
+      "acc": 0.011,
+      "empty": 0.0,
+      "examples": [
+       {
+        "answer": " The Moe Story (2006)",
+        "gold": [
+         "singer",
+         "songster",
+         "songstress"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " The story of the life of Johanna Margarete Stern, a woman who",
+        "gold": [
+         "art collector",
+         "collecting art and old things"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " A. J. Hortin, a.k.a. Russell Hortin",
+        "gold": [
+         "cricketer",
+         "cricket player"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " The L.C. Gordon Collection, LLC.",
+        "gold": [
+         "basketball player",
+         "basketballer",
+         "basketeer"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " Abul Basar Sikder, a.k.a. Abul",
+        "gold": [
+         "politician",
+         "pol",
+         "polit."
+        ],
+        "hit": false
+       }
+      ]
+     }
+    },
+    "2-3": {
+     "n": 5000,
+     "acc": 0.5308,
+     "kappa": 0.0616000000000001,
+     "ties": 2,
+     "acc_mean": 0.5228,
+     "kappa_mean": 0.045600000000000085,
+     "disagree": 2638,
+     "k64": {
+      "n": 1000,
+      "skipped": 0,
+      "acc": 0.057,
+      "kappa": 0.04203174603174603,
+      "chance": 0.015625,
+      "ties": 0,
+      "acc_mean": 0.04,
+      "kappa_mean": 0.024761904761904763,
+      "disagree": 97,
+      "rank_median": 19.0,
+      "cands_min": 64
+     },
+     "greedy": {
+      "n": 1000,
+      "acc": 0.016,
+      "empty": 0.0,
+      "examples": [
+       {
+        "answer": " Rolf Steininger, a.k.a. Rolf Steining",
+        "gold": [
+         "university teacher",
+         "college lecturer",
+         "college professor"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " \"The work is a work that is a work that is a work that is",
+        "gold": [
+         "film actor",
+         "film actress",
+         "movie actor"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " The Dialectics of the World (1880\u20131881)",
+        "gold": [
+         "politician",
+         "pol",
+         "polit."
+        ],
+        "hit": false
+       },
+       {
+        "answer": " The first of the Bunj\u016br\u014d family, the first of the Bun",
+        "gold": [
+         "writer",
+         "author",
+         "authors"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " Suwa Kanenori, a Japanese musician, singer, and songwriter",
+        "gold": [
+         "printmaker",
+         "designer",
+         "design expert"
+        ],
+        "hit": false
+       }
+      ]
+     }
+    },
+    "4-10+11-30+31-100+>100": {
+     "n": 5000,
+     "acc": 0.537,
+     "kappa": 0.07400000000000007,
+     "ties": 0,
+     "acc_mean": 0.5184,
+     "kappa_mean": 0.036799999999999944,
+     "disagree": 2669,
+     "k64": {
+      "n": 1000,
+      "skipped": 0,
+      "acc": 0.057,
+      "kappa": 0.04203174603174603,
+      "chance": 0.015625,
+      "ties": 0,
+      "acc_mean": 0.019,
+      "kappa_mean": 0.003428571428571428,
+      "disagree": 76,
+      "rank_median": 22.0,
+      "cands_min": 64
+     },
+     "greedy": {
+      "n": 1000,
+      "acc": 0.018,
+      "empty": 0.0,
+      "examples": [
+       {
+        "answer": " Khatun was a village in the Khatun district of the Khat",
+        "gold": [
+         "politician",
+         "pol",
+         "polit."
+        ],
+        "hit": false
+       },
+       {
+        "answer": " The work of the artist, the artist, the artist, the artist, the",
+        "gold": [
+         "tennis player"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " The Last of the World (2009)",
+        "gold": [
+         "cricketer",
+         "cricket player"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " The Story of a Man (1885)",
+        "gold": [
+         "university teacher",
+         "college lecturer",
+         "college professor"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " Duchini's father, a famous Italian painter, was born in Rome.",
+        "gold": [
+         "association football coach",
+         "coach",
+         "football coach"
+        ],
+        "hit": false
+       }
+      ]
+     }
+    }
+   }
+  },
+  "form_alias": {
+   "p569": {
+    "1": {
+     "n": 5000,
+     "acc": 0.5157,
+     "kappa": 0.031400000000000095,
+     "ties": 11,
+     "acc_mean": 0.5059,
+     "kappa_mean": 0.011800000000000033,
+     "disagree": 635,
+     "k64": {
+      "n": 1000,
+      "skipped": 0,
+      "acc": 0.017,
+      "kappa": 0.001396825396825398,
+      "chance": 0.015625,
+      "ties": 0,
+      "acc_mean": 0.009,
+      "kappa_mean": -0.006730158730158731,
+      "disagree": 24,
+      "rank_median": 30.0,
+      "cands_min": 64
+     },
+     "greedy": {
+      "n": 1000,
+      "acc": 0.0,
+      "empty": 0.0,
+      "examples": [
+       {
+        "answer": " lord of the manor of the manor of the manor of the",
+        "gold": [
+         "1867",
+         "1869"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " 1700.",
+        "gold": [
+         "1950"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " dontae evon bruner was a species of flowering plant in the",
+        "gold": [
+         "1997"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " The year of the birth of the first son of the first son of the first",
+        "gold": [
+         "1994"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " 17th century.",
+        "gold": [
+         "1847"
+        ],
+        "hit": false
+       }
+      ]
+     }
+    },
+    "2-3": {
+     "n": 5000,
+     "acc": 0.5276,
+     "kappa": 0.055199999999999916,
+     "ties": 10,
+     "acc_mean": 0.5198,
+     "kappa_mean": 0.03960000000000008,
+     "disagree": 903,
+     "k64": {
+      "n": 1000,
+      "skipped": 0,
+      "acc": 0.02,
+      "kappa": 0.0044444444444444444,
+      "chance": 0.015625,
+      "ties": 0,
+      "acc_mean": 0.0175,
+      "kappa_mean": 0.0019047619047619065,
+      "disagree": 36,
+      "rank_median": 32.0,
+      "cands_min": 64
+     },
+     "greedy": {
+      "n": 1000,
+      "acc": 0.0,
+      "empty": 0.0,
+      "examples": [
+       {
+        "answer": " glen-snouted, glen-snouted,",
+        "gold": [
+         "1966"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " The year of christian frederik pogwisch?",
+        "gold": [
+         "1650"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " grenville john was a type of john.",
+        "gold": [
+         "1928"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " The University of Chicago Press, Chicago, Illinois, USA.",
+        "gold": [
+         "1884"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " sonia coutinho, born in?",
+        "gold": [
+         "1939"
+        ],
+        "hit": false
+       }
+      ]
+     }
+    },
+    "4-10+11-30+31-100+>100": {
+     "n": 5000,
+     "acc": 0.5198,
+     "kappa": 0.03960000000000008,
+     "ties": 6,
+     "acc_mean": 0.5094,
+     "kappa_mean": 0.018799999999999928,
+     "disagree": 1174,
+     "k64": {
+      "n": 1000,
+      "skipped": 0,
+      "acc": 0.0165,
+      "kappa": 0.0008888888888888897,
+      "chance": 0.015625,
+      "ties": 1,
+      "acc_mean": 0.032,
+      "kappa_mean": 0.016634920634920634,
+      "disagree": 40,
+      "rank_median": 32.0,
+      "cands_min": 64
+     },
+     "greedy": {
+      "n": 1000,
+      "acc": 0.001,
+      "empty": 0.0,
+      "examples": [
+       {
+        "answer": " 17th century.",
+        "gold": [
+         "1989"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " 1500.",
+        "gold": [
+         "1612"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " bodvar gudmundsson, bodvar gudmundsson,",
+        "gold": [
+         "1939"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " What is the birth year of tove jannson?",
+        "gold": [
+         "1914"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " 17th century.",
+        "gold": [
+         "1989"
+        ],
+        "hit": false
+       }
+      ]
+     }
+    }
+   },
+   "p19": {
+    "1": {
+     "n": 5000,
+     "acc": 0.573,
+     "kappa": 0.1459999999999999,
+     "ties": 0,
+     "acc_mean": 0.5372,
+     "kappa_mean": 0.07440000000000002,
+     "disagree": 2695,
+     "k64": {
+      "n": 1000,
+      "skipped": 0,
+      "acc": 0.05,
+      "kappa": 0.03492063492063492,
+      "chance": 0.015625,
+      "ties": 0,
+      "acc_mean": 0.034,
+      "kappa_mean": 0.018666666666666668,
+      "disagree": 80,
+      "rank_median": 29.0,
+      "cands_min": 64
+     },
+     "greedy": {
+      "n": 1000,
+      "acc": 0.004,
+      "empty": 0.0,
+      "examples": [
+       {
+        "answer": " ludovit klein.",
+        "gold": [
+         "Nov\u00e9 Z\u00e1mky",
+         "\u00c9rsek\u00fajv\u00e1r"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " louise tipton?",
+        "gold": [
+         "High Wycombe",
+         "Chepping",
+         "Chepping Wycombe"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " dominika lasota is a species of plant in the family Araceae.",
+        "gold": [
+         "Bydgoszcz",
+         "Bromberg",
+         "Bydgostia"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " The name of the tuengel?",
+        "gold": [
+         "Hamburg",
+         "Free and Hanseatic City of Hamburg",
+         "Hamburg, Freie und Hansestadt"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " vit kopriva was a type of aphorism.",
+        "gold": [
+         "B\u00edlovec"
+        ],
+        "hit": false
+       }
+      ]
+     }
+    },
+    "2-3": {
+     "n": 5000,
+     "acc": 0.5887,
+     "kappa": 0.1774,
+     "ties": 1,
+     "acc_mean": 0.5507,
+     "kappa_mean": 0.10139999999999993,
+     "disagree": 2530,
+     "k64": {
+      "n": 1000,
+      "skipped": 0,
+      "acc": 0.094,
+      "kappa": 0.07961904761904762,
+      "chance": 0.015625,
+      "ties": 0,
+      "acc_mean": 0.023,
+      "kappa_mean": 0.007492063492063492,
+      "disagree": 105,
+      "rank_median": 16.0,
+      "cands_min": 64
+     },
+     "greedy": {
+      "n": 1000,
+      "acc": 0.013,
+      "empty": 0.0,
+      "examples": [
+       {
+        "answer": " a.k.a. \"a.k.a. \"a.",
+        "gold": [
+         "Lauria"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " The place of birth of the cam mcgrone?",
+        "gold": [
+         "Indianapolis",
+         "Amateur Sports Capital of the World",
+         "Circle City"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " l'\u00e9poque de l'\u00e9poque de l'\u00e9po",
+        "gold": [
+         "Marshall",
+         "Marshall, Texas",
+         "Marshall, TX"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " The place of birth of the odundun ii?",
+        "gold": [
+         "Akure"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " gennady viktorovich komnatov (1880\u2013",
+        "gold": [
+         "Omsk"
+        ],
+        "hit": false
+       }
+      ]
+     }
+    },
+    "4-10+11-30+31-100+>100": {
+     "n": 5000,
+     "acc": 0.623,
+     "kappa": 0.246,
+     "ties": 2,
+     "acc_mean": 0.5538,
+     "kappa_mean": 0.10759999999999992,
+     "disagree": 2148,
+     "k64": {
+      "n": 1000,
+      "skipped": 0,
+      "acc": 0.138,
+      "kappa": 0.12431746031746033,
+      "chance": 0.015625,
+      "ties": 2,
+      "acc_mean": 0.025,
+      "kappa_mean": 0.009523809523809525,
+      "disagree": 146,
+      "rank_median": 9.0,
+      "cands_min": 64
+     },
+     "greedy": {
+      "n": 1000,
+      "acc": 0.03,
+      "empty": 0.0,
+      "examples": [
+       {
+        "answer": " gordon dineen was a type of dineen, a type of",
+        "gold": [
+         "Toronto",
+         "City of Toronto",
+         "Hogtown"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " What is the birth of nzoki?",
+        "gold": [
+         "Kenya",
+         "ke",
+         "Republic of Kenya"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " baoan (\u5c0f\u5c0f\u5c0f\u5c0f",
+        "gold": [
+         "Kaifeng",
+         "Bian",
+         "Bianjing"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " The place of birth of camanducaia?",
+        "gold": [
+         "Camanducaia"
+        ],
+        "hit": true
+       },
+       {
+        "answer": " a person born in?",
+        "gold": [
+         "Houston",
+         "City of Houston",
+         "Houston TX"
+        ],
+        "hit": false
+       }
+      ]
+     }
+    }
+   },
+   "p27": {
+    "1": {
+     "n": 5000,
+     "acc": 0.6193,
+     "kappa": 0.23859999999999992,
+     "ties": 3,
+     "acc_mean": 0.5683,
+     "kappa_mean": 0.13660000000000005,
+     "disagree": 1341,
+     "k64": {
+      "n": 1000,
+      "skipped": 0,
+      "acc": 0.247,
+      "kappa": 0.23504761904761903,
+      "chance": 0.015625,
+      "ties": 2,
+      "acc_mean": 0.014,
+      "kappa_mean": -0.0016507936507936505,
+      "disagree": 258,
+      "rank_median": 7.0,
+      "cands_min": 64
+     },
+     "greedy": {
+      "n": 1000,
+      "acc": 0.078,
+      "empty": 0.0,
+      "examples": [
+       {
+        "answer": " bafode dansoko.",
+        "gold": [
+         "Guinea",
+         "gn",
+         "GUI"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " The multipolar spin a citizen?",
+        "gold": [
+         "United States",
+         "Merica",
+         "Murica"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " ahmed abdel wahab pasha is a citizen of which",
+        "gold": [
+         "Kingdom of Egypt",
+         "Egyptian Kingdom",
+         "Khedivate of Egypt"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " In the United States, the term \"international\" is used to refer to",
+        "gold": [
+         "Bolivia",
+         "Bolivia (Plurinational State of)",
+         "Plurinational State of Bolivia"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " garaschuk is a village in the municipality of Kotor, in",
+        "gold": [
+         "Canada",
+         "CA",
+         "CAN"
+        ],
+        "hit": false
+       }
+      ]
+     }
+    },
+    "2-3": {
+     "n": 5000,
+     "acc": 0.6304,
+     "kappa": 0.2607999999999999,
+     "ties": 4,
+     "acc_mean": 0.5804,
+     "kappa_mean": 0.16080000000000005,
+     "disagree": 1326,
+     "k64": {
+      "n": 1000,
+      "skipped": 0,
+      "acc": 0.271,
+      "kappa": 0.25942857142857145,
+      "chance": 0.015625,
+      "ties": 4,
+      "acc_mean": 0.017,
+      "kappa_mean": 0.001396825396825398,
+      "disagree": 280,
+      "rank_median": 5.0,
+      "cands_min": 64
+     },
+     "greedy": {
+      "n": 1000,
+      "acc": 0.097,
+      "empty": 0.0,
+      "examples": [
+       {
+        "answer": " ludovit klein.",
+        "gold": [
+         "Slovakia",
+         "SK",
+         "Slovak Republic"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " Inuit.",
+        "gold": [
+         "Antigua and Barbuda",
+         "Antigua & Barbuda",
+         "Antigua-Barbuda"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " a person born in?",
+        "gold": [
+         "New Zealand",
+         "Aotearoa New Zealand",
+         "Dominion of New Zealand"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " The United States.",
+        "gold": [
+         "United States",
+         "Merica",
+         "Murica"
+        ],
+        "hit": true
+       },
+       {
+        "answer": " andres g pico is a citizen of which country.",
+        "gold": [
+         "United States",
+         "Merica",
+         "Murica"
+        ],
+        "hit": false
+       }
+      ]
+     }
+    },
+    "4-10+11-30+31-100+>100": {
+     "n": 5000,
+     "acc": 0.5974,
+     "kappa": 0.19480000000000008,
+     "ties": 6,
+     "acc_mean": 0.5618,
+     "kappa_mean": 0.12359999999999993,
+     "disagree": 1260,
+     "k64": {
+      "n": 1000,
+      "skipped": 0,
+      "acc": 0.257,
+      "kappa": 0.2452063492063492,
+      "chance": 0.015625,
+      "ties": 6,
+      "acc_mean": 0.015,
+      "kappa_mean": -0.0006349206349206355,
+      "disagree": 257,
+      "rank_median": 5.0,
+      "cands_min": 64
+     },
+     "greedy": {
+      "n": 1000,
+      "acc": 0.097,
+      "empty": 0.0,
+      "examples": [
+       {
+        "answer": " christopher c miller (or christopher c miller) is",
+        "gold": [
+         "United States",
+         "Merica",
+         "Murica"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " In the field of the julia, the julia is a species",
+        "gold": [
+         "Russia",
+         "Russian Federation"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " c. c. c. c. c. c. c. c.",
+        "gold": [
+         "Kingdom of the Netherlands",
+         "Kingdom of Netherlands",
+         "Nederlanden"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " In the United States, a person is a citizen of the United States, or",
+        "gold": [
+         "Australia",
+         "Aussieland",
+         "Commonwealth of Australia"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " a citizen of which country is a citizen of which country is a citizen of which",
+        "gold": [
+         "United States",
+         "Merica",
+         "Murica"
+        ],
+        "hit": false
+       }
+      ]
+     }
+    }
+   },
+   "p106": {
+    "1": {
+     "n": 5000,
+     "acc": 0.5096,
+     "kappa": 0.019200000000000106,
+     "ties": 0,
+     "acc_mean": 0.4982,
+     "kappa_mean": -0.0036000000000000476,
+     "disagree": 2651,
+     "k64": {
+      "n": 1000,
+      "skipped": 0,
+      "acc": 0.02,
+      "kappa": 0.0044444444444444444,
+      "chance": 0.015625,
+      "ties": 0,
+      "acc_mean": 0.037,
+      "kappa_mean": 0.021714285714285714,
+      "disagree": 57,
+      "rank_median": 22.0,
+      "cands_min": 64
+     },
+     "greedy": {
+      "n": 1000,
+      "acc": 0.001,
+      "empty": 0.0,
+      "examples": [
+       {
+        "answer": " a \"mini-series\" of the \"mini-series",
+        "gold": [
+         "mathematician",
+         "educational theorist",
+         "educationalist"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " rutledge paul",
+        "gold": [
+         "cricketer",
+         "cricket player"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " a corey oconnor, a corey oconnor, a core",
+        "gold": [
+         "politician",
+         "pol",
+         "polit."
+        ],
+        "hit": false
+       },
+       {
+        "answer": " A person who is a person who is a person who is a person who is",
+        "gold": [
+         "cricketer",
+         "cricket player"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " dino konakovic, a type of dino konakovic",
+        "gold": [
+         "politician",
+         "pol",
+         "polit."
+        ],
+        "hit": false
+       }
+      ]
+     }
+    },
+    "2-3": {
+     "n": 5000,
+     "acc": 0.5216,
+     "kappa": 0.043199999999999905,
+     "ties": 2,
+     "acc_mean": 0.5078,
+     "kappa_mean": 0.015600000000000058,
+     "disagree": 2637,
+     "k64": {
+      "n": 1000,
+      "skipped": 0,
+      "acc": 0.032,
+      "kappa": 0.016634920634920634,
+      "chance": 0.015625,
+      "ties": 0,
+      "acc_mean": 0.032,
+      "kappa_mean": 0.016634920634920634,
+      "disagree": 62,
+      "rank_median": 20.0,
+      "cands_min": 64
+     },
+     "greedy": {
+      "n": 1000,
+      "acc": 0.001,
+      "empty": 0.0,
+      "examples": [
+       {
+        "answer": " azuleo azuleo azuleo azuleo",
+        "gold": [
+         "singer",
+         "songster",
+         "songstress"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " wie wie wie wie wie wie wie wie",
+        "gold": [
+         "political scientist",
+         "political scientists",
+         "politologist"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " charlbi, charlbi, charlbi, charlbi,",
+        "gold": [
+         "film actor",
+         "film actress",
+         "movie actor"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " \"I am a woman\" (in Portuguese)",
+        "gold": [
+         "model",
+         "poser",
+         "sitter"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " sebastien de brossard (The sebastien de bro",
+        "gold": [
+         "lexicographer",
+         "dictionarist",
+         "dictionary compiler"
+        ],
+        "hit": false
+       }
+      ]
+     }
+    },
+    "4-10+11-30+31-100+>100": {
+     "n": 5000,
+     "acc": 0.5166,
+     "kappa": 0.033199999999999896,
+     "ties": 2,
+     "acc_mean": 0.5148,
+     "kappa_mean": 0.02960000000000007,
+     "disagree": 2571,
+     "k64": {
+      "n": 1000,
+      "skipped": 0,
+      "acc": 0.047,
+      "kappa": 0.03187301587301587,
+      "chance": 0.015625,
+      "ties": 0,
+      "acc_mean": 0.026,
+      "kappa_mean": 0.010539682539682538,
+      "disagree": 63,
+      "rank_median": 19.0,
+      "cands_min": 64
+     },
+     "greedy": {
+      "n": 1000,
+      "acc": 0.018,
+      "empty": 0.0,
+      "examples": [
+       {
+        "answer": " shantao (\u5341\u5341\u5341\u5341",
+        "gold": [
+         "poet",
+         "bard",
+         "poetess"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " The work of the artist is a work of art, and is a work of",
+        "gold": [
+         "television actor",
+         "actor",
+         "actress"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " camilo blanes, a type of blade",
+        "gold": [
+         "painter",
+         "singer",
+         "songster"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " The work of the artist is a series of paintings by the artist, including a",
+        "gold": [
+         "association football player",
+         "association footballer",
+         "association soccer player"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " yasuhiro was a Japanese surname.",
+        "gold": [
+         "television director",
+         "TV director",
+         "film director"
+        ],
+        "hit": false
+       }
+      ]
+     }
+    }
+   }
+  },
+  "form_surname": {
+   "p569": {
+    "1": {
+     "n": 5000,
+     "acc": 0.5076,
+     "kappa": 0.015200000000000102,
+     "ties": 56,
+     "acc_mean": 0.5124,
+     "kappa_mean": 0.024799999999999933,
+     "disagree": 670,
+     "k64": {
+      "n": 1000,
+      "skipped": 0,
+      "acc": 0.0145,
+      "kappa": -0.001142857142857142,
+      "chance": 0.015625,
+      "ties": 1,
+      "acc_mean": 0.0205,
+      "kappa_mean": 0.004952380952380953,
+      "disagree": 36,
+      "rank_median": 29.0,
+      "cands_min": 64
+     },
+     "greedy": {
+      "n": 1000,
+      "acc": 0.0,
+      "empty": 0.0,
+      "examples": [
+       {
+        "answer": " Ingeborg.",
+        "gold": [
+         "1903"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " 1750.",
+        "gold": [
+         "2000"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " Ugochukwu was a town in the state of Gyeong",
+        "gold": [
+         "1996"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " 1700.",
+        "gold": [
+         "1941"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " 17th century.",
+        "gold": [
+         "1889"
+        ],
+        "hit": false
+       }
+      ]
+     }
+    },
+    "2-3": {
+     "n": 5000,
+     "acc": 0.5115,
+     "kappa": 0.02299999999999991,
+     "ties": 39,
+     "acc_mean": 0.5081,
+     "kappa_mean": 0.016199999999999992,
+     "disagree": 1075,
+     "k64": {
+      "n": 1000,
+      "skipped": 0,
+      "acc": 0.018,
+      "kappa": 0.0024126984126984115,
+      "chance": 0.015625,
+      "ties": 5,
+      "acc_mean": 0.0215,
+      "kappa_mean": 0.005968253968253966,
+      "disagree": 44,
+      "rank_median": 32.0,
+      "cands_min": 64
+     },
+     "greedy": {
+      "n": 1000,
+      "acc": 0.0,
+      "empty": 0.0,
+      "examples": [
+       {
+        "answer": " Wiegand was a German-born American artist.",
+        "gold": [
+         "1971"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " 1700.",
+        "gold": [
+         "1829"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " 1780.",
+        "gold": [
+         "1965"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " 1700.",
+        "gold": [
+         "1957"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " 17th century.",
+        "gold": [
+         "1977"
+        ],
+        "hit": false
+       }
+      ]
+     }
+    },
+    "4-10+11-30+31-100+>100": {
+     "n": 5000,
+     "acc": 0.5029,
+     "kappa": 0.005800000000000027,
+     "ties": 39,
+     "acc_mean": 0.5059,
+     "kappa_mean": 0.011800000000000033,
+     "disagree": 1345,
+     "k64": {
+      "n": 1000,
+      "skipped": 0,
+      "acc": 0.0205,
+      "kappa": 0.004952380952380953,
+      "chance": 0.015625,
+      "ties": 3,
+      "acc_mean": 0.0235,
+      "kappa_mean": 0.008,
+      "disagree": 42,
+      "rank_median": 33.0,
+      "cands_min": 64
+     },
+     "greedy": {
+      "n": 1000,
+      "acc": 0.0,
+      "empty": 0.0,
+      "examples": [
+       {
+        "answer": " 17th century.",
+        "gold": [
+         "1989"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " 1700.",
+        "gold": [
+         "1612"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " 17th century.",
+        "gold": [
+         "1939"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " 1700.",
+        "gold": [
+         "1914"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " 1750.",
+        "gold": [
+         "1989"
+        ],
+        "hit": false
+       }
+      ]
+     }
+    }
+   },
+   "p19": {
+    "1": {
+     "n": 5000,
+     "acc": 0.587,
+     "kappa": 0.17399999999999993,
+     "ties": 0,
+     "acc_mean": 0.5634,
+     "kappa_mean": 0.12680000000000002,
+     "disagree": 2496,
+     "k64": {
+      "n": 1000,
+      "skipped": 0,
+      "acc": 0.062,
+      "kappa": 0.04711111111111111,
+      "chance": 0.015625,
+      "ties": 0,
+      "acc_mean": 0.037,
+      "kappa_mean": 0.021714285714285714,
+      "disagree": 87,
+      "rank_median": 26.0,
+      "cands_min": 64
+     },
+     "greedy": {
+      "n": 1000,
+      "acc": 0.001,
+      "empty": 0.0,
+      "examples": [
+       {
+        "answer": " Steininger was a German-born American artist. He was a member of",
+        "gold": [
+         "Plettenberg"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " What is the birth of Qamili?",
+        "gold": [
+         "Glostrup"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " 1750.",
+        "gold": [
+         "Dorado",
+         "Dorado Municipio",
+         "Dorado PR"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " The Battle of the Borders, a series of events in the history of the",
+        "gold": [
+         "Lindau",
+         "Lindau am Bodensee",
+         "Lindau (Bodensee)"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " 17th century.",
+        "gold": [
+         "Killimordaly"
+        ],
+        "hit": false
+       }
+      ]
+     }
+    },
+    "2-3": {
+     "n": 5000,
+     "acc": 0.5945,
+     "kappa": 0.18900000000000006,
+     "ties": 1,
+     "acc_mean": 0.5605,
+     "kappa_mean": 0.121,
+     "disagree": 2512,
+     "k64": {
+      "n": 1000,
+      "skipped": 0,
+      "acc": 0.135,
+      "kappa": 0.12126984126984128,
+      "chance": 0.015625,
+      "ties": 2,
+      "acc_mean": 0.033,
+      "kappa_mean": 0.017650793650793653,
+      "disagree": 143,
+      "rank_median": 15.0,
+      "cands_min": 64
+     },
+     "greedy": {
+      "n": 1000,
+      "acc": 0.015,
+      "empty": 0.0,
+      "examples": [
+       {
+        "answer": " Lav\u00e9vaz, Spain.",
+        "gold": [
+         "Aosta",
+         "Aoste"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " The Battle of the Dnieper.",
+        "gold": [
+         "Champasak",
+         "Champasack"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " 17th century.",
+        "gold": [
+         "Lauria"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " The Battle of the Borders, a historical battle between the Kingdom of Jerusalem and",
+        "gold": [
+         "Alexandra",
+         "Alexandra, Victoria",
+         "Alexandra, Victoria, Australia"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " 1750.",
+        "gold": [
+         "Adelaide",
+         "Adelaide, Australia",
+         "Adelaide, SA"
+        ],
+        "hit": false
+       }
+      ]
+     }
+    },
+    "4-10+11-30+31-100+>100": {
+     "n": 5000,
+     "acc": 0.6468,
+     "kappa": 0.2936000000000001,
+     "ties": 2,
+     "acc_mean": 0.5828,
+     "kappa_mean": 0.16559999999999997,
+     "disagree": 2062,
+     "k64": {
+      "n": 1000,
+      "skipped": 0,
+      "acc": 0.1805,
+      "kappa": 0.1674920634920635,
+      "chance": 0.015625,
+      "ties": 3,
+      "acc_mean": 0.046,
+      "kappa_mean": 0.030857142857142857,
+      "disagree": 172,
+      "rank_median": 8.0,
+      "cands_min": 64
+     },
+     "greedy": {
+      "n": 1000,
+      "acc": 0.036,
+      "empty": 0.0,
+      "examples": [
+       {
+        "answer": " The son of the king of the House of Habsburg, he was a",
+        "gold": [
+         "Belfast",
+         "Beal Feirste",
+         "B\u00e9al Feirste"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " What is the birth of Nzioki?",
+        "gold": [
+         "Kenya",
+         "ke",
+         "Republic of Kenya"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " Lianggong, Lianggong, Lianggong, L",
+        "gold": [
+         "Kaifeng",
+         "Bian",
+         "Bianjing"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " The Battle of the Borders, a historical novel by the German writer and poet",
+        "gold": [
+         "Camanducaia"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " Sheen was a member of the Knesset for the Knesset for",
+        "gold": [
+         "New York City",
+         "Capital of the World",
+         "Center of the Universe"
+        ],
+        "hit": false
+       }
+      ]
+     }
+    }
+   },
+   "p27": {
+    "1": {
+     "n": 5000,
+     "acc": 0.6461,
+     "kappa": 0.2922,
+     "ties": 9,
+     "acc_mean": 0.6105,
+     "kappa_mean": 0.22100000000000009,
+     "disagree": 1110,
+     "k64": {
+      "n": 1000,
+      "skipped": 0,
+      "acc": 0.2345,
+      "kappa": 0.22234920634920632,
+      "chance": 0.015625,
+      "ties": 1,
+      "acc_mean": 0.031,
+      "kappa_mean": 0.01561904761904762,
+      "disagree": 226,
+      "rank_median": 6.0,
+      "cands_min": 64
+     },
+     "greedy": {
+      "n": 1000,
+      "acc": 0.093,
+      "empty": 0.0,
+      "examples": [
+       {
+        "answer": " The Republic of China.",
+        "gold": [
+         "India",
+         "Al Hind",
+         "Bharata"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " Ina Breda a citizen?",
+        "gold": [
+         "Portugal",
+         "POR",
+         "Portuguese Republic"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " United States.",
+        "gold": [
+         "New Zealand",
+         "Aotearoa New Zealand",
+         "Dominion of New Zealand"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " Ina Khan, Prince of Chauhan (died 1392)",
+        "gold": [
+         "India",
+         "Al Hind",
+         "Bharata"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " T\u00fcngel is a town in the municipality of T\u00fcngel in",
+        "gold": [
+         "Germany",
+         "BRD",
+         "DE"
+        ],
+        "hit": false
+       }
+      ]
+     }
+    },
+    "2-3": {
+     "n": 5000,
+     "acc": 0.6382,
+     "kappa": 0.2764,
+     "ties": 6,
+     "acc_mean": 0.5866,
+     "kappa_mean": 0.17320000000000002,
+     "disagree": 1096,
+     "k64": {
+      "n": 1000,
+      "skipped": 0,
+      "acc": 0.2745,
+      "kappa": 0.262984126984127,
+      "chance": 0.015625,
+      "ties": 1,
+      "acc_mean": 0.0395,
+      "kappa_mean": 0.024253968253968253,
+      "disagree": 253,
+      "rank_median": 5.0,
+      "cands_min": 64
+     },
+     "greedy": {
+      "n": 1000,
+      "acc": 0.116,
+      "empty": 0.0,
+      "examples": [
+       {
+        "answer": " The Netherlands.",
+        "gold": [
+         "France",
+         "French Republic"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " In the United States, the United States, and the United Kingdom.",
+        "gold": [
+         "Australia",
+         "Aussieland",
+         "Commonwealth of Australia"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " Peopleyo is a town in the state of S\u00e3o Paulo, Brazil.",
+        "gold": [
+         "Ghana"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " In the United States, the United States, and the United Kingdom.",
+        "gold": [
+         "Israel",
+         "il",
+         "ISR"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " United States.",
+        "gold": [
+         "Spain",
+         "Kingdom of Spain"
+        ],
+        "hit": false
+       }
+      ]
+     }
+    },
+    "4-10+11-30+31-100+>100": {
+     "n": 5000,
+     "acc": 0.611,
+     "kappa": 0.22199999999999998,
+     "ties": 8,
+     "acc_mean": 0.5928,
+     "kappa_mean": 0.1856,
+     "disagree": 1041,
+     "k64": {
+      "n": 1000,
+      "skipped": 0,
+      "acc": 0.2755,
+      "kappa": 0.264,
+      "chance": 0.015625,
+      "ties": 3,
+      "acc_mean": 0.037,
+      "kappa_mean": 0.021714285714285714,
+      "disagree": 252,
+      "rank_median": 5.0,
+      "cands_min": 64
+     },
+     "greedy": {
+      "n": 1000,
+      "acc": 0.129,
+      "empty": 0.0,
+      "examples": [
+       {
+        "answer": " Fillon is a commune in the department of Haute-Garonne.",
+        "gold": [
+         "France",
+         "French Republic"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " Ina Borgnine a citizen?",
+        "gold": [
+         "United States",
+         "Merica",
+         "Murica"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " Inuit.",
+        "gold": [
+         "Brazil",
+         "Federative Republic of Brazil"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " In the field of Shankar a citizen is a citizen of the state of",
+        "gold": [
+         "British Raj",
+         "British Indian Empire",
+         "Crown rule in India"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " Stenborg is a municipality in the district of Rendsburg, in the",
+        "gold": [
+         "Sweden",
+         "Kingdom of Sweden",
+         "se"
+        ],
+        "hit": false
+       }
+      ]
+     }
+    }
+   },
+   "p106": {
+    "1": {
+     "n": 5000,
+     "acc": 0.5094,
+     "kappa": 0.018799999999999928,
+     "ties": 0,
+     "acc_mean": 0.5098,
+     "kappa_mean": 0.019600000000000062,
+     "disagree": 2742,
+     "k64": {
+      "n": 1000,
+      "skipped": 0,
+      "acc": 0.028,
+      "kappa": 0.012571428571428572,
+      "chance": 0.015625,
+      "ties": 0,
+      "acc_mean": 0.027,
+      "kappa_mean": 0.011555555555555555,
+      "disagree": 55,
+      "rank_median": 21.0,
+      "cands_min": 64
+     },
+     "greedy": {
+      "n": 1000,
+      "acc": 0.01,
+      "empty": 0.0,
+      "examples": [
+       {
+        "answer": " The Story of a Nation (Kayembe, Kebe, K",
+        "gold": [
+         "actor",
+         "actors",
+         "actress"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " What kind of work did Moore do?",
+        "gold": [
+         "politician",
+         "pol",
+         "polit."
+        ],
+        "hit": false
+       },
+       {
+        "answer": " F\u00f6ldi, F\u00f6ldi, F\u00f6ldi, F",
+        "gold": [
+         "weightlifter",
+         "weight lifter"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " The work of the artist, the artist, the artist, the artist, the",
+        "gold": [
+         "basketball player",
+         "basketballer",
+         "basketeer"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " The Story of a Nation (2001)",
+        "gold": [
+         "cricketer",
+         "cricket player"
+        ],
+        "hit": false
+       }
+      ]
+     }
+    },
+    "2-3": {
+     "n": 5000,
+     "acc": 0.5121,
+     "kappa": 0.0242,
+     "ties": 1,
+     "acc_mean": 0.5053,
+     "kappa_mean": 0.010599999999999943,
+     "disagree": 2728,
+     "k64": {
+      "n": 1000,
+      "skipped": 0,
+      "acc": 0.0445,
+      "kappa": 0.029333333333333333,
+      "chance": 0.015625,
+      "ties": 1,
+      "acc_mean": 0.022,
+      "kappa_mean": 0.006476190476190475,
+      "disagree": 67,
+      "rank_median": 19.0,
+      "cands_min": 64
+     },
+     "greedy": {
+      "n": 1000,
+      "acc": 0.011,
+      "empty": 0.0,
+      "examples": [
+       {
+        "answer": " A. J. Kr\u00fcger, a.k.a. Kr\u00fc",
+        "gold": [
+         "film actor",
+         "film actress",
+         "movie actor"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " What kind of work did McBride do?",
+        "gold": [
+         "basketball player",
+         "basketballer",
+         "basketeer"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " Conabere, a commune in the department of Auvergne",
+        "gold": [
+         "scientific illustrator",
+         "botanical illustrator",
+         "botanical artist"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " The work of the artist, the artist, the artist, the artist, the",
+        "gold": [
+         "choir director",
+         "choir conductor",
+         "Choir Leader"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " The Hulin Story (2009)",
+        "gold": [
+         "mathematician"
+        ],
+        "hit": false
+       }
+      ]
+     }
+    },
+    "4-10+11-30+31-100+>100": {
+     "n": 5000,
+     "acc": 0.5169,
+     "kappa": 0.03380000000000005,
+     "ties": 1,
+     "acc_mean": 0.5085,
+     "kappa_mean": 0.016999999999999904,
+     "disagree": 2624,
+     "k64": {
+      "n": 1000,
+      "skipped": 0,
+      "acc": 0.059,
+      "kappa": 0.04406349206349206,
+      "chance": 0.015625,
+      "ties": 0,
+      "acc_mean": 0.019,
+      "kappa_mean": 0.003428571428571428,
+      "disagree": 78,
+      "rank_median": 19.0,
+      "cands_min": 64
+     },
+     "greedy": {
+      "n": 1000,
+      "acc": 0.018,
+      "empty": 0.0,
+      "examples": [
+       {
+        "answer": " The New York Times, January 1, 2007",
+        "gold": [
+         "nurse",
+         "nosileytis",
+         "nurses"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " The first of the three books of the Dutch language, the first of which was",
+        "gold": [
+         "association football coach",
+         "coach",
+         "football coach"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " The Fillon Family",
+        "gold": [
+         "legislative assistant",
+         "legislative aide",
+         "jurist"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " What kind of work did Jr. do?",
+        "gold": [
+         "jazz musician",
+         "pianist"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " The Bianco Story (2006)",
+        "gold": [
+         "mining engineer",
+         "mine engineer",
+         "magistrate"
+        ],
+        "hit": false
+       }
+      ]
+     }
+    }
+   }
+  },
+  "cloze": {
+   "p569": {
+    "1": {
+     "n": 5000,
+     "acc": 0.5655,
+     "kappa": 0.131,
+     "ties": 79,
+     "acc_mean": 0.5465,
+     "kappa_mean": 0.09299999999999997,
+     "disagree": 471,
+     "k64": {
+      "n": 1000,
+      "skipped": 0,
+      "acc": 0.02725,
+      "kappa": 0.01180952380952381,
+      "chance": 0.015625,
+      "ties": 5,
+      "acc_mean": 0.022,
+      "kappa_mean": 0.006476190476190475,
+      "disagree": 50,
+      "rank_median": 25.0,
+      "cands_min": 64
+     },
+     "greedy": {
+      "n": 1000,
+      "acc": 0.0,
+      "empty": 0.0,
+      "examples": [
+       {
+        "answer": " 1750 in the village of Willi Reinfrank in the municipality of",
+        "gold": [
+         "1903"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " 1740, and was a member of the first group of settlers in the area",
+        "gold": [
+         "2000"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " 1740 in the village of Ugochukwu in the Gw",
+        "gold": [
+         "1996"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " 1750 in the village of Jumai, in the Jumai District",
+        "gold": [
+         "1941"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " 1700. He was the son of Sir William Hinds, a merchant and",
+        "gold": [
+         "1889"
+        ],
+        "hit": false
+       }
+      ]
+     }
+    },
+    "2-3": {
+     "n": 5000,
+     "acc": 0.585,
+     "kappa": 0.16999999999999993,
+     "ties": 66,
+     "acc_mean": 0.5422,
+     "kappa_mean": 0.08440000000000003,
+     "disagree": 742,
+     "k64": {
+      "n": 1000,
+      "skipped": 0,
+      "acc": 0.02025,
+      "kappa": 0.004698412698412699,
+      "chance": 0.015625,
+      "ties": 12,
+      "acc_mean": 0.024,
+      "kappa_mean": 0.008507936507936508,
+      "disagree": 48,
+      "rank_median": 25.0,
+      "cands_min": 64
+     },
+     "greedy": {
+      "n": 1000,
+      "acc": 0.0,
+      "empty": 0.0,
+      "examples": [
+       {
+        "answer": " 1943 in the village of Krohne, in the district of Kro",
+        "gold": [
+         "1971"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " 1750 in the village of Weinland, near the town of Wein",
+        "gold": [
+         "1829"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " 1790 in the village of Caldwell, County Cork, Ireland. He",
+        "gold": [
+         "1965"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " 1700 in the village of Vladimir, in the Kirov Oblast",
+        "gold": [
+         "1957"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " 1790 in the village of Jamin, in the district of Kermansh",
+        "gold": [
+         "1977"
+        ],
+        "hit": false
+       }
+      ]
+     }
+    },
+    "4-10+11-30+31-100+>100": {
+     "n": 5000,
+     "acc": 0.583,
+     "kappa": 0.16599999999999993,
+     "ties": 54,
+     "acc_mean": 0.5368,
+     "kappa_mean": 0.07360000000000011,
+     "disagree": 963,
+     "k64": {
+      "n": 1000,
+      "skipped": 0,
+      "acc": 0.018833333333333334,
+      "kappa": 0.00325925925925926,
+      "chance": 0.015625,
+      "ties": 6,
+      "acc_mean": 0.0315,
+      "kappa_mean": 0.01612698412698413,
+      "disagree": 36,
+      "rank_median": 29.0,
+      "cands_min": 64
+     },
+     "greedy": {
+      "n": 1000,
+      "acc": 0.0,
+      "empty": 0.0,
+      "examples": [
+       {
+        "answer": " 1750 in the village of Kotor, in the province of Latvia",
+        "gold": [
+         "1989"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " 1640, and was the son of Zhou Lianggong and his",
+        "gold": [
+         "1612"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " 1750 in the village of B\u00f6\u00f0var in the county of Fing",
+        "gold": [
+         "1939"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " 1740 in Stockholm, Sweden. He was the son of the merchant and merchant",
+        "gold": [
+         "1914"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " 1740 in the town of Bruna, in the province of Lleida",
+        "gold": [
+         "1989"
+        ],
+        "hit": false
+       }
+      ]
+     }
+    }
+   },
+   "p19": {
+    "1": {
+     "n": 5000,
+     "acc": 0.6456,
+     "kappa": 0.2911999999999999,
+     "ties": 0,
+     "acc_mean": 0.6372,
+     "kappa_mean": 0.2744,
+     "disagree": 1906,
+     "k64": {
+      "n": 1000,
+      "skipped": 0,
+      "acc": 0.095,
+      "kappa": 0.08063492063492064,
+      "chance": 0.015625,
+      "ties": 2,
+      "acc_mean": 0.057,
+      "kappa_mean": 0.04203174603174603,
+      "disagree": 113,
+      "rank_median": 18.0,
+      "cands_min": 64
+     },
+     "greedy": {
+      "n": 1000,
+      "acc": 0.018,
+      "empty": 0.0,
+      "examples": [
+       {
+        "answer": " the Netherlands in the early 1960s. He was a member of the Dutch resistance",
+        "gold": [
+         "Plettenberg"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " the village of Qamili in the Qamili District of the Qad",
+        "gold": [
+         "Glostrup"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " Mexico City, Mexico. He was a Mexican-American artist and painter.",
+        "gold": [
+         "Dorado",
+         "Dorado Municipio",
+         "Dorado PR"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " London, England, on 19 February 1780. He was the son of John",
+        "gold": [
+         "Lindau",
+         "Lindau am Bodensee",
+         "Lindau (Bodensee)"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " New York City, New York, on November 7, 1942. He was the",
+        "gold": [
+         "Killimordaly"
+        ],
+        "hit": false
+       }
+      ]
+     }
+    },
+    "2-3": {
+     "n": 5000,
+     "acc": 0.6641,
+     "kappa": 0.32820000000000005,
+     "ties": 1,
+     "acc_mean": 0.6507,
+     "kappa_mean": 0.3013999999999999,
+     "disagree": 1851,
+     "k64": {
+      "n": 1000,
+      "skipped": 0,
+      "acc": 0.1835,
+      "kappa": 0.17053968253968255,
+      "chance": 0.015625,
+      "ties": 5,
+      "acc_mean": 0.066,
+      "kappa_mean": 0.05117460317460318,
+      "disagree": 176,
+      "rank_median": 9.0,
+      "cands_min": 64
+     },
+     "greedy": {
+      "n": 1000,
+      "acc": 0.073,
+      "empty": 0.0,
+      "examples": [
+       {
+        "answer": "?",
+        "gold": [
+         "Aosta",
+         "Aoste"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " the village of Ratsadanay in the Indian state of Tamil Nadu.",
+        "gold": [
+         "Champasak",
+         "Champasack"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " the United States in the late 1960s. He was a member of the American",
+        "gold": [
+         "Lauria"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " Paris, France, on 13 February 1773. She was the daughter of the",
+        "gold": [
+         "Alexandra",
+         "Alexandra, Victoria",
+         "Alexandra, Victoria, Australia"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " London, England, on 13 February 1826. He was the son of the",
+        "gold": [
+         "Adelaide",
+         "Adelaide, Australia",
+         "Adelaide, SA"
+        ],
+        "hit": false
+       }
+      ]
+     }
+    },
+    "4-10+11-30+31-100+>100": {
+     "n": 5000,
+     "acc": 0.7352,
+     "kappa": 0.47039999999999993,
+     "ties": 4,
+     "acc_mean": 0.6886,
+     "kappa_mean": 0.3772,
+     "disagree": 1509,
+     "k64": {
+      "n": 1000,
+      "skipped": 0,
+      "acc": 0.3085,
+      "kappa": 0.2975238095238095,
+      "chance": 0.015625,
+      "ties": 3,
+      "acc_mean": 0.092,
+      "kappa_mean": 0.07758730158730158,
+      "disagree": 304,
+      "rank_median": 4.0,
+      "cands_min": 64
+     },
+     "greedy": {
+      "n": 1000,
+      "acc": 0.11,
+      "empty": 0.0,
+      "examples": [
+       {
+        "answer": " New York City, the daughter of a wealthy New York City businessman and philanthropist",
+        "gold": [
+         "Belfast",
+         "Beal Feirste",
+         "B\u00e9al Feirste"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " the village of Nzioki, in the district of Krasnoy",
+        "gold": [
+         "Kenya",
+         "ke",
+         "Republic of Kenya"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " Beijing, China. He was a Chinese-born Chinese painter and painter.",
+        "gold": [
+         "Kaifeng",
+         "Bian",
+         "Bianjing"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " the city of Marcelo, in the province of Lleida, Spain",
+        "gold": [
+         "Camanducaia"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " New York City, and grew up in the Bronx. She was a member",
+        "gold": [
+         "New York City",
+         "Capital of the World",
+         "Center of the Universe"
+        ],
+        "hit": true
+       }
+      ]
+     }
+    }
+   },
+   "p27": {
+    "1": {
+     "n": 5000,
+     "acc": 0.7448,
+     "kappa": 0.48960000000000004,
+     "ties": 8,
+     "acc_mean": 0.7634,
+     "kappa_mean": 0.5267999999999999,
+     "disagree": 1551,
+     "k64": {
+      "n": 1000,
+      "skipped": 0,
+      "acc": 0.2335,
+      "kappa": 0.22133333333333335,
+      "chance": 0.015625,
+      "ties": 7,
+      "acc_mean": 0.081,
+      "kappa_mean": 0.06641269841269841,
+      "disagree": 192,
+      "rank_median": 8.0,
+      "cands_min": 64
+     },
+     "greedy": {
+      "n": 1000,
+      "acc": 0.235,
+      "empty": 0.0,
+      "examples": [
+       {
+        "answer": " the Sanjiv of the Sanjiv of the Sanjiv of the",
+        "gold": [
+         "India",
+         "Al Hind",
+         "Bharata"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " the Netherlands.",
+        "gold": [
+         "Portugal",
+         "POR",
+         "Portuguese Republic"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " the United States from the United States.",
+        "gold": [
+         "New Zealand",
+         "Aotearoa New Zealand",
+         "Dominion of New Zealand"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " the Chuangdao (Taiwan) clan of the Chu",
+        "gold": [
+         "India",
+         "Al Hind",
+         "Bharata"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " the Netherlands.",
+        "gold": [
+         "Germany",
+         "BRD",
+         "DE"
+        ],
+        "hit": false
+       }
+      ]
+     }
+    },
+    "2-3": {
+     "n": 5000,
+     "acc": 0.753,
+     "kappa": 0.506,
+     "ties": 6,
+     "acc_mean": 0.7608,
+     "kappa_mean": 0.5216000000000001,
+     "disagree": 1487,
+     "k64": {
+      "n": 1000,
+      "skipped": 0,
+      "acc": 0.233,
+      "kappa": 0.22082539682539684,
+      "chance": 0.015625,
+      "ties": 10,
+      "acc_mean": 0.0715,
+      "kappa_mean": 0.056761904761904756,
+      "disagree": 206,
+      "rank_median": 8.0,
+      "cands_min": 64
+     },
+     "greedy": {
+      "n": 1000,
+      "acc": 0.294,
+      "empty": 0.0,
+      "examples": [
+       {
+        "answer": " the Netherlands.",
+        "gold": [
+         "France",
+         "French Republic"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " the United States from the United States.",
+        "gold": [
+         "Australia",
+         "Aussieland",
+         "Commonwealth of Australia"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " the United States from the United States. He was a member of the United States",
+        "gold": [
+         "Ghana"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " the Ottoman Empire. He was a member of the Ottoman Empire's parliament.",
+        "gold": [
+         "Israel",
+         "il",
+         "ISR"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " the Kingdom of Portugal. He was a member of the Portuguese House of Peers",
+        "gold": [
+         "Spain",
+         "Kingdom of Spain"
+        ],
+        "hit": false
+       }
+      ]
+     }
+    },
+    "4-10+11-30+31-100+>100": {
+     "n": 5000,
+     "acc": 0.7251,
+     "kappa": 0.45019999999999993,
+     "ties": 5,
+     "acc_mean": 0.7473,
+     "kappa_mean": 0.49459999999999993,
+     "disagree": 1643,
+     "k64": {
+      "n": 1000,
+      "skipped": 0,
+      "acc": 0.1985,
+      "kappa": 0.1857777777777778,
+      "chance": 0.015625,
+      "ties": 5,
+      "acc_mean": 0.082,
+      "kappa_mean": 0.06742857142857143,
+      "disagree": 173,
+      "rank_median": 11.0,
+      "cands_min": 64
+     },
+     "greedy": {
+      "n": 1000,
+      "acc": 0.313,
+      "empty": 0.0,
+      "examples": [
+       {
+        "answer": " the French Republic.",
+        "gold": [
+         "France",
+         "French Republic"
+        ],
+        "hit": true
+       },
+       {
+        "answer": " the Netherlands.",
+        "gold": [
+         "United States",
+         "Merica",
+         "Murica"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " the Kingdom of Portugal.",
+        "gold": [
+         "Brazil",
+         "Federative Republic of Brazil"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " the Indian state of Kerala. He was a member of the Kerala Legislative Assembly from",
+        "gold": [
+         "British Raj",
+         "British Indian Empire",
+         "Crown rule in India"
+        ],
+        "hit": true
+       },
+       {
+        "answer": " the Netherlands.",
+        "gold": [
+         "Sweden",
+         "Kingdom of Sweden",
+         "se"
+        ],
+        "hit": false
+       }
+      ]
+     }
+    }
+   },
+   "p106": {
+    "1": {
+     "n": 5000,
+     "acc": 0.513,
+     "kappa": 0.026000000000000023,
+     "ties": 2,
+     "acc_mean": 0.5342,
+     "kappa_mean": 0.06840000000000002,
+     "disagree": 2242,
+     "k64": {
+      "n": 1000,
+      "skipped": 0,
+      "acc": 0.03,
+      "kappa": 0.014603174603174602,
+      "chance": 0.015625,
+      "ties": 2,
+      "acc_mean": 0.011,
+      "kappa_mean": -0.004698412698412699,
+      "disagree": 36,
+      "rank_median": 28.0,
+      "cands_min": 64
+     },
+     "greedy": {
+      "n": 1000,
+      "acc": 0.056,
+      "empty": 0.0,
+      "examples": [
+       {
+        "answer": " journalist for the French newspaper Le Monde.",
+        "gold": [
+         "actor",
+         "actors",
+         "actress"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " professor of chemistry at the University of California, Berkeley. He was a professor of",
+        "gold": [
+         "politician",
+         "pol",
+         "polit."
+        ],
+        "hit": false
+       },
+       {
+        "answer": " journalist and writer for the Swedish newspaper Svenska Svenska Svenska",
+        "gold": [
+         "weightlifter",
+         "weight lifter"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " journalist for the New York Times, the New York Times, and the New York",
+        "gold": [
+         "basketball player",
+         "basketballer",
+         "basketeer"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " journalist for the New York Times, and was a columnist for the New York",
+        "gold": [
+         "cricketer",
+         "cricket player"
+        ],
+        "hit": false
+       }
+      ]
+     }
+    },
+    "2-3": {
+     "n": 5000,
+     "acc": 0.5215,
+     "kappa": 0.04299999999999993,
+     "ties": 5,
+     "acc_mean": 0.5339,
+     "kappa_mean": 0.06780000000000008,
+     "disagree": 2076,
+     "k64": {
+      "n": 1000,
+      "skipped": 0,
+      "acc": 0.0325,
+      "kappa": 0.017142857142857144,
+      "chance": 0.015625,
+      "ties": 1,
+      "acc_mean": 0.01,
+      "kappa_mean": -0.005714285714285714,
+      "disagree": 39,
+      "rank_median": 23.0,
+      "cands_min": 64
+     },
+     "greedy": {
+      "n": 1000,
+      "acc": 0.078,
+      "empty": 0.0,
+      "examples": [
+       {
+        "answer": " journalist and writer for the German newspaper Der Spiegel.",
+        "gold": [
+         "film actor",
+         "film actress",
+         "movie actor"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " journalist for the New York Times, and was a columnist for the New York",
+        "gold": [
+         "basketball player",
+         "basketballer",
+         "basketeer"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " journalist for the New York Times from the late 1960s until her death in 1995",
+        "gold": [
+         "scientific illustrator",
+         "botanical illustrator",
+         "botanical artist"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " journalist for the Czech Republic from the late 1960s until the early 1990s.",
+        "gold": [
+         "choir director",
+         "choir conductor",
+         "Choir Leader"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " journalist for the French newspaper Le Monde, and was a member of the editorial",
+        "gold": [
+         "mathematician"
+        ],
+        "hit": false
+       }
+      ]
+     }
+    },
+    "4-10+11-30+31-100+>100": {
+     "n": 5000,
+     "acc": 0.5422,
+     "kappa": 0.08440000000000003,
+     "ties": 4,
+     "acc_mean": 0.5406,
+     "kappa_mean": 0.08119999999999994,
+     "disagree": 1922,
+     "k64": {
+      "n": 1000,
+      "skipped": 0,
+      "acc": 0.038,
+      "kappa": 0.02273015873015873,
+      "chance": 0.015625,
+      "ties": 0,
+      "acc_mean": 0.019,
+      "kappa_mean": 0.003428571428571428,
+      "disagree": 53,
+      "rank_median": 21.0,
+      "cands_min": 64
+     },
+     "greedy": {
+      "n": 1000,
+      "acc": 0.086,
+      "empty": 0.0,
+      "examples": [
+       {
+        "answer": " journalist for the New York Times from the late 1960s until his death in 1995",
+        "gold": [
+         "nurse",
+         "nosileytis",
+         "nurses"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " journalist for the BBC from 1972 to 1975. He was a journalist for the BBC",
+        "gold": [
+         "association football coach",
+         "coach",
+         "football coach"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " journalist for the French newspaper Le Monde.",
+        "gold": [
+         "legislative assistant",
+         "legislative aide",
+         "jurist"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " producer and director of the film and television series The CW.",
+        "gold": [
+         "jazz musician",
+         "pianist"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " journalist for the French newspaper La D\u00e9fense.",
+        "gold": [
+         "mining engineer",
+         "mine engineer",
+         "magistrate"
+        ],
+        "hit": false
+       }
+      ]
+     }
+    }
+   }
+  },
+  "swap": {
+   "p569": {
+    "1": {
+     "row_share": 0.443,
+     "n": 1000,
+     "skipped": 497
+    },
+    "2-3": {
+     "row_share": 0.4315,
+     "n": 1000,
+     "skipped": 711
+    },
+    "4-10+11-30+31-100+>100": {
+     "row_share": 0.4285,
+     "n": 1000,
+     "skipped": 1035
+    }
+   },
+   "p19": {
+    "1": {
+     "row_share": 0.376,
+     "n": 1000,
+     "skipped": 464
+    },
+    "2-3": {
+     "row_share": 0.353,
+     "n": 1000,
+     "skipped": 674
+    },
+    "4-10+11-30+31-100+>100": {
+     "row_share": 0.309,
+     "n": 1000,
+     "skipped": 885
+    }
+   },
+   "p27": {
+    "1": {
+     "row_share": 0.305,
+     "n": 1000,
+     "skipped": 526
+    },
+    "2-3": {
+     "row_share": 0.308,
+     "n": 1000,
+     "skipped": 532
+    },
+    "4-10+11-30+31-100+>100": {
+     "row_share": 0.3025,
+     "n": 1000,
+     "skipped": 689
+    }
+   },
+   "p106": {
+    "1": {
+     "row_share": 0.48,
+     "n": 1000,
+     "skipped": 497
+    },
+    "2-3": {
+     "row_share": 0.4815,
+     "n": 1000,
+     "skipped": 643
+    },
+    "4-10+11-30+31-100+>100": {
+     "row_share": 0.473,
+     "n": 1000,
+     "skipped": 735
+    }
+   }
+  }
+ },
+ "qa": {
+  "n_fact": {
+   "p569": {
+    "1": {
+     "n": 5000,
+     "acc": 0.5743,
+     "kappa": 0.14860000000000007,
+     "ties": 55,
+     "acc_mean": 0.5619,
+     "kappa_mean": 0.12379999999999991,
+     "disagree": 602,
+     "k64": {
+      "n": 1000,
+      "skipped": 0,
+      "acc": 0.0265,
+      "kappa": 0.011047619047619047,
+      "chance": 0.015625,
+      "ties": 1,
+      "acc_mean": 0.015,
+      "kappa_mean": -0.0006349206349206355,
+      "disagree": 36,
+      "rank_median": 22.0,
+      "cands_min": 64
+     },
+     "greedy": {
+      "n": 1000,
+      "acc": 0.005,
+      "empty": 0.0,
+      "examples": [
+       {
+        "answer": " 1972.",
+        "gold": [
+         "1933"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " 1972.",
+        "gold": [
+         "1972"
+        ],
+        "hit": true
+       },
+       {
+        "answer": " 17th century.",
+        "gold": [
+         "1922"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " 1826.",
+        "gold": [
+         "1966"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " 17th century.",
+        "gold": [
+         "1914"
+        ],
+        "hit": false
+       }
+      ]
+     }
+    },
+    "2-3": {
+     "n": 5000,
+     "acc": 0.5727,
+     "kappa": 0.14539999999999997,
+     "ties": 29,
+     "acc_mean": 0.5543,
+     "kappa_mean": 0.10860000000000003,
+     "disagree": 882,
+     "k64": {
+      "n": 1000,
+      "skipped": 0,
+      "acc": 0.023,
+      "kappa": 0.007492063492063492,
+      "chance": 0.015625,
+      "ties": 4,
+      "acc_mean": 0.0185,
+      "kappa_mean": 0.0029206349206349195,
+      "disagree": 42,
+      "rank_median": 26.0,
+      "cands_min": 64
+     },
+     "greedy": {
+      "n": 1000,
+      "acc": 0.003,
+      "empty": 0.0,
+      "examples": [
+       {
+        "answer": " 17th century.",
+        "gold": [
+         "1908"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " 1971.",
+        "gold": [
+         "1854"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " 1780.",
+        "gold": [
+         "1993"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " 1700.",
+        "gold": [
+         "1888"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " 17th century.",
+        "gold": [
+         "1771"
+        ],
+        "hit": false
+       }
+      ]
+     }
+    },
+    "4-10+11-30+31-100+>100": {
+     "n": 5000,
+     "acc": 0.5792,
+     "kappa": 0.1584000000000001,
+     "ties": 50,
+     "acc_mean": 0.5588,
+     "kappa_mean": 0.11759999999999993,
+     "disagree": 1012,
+     "k64": {
+      "n": 1000,
+      "skipped": 0,
+      "acc": 0.0155,
+      "kappa": -0.0001269841269841271,
+      "chance": 0.015625,
+      "ties": 3,
+      "acc_mean": 0.0135,
+      "kappa_mean": -0.002158730158730159,
+      "disagree": 25,
+      "rank_median": 25.0,
+      "cands_min": 64
+     },
+     "greedy": {
+      "n": 1000,
+      "acc": 0.003,
+      "empty": 0.0,
+      "examples": [
+       {
+        "answer": " 17th Baron Hervey, 2nd Baron Hervey (1725",
+        "gold": [
+         "1696"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " 1972.",
+        "gold": [
+         "1989"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " Benoit Mandelbrot, aka Benoit Mandelbro",
+        "gold": [
+         "1924"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " 1700.",
+        "gold": [
+         "1608"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " 17th century.",
+        "gold": [
+         "1943"
+        ],
+        "hit": false
+       }
+      ]
+     }
+    }
+   },
+   "p19": {
+    "1": {
+     "n": 5000,
+     "acc": 0.6274,
+     "kappa": 0.2547999999999999,
+     "ties": 0,
+     "acc_mean": 0.5864,
+     "kappa_mean": 0.17280000000000006,
+     "disagree": 2419,
+     "k64": {
+      "n": 1000,
+      "skipped": 0,
+      "acc": 0.0895,
+      "kappa": 0.07504761904761904,
+      "chance": 0.015625,
+      "ties": 1,
+      "acc_mean": 0.048,
+      "kappa_mean": 0.03288888888888889,
+      "disagree": 118,
+      "rank_median": 21.5,
+      "cands_min": 64
+     },
+     "greedy": {
+      "n": 1000,
+      "acc": 0.003,
+      "empty": 0.0,
+      "examples": [
+       {
+        "answer": " Abdul Hamid Talukder, a Syrian politician. He was a member of",
+        "gold": [
+         "Sirajganj District"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " The Battle of the Sands, a battle of the Sands, a battle",
+        "gold": [
+         "Uyo"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " Theodor W. Steiner, Jr. (born in?)",
+        "gold": [
+         "Switzerland",
+         "Confoederatio Helvetica",
+         "Swiss"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " Maikel Santana?",
+        "gold": [
+         "Spain",
+         "Kingdom of Spain"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " 17th century.",
+        "gold": [
+         "Hanau"
+        ],
+        "hit": false
+       }
+      ]
+     }
+    },
+    "2-3": {
+     "n": 5000,
+     "acc": 0.6565,
+     "kappa": 0.31299999999999994,
+     "ties": 1,
+     "acc_mean": 0.5909,
+     "kappa_mean": 0.18179999999999996,
+     "disagree": 2334,
+     "k64": {
+      "n": 1000,
+      "skipped": 0,
+      "acc": 0.17,
+      "kappa": 0.15682539682539684,
+      "chance": 0.015625,
+      "ties": 2,
+      "acc_mean": 0.051,
+      "kappa_mean": 0.03593650793650793,
+      "disagree": 176,
+      "rank_median": 12.0,
+      "cands_min": 64
+     },
+     "greedy": {
+      "n": 1000,
+      "acc": 0.025,
+      "empty": 0.0,
+      "examples": [
+       {
+        "answer": " The J.J. Johnson, a former U.S. Senator from the",
+        "gold": [
+         "Corona",
+         "Corona, CA",
+         "Corona, California"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " The town of Elinor, in the province of Groningen, Netherlands",
+        "gold": [
+         "Baltimore",
+         "BAL",
+         "Balt."
+        ],
+        "hit": false
+       },
+       {
+        "answer": " 17th century.",
+        "gold": [
+         "Guben",
+         "Gubin",
+         "Wilhelm-Pieck-Stadt Guben"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " The Battle of the Barefoot River, in the South China Sea, is",
+        "gold": [
+         "Tainan",
+         "Fucheng",
+         "H\u00fa-si\u00e2nn"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " Davide Ballardini, a village in the municipality of Lugano,",
+        "gold": [
+         "Ravenna"
+        ],
+        "hit": false
+       }
+      ]
+     }
+    },
+    "4-10+11-30+31-100+>100": {
+     "n": 5000,
+     "acc": 0.7002,
+     "kappa": 0.4004000000000001,
+     "ties": 0,
+     "acc_mean": 0.6226,
+     "kappa_mean": 0.24520000000000008,
+     "disagree": 2006,
+     "k64": {
+      "n": 1000,
+      "skipped": 0,
+      "acc": 0.246,
+      "kappa": 0.23403174603174604,
+      "chance": 0.015625,
+      "ties": 2,
+      "acc_mean": 0.053,
+      "kappa_mean": 0.037968253968253964,
+      "disagree": 244,
+      "rank_median": 5.0,
+      "cands_min": 64
+     },
+     "greedy": {
+      "n": 1000,
+      "acc": 0.046,
+      "empty": 0.0,
+      "examples": [
+       {
+        "answer": " Oye Owolewa.",
+        "gold": [
+         "Nigeria",
+         "Federal Republic of Nigeria",
+         "Naija"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " The Battle of the Somme.",
+        "gold": [
+         "Manhattan",
+         "Borough of Manhattan",
+         "Manhattan borough, New York City"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " 17th century.",
+        "gold": [
+         "Venice",
+         "Serenissima",
+         "Venetia"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " The Battle of the Bounty, a battle fought between the two armies of the",
+        "gold": [
+         "Chicago",
+         "Chicago, IL",
+         "Chicago, Illinois"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " 1750.",
+        "gold": [
+         "Hamburg",
+         "Free and Hanseatic City of Hamburg",
+         "Hamburg, Freie und Hansestadt"
+        ],
+        "hit": false
+       }
+      ]
+     }
+    }
+   },
+   "p27": {
+    "1": {
+     "n": 5000,
+     "acc": 0.7172,
+     "kappa": 0.4343999999999999,
+     "ties": 6,
+     "acc_mean": 0.668,
+     "kappa_mean": 0.3360000000000001,
+     "disagree": 1054,
+     "k64": {
+      "n": 1000,
+      "skipped": 0,
+      "acc": 0.322,
+      "kappa": 0.31123809523809526,
+      "chance": 0.015625,
+      "ties": 2,
+      "acc_mean": 0.091,
+      "kappa_mean": 0.07657142857142857,
+      "disagree": 264,
+      "rank_median": 3.0,
+      "cands_min": 64
+     },
+     "greedy": {
+      "n": 1000,
+      "acc": 0.175,
+      "empty": 0.0,
+      "examples": [
+       {
+        "answer": " United States.",
+        "gold": [
+         "New Zealand",
+         "Aotearoa New Zealand",
+         "Dominion of New Zealand"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " Ina Kova\u010devi\u0107, Serbian politician.",
+        "gold": [
+         "Bosnia and Herzegovina",
+         "ba",
+         "B&H"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " Montserrat.",
+        "gold": [
+         "United States",
+         "Merica",
+         "Murica"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " Ina Kokila, a.k.a. \"The Great\"",
+        "gold": [
+         "Kingdom of the Netherlands",
+         "Kingdom of Netherlands",
+         "Nederlanden"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " United States.",
+        "gold": [
+         "Germany",
+         "BRD",
+         "DE"
+        ],
+        "hit": false
+       }
+      ]
+     }
+    },
+    "2-3": {
+     "n": 5000,
+     "acc": 0.7184,
+     "kappa": 0.4368000000000001,
+     "ties": 2,
+     "acc_mean": 0.653,
+     "kappa_mean": 0.30600000000000005,
+     "disagree": 1105,
+     "k64": {
+      "n": 1000,
+      "skipped": 0,
+      "acc": 0.3225,
+      "kappa": 0.31174603174603177,
+      "chance": 0.015625,
+      "ties": 5,
+      "acc_mean": 0.096,
+      "kappa_mean": 0.08165079365079365,
+      "disagree": 248,
+      "rank_median": 3.0,
+      "cands_min": 64
+     },
+     "greedy": {
+      "n": 1000,
+      "acc": 0.191,
+      "empty": 0.0,
+      "examples": [
+       {
+        "answer": " Shyaka Kagam\u00e9 (born 1988), Nigerian footballer",
+        "gold": [
+         "Switzerland",
+         "Confoederatio Helvetica",
+         "Swiss"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " politician.",
+        "gold": [
+         "New Zealand",
+         "Aotearoa New Zealand",
+         "Dominion of New Zealand"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " United States.",
+        "gold": [
+         "France",
+         "French Republic"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " In the name of the Islamic Republic of Iran, the country is a member of",
+        "gold": [
+         "Qatar",
+         "qa",
+         "qat"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " Edemar Cid Ferreira (born 1975), a Brazilian politician",
+        "gold": [
+         "Brazil",
+         "Federative Republic of Brazil"
+        ],
+        "hit": true
+       }
+      ]
+     }
+    },
+    "4-10+11-30+31-100+>100": {
+     "n": 5000,
+     "acc": 0.6966,
+     "kappa": 0.3932,
+     "ties": 2,
+     "acc_mean": 0.6416,
+     "kappa_mean": 0.2831999999999999,
+     "disagree": 1071,
+     "k64": {
+      "n": 1000,
+      "skipped": 0,
+      "acc": 0.3705,
+      "kappa": 0.3605079365079365,
+      "chance": 0.015625,
+      "ties": 1,
+      "acc_mean": 0.103,
+      "kappa_mean": 0.08876190476190475,
+      "disagree": 296,
+      "rank_median": 3.0,
+      "cands_min": 64
+     },
+     "greedy": {
+      "n": 1000,
+      "acc": 0.215,
+      "empty": 0.0,
+      "examples": [
+       {
+        "answer": " United States.",
+        "gold": [
+         "United States",
+         "Merica",
+         "Murica"
+        ],
+        "hit": true
+       },
+       {
+        "answer": " politician.",
+        "gold": [
+         "United States",
+         "Merica",
+         "Murica"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " United States.",
+        "gold": [
+         "France",
+         "French Republic"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " Ina Khan (born 1979), Iranian-American actress and singer",
+        "gold": [
+         "Yuan dynasty",
+         "Empire of the Great Khan",
+         "Great Yuan"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " Yuria, Yuria, Yuria, Yuria,",
+        "gold": [
+         "Japan",
+         "Iapan",
+         "Iapon"
+        ],
+        "hit": false
+       }
+      ]
+     }
+    }
+   },
+   "p106": {
+    "1": {
+     "n": 5000,
+     "acc": 0.5253,
+     "kappa": 0.05059999999999998,
+     "ties": 1,
+     "acc_mean": 0.5145,
+     "kappa_mean": 0.028999999999999915,
+     "disagree": 2664,
+     "k64": {
+      "n": 1000,
+      "skipped": 0,
+      "acc": 0.0365,
+      "kappa": 0.021206349206349204,
+      "chance": 0.015625,
+      "ties": 1,
+      "acc_mean": 0.048,
+      "kappa_mean": 0.03288888888888889,
+      "disagree": 85,
+      "rank_median": 20.0,
+      "cands_min": 64
+     },
+     "greedy": {
+      "n": 1000,
+      "acc": 0.021,
+      "empty": 0.0,
+      "examples": [
+       {
+        "answer": " A. J. van Vuuren, a.k.a.",
+        "gold": [
+         "politician",
+         "pol",
+         "polit."
+        ],
+        "hit": false
+       },
+       {
+        "answer": " The Sue Wanjiru do?",
+        "gold": [
+         "actor",
+         "actors",
+         "actress"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " The World of the World (2001)",
+        "gold": [
+         "entrepreneur",
+         "undertaking"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " The story of the life of the author, the author, the author, the",
+        "gold": [
+         "basketball player",
+         "basketballer",
+         "basketeer"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " A. J. Atkinson, a British journalist and author.",
+        "gold": [
+         "cricketer",
+         "cricket player"
+        ],
+        "hit": false
+       }
+      ]
+     }
+    },
+    "2-3": {
+     "n": 5000,
+     "acc": 0.523,
+     "kappa": 0.04600000000000004,
+     "ties": 0,
+     "acc_mean": 0.52,
+     "kappa_mean": 0.040000000000000036,
+     "disagree": 2687,
+     "k64": {
+      "n": 1000,
+      "skipped": 0,
+      "acc": 0.059,
+      "kappa": 0.04406349206349206,
+      "chance": 0.015625,
+      "ties": 0,
+      "acc_mean": 0.035,
+      "kappa_mean": 0.019682539682539687,
+      "disagree": 94,
+      "rank_median": 17.0,
+      "cands_min": 64
+     },
+     "greedy": {
+      "n": 1000,
+      "acc": 0.024,
+      "empty": 0.0,
+      "examples": [
+       {
+        "answer": " Elinor B. Cahn, a.k.a. Elin",
+        "gold": [
+         "photographer",
+         "photog"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " The work of the artist, the artist, the artist, the artist, the",
+        "gold": [
+         "singer",
+         "songster",
+         "songstress"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " The Waterstone Company, a subsidiary of the Waterstone Group, was a water",
+        "gold": [
+         "writer",
+         "author",
+         "authors"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " The first book of the series, The Book of the Dead, was published in",
+        "gold": [
+         "photographer",
+         "photog"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " The World of Cam Fowler (2009)",
+        "gold": [
+         "ice hockey player",
+         "hockey player",
+         "men's ice hockey player"
+        ],
+        "hit": false
+       }
+      ]
+     }
+    },
+    "4-10+11-30+31-100+>100": {
+     "n": 5000,
+     "acc": 0.544,
+     "kappa": 0.08800000000000008,
+     "ties": 0,
+     "acc_mean": 0.5274,
+     "kappa_mean": 0.05479999999999996,
+     "disagree": 2549,
+     "k64": {
+      "n": 1000,
+      "skipped": 0,
+      "acc": 0.072,
+      "kappa": 0.05726984126984126,
+      "chance": 0.015625,
+      "ties": 0,
+      "acc_mean": 0.028,
+      "kappa_mean": 0.012571428571428572,
+      "disagree": 100,
+      "rank_median": 17.0,
+      "cands_min": 64
+     },
+     "greedy": {
+      "n": 1000,
+      "acc": 0.023,
+      "empty": 0.0,
+      "examples": [
+       {
+        "answer": " The Story of a Nation, a book about the history of the American Revolution.",
+        "gold": [
+         "mangaka",
+         "Japanese comics artist",
+         "manga artist"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " The work of the artist is a series of works by the artist, including works",
+        "gold": [
+         "journalist",
+         "journo",
+         "writer"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " A. J. Alcock, a.k.a. \"The Al",
+        "gold": [
+         "university teacher",
+         "college lecturer",
+         "college professor"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " The work of the Italian composer Giuseppe Verdi.",
+        "gold": [
+         "television actor",
+         "actor",
+         "actress"
+        ],
+        "hit": false
+       },
+       {
+        "answer": " Buzzanca, a village in the municipality of Sucre, in the",
+        "gold": [
+         "television actor",
+         "actor",
+         "actress"
+        ],
+        "hit": false
+       }
+      ]
+     }
+    }
+   }
+  }
+ }
+}

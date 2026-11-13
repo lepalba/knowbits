@@ -1,0 +1,18 @@
+{
+ "oracle": "an upper bound: the built index + a row for the full label of every test / QA entity without one (the stand list used for the admission; owner 11.11, M-rec-wiki-oracle)",
+ "base": "index_r1.npz",
+ "rows_base": 8382481,
+ "rows_added": 134964,
+ "rows": 8517445,
+ "added_entities": 135434,
+ "added_df_art_ge1": 91085,
+ "added_df_art_eq1": 78216,
+ "added_df_art0_df_qa_ge1": 14052,
+ "base_rule": {
+  "rule": "occurrences",
+  "m_ent": 2,
+  "k_ent": null,
+  "k_other": 4,
+  "df_max": 0.02
+ }
+}

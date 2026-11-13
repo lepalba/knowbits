@@ -1,0 +1,20 @@
+{
+ "table": "the oracle index of M-rec-wiki-oracle (stand 4b) -- its summaries",
+ "arm": "p4b_entity_admission.json -- analysis/p4b_entity_admission.py (the admission of the entity keys at lower df; the oracle); p4b_entity_admission_pe.json -- the same run with --per-entity (the per-entity json itself, 44 MB, is not in this repository: sha256 below); index_r1_oracle.json / index_alias_oracle.json -- data/phase4b/oracle_index.py",
+ "journal": "project log 2026-11-11 (expectations before any computation; not in this repository)",
+ "code": "b0bc733",
+ "per_entity_json": {
+  "name": "p4b_entity_admission_per_entity.json",
+  "bytes": 44423343,
+  "sha256": "4ea6e79d4b81715936499cf7c385403717315c799a187c433dc0ac57a49ac752"
+ },
+ "source_dir": "$KNOWBITS_OUT_ROOT/out (the admission), $KNOWBITS_DATA_ROOT/phase4b/mix (the index)",
+ "files": [
+  "index_alias_oracle.json",
+  "index_r1_oracle.json",
+  "p4b_entity_admission.json",
+  "p4b_entity_admission_pe.json",
+  "source.json"
+ ],
+ "converted": "2026-11-13: the runs' own json files; not re-run"
+}
