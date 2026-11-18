@@ -181,6 +181,8 @@ def e1(root):
     """ Appendix E (owner 09.11): a first run at 760M parameters (phase 5a, d = 2304) next to the 340M pair (d = 1536) -- A-std and M-std, seed 1 each:
     κ and recall by E, val, val with the memory's contribution off at evaluation (val_gate_off.json, the M arms), tokens/s; "one seed, not a verdict" """
     rows = [('A-std-1536', 'p4_4c_A_1536'), ('M-std-1536', 'p4_4c_M_1536'), ('A-std-2304', 'p4_5a_A_2304'), ('M-std-2304, строки int8', 'p4_5a_M_2304_int8')]
+    if jload(root, 'p4_5b_M_lr_sqrt_2304_int8') is not None:        # owner 19.11: the row step at 760M
+        rows.append(('M-lr-sqrt-2304, строки int8', 'p4_5b_M_lr_sqrt_2304_int8'))
     rs = [jload(root, r) for _, r in rows]
     go = {r: jload(root, r, 'val_gate_off.json') for _, r in rows if r.startswith(('p4_4c_M', 'p4_5a_M'))}
     if any(x is None for x in rs) or any(x is None for x in go.values()):
@@ -352,6 +354,40 @@ def r5(root):
         L.append(f'| {nm} | κ-real@64 | `{T()}/{run}/p4b_eval.json` | `test|qa.n_fact[атрибут][корзина].k64.kappa`, среднее по атрибутам |')
         L.append(f'| {nm} | val, PopQA | `{T()}/{run}/result.json` | `val_loss`, `popqa.accuracy` |')
         L.append(f"| {nm} | ток/с | `{T()}/{run}/{TPS['file']}` | {TPS['key']} |")
+    return '\n'.join(L) + '\n'
+
+
+ARMS_4B_N3 = [(nm, [b, b + '_s2', b + '_s3']) for nm, b in (('A-std', 'p4b_A_std'), ('M-std-al', 'p4b_M_std_al'), ('M-rec-wiki-oracle', 'p4b_M_rec_wiki_oracle_sqrt'))]
+
+
+def r5_n3(root):
+    """ Tab. R5 at n = 3 (owner 13.11; the draft of analysis/p5_drafts_n3.py, moved here after the merge of release item 35): A-std, M-std-al,
+    M-rec-wiki-oracle, κ-real@64 by bucket of N_fact (mean over attributes), test and QA, mean ± sd over three seeds, val, PopQA, tokens/s; a
+    panel of the differences between the arms (means) with the threshold max(2 · sd_pooled · √(1/3 + 1/3), 1 pp) """
+    B = ['1', '2-3', '4-10+11-30+31-100+>100']
+    runs = [r for _, ns in ARMS_4B_N3 for r in ns]
+    if any(jload(root, r, 'p4b_eval.json') is None for r in runs):
+        return ''
+    K = {nm: {(p, b): [k64(jload(root, r, 'p4b_eval.json'), p, b) for r in ns] for p in ('test', 'qa') for b in B} for nm, ns in ARMS_4B_N3}
+    thr = lambda x, y: max(2 * math.sqrt((st.variance(x) + st.variance(y)) / 2) * math.sqrt(2 / 3), 0.01)
+    L = ['# Таб. R5 — фаза 4b, n = 3: κ-real@64 по корзинам N_fact (среднее по атрибутам; среднее ± sd по трём сидам), val Википедии', '',
+         '| рука | test: 1 | 2–3 | 4+ | QA: 1 | 2–3 | 4+ | val | PopQA | ток/с |', '|---|---|---|---|---|---|---|---|---|---|']
+    for nm, ns in ARMS_4B_N3:
+        rs = [jload(root, r) for r in ns]
+        L.append(f'| {nm} | ' + ' | '.join(ms(K[nm][p, b]) for p in ('test', 'qa') for b in B)
+                 + f" | {ms([x['val_loss'] for x in rs], 1, 4)} | {ms([x['popqa']['accuracy'] for x in rs], 100, 2)} % | {ms([tps(root, r) for r in ns], 1, 0)} |")
+    L += ['', '**разности между руками (средние по сидам; в скобках — порог max(2 · sd_pooled · √(2/3), 1 п.п.))**', '',
+          '| разность | test: 1 | 2–3 | 4+ | QA: 1 | 2–3 | 4+ |', '|---|---|---|---|---|---|---|']
+    for x, y in (('M-std-al', 'A-std'), ('M-rec-wiki-oracle', 'M-std-al'), ('M-rec-wiki-oracle', 'A-std')):
+        L.append(f'| {x} − {y} | ' + ' | '.join(f'{(st.mean(K[x][p, b]) - st.mean(K[y][p, b])) * 100:+.2f} ({thr(K[x][p, b], K[y][p, b]) * 100:.2f})'
+                                                for p in ('test', 'qa') for b in B) + ' |')
+    L += ['', 'Три сида на руку (A-std и M-std-al: сид 1 — 17.10, сиды 2–3 — 12–13.11; M-rec-wiki-oracle — сиды 1–3). 1 000 запросов на ячейку '
+          '(атрибут × корзина); 63 дистрактора по частоте; поправка на шанс 1/64.', '', '**Трассировка:**', '', '| рука | метрика | файл | ключ |', '|---|---|---|---|']
+    for nm, ns in ARMS_4B_N3:
+        for r in ns:
+            L.append(f'| {r} | κ-real@64 | `{T()}/{r}/p4b_eval.json` | `test|qa.n_fact[атрибут][корзина].k64.kappa`, среднее по атрибутам |')
+            L.append(f'| {r} | val, PopQA | `{T()}/{r}/result.json` | `val_loss`, `popqa.accuracy` |')
+            L.append(f"| {r} | ток/с | `{T()}/{r}/{TPS['file']}` | {TPS['key']} |")
     return '\n'.join(L) + '\n'
 
 
@@ -654,7 +690,20 @@ TEX_SUB = [('\\', r'\textbackslash{}'), ('&', r'\&'), ('%', r'\%'), ('#', r'\#')
 # English for the paper's LaTeX tables (--tex-lang en): phrases first (longest first), then single words; a Cyrillic letter left over stops
 # the generation, so a new Russian header cannot slip into the paper untranslated. docs/paper/tables/*.md stay in Russian.
 EN_PHRASES = {
+    # owner 13.11 / 17.11: R5 at n = 3, R7 with d = 512, B4 with M-adagrad-960 (the captions themselves -- TEX_CAPTIONS)
+    'фаза 4b, n = 3: κ-real@64 по корзинам N_fact (среднее по атрибутам; среднее ± sd по трём сидам), val Википедии': 'phase 4b, n = 3: κ-real@64 by bucket of N_fact, Wikipedia val',
+    'разности между руками (средние по сидам; в скобках — порог max(2 · sd_pooled · √(2/3), 1 п.п.))': 'differences between the arms (means over the seeds; in brackets — the threshold)',
+    'шаг строки в её собственном времени: lr(t) = max(1e-2, a/√t), a = 0.08, t — счётчик обновлений строки; стенд текста d = 960 и 512, n = 3 (среднее ± sd; M-std-512 — четыре прогона)':
+        'the row step in the row\'s own time; the text stand, d = 960 and 512, n = 3',
+    '; M-adagrad-960 — сид 1': '; M-adagrad-960 — seed 1',
+    'строки за шиной на разреженном AdaGrad (η = 0.08, ε = 1e-10, без затухания, накопитель fp16); ствол, W_o, гейт — AdamW':
+        'the rows behind the bus on a sparse AdaGrad (η = 0.08, eps 1e-10, no decay, fp16 accumulator); backbone, W_o, gate — AdamW',
+    'разность': 'difference',
     # Tab. R7 and Tab. B4 (owner 11.11): the row step
+    'шаг строки в её собственном времени: lr(t) = max(1e-2, a/√t), a = 0.08, t — счётчик обновлений строки; стенд текста d = 512, 960, 1536 '
+    '(n = 3, среднее ± sd; M-std-512 — четыре прогона) и 2304 (один сид, строки int8)':
+        'the row step in the row\'s own time: lr(t) = max(1e-2, a/√t), a = 0.08, t — the row\'s update count; the text stand, d = 512, 960, 1536 '
+        '(n = 3, mean ± sd; M-std-512 — four runs) and 2304 (one seed, int8 rows)',
     'шаг строки в её собственном времени: lr(t) = max(1e-2, a/√t), a = 0.08, t — счётчик обновлений строки; стенд текста d = 960, n = 3 (среднее ± sd)':
         'the row step in the row\'s own time: lr(t) = max(1e-2, a/√t), a = 0.08, t — the row\'s update count; the text stand, d = 960, n = 3 (mean ± sd)',
     'шаг строки: контроли; стенд текста d = 960, один сид (база M-std-960 — n = 3)': 'the row step: controls; the text stand, d = 960, one seed (the base M-std-960 — n = 3)',
@@ -761,6 +810,9 @@ def tex_cell(c):
     for a, b in TEX_SUB:
         c = c.replace(a, b)
     c = c.replace('`', '')
+    # owner 17.11: the spread and the threshold of a difference in small type
+    c = re.sub(r'(\S) \$\\pm\$ (\S+)', r'\1\\,{\\scriptsize$\\pm$\\,\2}', c)
+    c = re.sub(r'^((?:\+|-|\$-\$)?[\d.]+) \(([\d.]+)\)$', r'\1\\,{\\scriptsize(\2)}', c)
     return c
 
 
@@ -803,6 +855,10 @@ ROWSTEP_FLOOR = [('M₀ lowE (база)', 'p4_step0c_M0_lowE', 'рецепт 4a:
     ('AdaGrad, η = 0.08', 'p4_5b_M0_adagrad_008', 'таблица строк — в своём AdaGrad (без затухания, накопитель с 0, eps 1e-10); ствол, W_o, гейт — AdamW')]
 
 
+ADAGRAD_960 = ('M-adagrad-960', 'p4_5b_M_adagrad_960_f16',
+               'строки за шиной на разреженном AdaGrad (η = 0.08, ε = 1e-10, без затухания, накопитель fp16); ствол, W_o, гейт — AdamW')
+
+
 def swap0(root, r, e='10'):
     s = jload(root, r, 'swap_by_k.json')
     return None if s is None else s['by_class'][e]['by_k']['0']
@@ -812,11 +868,24 @@ def r7_rowstep(root):
     """ Tab. R7 (owner 11.11): the row step in the row's own time -- M-lr-sqrt-960, M-std-960, A-std-960 at n = 3 (κ by E, recall(10), the row swap at
     k = 0, E = 10, val, tokens/s) and the floor stand (one seed): M₀ lowE and √t with a = 0.08, κ at E = 1 … 300 """
     arms = [('M-lr-sqrt-960', SEEDS3('p4_5b_M_lr_sqrt_a008')), ('M-std-960', SEEDS3('p4_M_std')), ('A-std-960', SEEDS3('p4_A_std'))]
+    big = [('M-lr-sqrt-1536', SEEDS3('p4_5b_M_lr_sqrt_1536')), ('M-std-1536', SEEDS3('p4_4c_M_1536')), ('A-std-1536', SEEDS3('p4_4c_A_1536')),
+           ('M-lr-sqrt-2304, строки int8', ['p4_5b_M_lr_sqrt_2304_int8']), ('M-std-2304, строки int8', ['p4_5a_M_2304_int8']), ('A-std-2304', ['p4_5a_A_2304'])]
     floor = [('M₀ lowE', 'p4_step0c_M0_lowE'), ('√t, a = 0.08', 'p4_5b_M0_sqrt_a008')]
     rs = {r: jload(root, r) for _, ns in arms for r in ns} | {r: jload(root, r) for _, r in floor}
     if any(x is None for x in rs.values()):
         return ''
-    L = ['# Таб. R7 — шаг строки в её собственном времени: lr(t) = max(1e-2, a/√t), a = 0.08, t — счётчик обновлений строки; стенд текста d = 960, n = 3 (среднее ± sd)', '',
+    a512 = [('M-lr-sqrt-512', SEEDS3('p4_5b_M_lr_sqrt_512')), ('M-std-512', ['p4_4c_M_512', 'p4_4c_M_512_rerun', 'p4_4c_M_512_s2', 'p4_4c_M_512_s3'])]
+    r512 = {r: jload(root, r) for _, ns in a512 for r in ns}
+    if all(x is not None for x in r512.values()):       # owner 13.11: the rows of d = 512 (M-lr-sqrt-512 n = 3, M-std-512 -- four runs), where in results/
+        arms, rs = a512 + [('A-std-512', SEEDS3('p4_4c_A_512'))] + arms, rs | r512 | {r: jload(root, r) for r in SEEDS3('p4_4c_A_512')}   # owner 19.11: ascending
+    rbig = {r: jload(root, r) for _, ns in big for r in ns}
+    if all(x is not None for x in rbig.values()):       # owner 19.11: 340M (n = 3) and 760M (one seed, int8 rows)
+        arms, rs = arms + big, rs | rbig
+        title = ('# Таб. R7 — шаг строки в её собственном времени: lr(t) = max(1e-2, a/√t), a = 0.08, t — счётчик обновлений строки; стенд текста d = 512, 960, 1536 '
+                 '(n = 3, среднее ± sd; M-std-512 — четыре прогона) и 2304 (один сид, строки int8)')
+    else:
+        title = '# Таб. R7 — шаг строки в её собственном времени: lr(t) = max(1e-2, a/√t), a = 0.08, t — счётчик обновлений строки; стенд текста d = 960, n = 3 (среднее ± sd)'
+    L = [title, '',
          '| рука | κ, E = 10 | 30 | 100 | 300 | recall, E = 10 | подмена k = 0, E = 10 | val | ток/с |', '|---|---|---|---|---|---|---|---|---|']
     for nm, ns in arms:
         sw = [x for x in (swap0(root, r) for r in ns) if x is not None]
@@ -826,7 +895,9 @@ def r7_rowstep(root):
     L += ['', '**Стенд пола (bioS, ствол 5M), один сид:**', '', '| рука | κ, E = 1 | 2 | 3 | 5 | 10 | 30 | 100 | 300 |', '|---|---|---|---|---|---|---|---|---|']
     for nm, r in floor:
         L.append(f'| {nm} | ' + ' | '.join(f(rs[r]['by_class'][e]['kappa']) for e in ELOW) + ' |')
-    L += ['', 'Подмена — строка, k = 0, 500 человек на сид (`swap_by_k.json`); у M-std-960 — только сид 1. Ток/с — медиана по логу.', '',
+    L += ['', 'Подмена — строка, k = 0, 500 человек на сид (`swap_by_k.json`); у M-std-960 — только сид 1. Ток/с — медиана по логу; у M-lr-sqrt-1536 и '
+          'M-lr-sqrt-2304 — под сторонней нагрузкой на CPU (в сравнения скорости не идут).'
+          + (' M-std-512 — сиды 1–3 и повтор сида 1 на коде 07.11 (`p4_4c_M_512_rerun`).' if len(arms) > 3 else ''), '',
           '**Трассировка:**', '', '| рука | метрика | файл | ключ |', '|---|---|---|---|']
     for _, ns in arms:
         for r in ns:
@@ -843,15 +914,16 @@ def b4(root):
     """ Appendix B, «The row step: controls» (owner 11.11): one seed each -- M-lr-df, M-lr-bio, M-mask-oracle at d = 960 next to M-std-960 (n = 3); the
     floor stand: M₀ lowE, M₀-dump-lowE, √t a = 0.03 … 0.20, AdaGrad η = 0.08; a line of the config for every arm """
     base = SEEDS3('p4_M_std')
-    runs = base + [r for _, r, _ in ROWSTEP_960 + ROWSTEP_FLOOR]
+    r960 = list(ROWSTEP_960) + ([ADAGRAD_960] if jload(root, ADAGRAD_960[1]) is not None else [])   # owner 13.11: M-adagrad-960 s1, where in results/
+    runs = base + [r for _, r, _ in r960 + ROWSTEP_FLOOR]
     rs = {r: jload(root, r) for r in runs}
     if any(x is None for x in rs.values()):
         return ''
-    L = ['# Таб. B4 — шаг строки: контроли; стенд текста d = 960, один сид (база M-std-960 — n = 3)', '',
+    L = ['# Таб. B4 — шаг строки: контроли; стенд текста d = 960, один сид (база M-std-960 — n = 3)' + ('; M-adagrad-960 — сид 1' if len(r960) > len(ROWSTEP_960) else ''), '',
          '| рука | изменение рецепта | κ, E = 10 | 30 | 100 | 300 | recall, E = 10 | подмена k = 0, E = 10 | val |', '|---|---|---|---|---|---|---|---|---|',
          '| M-std-960, n = 3 | база | ' + ' | '.join(ms([rs[r]['by_class'][e]['kappa'] for r in base]) for e in ES)
          + f" | {ms([rs[r]['by_class']['10']['recall']['mean'] for r in base], 100, 1)} | {f(swap0(root, base[0])['row'], 100, 1)} (сид 1) | {ms([rs[r]['val_loss'] for r in base], 1, 4)} |"]
-    for nm, r, what in ROWSTEP_960:
+    for nm, r, what in r960:
         L.append(f'| {nm} | {what} | ' + ' | '.join(f(rs[r]['by_class'][e]['kappa']) for e in ES) + f" | {f(rs[r]['by_class']['10']['recall']['mean'], 100, 1)}"
                  + f" | {f(swap0(root, r)['row'], 100, 1)} | {f(rs[r]['val_loss'], 1, 4)} |")
     L += ['', '**Стенд пола (bioS, ствол 5M), один сид:**', '', '| рука | изменение рецепта | κ, E = 1 | 2 | 3 | 5 | 10 | 30 | 100 | 300 |', '|---|---|---|---|---|---|---|---|---|---|']
@@ -861,7 +933,7 @@ def b4(root):
           '**Трассировка:**', '', '| рука | метрика | файл | ключ |', '|---|---|---|---|']
     for r in runs:
         L.append(f'| {r} | κ(E), recall, val | `{T()}/{r}/result.json` | `by_class[E].kappa`, `by_class[10].recall.mean`, `val_loss` |')
-        if r in (base[0],) or r in [x for _, x, _ in ROWSTEP_960]:
+        if r in (base[0],) or r in [x for _, x, _ in r960]:
             L.append(f"| {r} | подмена | `{T()}/{r}/swap_by_k.json` | `by_class[10].by_k[0].row` |")
     return '\n'.join(L) + '\n'
 
@@ -872,20 +944,160 @@ def to_tex_panels(name, md, label, lang='en', wrap=None):
     tabs = md_tables(md)
     if lang == 'en':
         tabs = [(en(c), [[en(x) for x in r] for r in rows]) for c, rows in tabs]
+    over = TEX_CAPTIONS.get(name) if lang == 'en' else None          # owner 17.11: the paper's caption and the panels' headings (raw TeX)
+    heads = over[1] if over else None
+    tabs, heads = split_panels(name, tabs, heads)
     n = max(len(rows[0]) for _, rows in tabs)
     pad = lambda r: r + [''] * (n - len(r))
-    body = []
+    panels = []
     for i, (cap, rows) in enumerate(tabs):
-        if i:
-            body += [r'\midrule', r'\multicolumn{' + str(n) + '}{l}{' + tex_cell(cap) + r'} \\ \midrule']
+        body = []
+        if heads is not None and i < len(heads) and heads[i] == '':
+            pass
+        elif heads is not None and i < len(heads) and heads[i] is not None:
+            body += [r'\multicolumn{' + str(n) + '}{l}{' + heads[i] + r'} \\ \midrule']
+        elif i:
+            body += [r'\multicolumn{' + str(n) + '}{l}{' + tex_cell(cap) + r'} \\ \midrule']
         body += [' & '.join(tex_cell(c) for c in pad(rows[0])) + r' \\ \midrule'] + [' & '.join(tex_cell(c) for c in pad(r)) + r' \\' for r in rows[1:]]
-    return (f'% generated by analysis/paper_tables.py from results/ -- do not edit ({name})\n' + '\n'.join(
-        [r'\begin{table}[tbp]', r'\centering\small', r'\caption{' + tex_cell(tabs[0][0]) + '}', r'\label{tab:' + label + '}', r'\begin{adjustbox}{max width=\linewidth}',
-         r'\begin{tabular}{' + ''.join(f'p{{{wrap[1]}}}' if wrap and i == wrap[0] else 'l' for i in range(n)) + '}', r'\toprule'] + body + [r'\bottomrule', r'\end{tabular}', r'\end{adjustbox}', r'\end{table}']) + '\n')
+        panels.append(body)
+    # owner 17.11: a table taller than its page after measure (c) -- continued on the next page under the same number (caption: \ContinuedFloat)
+    pages = APPFIT.get(name, {}).get('pages') or [list(range(len(panels)))]
+    spec = r'\begin{tabular}{' + ''.join(f'p{{{wrap[1]}}}' if wrap and i == wrap[0] else 'l' for i in range(n)) + '}'
+    envs = []
+    for j, idx in enumerate(pages):
+        body = []
+        for k, i in enumerate(idx):
+            body += ([r'\midrule'] if k else []) + panels[i]
+        lab = label + ('' if j == 0 else 'cont' * j)
+        envs.append('\n'.join(
+            [r'\begin{table}[!htbp]', r'\centering\small'] + ([r'\ContinuedFloat', r'\caption[]{(continued)}'] if j else
+                                                             [r'\caption{' + (over[0] if over else tex_cell(tabs[0][0])) + '}', r'\label{tab:' + label + '}'])
+            + [r'\kbfit{' + lab + '}{%', spec, r'\toprule'] + body + [r'\bottomrule', r'\end{tabular}}', r'\end{table}']))
+    return appfit(name, f'% generated by analysis/paper_tables.py from results/ -- do not edit ({name})\n' + '\n'.join(envs) + '\n')
 
 
 # the tables of one LaTeX environment with an exact label (owner 11.11): name -> (the .tex file, the label)
-TEX_PANELS = {'R7_rowstep': ('R7_rowstep', 'R7', None), 'B4': ('B4', 'rowstep', (1, '5.5cm'))}
+TEX_PANELS = {'R7_rowstep': ('R7_rowstep', 'R7', None), 'B4': ('B4', 'rowstep', (1, '5.5cm')),
+              # owner 17.11: one number with panels (a), (b), ... -- the label of the first panel kept (the text refers to it)
+              'R5_n3': ('R5', 'R5a', None),           # owner 17.11: Tab. R5 at n = 3 (release item 35) -- paper/tables/R5.tex, tab:R5a
+              'R3': ('R3', 'R3a', None), 'R6': ('R6', 'R6a', None), 'R8': ('R8', 'R8a', None), 'C1': ('C1', 'C1a', None)}
+
+# owner 17.11: the full tables of the main text -> the appendix «Full tables» (name -> (file, label, the label of the compact table))
+FULL = {'R12': ('full_R12', 'fullR12', 'R12a'), 'R3': ('full_R3', 'fullR3', 'R3a'), 'R6': ('full_R6', 'fullR6', 'R6a'), 'R5_n3': ('full_R5', 'fullR5', 'R5a'),
+        'R7_rowstep': ('full_R7_rowstep', 'fullR7', 'R7'), 'R8': ('full_R8', 'fullR8', 'R8a')}
+
+# the captions of the paper's tables (owner 17.11: the owner's draft captions -- not in this repository -- accepted with the owner's edits) -- raw TeX, used for --tex-lang en; the
+# markdown tables (docs/paper/tables, the traces) keep their Russian headings. name -> (caption, [heading of panel 1, 2, ...] or None)
+PANEL = lambda k: ['(' + 'abcdef'[i] + ')' for i in range(k)]
+TEX_CAPTIONS = {
+    'R12': (r"Facts in rows, address from tokens. Synthetic biographies of 80K people, 1.2M looped backbone: the dense backbone (A), a dense backbone of "
+            r"6.3M (B), the memory layer with an oracle address --- one row per person (C) --- and with the deterministic index, read as a sum of the candidate "
+            r"rows (I-sum) or by a learned selection (I-att; I-att-max). Three seeds for A, C and I-sum (mean $\pm$ sd), one for the others.", None),
+    'R3': (r"Four arms of one 133M backbone (12 layers, $d = 960$) on the text stand: the dense backbone (A-std), the memory layer (M-std), the hashed key "
+           r"without admission (G-std) and both keys in one sum (M+G-std). Three seeds for the dense backbone and the memory layer (mean $\pm$ sd), one for the "
+           r"hashed-key arms. (a) $\kappa$ by exposures, validation loss, PopQA, throughput and the swap of an entity's name rows; (b) the difference between "
+           r"the memory layer and the dense backbone with the distinguishability threshold.", PANEL(2)),
+    'R3, unloading': (r"Unloading: validation loss on the same held-out text for the dense backbone and the memory layer on the stream with biographies "
+                      r"(three seeds each) and for the dense backbone on the text alone, at the same number of steps --- the same 750M tokens repeated "
+                      r"($\approx$ 1.43 epochs) and 1.07B fresh tokens (one seed each).", None),
+    'R6': (r"Backbone width on the text stand (12 layers; $d$ = 512 / 960 / 1536, 38M / 133M / 340M): the dense backbone and the memory layer, three seeds "
+           r"each (mean $\pm$ sd; throughput at $d$ = 512 and 1536 from seed 1), and mixtures of 13 experts with the same active parameters at $d = 512$, "
+           r"with and without the memory layer and a shared expert (three seeds for the mixture and for the mixture with a shared expert and memory, one for "
+           r"the others). (a) $\kappa$ and recall by exposures, validation loss, throughput, active parameters per token; (b) the row swap at $k = 0$; (c) the "
+           r"38M backbone with memory against the 340M dense backbone, $\kappa$ by exposures, with the distinguishability threshold.", PANEL(3)),
+    'R8': (r"The cost of the table on the host: the 133M memory layer with the table behind the bus, one seed, without and with a cache of hot rows on the "
+           r"device (2\,000 steps; medians over steps $\geq$ 100). (a) Throughput and the breakdown of a step; (b) the update on the host per step.", PANEL(2)),
+    'A1': (r"Summary of the pre-registration: expectations and outcomes for the stands reported in this paper and for the whole project.", None),
+    'B1': (r"Row sharing: the load of the name rows and $\kappa$ by bins of a pair's load (1 lowest \ldots{} 4), for the hashed key (G-std) and the "
+           r"deterministic index (M-std), one seed each.", None),
+    'B2': (r"The row recipe and the row width $d_v$ on the pre-check stand (synthetic biographies, 5M backbone): the memory layer, one seed per cell.", None),
+    'B3': (r"The reading window $W$: the 38M memory layer on the text stand, $W$ = 1 / 4 / 16 / 64 (one seed each) and 128 (three seeds, mean $\pm$ sd).", None),
+    'C1': (r"The looped backbone against dense backbones of equal parameters on synthetic biographies of 20K people: (a) recall and $\kappa$, three or four "
+           r"seeds per backbone (mean $\pm$ sd, and by seed); (b) the differences with the distinguishability threshold.", PANEL(2)),
+    'C2': (r"The looped backbone on the text stand ($d = 1856$): the dense backbone, the memory layer and the hashed key, one seed each.", None),
+    'E1': (r"A 760M and a 340M backbone ($d$ = 2304 / 1536) on the same billion tokens: the dense backbone and the memory layer with the constant step and, "
+           r"at 760M, with the row step of \S\ref{sec:rowstep} (int8 rows at 760M), one seed each --- a first run, not a verdict.", None),   # owner 19.11
+    'gradmask': (r"The gradient mask on the Wikipedia stand: the dense backbone, the memory layer and the memory layer with a mask on the rows' gradient, "
+                 r"$\kappa$-real@64 by bucket, one seed each.", None),
+    'R5_n3': (r"Real facts on Wikipedia, 133M backbone, three seeds per arm (mean $\pm$ sd): the dense backbone (A-std), the memory layer with an "
+              r"oracle alias table (M-std-al) and the memory layer with the row step and oracle full-name rows (M-rec-wiki-oracle). (a) "
+              r"$\kappa$-real@64 by bucket of $N_\mathrm{fact}$ (mean over attributes) for entities seen in prose only and for entities whose "
+              r"facts also appeared as questions, validation loss, PopQA, throughput; (b) the differences between the arms with the "
+              r"distinguishability threshold.", PANEL(2)),
+    'R7_rowstep': (r"The row step in the row's own time, $\mathrm{lr}(t) = \max(10^{-2}, 0.08/\sqrt{t})$, $t$ --- the row's update count. (a) The text "
+                   r"stand at 38M, 133M, 340M and 760M: the memory layer with the row step, the memory layer with a constant step and the dense backbone; three "
+                   r"seeds each (mean $\pm$ sd; the 38M memory layer with a constant step --- three seeds and a same-seed rerun; 760M --- one seed each, int8 "
+                   r"rows; tokens per second of the row step at 340M and 760M measured under a foreign CPU load). (b) The pre-check stand with "
+                   r"low-exposure classes (synthetic biographies, 5M backbone), one seed: the memory layer with a constant step and with the row step.", PANEL(2)),
+    'B4': (r"The row step: controls, one seed each. (a) The 133M text stand: the memory layer with a constant step (three seeds, mean $\pm$ sd) and with a "
+           r"raised rate for rare rows, a raised rate for entity rows, a gradient mask on attribute values (an oracle), and the rows on AdaGrad; (b) the "
+           r"pre-check stand with low-exposure classes (synthetic biographies, 5M backbone): the constant step, rows initialised from the hidden states of a "
+           r"dense model, the row step at five values of $a$, and AdaGrad.", PANEL(2)),
+}
+
+
+# owner 17.11: the appendix tables at a scale of at least 0.8 (\\small, 7 pt effective), the measures in order until the floor is met:
+# (a) the compact spread (tex_cell), \\tabcolsep 3 pt, long text columns wrapped (p{...}); (b) panels by groups of columns one under another
+# on a portrait page, the label columns repeated; (c) a landscape page -- only if a panel is still below 0.8 after (a) and (b).
+# name of the .tex -> {'sep': tabcolsep, 'wrap': {column: width}, 'split': {panel: [[columns], ...]}, 'side': True}; the factors --
+# «KBFIT» lines of main.log
+APPFIT = {
+    'B1': {'sep': '3pt', 'wrap': {0: '3.6cm'}},
+    'E1': {'sep': '3pt'},
+    # (b): κ | recall | val and the swap -- W and the seeds repeated
+    'B3': {'sep': '3pt', 'split': {0: [[0, 1, 2, 3, 4, 5], [0, 1, 6, 7, 8, 9], [0, 1, 10, 11]]}},
+    # (b): (a) κ | recall, swap, val; (b) κ at E = 1 ... 5 | 10 ... 300 -- the arm and its recipe in the first group, the arm in the second
+    'B4': {'sep': '3pt', 'wrap': {0: '2.4cm', 1: '5cm'}, 'split': {0: [[0, 1, 2, 3, 4, 5], [0, 6, 7, 8]], 1: [[0, 1, 2, 3, 4, 5], [0, 6, 7, 8, 9]]}},
+    # (b): (a) the backbone and its cost | recall and κ -- the arm and the backbone repeated
+    'C1': {'sep': '3pt', 'split': {0: [[0, 1, 2, 3, 4], [0, 1, 5, 6, 7]]}},
+    # (b): parameters, cost, recall, κ | bits and the swaps -- the arm and the address repeated
+    'full_R12': {'sep': '3pt', 'wrap': {1: '2.4cm', 3: '2.6cm', 4: '2.6cm'}, 'split': {0: [[0, 1, 2, 3, 4, 5, 6, 7], [0, 1, 8, 9, 10]]}},
+    # (b): κ and val | PopQA, tokens/s, swap -- the arm and n repeated
+    'full_R3': {'sep': '3pt', 'wrap': {4: '2.6cm'}, 'split': {0: [[0, 1, 2, 3, 4, 5, 6], [0, 1, 7, 8, 9]]}},
+    # (b): κ | recall | val, tokens/s, active parameters -- d and the arm repeated
+    'full_R6': {'sep': '3pt', 'wrap': {1: '3.2cm'}, 'split': {0: [[0, 1, 2, 3, 4, 5], [0, 1, 6, 7, 8, 9], [0, 1, 10, 11, 12]]}},
+    # (b): κ-real@64 test and QA | val, PopQA, tokens/s -- the arm repeated
+    'full_R5': {'sep': '3pt', 'split': {0: [[0, 1, 2, 3, 4, 5, 6], [0, 7, 8, 9]]}},
+    'full_R7_rowstep': {'sep': '3pt', 'wrap': {0: '2.6cm'}, 'split': {0: [[0, 1, 2, 3, 4, 5], [0, 6, 7, 8]]}},   # (b): κ and recall | swap, val, tokens/s
+}
+
+
+def split_panels(name, tabs, heads):
+    """ owner 17.11, measure (b): a panel split by groups of columns (each group lists its columns, the label columns of the rows repeated), the
+    parts one under another; APPFIT[name]['split'] = {panel: [[columns], [columns], ...]} """
+    sp = APPFIT.get(name, {}).get('split')
+    if not sp:
+        return tabs, heads
+    out, oh = [], []
+    for k, (cap, rows) in enumerate(tabs):
+        h = heads[k] if heads is not None and k < len(heads) else None
+        groups = sp.get(k)
+        if not groups:
+            out.append((cap, rows)); oh.append(h)
+            continue
+        for g, cols in enumerate(groups):
+            out.append((cap, [[r[j] if j < len(r) else '' for j in cols] for r in rows]))
+            oh.append(h if g == 0 else (h + ', continued' if h else ''))      # '' -- a continuation without a heading row
+    return out, oh
+
+
+def appfit(name, tex):
+    """ the measures of APPFIT on a generated appendix table (every tabular of the file) """
+    o = APPFIT.get(name)
+    if not o:
+        return tex
+    if o.get('sep'):
+        tex = tex.replace('\\centering\\small\n', '\\centering\\small\\setlength{\\tabcolsep}{' + o['sep'] + '}\n')
+    if o.get('wrap'):
+        def spec(m):
+            toks = re.findall(r'p\{[^}]*\}|[lcr]', m.group(1))
+            for c, w in o['wrap'].items():
+                toks[c] = 'p{' + w + '}'
+            return '\\begin{tabular}{' + ''.join(toks) + '}'
+        tex = re.sub(r'\\begin\{tabular\}\{([^\n]*)\}(?=\n|$)', spec, tex)
+    if o.get('side'):                     # (b): the section file sets this table, with its heading, inside \\begin{landscape} (pdflscape)
+        tex = tex.replace('% generated by', '% landscape (the section file: \\begin{landscape}); generated by', 1)
+    return tex
 
 
 def to_tex(name, md, label, lang='en'):
@@ -893,12 +1105,19 @@ def to_tex(name, md, label, lang='en'):
     for i, (cap, rows) in enumerate(md_tables(md)):
         if lang == 'en':
             cap, rows = en(cap), [[en(c) for c in r] for r in rows]
-        n = len(rows[0])
-        body = [' & '.join(tex_cell(c) for c in rows[0]) + r' \\ \midrule'] + [' & '.join(tex_cell(c) for c in r) + r' \\' for r in rows[1:]]
-        parts.append('\n'.join([r'\begin{table}[tbp]', r'\centering\small', r'\caption{' + tex_cell(cap) + '}', r'\label{tab:' + f'{label}{chr(97 + i)}' + '}',
-                                r'\begin{adjustbox}{max width=\linewidth}', r'\begin{tabular}{' + 'l' * n + '}', r'\toprule'] + body
-                               + [r'\bottomrule', r'\end{tabular}', r'\end{adjustbox}', r'\end{table}']))
-    return f'% generated by analysis/paper_tables.py from results/ -- do not edit ({name})\n' + '\n\n'.join(parts) + '\n'
+        blocks = [rows]
+        if i == 0 and APPFIT.get(name, {}).get('split'):              # owner 17.11, measure (b): the column groups one under another
+            blocks = [r for _, r in split_panels(name, [(cap, rows)], None)[0]]
+        n = max(len(b[0]) for b in blocks)
+        pad = lambda r: r + [''] * (n - len(r))
+        body = []
+        for j, b in enumerate(blocks):
+            body += ([r'\midrule'] if j else []) + [' & '.join(tex_cell(c) for c in pad(b[0])) + r' \\ \midrule'] + [' & '.join(tex_cell(c) for c in pad(r)) + r' \\' for r in b[1:]]
+        over = TEX_CAPTIONS.get(name) if lang == 'en' and i == 0 else None    # owner 17.11: the paper's caption (raw TeX)
+        parts.append('\n'.join([r'\begin{table}[!htbp]', r'\centering\small', r'\caption{' + (over[0] if over else tex_cell(cap)) + '}', r'\label{tab:' + f'{label}{chr(97 + i)}' + '}',
+                                r'\kbfit{' + f'{label}{chr(97 + i)}' + '}{%', r'\begin{tabular}{' + 'l' * n + '}', r'\toprule'] + body
+                               + [r'\bottomrule', r'\end{tabular}}', r'\end{table}']))
+    return appfit(name, f'% generated by analysis/paper_tables.py from results/ -- do not edit ({name})\n' + '\n\n'.join(parts) + '\n')
 
 
 # not in the paper since the narrow structure (owner 28.10): kept, written to paper/unused/tables next to the tex directory
@@ -918,17 +1137,34 @@ def main(argv=None):
         TPS.update(file='log_summary.json', key='`tokens_per_s_median` (медиана `tokens_per_s` в log.csv архива)')
     if a.out_dir:
         os.makedirs(a.out_dir, exist_ok=True)
-    for nm, fn in (('R1', r1), ('R2', r2), ('R3', r3), ('R4', r4), ('R5', r5), ('R6', r6), ('R7', r7), ('C1', c1), ('C1_4a', c1_4a), ('R12', r12), ('R8', r8), ('B1', b1), ('B2', b2), ('B3', b3), ('C2', c2), ('E1', e1), ('R7_rowstep', r7_rowstep), ('B4', b4)):
+    for nm, fn in (('R1', r1), ('R2', r2), ('R3', r3), ('R4', r4), ('R5', r5), ('R6', r6), ('R7', r7), ('C1', c1), ('C1_4a', c1_4a), ('R12', r12), ('R8', r8), ('B1', b1), ('B2', b2), ('B3', b3), ('C2', c2), ('E1', e1), ('R7_rowstep', r7_rowstep), ('B4', b4), ('R5_n3', r5_n3)):
         md = fn(a.root)
         if not md:                                # B1: only where its result files exist
             continue
         if a.out_dir:
             open(os.path.join(a.out_dir, f'{nm}.md'), 'w').write(md)
+        if a.tex_dir and nm in FULL:                # owner 17.11: the full table -> the appendix «Full tables»; the main text gets paper_layout's
+            os.makedirs(a.tex_dir, exist_ok=True)
+            fn_, lab_, ref_ = FULL[nm]
+            cap = (TEX_CAPTIONS[nm][0] + f' Full version of Table~\\ref{{tab:{ref_}}}.', TEX_CAPTIONS[nm][1])
+            saved = TEX_CAPTIONS.get(fn_)
+            TEX_CAPTIONS[fn_] = cap
+            src = md[:md.index('## Разгрузка')] if nm == 'R3' else md
+            open(os.path.join(a.tex_dir, f'{fn_}.tex'), 'w').write(to_tex_panels(fn_, src, lab_, a.tex_lang, TEX_PANELS.get(nm, (0, 0, None))[2]))
+            if saved is None:
+                TEX_CAPTIONS.pop(fn_)
+            print(f'{nm} — готово (tex: {fn_})', flush=True)
+            continue
         if a.tex_dir:
             os.makedirs(a.tex_dir, exist_ok=True)
+            if nm == 'R5':                        # owner 17.11: the one-seed table of the Wikipedia stand -- Appendix B (tab:gradmask); its R5.tex
+                open(os.path.join(a.tex_dir, 'gradmask.tex'), 'w').write(to_tex_panels('gradmask', md, 'gradmask', a.tex_lang))
+                if r5_n3(a.root):                 # ... only where there is no Tab. R5 at n = 3 (then R5.tex is that table)
+                    print(f'{nm} — готово (tex: gradmask)', flush=True)
+                    continue
             if nm == 'R3':                        # the unloading block of R3 is a table of its own in the paper
                 i = md.index('## Разгрузка')
-                open(os.path.join(a.tex_dir, 'R3.tex'), 'w').write(to_tex('R3', md[:i], 'R3', a.tex_lang))
+                open(os.path.join(a.tex_dir, 'R3.tex'), 'w').write(to_tex_panels('R3', md[:i], 'R3a', a.tex_lang))
                 open(os.path.join(a.tex_dir, 'R3_unloading.tex'), 'w').write(to_tex('R3, unloading', md[i:], 'R3u', a.tex_lang))
             elif nm in TEX_PANELS:
                 fn_, lab_, wrap_ = TEX_PANELS[nm]
@@ -938,6 +1174,12 @@ def main(argv=None):
                 os.makedirs(d, exist_ok=True)
                 open(os.path.join(d, f'{nm}.tex'), 'w').write(to_tex(nm, md, nm, a.tex_lang))
         print(f'{nm} — готово', flush=True)
+    if a.tex_dir and a.tex_lang == 'en':          # owner 17.11: the compact tables of the main text
+        from analysis import paper_layout
+        paper_layout.write_main(a.root, a.tex_dir, LAYOUT, TPS)
+    if (a.tex_dir and a.tex_lang == 'en') or a.out_dir:   # owner 17.11: Appendix B «Backbone and training configuration» (tab:cfgA, tab:cfgB)
+        from analysis import paper_config
+        paper_config.write(a.root, a.tex_dir if a.tex_lang == 'en' else '', a.out_dir, LAYOUT)
     return 0
 
 

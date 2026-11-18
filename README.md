@@ -89,6 +89,8 @@ after the val slice). Regenerate with `python data/phase4/fineweb_manifest.py --
 | Appendix D, a same-seed rerun of M-std-512 | `python executables/python/train_p4.py config/p4_4c_M_512_rerun.py` | `p4_4c_M_512_rerun` |
 | R3 unloading, text only 1.07B | `python executables/python/train_p4.py config/p4_A_std_text.py` | `p4_A_std_text` |
 | R3 unloading, text only 750M ×1.43 | `python executables/python/train_p4.py config/p4_A_std_text750.py` | `p4_A_std_text750` |
+| R3 / Fig. R2 / Tab. B1, G-std — the hashed key without admission (seed 1) | `python executables/python/train_p4.py config/p4_G_std.py` | `p4_G_std` |
+| R3 / Fig. R2, M+G-std — both keys in one sum (seed 1) | `python executables/python/train_p4.py config/p4_MG.py` | `p4_MG` |
 
 Seeds are fixed in the configs (`seed`, `mem_seed`). M-std keeps its table (5.08M rows × d, bf16, 8-bit Adam) on the host: ≈ 20 GB of RAM
 at d = 960, ≈ 31 GB at d = 1536. κ by exposure class E, recall, the row swap, val and PopQA are computed at the end of a run into
@@ -136,7 +138,10 @@ them Tab. R6 gives every A-std / M-std width at n = 3 and the threshold of M-std
 `results/cache_check/` — M-std-960 for 2 000 steps (`train_p4 --stop_after=2000`) without and with the cache of hot rows on the GPU
 (`--mem_cache_rows`, `memory_bus.CacheBus`: copies only, the host update unchanged; identity tested byte for byte, `tests/test_cache_bus.py`),
 with the breakdown of the step (`bus_timing` of `result.json`) and the summary `cache_check.json` (`analysis/cache_check.py`). Result: 69 958
-against 69 971 tokens/s at a hit rate of 74.8 %; the step waits for the 8-bit Adam update of the rows on the host.
+against 69 971 tokens/s at a hit rate of 74.8 %; the step waits for the 8-bit Adam update of the rows on the host. The two runs:
+
+    python executables/python/train_p4.py config/p4_M_std.py --stop_after=2000 --out_dir=out/cache_check/nocache
+    python executables/python/train_p4.py config/p4_M_std.py --stop_after=2000 --mem_cache_rows=2000000 --mem_cache_window=16 --out_dir=out/cache_check/cache
 
 ### Pre-registration and deviations (Appendix A of the paper)
 
@@ -147,31 +152,36 @@ type (English; translated row by row, numbers and references as in the original;
 deviations from the specifications recorded in the project journal, from phase 3.5 to G-std: phase, spec, what was done, the journal line
 and commit, the effect on the numbers as recorded. The journal and the specs themselves are not in this repository.
 
-### Runs behind Fig. R2, Fig. R5 and Tab. B2 (results only)
+### Looped backbones (Tab. C2) and the step-0 stand (Fig. R5, Tab. B2)
 
-The figures also use phase-4a runs whose configurations and stands are not in this repository; `results/<run>/` holds each run's own json
-files, and `source.json` in each names the run directory, the commit of the code, the dates of the first and last log rows and the sha256 of
-the run's log. One seed each.
+The looped arms of phase 4a run on the stand of section 1; the step-0 arms run on a stand of biographies only. Configurations are in
+`config/`; `results/<run>/` holds each run's own json files, and `source.json` in each names the run directory, the commit of the code, the
+dates of the first and last log rows and the sha256 of the run's log. One seed each. The step-0 stand (E = 10 / 30 / 100 / 300: 100K / 20K /
+5K / 2K people, no text):
 
-| figure | arm | stand | run (`results/<run>/`) |
+    python data/phase4/stand.py people $D/stand_0 --classes 0
+    python data/phase4/mix.py --stand $D/stand_0 --tokenizer $D/tokenizer_16k.json --text-tokens 0 --val-tokens 0 --out $D/mix_0
+    python data/phase4/index.py $D/mix_0 --stand $D/stand_0 --tokenizer $D/tokenizer_16k.json
+
+| table / figure | arm | command | run key |
 |---|---|---|---|
-| R2 | **A** — loop 3⊗4, no memory | FineWeb-Edu + bioS (mix 4a) | `p4_A` |
-| R2 | **M** — loop 3⊗4 + memory layer | FineWeb-Edu + bioS (mix 4a) | `p4_M` |
-| R2 | **G** — loop 3⊗4 + hashed BPE n-grams without admission (the Engram form) | FineWeb-Edu + bioS (mix 4a) | `p4_G` |
-| R5 | **M₀** — 3⊗4, d = 384, memory layer | lowE: bioS step 0 (E = 10 / 30 / 100 / 300) + E = 1 / 2 / 3 / 5 | `p4_step0c_M0_lowE` |
-| R5 | **A₀** — 3⊗4, d = 384, no memory | lowE (as above) | `p4_step0c_A0_lowE` |
-| — (not in a figure) | A₀ of step 0 | step 0 (E = 10 … 300) | `p4_step0b_A0` |
-| Tab. B2 | **M₀**, the row recipe of 4a (N(0, 0.02), constant lr 1e-2), d_v = d | step 0 | `p4_step0b_M0` |
-| Tab. B2 | M₀, the recipe of bioS for the rows (N(0, 1), 5 × the backbone's scheduled lr), d_v = d | step 0 | `p4_step0b_M0_rB` |
-| Tab. B2 | M₀, the recipe of 4a, d_v = 64 | step 0 | `p4_step0b_M0_d64` |
-| Tab. B2 | M₀, the recipe of bioS, d_v = 64 | step 0 | `p4_step0b_M0_rB_d64` |
+| C2 | **A** — loop 3⊗4, no memory | `python executables/python/train_p4.py config/p4_A.py` | `p4_A` |
+| C2 | **M** — loop 3⊗4 + memory layer | `… config/p4_M.py` | `p4_M` |
+| C2 | **G** — loop 3⊗4 + hashed BPE n-grams without admission (the Engram form) | `… config/p4_G.py` | `p4_G` |
+| R5, R7 (b), B4 | **M₀** — 3⊗4, d = 384, memory layer, lowE stand (next section) | `… config/p4_step0c_M0_lowE.py` | `p4_step0c_M0_lowE` |
+| R5 | **A₀** — 3⊗4, d = 384, no memory, lowE stand | `… config/p4_step0c_A0_lowE.py` | `p4_step0c_A0_lowE` |
+| — (not in a figure) | A₀ of step 0 | `… config/p4_step0b_A0.py` | `p4_step0b_A0` |
+| B2 | **M₀**, the row recipe of 4a (N(0, 0.02), constant lr 1e-2), d_v = d | `… config/p4_step0b_M0.py` | `p4_step0b_M0` |
+| B2 | M₀, the recipe of bioS for the rows (N(0, 1), 5 × the backbone's scheduled lr), d_v = d | `… config/p4_step0b_M0_rB.py` | `p4_step0b_M0_rB` |
+| B2 | M₀, the recipe of 4a, d_v = 64 | `… config/p4_step0b_M0_d64.py` | `p4_step0b_M0_d64` |
+| B2 | M₀, the recipe of bioS, d_v = 64 | `… config/p4_step0b_M0_rB_d64.py` | `p4_step0b_M0_rB_d64` |
 
-The configurations of M₀ and A₀ on the lowE stand (`config/p4_step0c_M0_lowE.py`, `config/p4_step0c_A0_lowE.py`, with the step-0 configs they
-extend) and the recipe of the lowE stand are in the next section (the row step).
+The lowE stand and the configurations it uses are in the next section (the row step).
 
 ### The row step (Tab. R7, Appendix B Tab. B4; phase 5b)
 
-The rows' learning rate in the row's own time and its controls. Every arm is one seed, except M-lr-sqrt-960 (seeds 1–3); the bases are
+The rows' learning rate in the row's own time and its controls. Every arm is one seed, except M-lr-sqrt-960, M-lr-sqrt-512 and M-lr-sqrt-1536
+(seeds 1–3); the bases are
 M-std-960 / A-std-960 (above) and M₀ on the lowE stand (`p4_step0c_M0_lowE`, Fig. R5).
 
 **Data.** The lowE stand — step 0 of bioS (E = 10 / 30 / 100 / 300: 100K / 20K / 5K / 2K people) plus E = 1 / 2 / 3 / 5 with 10K people each,
@@ -197,10 +207,16 @@ is `python analysis/value_mask.py $D/mix_4a --out $D/mix_4a/value_mask.npy --wor
 | B4, d = 960, M-mask-oracle | the gradient into the row sum only at the value positions (an oracle) | `… config/p4_5b_M_mask_oracle.py` | `p4_5b_M_mask_oracle` |
 | R7, M-lr-sqrt-512, seed 1 / 2 / 3 | M-std-512 (stand of section 1, d = 512), the row lr max(1e-2, a/√t), a = 0.08 | `… config/p4_5b_M_lr_sqrt_512.py` (`_s2.py`, `_s3.py`) | `p4_5b_M_lr_sqrt_512`, `_s2`, `_s3` |
 | B4, d = 960, M-adagrad-960 | M-std-960, the rows behind the bus on a sparse AdaGrad (η = 0.08, ε = 1e-10, no decay, fp16 accumulator) | `… config/p4_5b_M_adagrad_960_f16.py` | `p4_5b_M_adagrad_960_f16` |
+| R7 / Fig. R7, M-lr-sqrt-1536, seed 1 / 2 / 3 | M-std-1536 (section 1, d = 1536), the row lr max(1e-2, a/√t), a = 0.08 | `… config/p4_5b_M_lr_sqrt_1536.py` (`_s2.py`, `_s3.py`) | `p4_5b_M_lr_sqrt_1536`, `_s2`, `_s3` |
+| R7 / Fig. R7 / E1, M-lr-sqrt-2304-int8 (seed 1) | M-std-2304 with int8 rows (E1), the row lr max(1e-2, a/√t), a = 0.08 | `… config/p4_5b_M_lr_sqrt_2304_int8.py` | `p4_5b_M_lr_sqrt_2304_int8` |
+| a record, not in a table: M-std-512 with int8 rows, seed 1 / 2 | M-std-512, the host rows in int8 (nearest rounding) | `… config/p4_4c_M_512_int8.py` (`_s2.py`) | `p4_4c_M_512_int8`, `p4_4c_M_512_int8_s2` |
 
 After each run: `python analysis/p4_swap_by_k.py $KNOWBITS_OUT_ROOT/out/<run key> --classes 10,300` (`swap_by_k.json`, the row swap at
 k = 0 … 5). The choice of a among 0.03 / 0.05 / 0.08 by the pre-registered criterion: `python analysis/sqrt_select.py --base <M₀ lowE>
 --arms <the three arms> --out sqrt_select.json`. The rows of the d = 960 arms are kept without the 8-bit Adam states (`rows_save_adam = False`).
+The tokens per second of M-lr-sqrt-1536 and M-lr-sqrt-2304-int8 were measured under a foreign CPU load on the host and are not for speed
+comparisons. M-std-512 with int8 rows ran on the code of its own commit (`source.json`); the training code here differs from it by options
+added later, off in these configs.
 
 ### Notes
 
@@ -303,6 +319,18 @@ phase-3 revision.
 Evaluations as above (`eval/compose.py`, `analysis/gpu_resident.py`, `analysis/p35_result.py`; R3′ also `eval/by_passes.py`,
 `eval/diag_step3.py`). The `result.json` of the three R3′ runs was assembled for this repository by `analysis/p35_result.py` from the
 files the runs left (no new evaluation). `manifests/bios_N20000_N40000.json` — sha256 of the 20K and 40K stands.
+
+### The loop against dense backbones at equal parameters (Tab. C1)
+
+bioS(20K) (the stand above), 27 690 steps of 262 144 tokens, the backbone of about 1.2M parameters as a dense stack or as a looped block; the looped R3′ arms are
+the 20K point of the calibration above.
+
+| arm | command | run key |
+|---|---|---|
+| dense, 6 layers, d = 128 (phase-3 revision, A), seed 1 / 2 / 3 | `python executables/python/train.py config/p3c_A_s1.py` (`p3c_A_s2.py`, `p3c_A_s3.py`) | `p3c_A_s1`, `p3c_A_s2`, `p3c_A_s3` |
+| dense, 6 layers, d = 128 (R1), seed 4 | `… config/rv_R1_s4.py` | `rv_R1_s4` |
+| dense, 3 layers, d = 182 (R2′), seed 1 / 2 / 3 | `… config/rv_R2p_s1.py` (`_s2`, `_s3`) | `rv_R2p_s1`, `rv_R2p_s2`, `rv_R2p_s3` |
+| looped, 2 blocks × 3 passes, d = 222 (R3′), seed 1 / 2 / 3 | `… config/rv_R3p_s1_lr1.5e-3.py` (`s2`, `s3`) | `rv_R3p_s1_lr1.5e-3`, `_s2_`, `_s3_` |
 
 ### Further measurements on these runs (paper text, appendix)
 
@@ -495,4 +523,5 @@ by `data/bios_ru/index_r1.py` into the index file; its summary — aliases by cl
   `data/phase4/evaluate.py`) and `results/` are not changed by any pull request. This is a rule of the project: the numbers of the paper are
   computed by these files or stored there.
 - New runs are added only as a numbered release item, each with `results/<run key>/source.json` (the run directory, the commit, the dates and
-  the sha256 of the log).
+  the sha256 of the log). Directories of `results/` added before this rule carry no `source.json` (their provenance is given in the sections
+  above): `p35_A_N80k_s2`, `p35_A_N80k_s3`, `p35_B_N80k_s1`, `p35_C_N80k_s1`, `p35_C_N80k_s2`, `p35_C_N80k_s3`, `p35_Cp_N80k_s1`, `p35_Cp_N80k_s2`, `p35_Cp_N80k_s3`, `p35_cal36_N40k_s1`, `p35_cal36_N80k_s1`, `p35_cal_N20k_s1`, `p35_cal_N40k_s1`, `p4_4c_A_1536`, `p4_4c_A_512`, `p4_4c_M_512`, `p4_A_std`, `p4_A_std_s2`, `p4_A_std_s3`, `p4_A_std_text`, `p4_A_std_text750`, `p4_M_std_s2`, `p4_M_std_s3`, `p4b_A_std`, `p4b_M_std_al`, `p4b_M_std_al_wm`, `p4b_build`, `repro_check`, `rv_R3p_s1_lr1.5e-3`, `rv_R3p_s2_lr1.5e-3`, `rv_R3p_s3_lr1.5e-3`, `s4_Iatt_N80k_s1`, `s4_Iattmax_N80k_s1`, `s4_Isum_N80k_s1`, `s4_Isum_N80k_s2`, `s4_Isum_N80k_s3`, `s5a_acc_Isum_N80k_s1`, `s5b_acc_Isum_N80k_s1`, `s6_RU0_N80k_s1`, `s6_RU25_N80k_s1`, `s6_RU25_N80k_s2`, `s6_RU25_N80k_s3`, `s6_RU5_N80k_s1`, `stands`.

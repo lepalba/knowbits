@@ -1,0 +1,21 @@
+{
+ "table": "Tab. R7 (tab:R7), Fig. R7, Appendix B tables; tokens per second measured under a foreign CPU load (kestrel) -- not for speed comparisons",
+ "arm": "M-lr-sqrt-1536, seed 3 (the config of seed 1, seed 3, mem_seed 1237)",
+ "journal": "project log 2026-11-16 (expectations before the run; not in this repository)",
+ "code": "faf6aca (the run); swap_by_k.json -- analysis/p4_swap_by_k.py at faf6aca",
+ "log_csv": {
+  "bytes": 102130,
+  "sha256": "146e9ab91960a32a5ba187f5575adeda467e4a91e68030a6c8bc3dfabd72a6b7",
+  "first": "2026-11-17T18:51:01",
+  "last": "2026-11-18T03:05:36"
+ },
+ "source_dir": "$KNOWBITS_OUT_ROOT/out/p4_5b_M_lr_sqrt_1536_s3",
+ "files": [
+  "config.json",
+  "log_summary.json",
+  "result.json",
+  "source.json",
+  "swap_by_k.json"
+ ],
+ "converted": "2026-11-19: the run's own json files; not re-run"
+}

@@ -1,0 +1,21 @@
+{
+ "table": "a record (phase 5a-0: int8 rows at 38M, the second seed); not in a table of the paper",
+ "arm": "M-std-512 with int8 rows (nearest), seed 2 (seed 2, mem_seed 1236, W = 128)",
+ "journal": "project log 2026-11-07 (expectations before the run; not in this repository)",
+ "code": "ff0d2ac (the run; the training code of this branch differs from it by options added later); swap_by_k.json -- analysis/p4_swap_by_k.py at ff0d2ac",
+ "log_csv": {
+  "bytes": 102282,
+  "sha256": "3b5183f3b73f1ea502c498cbd4471cd6f94a26d14104007cced594282d4aef2a",
+  "first": "2026-11-07T16:21:34",
+  "last": "2026-11-07T18:24:17"
+ },
+ "source_dir": "$KNOWBITS_OUT_ROOT/out/p4_4c_M_512_int8_s2",
+ "files": [
+  "config.json",
+  "log_summary.json",
+  "result.json",
+  "source.json",
+  "swap_by_k.json"
+ ],
+ "converted": "2026-11-19: the run's own json files; not re-run"
+}
