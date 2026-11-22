@@ -1069,7 +1069,8 @@ TEX_CAPTIONS = {
 # «KBFIT» lines of main.log
 APPFIT = {
     'B1': {'sep': '3pt', 'wrap': {0: '3.6cm'}},
-    'E1': {'sep': '3pt'},
+    # (b), owner 22.11: E1 at n = 3 (± sd) fell to 0.64 -- κ | recall, val, tokens/s, the arm repeated
+    'E1': {'sep': '3pt', 'split': {0: [[0, 1, 2, 3, 4], [0, 5, 6, 7, 8, 9, 10, 11]]}},
     # (b): κ | recall | val and the swap -- W and the seeds repeated
     'B3': {'sep': '3pt', 'split': {0: [[0, 1, 2, 3, 4, 5], [0, 1, 6, 7, 8, 9], [0, 1, 10, 11]]}},
     # (b): (a) κ | recall, swap, val; (b) κ at E = 1 ... 5 | 10 ... 300 -- the arm and its recipe in the first group, the arm in the second
