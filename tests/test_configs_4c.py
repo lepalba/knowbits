@@ -185,3 +185,16 @@ def test_p4b_rec_wiki_oracle_configs(monkeypatch):
     assert diff(b, sq) == {'out_dir', 'mem_index', 'mem_alias', 'rows_save_adam', 'mem_row_lr_sqrt_a', 'rows_save_t'}
     assert (sq['mem_index'], sq['mem_alias'], sq['rows_save_adam'], sq['mem_row_lr_sqrt_a'], sq['rows_save_t']) == ('index_r1_oracle.npz', 'index_alias_oracle.npz', False, 0.08, True)
     assert sq.get('seed', 1) == 1 and sq['mix_dir'] == b['mix_dir']
+
+
+def test_5b_lr_sqrt_2304_seeds(monkeypatch):
+    """ phase 5b (owner 19.11): M-lr-sqrt-2304-int8 seeds 2-3 -- the config of seed 1 with seed = k, mem_seed = 1234 + k (as M-std-2304-int8 s2 / s3,
+    whose configs are not in this repository); A-std-2304 s2 / s3 -- the config of seed 1 with the seed only """
+    diff = lambda a, b: {x for x in set(a) | set(b) if a.get(x) != b.get(x)}
+    c1, a1 = _load('p4_5b_M_lr_sqrt_2304_int8', monkeypatch), _load('p4_5a_A_2304', monkeypatch)
+    for s in (2, 3):
+        c = _load(f'p4_5b_M_lr_sqrt_2304_int8_s{s}', monkeypatch)
+        assert diff(c1, c) == {'out_dir', 'seed', 'mem_seed'} and (c['seed'], c['mem_seed']) == (s, 1234 + s)
+        assert c['out_dir'] == f'out/p4_5b_M_lr_sqrt_2304_int8_s{s}'
+        a = _load(f'p4_5a_A_2304_s{s}', monkeypatch)
+        assert diff(a1, a) == {'out_dir', 'seed'} and a['seed'] == s

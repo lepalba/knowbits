@@ -177,28 +177,46 @@ def b3(root):
     return '\n'.join(L) + '\n'
 
 
+# tokens/s measured under a foreign CPU load on the host (source.json of these runs says so): not for speed comparisons; † in Tab. E1 (owner 22.11)
+FOREIGN_LOAD = {'p4_5b_M_lr_sqrt_1536', 'p4_5b_M_lr_sqrt_1536_s2', 'p4_5b_M_lr_sqrt_1536_s3', 'p4_5b_M_lr_sqrt_2304_int8', 'p4_5b_M_lr_sqrt_2304_int8_s2',
+                'p4_5b_M_lr_sqrt_2304_int8_s3', 'p4_5a_A_2304_s2', 'p4_5a_A_2304_s3'}
+
+
+def loaded(root, runs):
+    """ any of the runs measured under a foreign CPU load; where results/ has source.json, it must agree with FOREIGN_LOAD """
+    for r in runs:
+        s = jload(root, r, 'source.json')
+        if s is not None:
+            assert ('foreign CPU load' in s.get('table', '')) == (r in FOREIGN_LOAD), r
+    return any(r in FOREIGN_LOAD for r in runs)
+
+
 def e1(root):
-    """ Appendix E (owner 09.11): a first run at 760M parameters (phase 5a, d = 2304) next to the 340M pair (d = 1536) -- A-std and M-std, seed 1 each:
-    κ and recall by E, val, val with the memory's contribution off at evaluation (val_gate_off.json, the M arms), tokens/s; "one seed, not a verdict" """
-    rows = [('A-std-1536', 'p4_4c_A_1536'), ('M-std-1536', 'p4_4c_M_1536'), ('A-std-2304', 'p4_5a_A_2304'), ('M-std-2304, строки int8', 'p4_5a_M_2304_int8')]
-    if jload(root, 'p4_5b_M_lr_sqrt_2304_int8') is not None:        # owner 19.11: the row step at 760M
-        rows.append(('M-lr-sqrt-2304, строки int8', 'p4_5b_M_lr_sqrt_2304_int8'))
-    rs = [jload(root, r) for _, r in rows]
-    go = {r: jload(root, r, 'val_gate_off.json') for _, r in rows if r.startswith(('p4_4c_M', 'p4_5a_M'))}
-    if any(x is None for x in rs) or any(x is None for x in go.values()):
+    """ Appendix E (owner 09.11 / 22.11): the runs at 760M parameters (d = 2304) next to the 340M pair (d = 1536) -- κ and recall by E, val, val with the
+    memory's contribution off at evaluation (val_gate_off.json, the M arms with a constant step), tokens/s (†: under a foreign CPU load); A-std-2304 and
+    M-lr-sqrt-2304 -- mean ± sd over three seeds (owner 22.11), the other rows -- seed 1 """
+    rows = [('A-std-1536', ['p4_4c_A_1536']), ('M-std-1536', ['p4_4c_M_1536']), ('A-std-2304', SEEDS3('p4_5a_A_2304')),
+            ('M-std-2304, строки int8', ['p4_5a_M_2304_int8']), ('M-lr-sqrt-2304, строки int8', SEEDS3('p4_5b_M_lr_sqrt_2304_int8'))]
+    rs = {r: jload(root, r) for _, ns in rows for r in ns}
+    go = {ns[0]: jload(root, ns[0], 'val_gate_off.json') for _, ns in rows if ns[0].startswith(('p4_4c_M', 'p4_5a_M'))}
+    if any(x is None for x in rs.values()) or any(x is None for x in go.values()):
         return ''
-    L = ['# Таб. E1 — ствол 760M (d = 2304) и 340M (d = 1536) на том же миллиарде токенов: один сид, не вердикт', '',
+    L = ['# Таб. E1 — ствол 760M (d = 2304) и 340M (d = 1536) на том же миллиарде токенов: A-std-2304 и M-lr-sqrt-2304 — n = 3 (среднее ± sd), прочие — один сид', '',
          '| рука | κ, E = 10 | 30 | 100 | 300 | recall, E = 10 | 30 | 100 | 300 | val | val, α ≡ 0 | ток/с |', '|---|---|---|---|---|---|---|---|---|---|---|---|']
-    for (nm, r), x in zip(rows, rs):
-        L.append(f'| {nm} | ' + ' | '.join(f(x['by_class'][e]['kappa']) for e in ES) + ' | ' + ' | '.join(f(x['by_class'][e]['recall']['mean'], 100, 1) for e in ES)
-                 + f" | {f(x['val_loss'], 1, 4)} | {f(go[r]['val_gate_off'], 1, 4) if r in go else '—'} | {f(tps(root, r), 1, 0)} |")
-    L += ['', 'Один сид у каждой руки (сид 1); вердикты фазы — при n = 3. val, α ≡ 0 — вклад памяти выключен на оценке (сумма строк × 0; веса как есть).', '',
+    for nm, ns in rows:
+        tp = ms([tps(root, r) for r in ns], 1, 0) + (' †' if loaded(root, ns) else '')
+        L.append(f'| {nm} | ' + ' | '.join(ms([rs[r]['by_class'][e]['kappa'] for r in ns]) for e in ES) + ' | '
+                 + ' | '.join(ms([rs[r]['by_class'][e]['recall']['mean'] for r in ns], 100, 1) for e in ES)
+                 + f" | {ms([rs[r]['val_loss'] for r in ns], 1, 4)} | {f(go[ns[0]]['val_gate_off'], 1, 4) if ns[0] in go else '—'} | {tp} |")
+    L += ['', 'A-std-2304 и M-lr-sqrt-2304 — сиды 1–3 (среднее ± sd), прочие руки — сид 1. val, α ≡ 0 — вклад памяти выключен на оценке (сумма строк × 0; веса как есть). '
+          '† — ток/с под сторонней нагрузкой на CPU (в сравнения скорости не идут).', '',
           '**Трассировка:**', '', '| рука | метрика | файл | ключ |', '|---|---|---|---|']
-    for nm, r in rows:
-        L.append(f'| {r} | κ(E), recall, val | `{T()}/{r}/result.json` | `by_class[E].kappa`, `by_class[E].recall.mean`, `val_loss` |')
-        if r in go:
-            L.append(f'| {r} | val, α ≡ 0 | `{T()}/{r}/val_gate_off.json` | `val_gate_off` |')
-        L.append(f"| {r} | ток/с | `{T()}/{r}/{TPS['file']}` | {TPS['key']} |")
+    for nm, ns in rows:
+        for r in ns:
+            L.append(f'| {r} | κ(E), recall, val | `{T()}/{r}/result.json` | `by_class[E].kappa`, `by_class[E].recall.mean`, `val_loss` |')
+            if r in go:
+                L.append(f'| {r} | val, α ≡ 0 | `{T()}/{r}/val_gate_off.json` | `val_gate_off` |')
+            L.append(f"| {r} | ток/с | `{T()}/{r}/{TPS['file']}` | {TPS['key']} |")
     return '\n'.join(L) + '\n'
 
 
@@ -684,7 +702,7 @@ def b1(root):
 TEX_SUB = [('\\', r'\textbackslash{}'), ('&', r'\&'), ('%', r'\%'), ('#', r'\#'), ('_', r'\_'), ('{', r'\{'), ('}', r'\}'), ('~', r'\~{}'),
            ('^', r'\^{}'), ('±', r'$\pm$'), ('−', r'$-$'), ('≈', r'$\approx$'), ('≥', r'$\geq$'), ('≤', r'$\leq$'), ('×', r'$\times$'),
            ('→', r'$\to$'), ('κ', r'$\kappa$'), ('α', r'$\alpha$'), ('≡', r'$\equiv$'), ('√', r'$\surd$'), ('·', r'$\cdot$'), ('′', r"$'$"), ('‖', r'$\|$'),
-           ('⊗', r'$\otimes$'), ('Δ', r'$\Delta$'), ('₀', r'$_0$'), ('₁', r'$_1$'), ('₂', r'$_2$'), ('*', r'$^*$'), ('—', '---'), ('–', '--'), ('§', r'\S{}'), ('…', r'\ldots{}'), ('²', r'$^2$'), ('η', r'$\eta$')]
+           ('⊗', r'$\otimes$'), ('Δ', r'$\Delta$'), ('₀', r'$_0$'), ('₁', r'$_1$'), ('₂', r'$_2$'), ('*', r'$^*$'), ('—', '---'), ('–', '--'), ('§', r'\S{}'), ('…', r'\ldots{}'), ('²', r'$^2$'), ('η', r'$\eta$'), ('†', r'$^\dagger$')]
 
 
 # English for the paper's LaTeX tables (--tex-lang en): phrases first (longest first), then single words; a Cyrillic letter left over stops
@@ -696,14 +714,18 @@ EN_PHRASES = {
     'шаг строки в её собственном времени: lr(t) = max(1e-2, a/√t), a = 0.08, t — счётчик обновлений строки; стенд текста d = 960 и 512, n = 3 (среднее ± sd; M-std-512 — четыре прогона)':
         'the row step in the row\'s own time; the text stand, d = 960 and 512, n = 3',
     '; M-adagrad-960 — сид 1': '; M-adagrad-960 — seed 1',
-    'строки за шиной на разреженном AdaGrad (η = 0.08, ε = 1e-10, без затухания, накопитель fp16); ствол, W_o, гейт — AdamW':
-        'the rows behind the bus on a sparse AdaGrad (η = 0.08, eps 1e-10, no decay, fp16 accumulator); backbone, W_o, gate — AdamW',
+    'строки за шиной на разреженном AdaGrad (η = 0.08, ε = 1e-10, без затухания, накопитель fp16); ствол, W_o, гейт — AdamW; шаг не затухал (§sec:rowstep)':
+        'the rows behind the bus on a sparse AdaGrad (η = 0.08, eps 1e-10, no decay, fp16 accumulator); backbone, W_o, gate — AdamW; the step did not decay (§sec:rowstep)',
     'разность': 'difference',
     # Tab. R7 and Tab. B4 (owner 11.11): the row step
     'шаг строки в её собственном времени: lr(t) = max(1e-2, a/√t), a = 0.08, t — счётчик обновлений строки; стенд текста d = 512, 960, 1536 '
     '(n = 3, среднее ± sd; M-std-512 — четыре прогона) и 2304 (один сид, строки int8)':
         'the row step in the row\'s own time: lr(t) = max(1e-2, a/√t), a = 0.08, t — the row\'s update count; the text stand, d = 512, 960, 1536 '
         '(n = 3, mean ± sd; M-std-512 — four runs) and 2304 (one seed, int8 rows)',
+    'шаг строки в её собственном времени: lr(t) = max(1e-2, a/√t), a = 0.08, t — счётчик обновлений строки; стенд текста d = 512, 960, 1536 '
+    'и 2304 (n = 3, среднее ± sd; M-std-512 — четыре прогона; M-std-2304 — один сид; при d = 2304 строки int8)':
+        'the row step in the row\'s own time: lr(t) = max(1e-2, a/√t), a = 0.08, t — the row\'s update count; the text stand, d = 512, 960, 1536 '
+        'and 2304 (n = 3, mean ± sd; M-std-512 — four runs; M-std-2304 — one seed; int8 rows at d = 2304)',
     'шаг строки в её собственном времени: lr(t) = max(1e-2, a/√t), a = 0.08, t — счётчик обновлений строки; стенд текста d = 960, n = 3 (среднее ± sd)':
         'the row step in the row\'s own time: lr(t) = max(1e-2, a/√t), a = 0.08, t — the row\'s update count; the text stand, d = 960, n = 3 (mean ± sd)',
     'шаг строки: контроли; стенд текста d = 960, один сид (база M-std-960 — n = 3)': 'the row step: controls; the text stand, d = 960, one seed (the base M-std-960 — n = 3)',
@@ -784,7 +806,7 @@ EN_PHRASES = {
     'подмена по строке, k = 0': 'row swap, k = 0',
     'свип окна чтения W на стенде 4c': 'the sweep of the reading window W on the 4c stand', '— один сид, W = 128 — n = 3': '— one seed, W = 128 — n = 3',
     'подмена по строке, k = 0, E = 10 / 300': 'row swap, k = 0, E = 10 / 300', 'сидов': 'seeds',
-    'ствол 760M (d = 2304) и 340M (d = 1536) на том же миллиарде токенов: один сид, не вердикт': 'a 760M (d = 2304) and a 340M (d = 1536) backbone on the same billion tokens: one seed, not a verdict', 'строки int8': 'int8 rows', 'M-std-512 (≈ 38M + строки) против A-std-1536 (≈ 340M), κ по E': 'M-std-512 (≈ 38M + rows) vs A-std-1536 (≈ 340M), κ by E',
+    'ствол 760M (d = 2304) и 340M (d = 1536) на том же миллиарде токенов: A-std-2304 и M-lr-sqrt-2304 — n = 3 (среднее ± sd), прочие — один сид': 'a 760M (d = 2304) and a 340M (d = 1536) backbone on the same billion tokens: A-std-2304 and M-lr-sqrt-2304 — n = 3 (mean ± sd), the others — one seed', 'строки int8': 'int8 rows', 'M-std-512 (≈ 38M + строки) против A-std-1536 (≈ 340M), κ по E': 'M-std-512 (≈ 38M + rows) vs A-std-1536 (≈ 340M), κ by E',
     'κ на отложенных парах при T = 3': 'κ on held-out pairs at T = 3', 'within (рука)': 'within (arm)', 'cross (рука)': 'cross (arm)',
     'Подмена по строке, n = 3': 'Row swap, n = 3', 'биографии EN, все 6 строк': 'biographies EN, all 6 rows', 'биографии RU, все 6 строк': 'biographies RU, all 6 rows',
     'биографии EN, полное имя': 'biographies EN, full name', 'биографии RU, полное имя': 'biographies RU, full name',
@@ -810,10 +832,11 @@ def tex_cell(c):
     for a, b in TEX_SUB:
         c = c.replace(a, b)
     c = c.replace('`', '')
+    c = re.sub(r'\\S\{\}(sec:\w+)', r'\\S\\ref{\1}', c)      # owner 22.11: «§sec:x» in a cell -> \S\ref{sec:x}
     # owner 17.11: the spread and the threshold of a difference in small type
     c = re.sub(r'(\S) \$\\pm\$ (\S+)', r'\1\\,{\\scriptsize$\\pm$\\,\2}', c)
     c = re.sub(r'^((?:\+|-|\$-\$)?[\d.]+) \(([\d.]+)\)$', r'\1\\,{\\scriptsize(\2)}', c)
-    return c
+    return c.replace(' $^\\dagger$', '$^\\dagger$')
 
 
 def md_tables(md):
@@ -856,7 +879,7 @@ ROWSTEP_FLOOR = [('M₀ lowE (база)', 'p4_step0c_M0_lowE', 'рецепт 4a:
 
 
 ADAGRAD_960 = ('M-adagrad-960', 'p4_5b_M_adagrad_960_f16',
-               'строки за шиной на разреженном AdaGrad (η = 0.08, ε = 1e-10, без затухания, накопитель fp16); ствол, W_o, гейт — AdamW')
+               'строки за шиной на разреженном AdaGrad (η = 0.08, ε = 1e-10, без затухания, накопитель fp16); ствол, W_o, гейт — AdamW; шаг не затухал (§sec:rowstep)')   # owner 22.11
 
 
 def swap0(root, r, e='10'):
@@ -869,7 +892,8 @@ def r7_rowstep(root):
     k = 0, E = 10, val, tokens/s) and the floor stand (one seed): M₀ lowE and √t with a = 0.08, κ at E = 1 … 300 """
     arms = [('M-lr-sqrt-960', SEEDS3('p4_5b_M_lr_sqrt_a008')), ('M-std-960', SEEDS3('p4_M_std')), ('A-std-960', SEEDS3('p4_A_std'))]
     big = [('M-lr-sqrt-1536', SEEDS3('p4_5b_M_lr_sqrt_1536')), ('M-std-1536', SEEDS3('p4_4c_M_1536')), ('A-std-1536', SEEDS3('p4_4c_A_1536')),
-           ('M-lr-sqrt-2304, строки int8', ['p4_5b_M_lr_sqrt_2304_int8']), ('M-std-2304, строки int8', ['p4_5a_M_2304_int8']), ('A-std-2304', ['p4_5a_A_2304'])]
+           ('M-lr-sqrt-2304, строки int8', SEEDS3('p4_5b_M_lr_sqrt_2304_int8')), ('M-std-2304, строки int8', ['p4_5a_M_2304_int8']),
+           ('A-std-2304', SEEDS3('p4_5a_A_2304'))]   # owner 22.11: 760M -- the row step and the dense backbone at n = 3, the constant step one seed
     floor = [('M₀ lowE', 'p4_step0c_M0_lowE'), ('√t, a = 0.08', 'p4_5b_M0_sqrt_a008')]
     rs = {r: jload(root, r) for _, ns in arms for r in ns} | {r: jload(root, r) for _, r in floor}
     if any(x is None for x in rs.values()):
@@ -879,10 +903,10 @@ def r7_rowstep(root):
     if all(x is not None for x in r512.values()):       # owner 13.11: the rows of d = 512 (M-lr-sqrt-512 n = 3, M-std-512 -- four runs), where in results/
         arms, rs = a512 + [('A-std-512', SEEDS3('p4_4c_A_512'))] + arms, rs | r512 | {r: jload(root, r) for r in SEEDS3('p4_4c_A_512')}   # owner 19.11: ascending
     rbig = {r: jload(root, r) for _, ns in big for r in ns}
-    if all(x is not None for x in rbig.values()):       # owner 19.11: 340M (n = 3) and 760M (one seed, int8 rows)
+    if all(x is not None for x in rbig.values()):       # owner 19.11 / 22.11: 340M and 760M (n = 3; M-std-2304 one seed; int8 rows at 760M)
         arms, rs = arms + big, rs | rbig
         title = ('# Таб. R7 — шаг строки в её собственном времени: lr(t) = max(1e-2, a/√t), a = 0.08, t — счётчик обновлений строки; стенд текста d = 512, 960, 1536 '
-                 '(n = 3, среднее ± sd; M-std-512 — четыре прогона) и 2304 (один сид, строки int8)')
+                 'и 2304 (n = 3, среднее ± sd; M-std-512 — четыре прогона; M-std-2304 — один сид; при d = 2304 строки int8)')
     else:
         title = '# Таб. R7 — шаг строки в её собственном времени: lr(t) = max(1e-2, a/√t), a = 0.08, t — счётчик обновлений строки; стенд текста d = 960, n = 3 (среднее ± sd)'
     L = [title, '',
@@ -895,8 +919,8 @@ def r7_rowstep(root):
     L += ['', '**Стенд пола (bioS, ствол 5M), один сид:**', '', '| рука | κ, E = 1 | 2 | 3 | 5 | 10 | 30 | 100 | 300 |', '|---|---|---|---|---|---|---|---|---|']
     for nm, r in floor:
         L.append(f'| {nm} | ' + ' | '.join(f(rs[r]['by_class'][e]['kappa']) for e in ELOW) + ' |')
-    L += ['', 'Подмена — строка, k = 0, 500 человек на сид (`swap_by_k.json`); у M-std-960 — только сид 1. Ток/с — медиана по логу; у M-lr-sqrt-1536 и '
-          'M-lr-sqrt-2304 — под сторонней нагрузкой на CPU (в сравнения скорости не идут).'
+    L += ['', 'Подмена — строка, k = 0, 500 человек на сид (`swap_by_k.json`); у M-std-960 — только сид 1. Ток/с — медиана по логу; у M-lr-sqrt-1536, '
+          'M-lr-sqrt-2304 и A-std-2304 (сиды 2–3) — под сторонней нагрузкой на CPU (в сравнения скорости не идут).'
           + (' M-std-512 — сиды 1–3 и повтор сида 1 на коде 07.11 (`p4_4c_M_512_rerun`).' if len(arms) > 3 else ''), '',
           '**Трассировка:**', '', '| рука | метрика | файл | ключ |', '|---|---|---|---|']
     for _, ns in arms:
@@ -1015,8 +1039,9 @@ TEX_CAPTIONS = {
     'C1': (r"The looped backbone against dense backbones of equal parameters on synthetic biographies of 20K people: (a) recall and $\kappa$, three or four "
            r"seeds per backbone (mean $\pm$ sd, and by seed); (b) the differences with the distinguishability threshold.", PANEL(2)),
     'C2': (r"The looped backbone on the text stand ($d = 1856$): the dense backbone, the memory layer and the hashed key, one seed each.", None),
-    'E1': (r"A 760M and a 340M backbone ($d$ = 2304 / 1536) on the same billion tokens: the dense backbone and the memory layer with the constant step and, "
-           r"at 760M, with the row step of \S\ref{sec:rowstep} (int8 rows at 760M), one seed each --- a first run, not a verdict.", None),   # owner 19.11
+    'E1': (r"A 760M and a 340M backbone ($d$ = 2304 / 1536) on the same billion tokens. At 760M the dense backbone and the memory layer with the row step of "
+           r"\S\ref{sec:rowstep} are means over three seeds ($\pm$ sd); the other rows are one seed each. Rows are int8 at 760M; val, $\alpha \equiv 0$ is the "
+           r"validation loss with the gate closed at evaluation. $^\dagger$ Throughput measured under a foreign CPU load.", None),   # owner 22.11
     'gradmask': (r"The gradient mask on the Wikipedia stand: the dense backbone, the memory layer and the memory layer with a mask on the rows' gradient, "
                  r"$\kappa$-real@64 by bucket, one seed each.", None),
     'R5_n3': (r"Real facts on Wikipedia, 133M backbone, three seeds per arm (mean $\pm$ sd): the dense backbone (A-std), the memory layer with an "
@@ -1026,8 +1051,9 @@ TEX_CAPTIONS = {
               r"distinguishability threshold.", PANEL(2)),
     'R7_rowstep': (r"The row step in the row's own time, $\mathrm{lr}(t) = \max(10^{-2}, 0.08/\sqrt{t})$, $t$ --- the row's update count. (a) The text "
                    r"stand at 38M, 133M, 340M and 760M: the memory layer with the row step, the memory layer with a constant step and the dense backbone; three "
-                   r"seeds each (mean $\pm$ sd; the 38M memory layer with a constant step --- three seeds and a same-seed rerun; 760M --- one seed each, int8 "
-                   r"rows; tokens per second of the row step at 340M and 760M measured under a foreign CPU load). (b) The pre-check stand with "
+                   r"seeds each (mean $\pm$ sd; the 38M memory layer with a constant step --- three seeds and a same-seed rerun; the 760M constant step --- one seed; "
+                   r"int8 rows at 760M; tokens per second of the row step at 340M and 760M and of the 760M dense backbone, seeds 2--3, measured under a "
+                   r"foreign CPU load). (b) The pre-check stand with "
                    r"low-exposure classes (synthetic biographies, 5M backbone), one seed: the memory layer with a constant step and with the row step.", PANEL(2)),
     'B4': (r"The row step: controls, one seed each. (a) The 133M text stand: the memory layer with a constant step (three seeds, mean $\pm$ sd) and with a "
            r"raised rate for rare rows, a raised rate for entity rows, a gradient mask on attribute values (an oracle), and the rows on AdaGrad; (b) the "

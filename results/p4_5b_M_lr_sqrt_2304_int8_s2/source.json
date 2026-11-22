@@ -1,0 +1,21 @@
+{
+ "table": "Tab. R7 (tab:R7), Fig. R7, Tab. E1 (Appendix E), Appendix B tables; tokens per second measured under a foreign CPU load (kestrel) -- not for speed comparisons",
+ "arm": "M-lr-sqrt-2304-int8, seed 2, mem_seed 1236 (the config of M-lr-sqrt-2304-int8 seed 1, only seed / mem_seed; int8 rows, nearest; rows.pt without the 8-bit Adam states)",
+ "journal": "project log 2026-11-18 (expectations before the run: the queue of 2026-11-19 at 760M, n = 3; not in this repository)",
+ "code": "dac6df2 (the run; training code byte for byte that of this repository); swap_by_k.json -- analysis/p4_swap_by_k.py at dac6df2",
+ "log_csv": {
+  "bytes": 102843,
+  "sha256": "271f23b23c9d9110ce840e4f1bb1260d538184e8a95faf64822aae3c81cfcb83",
+  "first": "2026-11-19T18:08:01",
+  "last": "2026-11-20T13:20:17"
+ },
+ "source_dir": "$KNOWBITS_OUT_ROOT/out/p4_5b_M_lr_sqrt_2304_int8_s2",
+ "files": [
+  "config.json",
+  "log_summary.json",
+  "result.json",
+  "source.json",
+  "swap_by_k.json"
+ ],
+ "converted": "2026-11-22: the run's own json files; not re-run"
+}

@@ -38,7 +38,7 @@ ROWS = [
     ('text', '133M', [*S3('p4_A_std'), *S3('p4_M_std'), 'p4_G_std', 'p4_MG', 'p4_A_std_text', 'p4_A_std_text750', *S3('p4_5b_M_lr_sqrt_a008'),
                       'p4_5b_M_lr_df', 'p4_5b_M_lr_bio', 'p4_5b_M_mask_oracle', 'p4_5b_M_adagrad_960_f16']),
     ('text', '340M', [*S3('p4_4c_A_1536'), *S3('p4_4c_M_1536'), *S3('p4_5b_M_lr_sqrt_1536')]),
-    ('text', '760M', ['p4_5a_A_2304', 'p4_5a_M_2304_int8', 'p4_5b_M_lr_sqrt_2304_int8']),
+    ('text', '760M', [*S3('p4_5a_A_2304'), 'p4_5a_M_2304_int8', *S3('p4_5b_M_lr_sqrt_2304_int8')]),
     ('text', 'looped', ['p4_A', 'p4_G', 'p4_M']),
     ('text', 'MoE', [*S3('p4_4c_MoE_512'), 'p4_4c_MoE_M_512']),
     ('text', 'MoE + shared', ['p4_4c_MoE_shared_512', *S3('p4_4c_MoE_M_shared_512')]),

@@ -46,7 +46,7 @@
 | text 340M | 1536 | $\mathcal{N}(0, 0.02^2)$ | 1e-2, constant | 8-bit Adam, host | p4_4c_M_1536, p4_4c_M_1536_s2, p4_4c_M_1536_s3 |
 | text 340M | 1536 | $\mathcal{N}(0, 0.02^2)$ | max(1e-2, 0.08/$\sqrt{t}$) | 8-bit Adam, host | p4_5b_M_lr_sqrt_1536, p4_5b_M_lr_sqrt_1536_s2, p4_5b_M_lr_sqrt_1536_s3 |
 | text 760M | 2304 | $\mathcal{N}(0, 0.02^2)$ | 1e-2, constant | 8-bit Adam, host, int8 rows | p4_5a_M_2304_int8 |
-| text 760M | 2304 | $\mathcal{N}(0, 0.02^2)$ | max(1e-2, 0.08/$\sqrt{t}$) | 8-bit Adam, host, int8 rows | p4_5b_M_lr_sqrt_2304_int8 |
+| text 760M | 2304 | $\mathcal{N}(0, 0.02^2)$ | max(1e-2, 0.08/$\sqrt{t}$) | 8-bit Adam, host, int8 rows | p4_5b_M_lr_sqrt_2304_int8, p4_5b_M_lr_sqrt_2304_int8_s2, p4_5b_M_lr_sqrt_2304_int8_s3 |
 | text looped | 1856 | $\mathcal{N}(0, 0.02^2)$ | 1e-2, constant | 8-bit Adam, host | p4_G, p4_M |
 | text MoE | 512 | $\mathcal{N}(0, 0.02^2)$ | 1e-2, constant | 8-bit Adam, host | p4_4c_MoE_M_512 |
 | text MoE + shared | 512 | $\mathcal{N}(0, 0.02^2)$ | 1e-2, constant | 8-bit Adam, host | p4_4c_MoE_M_shared_512, p4_4c_MoE_M_shared_512_s2, p4_4c_MoE_M_shared_512_s3 |
@@ -68,7 +68,7 @@
 | text 38M | p4_4c_A_512, p4_4c_A_512_s2, p4_4c_A_512_s3, p4_4c_M_512, p4_4c_M_512_s2, p4_4c_M_512_s3, p4_4c_M_512_rerun, p4_4c_M_512_W1, p4_4c_M_512_W4, p4_4c_M_512_W16, p4_4c_M_512_W64, p4_5b_M_lr_sqrt_512, p4_5b_M_lr_sqrt_512_s2, p4_5b_M_lr_sqrt_512_s3 | `results/<run>/config.json`, `result.json` | текст |
 | text 133M | p4_A_std, p4_A_std_s2, p4_A_std_s3, p4_M_std, p4_M_std_s2, p4_M_std_s3, p4_G_std, p4_MG, p4_A_std_text, p4_A_std_text750, p4_5b_M_lr_sqrt_a008, p4_5b_M_lr_sqrt_a008_s2, p4_5b_M_lr_sqrt_a008_s3, p4_5b_M_lr_df, p4_5b_M_lr_bio, p4_5b_M_mask_oracle, p4_5b_M_adagrad_960_f16 | `results/<run>/config.json`, `result.json` | текст |
 | text 340M | p4_4c_A_1536, p4_4c_A_1536_s2, p4_4c_A_1536_s3, p4_4c_M_1536, p4_4c_M_1536_s2, p4_4c_M_1536_s3, p4_5b_M_lr_sqrt_1536, p4_5b_M_lr_sqrt_1536_s2, p4_5b_M_lr_sqrt_1536_s3 | `results/<run>/config.json`, `result.json` | текст |
-| text 760M | p4_5a_A_2304, p4_5a_M_2304_int8, p4_5b_M_lr_sqrt_2304_int8 | `results/<run>/config.json`, `result.json` | текст |
+| text 760M | p4_5a_A_2304, p4_5a_A_2304_s2, p4_5a_A_2304_s3, p4_5a_M_2304_int8, p4_5b_M_lr_sqrt_2304_int8, p4_5b_M_lr_sqrt_2304_int8_s2, p4_5b_M_lr_sqrt_2304_int8_s3 | `results/<run>/config.json`, `result.json` | текст |
 | text looped | p4_A, p4_G, p4_M | `results/<run>/config.json`, `result.json` | текст |
 | text MoE | p4_4c_MoE_512, p4_4c_MoE_512_s2, p4_4c_MoE_512_s3, p4_4c_MoE_M_512 | `results/<run>/config.json`, `result.json` | текст |
 | text MoE + shared | p4_4c_MoE_shared_512, p4_4c_MoE_M_shared_512, p4_4c_MoE_M_shared_512_s2, p4_4c_MoE_M_shared_512_s3 | `results/<run>/config.json`, `result.json` | текст |

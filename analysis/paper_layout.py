@@ -157,14 +157,15 @@ def t_wiki(root):
 
 
 def t_rowstep(root):
-    """ the row-step table: (a) 38M, 133M, 340M, 760M (owner 19.11: ascending; 760M -- one seed, int8 rows) -- row step, constant step, dense;
+    """ the row-step table: (a) 38M, 133M, 340M, 760M (owner 19.11: ascending; owner 22.11: 760M -- the row step and the dense backbone three seeds, the
+    constant step one; int8 rows) -- row step, constant step, dense;
     (b) the pre-check stand with low-exposure classes """
     s3 = lambda b: [b, b + '_s2', b + '_s3']
     arms = [('38M', 'row step', s3('p4_5b_M_lr_sqrt_512')), ('38M', 'constant step', ['p4_4c_M_512', 'p4_4c_M_512_rerun', 'p4_4c_M_512_s2', 'p4_4c_M_512_s3']),
             ('38M', 'dense', s3('p4_4c_A_512')),
             ('133M', 'row step', s3('p4_5b_M_lr_sqrt_a008')), ('133M', 'constant step', s3('p4_M_std')), ('133M', 'dense', s3('p4_A_std')),
             ('340M', 'row step', s3('p4_5b_M_lr_sqrt_1536')), ('340M', 'constant step', s3('p4_4c_M_1536')), ('340M', 'dense', s3('p4_4c_A_1536')),
-            ('760M', 'row step', ['p4_5b_M_lr_sqrt_2304_int8']), ('760M', 'constant step', ['p4_5a_M_2304_int8']), ('760M', 'dense', ['p4_5a_A_2304'])]
+            ('760M', 'row step', s3('p4_5b_M_lr_sqrt_2304_int8')), ('760M', 'constant step', ['p4_5a_M_2304_int8']), ('760M', 'dense', s3('p4_5a_A_2304'))]
     ra = []
     for i, (size, nm, runs) in enumerate(arms):
         if i and i % 3 == 0:
@@ -179,7 +180,8 @@ def t_rowstep(root):
         rb.append(f'{nm} & ' + ' & '.join(f"{x['by_class'][e]['kappa'] * 100:.1f}" for e in ELOW) + ' \\\\')
     hb = ['arm & \\multicolumn{8}{c}{$\\kappa$ at $E$ =} \\\\', '\\cmidrule(lr){2-9}', ' & ' + ' & '.join(ELOW) + ' \\\\']
     cap = ('The row step, $\\mathrm{lr}(t) = \\max(10^{-2}, 0.08/\\sqrt{t})$: (a) the text stand, three seeds (the 38M constant step --- four runs; '
-           '760M --- one seed, rows in int8); (b) the pre-check stand with low-exposure classes, one seed. Full version: Table~\\ref{tab:fullR7}.')   # owner 19.11
+           'the 760M constant step --- one seed; rows in int8 at 760M); (b) the pre-check stand with low-exposure classes, one seed. Full version: '
+           'Table~\\ref{tab:fullR7}.')   # owner 22.11
     return table('R7', cap, None, None, None, panels=[('(a) the text stand', 'llrrrrrr', ha, ra), ('(b) the pre-check stand with low-exposure classes', 'l' + 'r' * 8, hb, rb)])
 
 

@@ -167,12 +167,12 @@ def fig_r6(root, out):
 
 def fig_r7(root, out):
     """ recall at E = 10 against the width (owner 11.11; the draft of analysis/p5_drafts.py, moved here 17.11): A-std, M-std and (owner 19.11) the
-    row step at 512 / 960 / 1536 (n = 3) and 2304 (seed 1; the memory arms with int8 rows) """
+    row step at 512 / 960 / 1536 / 2304 (n = 3; owner 22.11: at 2304 the dense backbone and the row step three seeds, the constant step one; int8 rows) """
     seeds = lambda b: [b, b + '_s2', b + '_s3']
     D = [(512, seeds('p4_4c_A_512'), seeds('p4_4c_M_512'), seeds('p4_5b_M_lr_sqrt_512')),
          (960, seeds('p4_A_std'), seeds('p4_M_std'), seeds('p4_5b_M_lr_sqrt_a008')),
          (1536, seeds('p4_4c_A_1536'), seeds('p4_4c_M_1536'), seeds('p4_5b_M_lr_sqrt_1536')),
-         (2304, ['p4_5a_A_2304'], ['p4_5a_M_2304_int8'], ['p4_5b_M_lr_sqrt_2304_int8'])]     # owner 19.11: + the row step at every width (760M -- one seed)
+         (2304, seeds('p4_5a_A_2304'), ['p4_5a_M_2304_int8'], seeds('p4_5b_M_lr_sqrt_2304_int8'))]     # owner 19.11 / 22.11: + the row step at every width
     fig, ax = plt.subplots(figsize=(W1, H1))
     for j, nm, sty in ((1, 'dense', dict(color=C_DENSE, ls='--', marker='s', mfc='white')), (2, 'memory, constant step', dict(color=C_MEM, ls='-', marker='o')),
                        (3, 'memory, row step', dict(color=C_ROW, ls=':', marker='^', mfc='white'))):   # owner 17.11 / 19.11: the names of the tables

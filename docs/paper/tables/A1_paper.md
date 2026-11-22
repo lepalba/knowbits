@@ -6,17 +6,17 @@ A subset of Table A1 (`A1.md`; its rules apply): phase 3.5, step 4, phases 4a, 4
 
 | | stands of the paper | whole project |
 |---|---|---|
-| scored predictions | 386 | 542 |
-| failed (owner's error "yes") | 168 (44 %) | 241 (44 %) |
+| scored predictions | 392 | 548 |
+| failed (owner's error "yes") | 169 (43 %) | 242 (44 %) |
 | — direction wrong | 50 | 75 |
-| — magnitude or threshold wrong, direction right | 93 | 118 |
+| — magnitude or threshold wrong, direction right | 94 | 119 |
 | — not distinguishable at n = 3 | 1 | 7 |
 | — setup and launch conditions | 24 | 41 |
 | withdrawn before the numbers | 10 | 17 |
 | without an outcome (not checked; within the threshold) | 40 | 46 |
 | recorded after the numbers (not predictions) | 7 | 10 |
 
-Predictions in the block: stands of the paper 443, whole project 615. Error rate = yes / (yes + no).
+Predictions in the block: stands of the paper 449, whole project 621. Error rate = yes / (yes + no).
 
 ## Predictions over the stands of the paper
 
@@ -497,3 +497,9 @@ Predictions in the block: stands of the paper 443, whole project 615. Error rate
 | 745 | Phase 5b, M-lr-sqrt-2304-int8 (seed 1) | κ(10) ≥ 90 | journal · L18394 · `9b89daf` | before | 92.64 | L18991 | yes | no | — |  |
 | 746 | Phase 5b, M-lr-sqrt-2304-int8 (seed 1) | recall(10) ≥ 85 | journal · L18394 · `9b89daf` | before | 96.39 | L18991 | yes | no | — |  |
 | 747 | Phase 5b, M-lr-sqrt-2304-int8 (seed 1) | \|val − 3.0078\| ≤ 0.01 | journal · L18394 · `9b89daf` | before | 0.0097 (2.9981 − 3.0078) | L18991 | yes | no | — |  |
+| 748 | Phase 5b, 760M, n = 3 (seeds 1–3) | mean κ(10) of M-lr-sqrt-2304-int8 ∈ [89; 96] | journal · L19011 · `a777310` | before | 91.47 (92.64 / 89.40 / 92.36) | L19084 | yes | no | — | operationalization: result.json → by_class[10].kappa, the mean over three seeds; threshold — max(2 · sd_pooled · √(1/3 + 1/3), 1 pp); verdict (the owner's rule): the difference of the means of κ(10) M-lr-sqrt-2304-int8 − A-std-2304 > threshold → "at 760M the memory with the row step is above the dense backbone at ten exposures", else "at 760M not distinguishable" — the verdict (the rule of L19011): difference +14.35 > threshold 4.04 → "at 760M the memory with the row step is above the dense backbone at ten exposures" (L19084) |
+| 749 | Phase 5b, 760M, n = 3 (seeds 1–3) | mean κ(10) of A-std-2304 ∈ [72; 86] | journal · L19011 · `a777310` | before | 77.12 (79.20 / 78.48 / 73.68) | L19084 | yes | no | — |  |
+| 750 | Phase 5b, 760M, n = 3 (seeds 1–3) | difference of the means of κ(10) (memory with the row step − dense) ≥ +8 | journal · L19011 · `a777310` | before | +14.35 (91.47 − 77.12) | L19084 | yes | no | — |  |
+| 751 | Phase 5b, 760M, n = 3 (seeds 1–3) | at E = 100 and E = 300 \|difference of the means of κ\| ≤ threshold | journal · L19011 · `a777310` | before | E = 100: \|−0.17\| ≤ 1.00; E = 300: \|−0.31\| ≤ 1.00 (threshold — the 1 pp floor) | L19084 | yes | no | — |  |
+| 752 | Phase 5b, 760M, n = 3 (seeds 1–3) | mean recall(10) of M-lr-sqrt-2304-int8 ≥ 93 | journal · L19011 · `a777310` | before | 95.72 (96.39 / 95.17 / 95.58) | L19084 | yes | no | — |  |
+| 753 | Phase 5b, 760M, n = 3 (seeds 1–3) | mean val of M-lr-sqrt-2304-int8 − mean val of A-std-2304 ∈ [+0.015; +0.035] | journal · L19011 · `a777310` | before | +0.0044 (2.9820 − 2.9777) | L19084 | no | yes (L19084) | magnitude / threshold | type — the executor's, confirmed by the owner 22.11: the sign right (the val of the memory higher), a miss of the band |

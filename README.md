@@ -85,7 +85,7 @@ after the val slice). Regenerate with `python data/phase4/fineweb_manifest.py --
 | R6 d = 512, MoE (E = 13) / MoE + M-std | `python executables/python/train_p4.py config/p4_4c_MoE_512.py` / `config/p4_4c_MoE_M_512.py` | `p4_4c_MoE_512`, `p4_4c_MoE_M_512` |
 | R6 d = 512, MoE + shared expert / MoE + shared expert + M-std | `python executables/python/train_p4.py config/p4_4c_MoE_shared_512.py` / `config/p4_4c_MoE_M_shared_512.py` | `p4_4c_MoE_shared_512`, `p4_4c_MoE_M_shared_512` |
 | B3 window sweep, M-std-512 with W = 1 / 4 / 16 / 64 (seed 1) | `python executables/python/train_p4.py config/p4_4c_M_512_W1.py` (`_W4.py`, `_W16.py`, `_W64.py`) | `p4_4c_M_512_W1`, `p4_4c_M_512_W4`, `p4_4c_M_512_W16`, `p4_4c_M_512_W64` |
-| E1, a first run at 760M: A-std-2304 / M-std-2304 with int8 rows (seed 1) | `python executables/python/train_p4.py config/p4_5a_A_2304.py` / `config/p4_5a_M_2304_int8.py` | `p4_5a_A_2304`, `p4_5a_M_2304_int8` |
+| E1 / R7 / Fig. R7, runs at 760M: A-std-2304, seed 1 / 2 / 3; M-std-2304 with int8 rows (seed 1) | `python executables/python/train_p4.py config/p4_5a_A_2304.py` (`_s2.py`, `_s3.py`) / `config/p4_5a_M_2304_int8.py` | `p4_5a_A_2304`, `p4_5a_A_2304_s2`, `p4_5a_A_2304_s3`, `p4_5a_M_2304_int8` |
 | Appendix D, a same-seed rerun of M-std-512 | `python executables/python/train_p4.py config/p4_4c_M_512_rerun.py` | `p4_4c_M_512_rerun` |
 | R3 unloading, text only 1.07B | `python executables/python/train_p4.py config/p4_A_std_text.py` | `p4_A_std_text` |
 | R3 unloading, text only 750M ×1.43 | `python executables/python/train_p4.py config/p4_A_std_text750.py` | `p4_A_std_text750` |
@@ -208,14 +208,14 @@ is `python analysis/value_mask.py $D/mix_4a --out $D/mix_4a/value_mask.npy --wor
 | R7, M-lr-sqrt-512, seed 1 / 2 / 3 | M-std-512 (stand of section 1, d = 512), the row lr max(1e-2, a/√t), a = 0.08 | `… config/p4_5b_M_lr_sqrt_512.py` (`_s2.py`, `_s3.py`) | `p4_5b_M_lr_sqrt_512`, `_s2`, `_s3` |
 | B4, d = 960, M-adagrad-960 | M-std-960, the rows behind the bus on a sparse AdaGrad (η = 0.08, ε = 1e-10, no decay, fp16 accumulator) | `… config/p4_5b_M_adagrad_960_f16.py` | `p4_5b_M_adagrad_960_f16` |
 | R7 / Fig. R7, M-lr-sqrt-1536, seed 1 / 2 / 3 | M-std-1536 (section 1, d = 1536), the row lr max(1e-2, a/√t), a = 0.08 | `… config/p4_5b_M_lr_sqrt_1536.py` (`_s2.py`, `_s3.py`) | `p4_5b_M_lr_sqrt_1536`, `_s2`, `_s3` |
-| R7 / Fig. R7 / E1, M-lr-sqrt-2304-int8 (seed 1) | M-std-2304 with int8 rows (E1), the row lr max(1e-2, a/√t), a = 0.08 | `… config/p4_5b_M_lr_sqrt_2304_int8.py` | `p4_5b_M_lr_sqrt_2304_int8` |
+| R7 / Fig. R7 / E1, M-lr-sqrt-2304-int8, seed 1 / 2 / 3 | M-std-2304 with int8 rows (E1), the row lr max(1e-2, a/√t), a = 0.08 | `… config/p4_5b_M_lr_sqrt_2304_int8.py` (`_s2.py`, `_s3.py`) | `p4_5b_M_lr_sqrt_2304_int8`, `_s2`, `_s3` |
 | a record, not in a table: M-std-512 with int8 rows, seed 1 / 2 | M-std-512, the host rows in int8 (nearest rounding) | `… config/p4_4c_M_512_int8.py` (`_s2.py`) | `p4_4c_M_512_int8`, `p4_4c_M_512_int8_s2` |
 
 After each run: `python analysis/p4_swap_by_k.py $KNOWBITS_OUT_ROOT/out/<run key> --classes 10,300` (`swap_by_k.json`, the row swap at
 k = 0 … 5). The choice of a among 0.03 / 0.05 / 0.08 by the pre-registered criterion: `python analysis/sqrt_select.py --base <M₀ lowE>
 --arms <the three arms> --out sqrt_select.json`. The rows of the d = 960 arms are kept without the 8-bit Adam states (`rows_save_adam = False`).
-The tokens per second of M-lr-sqrt-1536 and M-lr-sqrt-2304-int8 were measured under a foreign CPU load on the host and are not for speed
-comparisons. M-std-512 with int8 rows ran on the code of its own commit (`source.json`); the training code here differs from it by options
+The tokens per second of M-lr-sqrt-1536, M-lr-sqrt-2304-int8 and A-std-2304 seeds 2–3 were measured under a foreign CPU load on the host and
+are not for speed comparisons. M-std-512 with int8 rows ran on the code of its own commit (`source.json`); the training code here differs from it by options
 added later, off in these configs.
 
 ### Notes

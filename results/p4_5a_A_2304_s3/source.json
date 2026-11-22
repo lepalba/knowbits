@@ -1,0 +1,20 @@
+{
+ "table": "Tab. R7 (tab:R7), Fig. R7, Tab. E1 (Appendix E), Appendix B tables; tokens per second measured under a foreign CPU load (kestrel) -- not for speed comparisons",
+ "arm": "A-std-2304, seed 3 (the config of A-std-2304 seed 1, only the seed); activation checkpointing by block",
+ "journal": "project log 2026-11-18 (expectations before the run: the queue of 2026-11-19 at 760M, n = 3; not in this repository)",
+ "code": "dac6df2 (the run; training code byte for byte that of this repository)",
+ "log_csv": {
+  "bytes": 61375,
+  "sha256": "1f4db530b785788f0e0e2845dd53705ed3e3a58f00720ea6229281e1138e7aff",
+  "first": "2026-11-20T15:05:44",
+  "last": "2026-11-21T06:51:25"
+ },
+ "source_dir": "$KNOWBITS_OUT_ROOT/out/p4_5a_A_2304_s3",
+ "files": [
+  "config.json",
+  "log_summary.json",
+  "result.json",
+  "source.json"
+ ],
+ "converted": "2026-11-22: the run's own json files; not re-run"
+}
