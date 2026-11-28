@@ -11,7 +11,7 @@ the manifests of the data that were used (no data), and the result files of ever
 Before publication the author name and address in the history of this repository were replaced by the ones used in the paper; the contents are otherwise unchanged.
 
 **Run logs** are not in git: `log.csv`, `val.csv`, `latent.csv` and `bits.jsonl` of the runs are in the archive
-`knowbits-run-logs.tar.gz` attached to the GitHub release of this repository (sha256 `e8af963fe9b46787019440e055f7df6000c6da793c45e35d142ecda26a64f567`, 9.5 MB;
+`knowbits-run-logs.tar.gz` attached to the GitHub release of this repository (sha256 `676794e915193d51e23435244d3daab6fac365f9e4d9818b7e7571bb37b8d887`, 11.0 MB;
 deterministic tar, every file under `run-logs/<run key>/`); `manifests/run_logs.json` — the sha256 of every file inside. Two kinds of
 numbers come from these files: tokens per second (the median of the throughput column of `log.csv`; in the repository as
 `results/<run key>/log_summary.json`, which carries the log's sha256 — `python analysis/log_summary.py <dir with log.csv>`), and in R2 the
@@ -28,7 +28,7 @@ repository as `latent_summary.json` with the file's sha256).
 A-std-512 and M-std-512 (phase 4c) — `train_p4 --stop_after=301`: the same runs, schedule, data, seeds and memory as the full budget — and
 compares the train loss step by step with the saved `log.csv` of the original runs (`analysis/repro_compare.py`; the logs checked against
 `manifests/run_logs.json`). Criterion: agreement within bf16 noise — relative divergence ≤ 1e-3 at step 300 and at every logged step of
-200–300. Result (`results/repro_check/*.json`): Reproducibility 2026-10-21, commit 459dbbc, clean clone, 300 steps of the same runs: p4_4c_A_512_repro: rel at step 300 2.05e-03, max rel over 200..300 4.36e-03, step 0 0.00e+00 -> NOT OK (tol 0.001); p4_4c_M_512_repro: rel at step 300 3.85e-04, max rel over 200..300 4.29e-03, step 0 0.00e+00 -> NOT OK (tol 0.001) -> NOT OK.
+200–300. Result (`results/repro_check/*.json`): Reproducibility 2026-10-21, commit 2d7efa0 (release item 7), clean clone, 300 steps of the same runs: p4_4c_A_512_repro: rel at step 300 2.05e-03, max rel over 200..300 4.36e-03, step 0 0.00e+00 -> NOT OK (tol 0.001); p4_4c_M_512_repro: rel at step 300 3.85e-04, max rel over 200..300 4.29e-03, step 0 0.00e+00 -> NOT OK (tol 0.001) -> NOT OK.
 
 Release reproduces the original run within GPU kernel non-determinism: release vs. original run — max relative divergence 4.36e-3 on steps 200–300; two identical copies of the original commit (086d94b, seed 1) — 7.04e-3. Divergence is ~1e-6 through step ~30–50 and saturates afterwards. (`results/repro_check/p4_4c_A_512.json`; the copies — `results/repro_check/noise_control/`, with `source.json`.)
 
