@@ -1,5 +1,5 @@
 [project]
-name = "knowbits-release"
+name = "knowbits"
 version = "0.1.0"
 description = "Knowledge in weights vs in a hashed n-gram memory: the code behind the paper tables (bioS, FineWeb-Edu, Wikipedia)"
 requires-python = "==3.12.*"

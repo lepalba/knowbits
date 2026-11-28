@@ -715,7 +715,7 @@ EN_PHRASES = {
         'the row step in the row\'s own time; the text stand, d = 960 and 512, n = 3',
     '; M-adagrad-960 — сид 1': '; M-adagrad-960 — seed 1',
     'строки за шиной на разреженном AdaGrad (η = 0.08, ε = 1e-10, без затухания, накопитель fp16); ствол, W_o, гейт — AdamW; шаг не затухал (§sec:rowstep)':
-        'the rows behind the bus on a sparse AdaGrad (η = 0.08, eps 1e-10, no decay, fp16 accumulator); backbone, W_o, gate — AdamW; the step did not decay (§sec:rowstep)',
+        'the rows behind the bus on a sparse AdaGrad (η = 0.08, eps 1e-10, no decay, fp16 accumulator); backbone, W_o, gate: AdamW; the step did not decay (§sec:rowstep)',   # owner 22.11: no em dash in the paper's text
     'разность': 'difference',
     # Tab. R7 and Tab. B4 (owner 11.11): the row step
     'шаг строки в её собственном времени: lr(t) = max(1e-2, a/√t), a = 0.08, t — счётчик обновлений строки; стенд текста d = 512, 960, 1536 '
@@ -737,8 +737,8 @@ EN_PHRASES = {
     'рецепт 4a: строки — параметр на карте, N(0, 0.02²), lr 1e-2': 'recipe 4a: rows a parameter on the card, N(0, 0.02²), lr 1e-2',
     'строки полного имени инициализированы дампом замороженного A₀ того же стенда (норма 3 × 0.02 × √384), затем обычный рецепт':
         'full-name rows initialized by a dump of the frozen A₀ of the same stand (norm 3 × 0.02 × √384), then the usual recipe',
-    'lr строки max(1e-2, a/√t), t — её счётчик шагов с ненулевым градиентом': 'row lr max(1e-2, a/√t), t — the row\'s count of steps with a nonzero gradient',
-    'таблица строк — в своём AdaGrad (без затухания, накопитель с 0, eps 1e-10); ствол, W_o, гейт — AdamW': 'the row table on its own AdaGrad (no decay, accumulator from 0, eps 1e-10); backbone, W_o, gate — AdamW',
+    'lr строки max(1e-2, a/√t), t — её счётчик шагов с ненулевым градиентом': 'row lr max(1e-2, a/√t), t: the row\'s count of steps with a nonzero gradient',
+    'таблица строк — в своём AdaGrad (без затухания, накопитель с 0, eps 1e-10); ствол, W_o, гейт — AdamW': 'the row table on its own AdaGrad (no decay, accumulator from 0, eps 1e-10); backbone, W_o, gate: AdamW',
     'один сид на руку MoE': 'one seed per MoE arm', '(среднее ± sd) у': '(mean ± sd) for', 'ток/с — сид 1': 'tokens/s — seed 1', 'прочие руки MoE — один сид': 'the other MoE arms — one seed',
     'порог различимости': 'distinguishability threshold', 'и всех рук d = 960': 'and all arms at d = 960', 'ток/с при d = 512 и 1536 — сид 1': 'tokens/s at d = 512 and 1536 — seed 1',
     'рецепт строк × d_v на стенде шага 0 (M₀, bioS, ствол 5M), один сид': 'the row recipe × d_v on the step-0 stand (M₀, bioS, 5M backbone), one seed',
@@ -753,7 +753,7 @@ EN_PHRASES = {
     'обновление на хосте': 'host update', 'строк на микробатч (медиана)': 'rows per micro-batch (median)',
     'строк на шаг, с повторами по микробатчам': 'rows per step, with repeats across micro-batches', 'Adam, мс на 1 000 строк шага': 'Adam, ms per 1 000 rows of a step',
     'Таб. ': '', 'фаза 3.5 при': 'phase 3.5 at', 'руки': 'arms', 'шаг 4: индекс без оракула': 'step 4: the index without an oracle',
-    'против оракула': 'against the oracle', 'против': 'vs', 'фаза 4a:': 'phase 4a:', 'фаза 4b:': 'phase 4b:', 'фаза 4c:': 'phase 4c:',
+    'против оракула': 'against the oracle', 'против': 'vs', 'фаза 4a:': 'phase 4a:', 'R5 — фаза 4b:': 'R5, phase 4b:', 'фаза 4b:': 'phase 4b:', 'фаза 4c:': 'phase 4c:',
     'шаг 5: накопление 20K новых людей на чекпойнте I-sum s1': 'step 5: accumulating 20K new people on the I-sum s1 checkpoint',
     '5a — учатся только новые строки; 5b — все строки': '5a — only the new rows learn; 5b — all rows learn', 'шаг 6': 'step 6',
     'GPU-рез., МБ (+ память)': 'GPU-resident, MiB (+ memory)', 'FLOP/ток. к': 'FLOP/token vs', 'recall худший / средний': 'recall worst / mean',
@@ -1015,7 +1015,7 @@ FULL = {'R12': ('full_R12', 'fullR12', 'R12a'), 'R3': ('full_R3', 'fullR3', 'R3a
 PANEL = lambda k: ['(' + 'abcdef'[i] + ')' for i in range(k)]
 TEX_CAPTIONS = {
     'R12': (r"Facts in rows, address from tokens. Synthetic biographies of 80K people, 1.2M looped backbone: the dense backbone (A), a dense backbone of "
-            r"6.3M (B), the memory layer with an oracle address --- one row per person (C) --- and with the deterministic index, read as a sum of the candidate "
+            r"6.3M (B), the memory layer with an oracle address, one row per person (C), and with the deterministic index, read as a sum of the candidate "
             r"rows (I-sum) or by a learned selection (I-att; I-att-max). Three seeds for A, C and I-sum (mean $\pm$ sd), one for the others.", None),
     'R3': (r"Four arms of one 133M backbone (12 layers, $d = 960$) on the text stand: the dense backbone (A-std), the memory layer (M-std), the hashed key "
            r"without admission (G-std) and both keys in one sum (M+G-std). Three seeds for the dense backbone and the memory layer (mean $\pm$ sd), one for the "
@@ -1049,9 +1049,9 @@ TEX_CAPTIONS = {
               r"$\kappa$-real@64 by bucket of $N_\mathrm{fact}$ (mean over attributes) for entities seen in prose only and for entities whose "
               r"facts also appeared as questions, validation loss, PopQA, throughput; (b) the differences between the arms with the "
               r"distinguishability threshold.", PANEL(2)),
-    'R7_rowstep': (r"The row step in the row's own time, $\mathrm{lr}(t) = \max(10^{-2}, 0.08/\sqrt{t})$, $t$ --- the row's update count. (a) The text "
+    'R7_rowstep': (r"The row step in the row's own time, $\mathrm{lr}(t) = \max(10^{-2}, 0.08/\sqrt{t})$, $t$: the row's update count. (a) The text "
                    r"stand at 38M, 133M, 340M and 760M: the memory layer with the row step, the memory layer with a constant step and the dense backbone; three "
-                   r"seeds each (mean $\pm$ sd; the 38M memory layer with a constant step --- three seeds and a same-seed rerun; the 760M constant step --- one seed; "
+                   r"seeds each (mean $\pm$ sd; the 38M memory layer with a constant step: three seeds and a same-seed rerun; the 760M constant step: one seed; "
                    r"int8 rows at 760M; tokens per second of the row step at 340M and 760M and of the 760M dense backbone, seeds 2--3, measured under a "
                    r"foreign CPU load). (b) The pre-check stand with "
                    r"low-exposure classes (synthetic biographies, 5M backbone), one seed: the memory layer with a constant step and with the row step.", PANEL(2)),

@@ -3,7 +3,7 @@ The figures of the paper (the paper plan, section 3 -- not in this repository) d
 and hatches tell the arms apart in black and white; the colour of an arm (owner 17.11: one palette for every figure, agreed with Fig. 1) is
 added to them; whiskers = sd over seeds where a point has n = 3, in the colour of their curve or bar.
 
-    python paper/figures/make_figures.py --results <knowbits-release>/results --out paper/figures
+    python paper/figures/make_figures.py --results results --out paper/figures
 
 Writes fig_R1.pdf (calibration recall / κ against N), fig_R2.pdf (κ(E) on text, the arms of the standard backbone), fig_R3.pdf (bioS-RU: κ
 within / cross against f), fig_R4.pdf (phase 4b: κ-real@64 by bucket of N_fact, test and QA), fig_R5.pdf (the floor by exposures, M₀ vs A₀), fig_R6.pdf (κ at
@@ -44,6 +44,15 @@ def load(root, run, name='result.json'):
     return pt.jload(root, run, name)
 
 
+def series(ax, xs, ys, es, label, sty, capsize=2):
+    """ Owner 25.11: a one-seed series gets no error bars, so its legend key is the marker
+    and the line only. The curve itself is unchanged -- `plot` draws the same line, colour
+    and marker as `errorbar` with a zero `yerr` did. """
+    if es is None or all(not e for e in es):
+        return ax.plot(xs, ys, label=label, **sty)
+    return ax.errorbar(xs, ys, yerr=es, capsize=capsize, label=label, **sty)
+
+
 def fig_r1(root, out):
     """ calibration recall(N): arm A (R3′, no memory) -- E = 1 000 and E ≈ 3 610; 20K of the second edition = R3′ ×3, 80K = A ×3 """
     e1000 = [(20, ['p35_cal_N20k_s1']), (40, ['p35_cal_N40k_s1'])]
@@ -58,7 +67,7 @@ def fig_r1(root, out):
             for n, runs in pts:
                 m, s = msd([load(root, r)[key] for r in runs])
                 xs.append(n); ys.append(m); es.append(s)
-            ax.errorbar(xs, ys, yerr=es, capsize=2, label=name, **sty)
+            series(ax, xs, ys, es, name, sty)
         ax.set_xscale('log', base=2); ax.set_xticks([20, 40, 80]); ax.set_xticklabels(['20K', '40K', '80K'])
         ax.set_xlabel('people N'); ax.set_ylabel(lab); ax.set_ylim(0, 105)
     axs[0].legend(loc='lower left')
@@ -78,7 +87,7 @@ def fig_r2(root, out):
     for name, runs, sty in arms:
         rs = [load(root, r) for r in runs]
         ms = [msd([x['by_class'][str(e)]['kappa'] for x in rs]) for e in ES]
-        ax.errorbar(ES, [m for m, _ in ms], yerr=[s for _, s in ms], capsize=2, label=name, **sty)
+        series(ax, ES, [m for m, _ in ms], [s for _, s in ms], name, sty)
     ax.set_xscale('log'); ax.set_xticks(ES); ax.set_xticklabels([str(e) for e in ES])
     ax.set_xlabel('exposures per biography E'); ax.set_ylabel('κ (%)'); ax.set_ylim(-5, 105); ax.legend(loc='lower right')   # owner 17.11: the legend font as in the other figures
     fig.savefig(os.path.join(out, 'fig_R2.pdf')); plt.close(fig)
@@ -95,7 +104,7 @@ def fig_r3(root, out):
         for f, runs in pts:
             v = [st.mean(load(root, r, 'eval_ru.json')['ckpt.pt'][k] for k in keys) for r in runs]
             m, s = msd(v); xs.append(f); ys.append(m); es.append(s)
-        ax.errorbar(xs, ys, yerr=es, capsize=2, label=nm, **sty)
+        series(ax, xs, ys, es, nm, sty)
     ax.set_xticks([0, 0.05, 0.25]); ax.set_xlabel('share of bilingual people f'); ax.set_ylabel('κ (%)'); ax.set_ylim(0, 105)
     ax.legend(loc='lower right')
     fig.savefig(os.path.join(out, 'fig_R3.pdf')); plt.close(fig)
@@ -156,7 +165,7 @@ def fig_r6(root, out):
         for d in D:
             m, s = msd([load(root, r)['by_class']['10']['kappa'] for r in d[j]])
             xs.append(d[0]); ys.append(m); es.append(s)
-        ax.errorbar(xs, ys, yerr=es, capsize=2, label=nm, **sty)
+        series(ax, xs, ys, es, nm, sty)
         if j == 2:                             # owner 07.11 (the caption of Fig. R6): the dashed level of the 38M backbone with memory
             ax.axhline(ys[0], color=C_MEM, ls=(0, (6, 3)), lw=0.6, zorder=0)   # the level of the memory curve: its colour
     ax.set_xscale('log', base=2); ax.set_xticks([512, 960, 1536]); ax.set_xticklabels(['512', '960', '1536'])
@@ -180,7 +189,7 @@ def fig_r7(root, out):
         for d in D:
             m, s = msd([load(root, r)['by_class']['10']['recall']['mean'] for r in d[j]])
             xs.append(d[0]); ys.append(m); es.append(s)
-        ax.errorbar(xs, ys, yerr=es, capsize=2, label=nm, **sty)
+        series(ax, xs, ys, es, nm, sty)
     ax.set_xscale('log', base=2); ax.set_xticks([512, 960, 1536, 2304]); ax.set_xticklabels(['512', '960', '1536', '2304'])
     ax.set_xlabel('width d of the backbone'); ax.set_ylabel('recall at E = 10 (%)'); ax.set_ylim(0, 105)
     ax.legend(loc='lower right', bbox_to_anchor=(1.0, 0.0), labelspacing=0.3, handlelength=1.6, handletextpad=0.4, borderaxespad=0.1, borderpad=0.1)   # owner 19.11: clear of the three curves

@@ -1,8 +1,8 @@
 {
  "archive": {
   "name": "knowbits-run-logs.tar.gz",
-  "bytes": 9288549,
-  "sha256": "bd7f22f3affa00f66d4b298963c9a62ab4b8069a1e0a1ba76f2ee5978e3a766a"
+  "bytes": 9540802,
+  "sha256": "e8af963fe9b46787019440e055f7df6000c6da793c45e35d142ecda26a64f567"
  },
  "files": {
   "cache_check/cache/log.csv": {
@@ -248,6 +248,34 @@
   "p4_4c_MoE_shared_512/log.csv": {
    "bytes": 83933,
    "sha256": "c81ce70142ec9437bb79288bb5e2392f0a13ed836b7d89b765deaa26dca6116d"
+  },
+  "p4_5a_A_2304/log.csv": {
+   "bytes": 61399,
+   "sha256": "c9b8ad6160511c3a28025f56b8f22df2f0605fa4ce72e2bfc0f6fe758d0ad583"
+  },
+  "p4_5a_A_2304_s2/log.csv": {
+   "bytes": 61382,
+   "sha256": "ada33e4679519dfb980a0ad4ccf2a7fabb39a20fcbd752fc95cc7df459268f4a"
+  },
+  "p4_5a_A_2304_s3/log.csv": {
+   "bytes": 61375,
+   "sha256": "1f4db530b785788f0e0e2845dd53705ed3e3a58f00720ea6229281e1138e7aff"
+  },
+  "p4_5a_M_2304_int8/log.csv": {
+   "bytes": 102691,
+   "sha256": "0fcca79ce620628844e22e3f42fb54bcb9e3c9ea1fb9c308787000f15a69c1d6"
+  },
+  "p4_5b_M_lr_sqrt_2304_int8/log.csv": {
+   "bytes": 102972,
+   "sha256": "db2983cfdf86de12487f4cfd3049e0b3736c394e0ffea68d0cb8daf22871fb78"
+  },
+  "p4_5b_M_lr_sqrt_2304_int8_s2/log.csv": {
+   "bytes": 102843,
+   "sha256": "271f23b23c9d9110ce840e4f1bb1260d538184e8a95faf64822aae3c81cfcb83"
+  },
+  "p4_5b_M_lr_sqrt_2304_int8_s3/log.csv": {
+   "bytes": 102925,
+   "sha256": "e214f86ed1c415cdf0a01f5d04a680cf978cb87d06f4948ae6c2ac0257611c28"
   },
   "p4_A/log.csv": {
    "bytes": 58406,

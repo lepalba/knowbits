@@ -6,8 +6,12 @@ the manifests of the data that were used (no data), and the result files of ever
 
 **License.** MIT (`LICENSE`). Parts are derived from nanoGPT (MIT) — `NOTICE`.
 
+**Repository.** https://github.com/lepalba/knowbits
+
+Before publication the author name and address in the history of this repository were replaced by the ones used in the paper; the contents are otherwise unchanged.
+
 **Run logs** are not in git: `log.csv`, `val.csv`, `latent.csv` and `bits.jsonl` of the runs are in the archive
-`knowbits-run-logs.tar.gz` attached to the GitHub release of this repository (sha256 `bd7f22f3affa00f66d4b298963c9a62ab4b8069a1e0a1ba76f2ee5978e3a766a`, 9.3 MB;
+`knowbits-run-logs.tar.gz` attached to the GitHub release of this repository (sha256 `e8af963fe9b46787019440e055f7df6000c6da793c45e35d142ecda26a64f567`, 9.5 MB;
 deterministic tar, every file under `run-logs/<run key>/`); `manifests/run_logs.json` — the sha256 of every file inside. Two kinds of
 numbers come from these files: tokens per second (the median of the throughput column of `log.csv`; in the repository as
 `results/<run key>/log_summary.json`, which carries the log's sha256 — `python analysis/log_summary.py <dir with log.csv>`), and in R2 the

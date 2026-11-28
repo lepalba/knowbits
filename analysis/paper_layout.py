@@ -108,8 +108,8 @@ def t_text(root):
     rows += ['\\midrule', 'memory $-$ dense & & ' + ' & '.join(diff([x['by_class'][e]['kappa'] for x in m], [x['by_class'][e]['kappa'] for x in a]) for e in ES)
              + f" & {diff([x['val_loss'] for x in m], [x['val_loss'] for x in a], 1, 3, 0.01)} & \\\\"]
     head = ['arm & seeds' + KHEAD + ' & val & tok/s \\\\', '\\cmidrule(lr){3-6}', ' & & 10 & 30 & 100 & 300 & & (k) \\\\']
-    cap = ('The text stand, 133M backbone: three seeds for dense and memory, one for the hashed-key arms; the last row --- memory minus dense, the threshold '
-           'in brackets. Full version: Table~\\ref{tab:fullR3}.')
+    cap = ('The text stand, 133M backbone: three seeds for dense and memory, one for the hashed-key arms; the last row is memory minus dense, with the '
+           'threshold in brackets. Full version: Table~\\ref{tab:fullR3}.')
     return table('R3a', cap, 'lcrrrrrr', head, rows)
 
 
@@ -179,8 +179,8 @@ def t_rowstep(root):
         x = pt.jload(root, r)
         rb.append(f'{nm} & ' + ' & '.join(f"{x['by_class'][e]['kappa'] * 100:.1f}" for e in ELOW) + ' \\\\')
     hb = ['arm & \\multicolumn{8}{c}{$\\kappa$ at $E$ =} \\\\', '\\cmidrule(lr){2-9}', ' & ' + ' & '.join(ELOW) + ' \\\\']
-    cap = ('The row step, $\\mathrm{lr}(t) = \\max(10^{-2}, 0.08/\\sqrt{t})$: (a) the text stand, three seeds (the 38M constant step --- four runs; '
-           'the 760M constant step --- one seed; rows in int8 at 760M); (b) the pre-check stand with low-exposure classes, one seed. Full version: '
+    cap = ('The row step, $\\mathrm{lr}(t) = \\max(10^{-2}, 0.08/\\sqrt{t})$: (a) the text stand, three seeds (the 38M constant step: four runs; '
+           'the 760M constant step: one seed; rows in int8 at 760M); (b) the pre-check stand with low-exposure classes, one seed. Full version: '
            'Table~\\ref{tab:fullR7}.')   # owner 22.11
     return table('R7', cap, None, None, None, panels=[('(a) the text stand', 'llrrrrrr', ha, ra), ('(b) the pre-check stand with low-exposure classes', 'l' + 'r' * 8, hb, rb)])
 

@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import argparse
 import os
+import re
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -154,7 +155,8 @@ def main(argv=None):
         from analysis.paper_tables import to_tex
         i, j = L.index('## Сводка: стенды статьи и весь проект'), L.index('## Предсказания по стендам статьи')
         md = '\n'.join(['# Таб. A1 — сводка предрегистрации: стенды статьи и весь проект', ''] + L[i + 2:j]) + '\n'
-        open(os.path.join(a.tex_dir, 'A1_summary.tex'), 'w').write(to_tex('A1', md, 'A1', 'en'))
+        tex = re.sub(r'^--- ', r'\\quad ', to_tex('A1', md, 'A1', 'en'), flags=re.M)   # owner 22.11: the sub-items under «failed» indented, no dash
+        open(os.path.join(a.tex_dir, 'A1_summary.tex'), 'w').write(tex)
         open(os.path.join(a.tex_dir, 'A1_numbers.tex'), 'w').write(numbers_tex(sa, sp))
     print('весь проект:', sa)
     print('стенды статьи:', sp)
