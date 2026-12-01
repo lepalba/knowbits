@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Section 4 (README): "the commands run" -- not their numbers.
+# Section 4 (docs/reproduce/4_bios_ru.md): "the commands run" -- not their numbers.
 #   (1) the bioS-RU stand commands over a tiny bioS(1000) (the 80K stands take hours; the same commands, N, the pool and the epochs small);
 #   (2) every training command with --smoke=True (50 steps; works without a GPU) on the real stands $KNOWBITS_DATA_ROOT/bios/N80000_s1_ru*;
 #   (3) given a directory with finished runs (<dir>/out/<run key>), every evaluation on scratch copies of them (links to the checkpoints,

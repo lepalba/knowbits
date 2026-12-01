@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Section 1 (README): every training command with --smoke=True (50 steps; works without a GPU), then the κ-real@64 pre-check on two existing
+# Section 1 (docs/reproduce/1_text.md): every training command with --smoke=True (50 steps; works without a GPU), then the κ-real@64 pre-check on two existing
 # runs given as arguments (tiny settings, written to a scratch copy). Prints one line per command: run key, steps, first / last loss, val.
 #   KNOWBITS_DATA_ROOT=... KNOWBITS_OUT_ROOT=/tmp/smoke scripts/smoke_section1.sh [out/p4_A_std out/p4_M_std]
 set -uo pipefail

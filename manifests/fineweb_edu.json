@@ -126,7 +126,7 @@
   }
  },
  "phase4_build": {
-  "note": "sha256 of the built tokenizer, stand and index of section 1 (data/phase4/*.py commands in README)",
+  "note": "sha256 of the built tokenizer, stand and index of section 1 (data/phase4/*.py commands in docs/reproduce/1_text.md)",
   "files": {
    "tokenizer_16k.json": "345e4c4f82bc74a09ba8e3c700f353b0884c3e5f2fa2d821e93d1d98ebefa1eb",
    "stand_4a/persons.jsonl": "c49db909f47c2054dc30ef2c7658daa61bd16962698fff038bcb02dde5686580",

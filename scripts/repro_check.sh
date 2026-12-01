@@ -3,7 +3,7 @@
 # first 300 steps of the SAME runs -- `train_p4 --stop_after=301`: the schedule, the data, the seeds and the memory as for the full budget --
 # and their train loss step by step against the saved log.csv of the original runs (the run-logs archive, checked against
 # manifests/run_logs.json). Criterion: |L_new - L_ref| / L_ref <= 1e-3 at step 300 and at every logged step of 200..300
-# (analysis/repro_compare.py). Prints the line for the README (date, commit, both results).
+# (analysis/repro_compare.py). Prints the line for docs/REPRODUCIBILITY.md (date, commit, both results).
 #   KNOWBITS_DATA_ROOT=... KNOWBITS_OUT_ROOT=/tmp/repro scripts/repro_check.sh /path/to/run-logs
 set -uo pipefail
 SRC="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
@@ -26,5 +26,5 @@ for c in p4_4c_A_512 p4_4c_M_512; do
   r=$("$PY" analysis/repro_compare.py "$O/out/${c}_repro" "$LOGS/$c/log.csv" --manifest manifests/run_logs.json --key "$c/log.csv") || fail=1
   echo "$r"; line="$line; $r"
 done
-echo "README: reproducibility $(date +%Y-%m-%d), commit $commit, clean clone, 300 steps of the same runs:${line#;} -> $([ $fail = 0 ] && echo OK || echo NOT OK)"
+echo "docs/REPRODUCIBILITY.md: reproducibility $(date +%Y-%m-%d), commit $commit, clean clone, 300 steps of the same runs:${line#;} -> $([ $fail = 0 ] && echo OK || echo NOT OK)"
 exit $fail

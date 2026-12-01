@@ -17,7 +17,7 @@ exposures of a fact, on one billion tokens of FineWeb-Edu with planted biographi
 
 | backbone | dense | memory, constant row step | memory, row step |
 |---|---|---|---|
-| 38M | 4.1 | 66.5 | 86.4 |
+| 38M | 4.1 | 66.5 (four runs) | 86.4 |
 | 133M | 30.7 | 77.0 | 94.3 |
 | 340M | 62.5 | 80.5 | 95.4 |
 | 760M | 77.1 | 76.9 (one seed) | 91.5 |
@@ -31,7 +31,7 @@ where a fact is stated once, the memory layer does not help. Everything ran on o
 |---|---|
 | `model.py`, `memory.py`, `memory_bus.py` | the backbone (a fork of nanoGPT), the memory layer, the table and its optimizer on the host |
 | `textindex.py`, `wordkeys.py` | the deterministic index: keys, admission, the reading window |
-| `config/` | one file per run |
+| `config/` | the configurations of the runs |
 | `data/` | generators of the stands and data preparation; no data is stored here, `manifests/` lists versions, sizes and checksums |
 | `eval/`, `analysis/` | evaluators and the scripts that build the tables of the paper |
 | `results/` | the record of every run the paper reports |
@@ -45,10 +45,9 @@ Python 3.12 and the pinned packages of `pyproject.toml`:
     uv sync
     export KNOWBITS_DATA_ROOT=/path/to/data
     export KNOWBITS_OUT_ROOT=/path/to/runs
-    pytest tests/
+    uv run pytest tests/
 
-Every training command accepts `--smoke=True` (50 steps, no evaluation), which checks that a command runs
-without a GPU-sized budget. The runs of the paper need one 24 GB GPU and 62 GB of host memory.
+Every training command accepts `--smoke=True`: a 50-step run that checks that the command works. It does not reproduce any number of the paper. The runs of the paper need one 24 GB GPU and 62 GB of host memory.
 
 ## Reproducing the paper
 
@@ -69,10 +68,8 @@ Run logs are not in git. They are in the archive `knowbits-run-logs.tar.gz` atta
 
 ## Pre-registration
 
-Expectations and decision gates were written down before the runs. `docs/paper/tables/A1.md` lists every
-expectation of the project against its outcome, including the ones that failed; `A1_paper.md` is the subset
-for the stands reported in the paper; `A2.md` lists the deviations of the coding agent from its
-specifications. The project journal itself is not in this repository.
+Expectations and decision gates were written down before the runs. `docs/paper/tables/A1.md` lists the expectations of the project against their outcomes, including the ones that failed (the earliest phases as summary rows); `A1_paper.md` is the subset
+for the stands reported in the paper; `A2.md` lists the deviations from the specifications recorded in the project journal, the coding agent's and the author's. The project journal itself is not in this repository.
 
 ## History
 

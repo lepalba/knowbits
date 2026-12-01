@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Section 3 (README): "the commands run" -- not their numbers.
+# Section 3 (docs/reproduce/3_wikipedia.md): "the commands run" -- not their numbers.
 #   (1) the stand: every stage of executables/python/p4b_build.py, the index and the alias table on a tiny synthetic raw export, then a short
 #       train_p4 run of A and M-std-al on that stand and p4b_eval / p4b_strata / p4b_causal / p4b_value_diff on it (tests/test_p4b_build.py);
 #   (2) every training command with --smoke=True (50 steps; works without a GPU) on the real stand $KNOWBITS_DATA_ROOT/phase4b;

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Section 2 (README): "the commands run" -- not their numbers.
+# Section 2 (docs/reproduce/2_bios.md): "the commands run" -- not their numbers.
 #   (1) the stand commands on a tiny bioS(1000) (the 80K stand takes hours; the same commands with N, the pool and the epochs small);
 #   (2) every training command with --smoke=True (50 steps; works without a GPU) on the real stand $KNOWBITS_DATA_ROOT/bios/N80000_s1;
 #   (3) given a directory with finished runs (<dir>/out/<run key>), every evaluation on a scratch copy of them (links to the checkpoints,
@@ -106,7 +106,7 @@ for s in eval_pairs eval_qa; do step "${r}_compose_$s" "$PY" eval/compose.py "$E
 step "${r}_by_passes" "$PY" eval/by_passes.py "$E/$r" --data "$D20" --limit 16 --persons 16 --device "$DEV"
 step "${r}_precheck_dprime" "$PY" eval/precheck_dprime.py "$E/$r" --data "$D20" --taus 0.05
 step "${r}_result" "$PY" analysis/p35_result.py "$E/$r" "$E/$r/result.json"
-# step 5a: the old held-out sets are read from the accumulation stand (README, section 2)
+# step 5a: the old held-out sets are read from the accumulation stand (docs/reproduce/2_bios.md)
 r=s5a_acc_Isum_N80k_s1
 copy "$r"
 B="$RUNS/out/s4_Isum_N80k_s1"
